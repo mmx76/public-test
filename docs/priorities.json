@@ -62,6 +62,17 @@
    "issue": "https://github.com/sci-commons/public-test/issues/38",
    "discussion": "https://github.com/sci-commons/public-test/discussions/39",
    "rank": 5
+  },
+  {
+   "id": "P-0006",
+   "question": "Has American literature culturally stagnated?",
+   "path": "priorities/P-0006.md",
+   "votes": 0,
+   "accounts": [],
+   "closed": false,
+   "issue": "https://github.com/sci-commons/public-test/issues/42",
+   "discussion": "https://github.com/sci-commons/public-test/discussions/43",
+   "rank": 6
   }
  ]
 }

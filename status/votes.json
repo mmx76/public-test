@@ -24,6 +24,11 @@
    "closed": false,
    "issue": 38,
    "votes": 1
+  },
+  "P-0006": {
+   "closed": false,
+   "issue": 42,
+   "votes": 0
   }
  },
  "repo": "sci-commons/public-test"
