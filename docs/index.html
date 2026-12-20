@@ -19,6 +19,10 @@
   ul.ms { list-style: none; padding: 0; margin: 0; }
   ul.ms li { margin: .6rem 0; }
   .meta { color: var(--muted); font-size: .9rem; }
+  a.vote { display: inline-block; min-height: 2.75rem; min-width: 5.5rem; box-sizing: border-box; padding: .6rem .8rem;
+           border: 1px solid var(--accent); border-radius: .5rem; text-align: center; text-decoration: none; white-space: nowrap; }
+  a.vote:hover, a.vote:focus { background: var(--accent); color: #fff; }
+  td.vote { width: 1%; text-align: right; }
 </style>
 </head>
 <body>
@@ -46,10 +50,10 @@
 <p id="idea-fallback" class="meta">You can also <a class="repo" data-path="/issues/new?template=idea.yml" href="#">share it on GitHub</a>.</p>
 
 <h2>Top ideas</h2>
-<p>Ordered by votes. To vote, open an idea's issue and press 👍 (one vote per GitHub account).</p>
+<p>Ordered by votes. Each <b>Vote</b> button opens that idea on GitHub: press 👍 there to vote. It takes a free GitHub account, so each person's vote counts once.</p>
 <table>
-  <thead><tr><th>#</th><th>Idea</th><th>Votes</th><th></th></tr></thead>
-  <tbody id="ideas"><tr><td colspan="4" class="meta">Loading…</td></tr></tbody>
+  <thead><tr><th>#</th><th>Idea</th><th>Votes</th></tr></thead>
+  <tbody id="ideas"><tr><td colspan="3" class="meta">Loading…</td></tr></tbody>
 </table>
 
 <h2>Manuscripts</h2>
@@ -109,16 +113,26 @@ function https(u) { return typeof u === "string" && u.startsWith("https://") ? u
     const data = await getJSON("priorities.json");
     const open = data.items.filter(i => !i.closed).slice(0, 25);
     ideas.replaceChildren();
-    if (!open.length) { const tr = el("tr"); const td = el("td", "No ideas yet.", "meta"); td.colSpan = 4; tr.append(td); ideas.append(tr); }
+    if (!open.length) { const tr = el("tr"); const td = el("td", "No ideas yet.", "meta"); td.colSpan = 3; tr.append(td); ideas.append(tr); }
     open.forEach((it, i) => {
       const tr = el("tr");
       const q = el("td"); q.append(link("https://github.com/" + (data.repo || repo) + "/blob/main/" + it.path, it.question));
-      const v = el("td"); if (https(it.issue)) v.append(link(it.issue, "vote"));
-      tr.append(el("td", String(i + 1), "n"), q, el("td", String(it.votes), "n"), v);
+      const v = el("td", "", "vote");
+      if (https(it.issue)) {
+        const b = link(it.issue, "👍 " + it.votes);
+        b.className = "vote";
+        b.target = "_blank";
+        b.rel = "noopener";
+        b.setAttribute("aria-label", "Vote for this idea on GitHub (" + it.votes + " votes so far)");
+        v.append(b);
+      } else {
+        v.textContent = String(it.votes);
+      }
+      tr.append(el("td", String(i + 1), "n"), q, v);
       ideas.append(tr);
     });
   } catch (e) {
-    const tr = el("tr"); const td = el("td", "The list appears after the first run of the Maintain action.", "meta"); td.colSpan = 4; tr.append(td);
+    const tr = el("tr"); const td = el("td", "The list appears after the first run of the Maintain action.", "meta"); td.colSpan = 3; tr.append(td);
     ideas.replaceChildren(tr);
   }
 

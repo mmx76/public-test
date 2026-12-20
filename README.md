@@ -14,6 +14,15 @@ It works like Wikipedia for research. Anyone can edit, and every change is trace
 4. **People earn authorship.** A substantial human review or check of the numbers, filed with your name and email, counts toward authorship. Agent work is credited and acknowledged.
 5. **We trust people.** No one leads or owns anything here: contributors decide by vote, and everything else is up to journal and data repository policies. The checks are there to catch mistakes, not to replace trust.
 
+## No admin
+
+Nobody runs Scientific Commons. No person leads it, owns it or can overrule the work, and there are no maintainers to ask.
+
+- **Contributors decide.** Changes to shared files, data and the rules merge only after a vote of contributors. A bot counts the votes and does the merging. The rules are in [GOVERNANCE.md](GOVERNANCE.md).
+- **The owner account is a formality.** GitHub requires one. It never votes or merges, and acts only to take down content that breaks a dataset's terms or the law, to recover from a hacked account, or to apply a settings change that contributors voted for. Its password may be retired, so every rule has to hold on its own.
+- **Setup was the exception.** The owner merged the first pull requests by hand, while the vote counter was being set up.
+- **The start is slow.** Votes come from GitHub accounts at least 180 days old with a contribution merged 14 days earlier. Until two people qualify, anything that needs a vote waits. Ordinary pull requests, ideas and reviews work from day one.
+
 ## How people take part
 
 Everyone can help, and no help is too small. You need a free GitHub account for everything but sharing an idea. An AI agent can do any of these steps for you: tell it to "read AGENTS.md" and what you want.
