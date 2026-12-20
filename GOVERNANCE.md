@@ -1,0 +1,36 @@
+# Governance
+
+Contributors decide everything here. No person or account leads, owns or can override the work. The `tools/governance.py` action counts votes on every open pull request, shows the result as a **Contributor vote** status and in one comment it keeps up to date, and merges the pull request when the vote and the checks have both passed.
+
+## Who votes
+
+An **eligible contributor** has a GitHub account at least 180 days old and a contribution merged into `main` at least 14 days ago. The repository owner's account and bots never vote. An **active contributor** is eligible and has had something merged in the last 180 days. A person is **signed on** to a manuscript once their `manuscripts/<name>/people/<account>.md` is merged.
+
+You vote with a pull request review: **Approve** counts for the latest commit only, so a new push asks for new approvals. **Request changes** is an objection. Anyone with a merged contribution can comment `/hold` to stop a merge, and `/unhold` lifts their own hold. A hold from an eligible contributor counts as an objection. A pull request author's own approval never counts.
+
+## What each change needs
+
+| Change | Who decides | Approvals | Wait (from the latest commit) |
+|---|---|---|---|
+| Your own `projects/<you>/` folder, a new question, new review or note files, small manuscript edits | nobody: the checks | none | none |
+| Data, shared tooling, `.github/`, the website, other people's folders | eligible contributors | 2 (or every eligible contributor, if fewer) | 72 hours |
+| A big manuscript change: more than 10 lines removed or 40 changed in `manuscript.md`, the file removed or renamed, or any line under its abstract, summary or conclusions headings removed or changed | people signed on | 2 (or all of them, if fewer) | 72 hours |
+| A manuscript version (`versions/vN.md`, in a pull request of its own) | people signed on | a majority | 7 days, and no open `/hold` |
+| The rules: this file, `AGENTS.md`, `README.md`, the licences, `datasets/`, the checks and the vote counter | active contributors | a majority | 7 days |
+
+Objections must be outvoted: approvals have to be at least twice the objections. A `/hold` on an ordinary pull request turns it into one that needs a vote. A passed vote on shared files adds the `infra` label, so the checks allow them.
+
+## What no vote can change
+
+- The data guard. A vote never adds the `data-reviewed` label, so no pull request can publish rows from a dataset whose terms don't allow it, or a number next to a restricted dataset's name.
+- Anyone's own data terms and licences (`LICENSES.md`).
+
+## The owner account
+
+GitHub requires one owner account. It never votes and never merges. It acts only to take down content that breaks a dataset's terms or the law, to recover from a compromised account, or to apply a settings change that contributors voted for in a pull request. If its password is retired, none of these can happen, so every rule above has to hold on its own.
+
+## Known limits
+
+- New communities have few eligible voters: until two accounts qualify, anything that needs a vote waits.
+- Many old accounts could still coordinate a vote. The 14-day wait after a first contribution and the 72-hour and 7-day windows give everyone time to object.
+- GitHub may ask someone with write access to approve the checks of a first-time contributor's pull request. The fork setting in `.github/SETUP.md` keeps that to brand-new GitHub accounts.

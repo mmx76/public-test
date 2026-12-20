@@ -1,0 +1,68 @@
+name: Maintain
+
+# After each merge, when an idea or review issue is opened, and every three hours:
+# take ideas and reviews from the GitHub issue forms, number new
+# questions, lock merged pre-registrations, open an issue per question and
+# count its votes, then rebuild the README priorities list and website data.
+on:
+  push:
+    branches: [main]
+  issues:
+    types: [opened]
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: write-main
+  cancel-in-progress: false
+
+jobs:
+  maintain:
+    if: >-
+      github.event_name != 'issues' ||
+      contains(github.event.issue.labels.*.name, 'idea') ||
+      contains(github.event.issue.labels.*.name, 'review')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Take ideas from the idea form
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 tools/import_ideas.py
+      - name: Install a PDF reader for reviews sent as PDF
+        run: sudo apt-get install -y -q poppler-utils
+      - name: Take reviews from the review form
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 tools/import_reviews.py
+      - name: Number new questions
+        run: python3 tools/assign_ids.py
+      - name: Lock merged pre-registrations
+        run: python3 tools/prereg_lock.py
+      - name: Open issues and count votes
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/votes.py
+      - name: Rebuild the priorities list and website data
+        run: python3 tools/build_priorities.py
+      - name: Commit if anything changed
+        run: |
+          git add -A priorities status docs manuscripts PRIORITIES.md README.md
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Maintain: number questions, lock pre-registrations, rebuild priorities"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1

@@ -1,0 +1,15 @@
+name: Share an idea
+description: One research question, in one line.
+title: "Idea"
+labels: [idea]
+body:
+  - type: markdown
+    attributes:
+      value: "Write one research question in your own words. Within a few hours a check adds it to the list (or says why it didn't) and closes this issue. Questions with fewer than four words, more than one link, contact details or files are set aside."
+  - type: input
+    id: question
+    attributes:
+      label: Question
+      placeholder: "Does sleep change cortical thickness?"
+    validations:
+      required: true

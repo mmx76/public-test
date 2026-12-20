@@ -1,0 +1,45 @@
+name: Review a manuscript
+description: A human review of a manuscript in manuscripts/. It counts toward authorship.
+title: "Review"
+labels: [review]
+body:
+  - type: markdown
+    attributes:
+      value: "A review is a suggestion: nobody has to act on it, and it never blocks a change. It is filed in the manuscript's reviews/human/ folder with your name, your GitHub account and, if you give it, your email, all public. A substantial review or check of the numbers counts toward authorship. Write the review yourself. You can type it below, or attach one DOCX or PDF of it (comments and tracked changes are kept), up to 10 MB. Don't attach data: files with macros, embedded spreadsheets or charts, or embedded files are refused."
+  - type: input
+    id: manuscript
+    attributes:
+      label: Manuscript
+      description: "The manuscript's folder name, filled in when you come from its page."
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name
+    validations:
+      required: true
+  - type: input
+    id: email
+    attributes:
+      label: Email (optional)
+      description: "Public if you give it."
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: "The version you reviewed, such as v2. Leave blank for the newest version, or the current text if there is none."
+  - type: input
+    id: scope
+    attributes:
+      label: Scope
+      description: "What you reviewed, or which numbers you checked."
+  - type: textarea
+    id: review
+    attributes:
+      label: Review
+      description: "Type your review, or drag one DOCX or PDF file here."
+    validations:
+      required: true
