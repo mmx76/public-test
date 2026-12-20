@@ -49,8 +49,6 @@ def list_issues(repo, token):
 def issue_body(pid, repo):
     return (f"Question **{pid}**, from [`priorities/{pid}.md`](https://github.com/{repo}/blob/main/priorities/{pid}.md).\n\n"
             "- **Vote:** press 👍 on this issue. One vote per account; votes order the README priorities list.\n"
-            "- **Status:** comment `/claim` (working), `/park` or `/done` to show where your account stands, "
-            "`/release` to come off. The list shows it as `account: status`. Anyone may join.\n"
             f"- **Work:** goes in your own folder, `projects/<your-github-name>/{pid}-<short-name>/`, "
             "starting with a pre-registration if it has one; several per account are fine.\n")
 

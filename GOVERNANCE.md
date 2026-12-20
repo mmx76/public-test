@@ -6,7 +6,7 @@ Contributors decide everything here. No person or account leads, owns or can ove
 
 An **eligible contributor** has a GitHub account at least 180 days old and a contribution merged into `main` at least 14 days ago. The repository owner's account and bots never vote. An **active contributor** is eligible and has had something merged in the last 180 days. A person is **signed on** to a manuscript once their `manuscripts/<name>/people/<account>.md` is merged.
 
-You vote with a pull request review: **Approve** counts for the latest commit only, so a new push asks for new approvals. **Request changes** is an objection. Anyone with a merged contribution can comment `/hold` to stop a merge, and `/unhold` lifts their own hold. A hold from an eligible contributor counts as an objection. A pull request author's own approval never counts.
+You vote with a pull request review: **Approve** counts for the latest commit only, so a new push asks for new approvals. **Request changes** is an objection. Anyone with a merged contribution can comment `/hold` to stop a merge, and `/unhold` lifts their own hold. A hold from an eligible contributor counts as an objection. A pull request author's own approval never counts, so nobody can release a version or make a big change alone: if the author is the only person signed on, it waits until someone else signs on and approves.
 
 ## What each change needs
 
@@ -14,7 +14,7 @@ You vote with a pull request review: **Approve** counts for the latest commit on
 |---|---|---|---|
 | Your own `projects/<you>/` folder, a new question, new review or note files, small manuscript edits | nobody: the checks | none | none |
 | Shared tooling, `.github/`, the website, other people's folders | eligible contributors | 2 (or every eligible contributor, if fewer) | 72 hours |
-| A big manuscript change: more than 10 lines removed or 40 changed in `manuscript.md`, the file removed or renamed, or any line under its abstract, summary or conclusions headings removed or changed | people signed on | 2 (or all of them, if fewer) | 72 hours |
+| A big manuscript change: any line under the abstract, summary or conclusions headings of `manuscript.md` removed or changed, or the file removed or renamed | people signed on | 2 (or all of them, if fewer) | 72 hours |
 | A manuscript version (`versions/vN.md`, in a pull request of its own) | people signed on | a majority | 7 days, and no open `/hold` |
 | The rules: this file, `AGENTS.md`, `README.md`, the licences, the checks and the vote counter, and a `public` dataset note or one that loosens its `ai_tools` rule | active contributors | a majority | 7 days |
 
