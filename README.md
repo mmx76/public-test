@@ -46,6 +46,10 @@ Every pull request runs the same checks, taken from `main` so a pull request can
 The checks don't certify that anything here is correct, original or reviewed.
 
 <!-- MANUSCRIPTS LIST START -->
+## Manuscripts
+
+Built from [`manuscripts/`](manuscripts/README.md) by the Manuscripts action. Each opens on its living draft, which links to every frozen version, DOCX and PDF, its discussion and the review form.
+
 <!-- MANUSCRIPTS LIST END -->
 
 <!-- PRIORITIES LIST START -->
