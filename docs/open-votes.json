@@ -1,3 +1,10 @@
 {
- "pull_requests": []
+ "pull_requests": [
+  {
+   "number": 35,
+   "title": "Votes count only those who vote; idle sign-ons stop counting; How this manuscript works; emails hidden from bots",
+   "url": "https://github.com/sci-commons/public-test/pull/35/files",
+   "needs": "guarded: no eligible contributors can vote yet; rules: no eligible active contributors can vote yet"
+  }
+ ]
 }
