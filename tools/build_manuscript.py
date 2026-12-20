@@ -448,17 +448,23 @@ def repo_name():
 def attachment_links(review, text):
     """A review's own files (the DOCX or PDF it came with) linked on GitHub, since the website copies only the
     manuscript's own pages: relative links to them are pointed there, and any not linked yet are listed."""
+    # Reviews filed before attachments were only linked hold the file's whole text: show its comments only.
+    text = re.sub(r"\n## Text of the attached (DOCX|PDF)[^\n]*\n.*?(?=\n## Comments in the |\Z)", "", text, flags=re.S)
+    text = re.sub(r"\n## Comments in the (DOCX|PDF)\n", r"\n**Comments in the attached \1:**\n", text)
+    text = re.sub(r"!?\[[^\]\n]*\]\(\(attached (DOCX|PDF), copied below\)\)", r"[Attached \1](ATTACHMENT)", text)
     folder = review.parent
     files = sorted(f for f in folder.glob(review.stem + ".*") if f.suffix.lower() in (".docx", ".pdf"))
     if not files:
         return text
     base = f"https://github.com/{repo_name()}/blob/main/{rel(folder)}/"
     for f in files:
-        text = text.replace(f"]({f.name})", f"]({base}{f.name})")
+        text = text.replace(f"]({f.name})", f"]({base}{f.name})").replace("](ATTACHMENT)", f"]({base}{f.name})", 1)
     missing = [f for f in files if base + f.name not in text]
-    if missing:
-        text += "\n\n" + " · ".join(f"[Attached {f.suffix[1:].upper()}]({base}{f.name})" for f in missing)
-    return text
+    if missing:  # the link goes first, before the file's comments
+        links = " · ".join(f"[Attached {f.suffix[1:].upper()}]({base}{f.name})" for f in missing)
+        at = text.find("\n**Comments in the attached ")
+        text = text + "\n\n" + links if at < 0 else text[:at] + "\n" + links + "\n" + text[at:]
+    return text.replace("](ATTACHMENT)", ")")
 
 
 def review_form(name):

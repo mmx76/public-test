@@ -545,8 +545,10 @@ class ToolTests(unittest.TestCase):
                 sys.modules.pop(m, None)
         self.assertEqual(list(written), [21])
         md = (self.r.dir / written[21]).read_text()
-        self.assertIn("The methods are sound.", md)
-        self.assertIn("- Ada: Cite the RBC paper here.", md)
+        self.assertIn("My review: [Attached DOCX](2026-12-20-review-21.docx)", md)
+        self.assertLess(md.index("[Attached DOCX]"), md.index("Comments in the attached DOCX"))
+        self.assertNotIn("The methods are sound.", md)  # the attachment is linked, never copied in
+        self.assertIn("- Ada: Cite the RBC paper here.", md)  # the file's comments are kept
         self.assertTrue((self.r.dir / f"{self.M}/reviews/human/2026-12-20-review-21.docx").is_file())
         self.assertEqual(held, {22: "has a DOCX file that holds macros",
                                 23: "has a DOCX file that holds embedded objects or charts, which can carry data",
@@ -710,3 +712,25 @@ class ReviewAttachments(unittest.TestCase):
         self.assertIn("/blob/main/manuscripts/P-0001-x/reviews/human/2026-12-20-review-18.docx)", linked)
         self.assertNotIn("](2026-12-20-review-18.docx)", linked)
         self.assertIn("[Attached DOCX](", listed)
+        old = ("See attached\n\n[x.docx]((attached DOCX, copied below))\n\n## Text of the attached DOCX ([original](2026-12-20-review-18.docx))\n\nWhole text.\n"
+               "\n## Comments in the DOCX\n\n- Ada: Nice.\n")
+        with tempfile.TemporaryDirectory() as d:
+            folder = pathlib.Path(d)
+            (folder / "2026-12-20-review-18.docx").write_bytes(b"x")
+            b.rel = lambda p: "manuscripts/P-0001-x/reviews/human"
+            try:
+                shown = b.attachment_links(folder / "2026-12-20-review-18.md", old)
+            finally:
+                b.rel = old_rel
+        self.assertNotIn("Whole text.", shown)
+        self.assertIn("**Comments in the attached DOCX:**", shown)
+        self.assertIn("- Ada: Nice.", shown)
+        self.assertIn("See attached\n\n[Attached DOCX](https://github.com/", shown)
+        self.assertLess(shown.index("[Attached DOCX]"), shown.index("Comments in the attached"))
+
+    def test_comment_shows_the_words_it_is_on(self):
+        import import_reviews as r
+        doc = ('<w:p><w:commentRangeStart w:id="0"/><w:r><w:t>TEST</w:t></w:r><w:commentRangeEnd w:id="0"/>'
+               '<w:r><w:t>: a trial</w:t></w:r></w:p>')
+        self.assertEqual(r.anchored(doc, "0"), "TEST")
+        self.assertEqual(r.anchored(doc, "1"), "")
