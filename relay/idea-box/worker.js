@@ -29,10 +29,12 @@ export function issueBody(q) {
 }
 
 function reply(status, message, origin) {
-  return new Response(JSON.stringify({ message }), {
+  // A 204 (the browser's preflight) must have no body, or Cloudflare refuses to send it.
+  const empty = status === 204;
+  return new Response(empty ? null : JSON.stringify({ message }), {
     status,
     headers: {
-      "Content-Type": "application/json",
+      ...(empty ? {} : { "Content-Type": "application/json" }),
       "Access-Control-Allow-Origin": origin,
       "Access-Control-Allow-Methods": "POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",

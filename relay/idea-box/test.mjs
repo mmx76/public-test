@@ -22,4 +22,10 @@ assert.equal((await worker.fetch(post({ question: "x y z w", website: "spam" }),
 assert.equal(sent, null);
 assert.equal((await worker.fetch(post({ question: "Does sleep change things?" }, "https://evil.example"), env)).status, 403);
 assert.equal((await worker.fetch(post({ question: "too short" }), env)).status, 400);
+// The browser's preflight before every post: an empty 204 that allows the website.
+const pre = await worker.fetch(new Request("https://relay/", { method: "OPTIONS", headers: { Origin: "https://o.github.io" } }), env);
+assert.equal(pre.status, 204);
+assert.equal(await pre.text(), "");
+assert.equal(pre.headers.get("Access-Control-Allow-Origin"), "https://o.github.io");
+assert.match(pre.headers.get("Access-Control-Allow-Methods"), /POST/);
 console.log("relay tests passed");
