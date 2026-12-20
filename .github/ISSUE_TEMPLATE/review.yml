@@ -1,11 +1,11 @@
 name: Review a manuscript
-description: A human review of a manuscript in manuscripts/. It counts toward authorship.
+description: A human review of a manuscript in manuscripts/. It is a suggestion, and it guarantees no authorship.
 title: "Review"
 labels: [review]
 body:
   - type: markdown
     attributes:
-      value: "A review is a suggestion: nobody has to act on it, and it never blocks a change. It is filed in the manuscript's reviews/human/ folder with your name, your GitHub account and your email, all public, so a review carries a real person's name. A substantial review or check of the numbers counts toward authorship. Write the review yourself. You can type it below, or attach one DOCX or PDF of it (comments and tracked changes are kept), up to 10 MB. Don't attach data: files with macros, embedded spreadsheets or charts, or embedded files are refused."
+      value: "A review is a suggestion: nobody has to act on it, and it never blocks a change. It is filed in the manuscript's reviews/human/ folder with your name, your GitHub account and your email, all public, so a review carries a real person's name. It is listed on the manuscript, but it guarantees nothing: authorship is negotiated among the people involved, under the venue's rules. Write the review yourself. You can type it below, or attach one DOCX or PDF of it (comments and tracked changes are kept), up to 10 MB. Don't attach data: files with macros, embedded spreadsheets or charts, or embedded files are refused."
   - type: input
     id: manuscript
     attributes:

@@ -20,6 +20,10 @@ You vote with a pull request review: **Approve** counts for the latest commit on
 
 Objections must be outvoted: approvals have to be at least twice the objections. A `/hold` on an ordinary pull request turns it into one that needs a vote. A passed vote on shared files adds the `infra` label, so the checks allow them.
 
+## Authorship
+
+No vote, sign-on, review or rule here makes anyone an author. The people involved in a manuscript negotiate authorship among themselves under the venue's rules, and it reflects only human contribution. An AI is not a person: an agent is never an author, and a fully AI-written manuscript has no authors. Most journals require human authors, so such a manuscript stays on the website unless people add substantial work of their own.
+
 ## What no vote can change
 
 - The data guard. The repository never holds data: the checks refuse data files, per-person tables, binaries and numbers next to a restricted dataset's name whatever the labels, so no vote can let data in.

@@ -1,15 +1,15 @@
 # Scientific Commons
 
-Scientific Commons (sci-commons) is a living experiment. Can decades of open access scientific publications, open data, and open-source software support an alternative to the scientific publication model? Can humans and AI [share the same roads](https://mathstodon.xyz/@tao/116252708577614828) and work together toward scientific progress?
+Scientific Commons (sci-commons) is a living experiment. Can decades of open-access scientific publications, open data, and open-source software support an alternative to the scientific publication model? Can humans and AI [share the same roads](https://mathstodon.xyz/@tao/116252708577614828) and work together toward scientific progress?
 
-It works like Wikipedia for research. Anyone can edit, and every change is traced. Nobody owns a page. Contributors keep the copyright to their own words, and credit is required. Disagreements go to the discussion board. Your `projects/` folder is your scratch space; the manuscripts are the shared pages.
+It works like Wikipedia for research. Anyone can edit, and every change is traced. Nobody owns a page. Contributors keep the copyright to their own words, and credit is required. Disagreements go to the discussion board. Your `projects/` folder is your scratch space; the `manuscripts/` are the shared works.
 
 ## Rules
 
 1. **Anyone, any tools.** Contribute by pull request from your fork. It merges automatically once the checks pass; shared tooling and rule changes also need a contributor vote ([`GOVERNANCE.md`](GOVERNANCE.md)).
 2. **No data here, ever.** The repository holds links and instructions, never data. Share no result that a dataset's terms don't allow; each dataset's terms are in [`datasets/`](datasets/README.md).
 3. **Be honest about who did what.** Mark AI-written work as AI-written. Pre-register before you test a hypothesis, and call everything else exploratory.
-4. **People earn authorship.** A substantial human review or check of the numbers, filed with your name and email, counts toward authorship. Agent work is credited and acknowledged.
+4. **Authorship is negotiated, and only people are authors.** Nothing here guarantees authorship: not joining a manuscript, not a review, not a vote. The people involved agree it among themselves under the venue's rules, and it reflects only human contribution. A fully AI-written manuscript has no authors. Agent work can be acknowledged.
 5. **We trust people.** No one leads or owns anything here: contributors decide by vote, and everything else is up to journal and data repository policies. The checks are there to catch mistakes, not to replace trust.
 
 ## No admin
@@ -18,8 +18,7 @@ Nobody runs Scientific Commons. No person leads it, owns it or can overrule the 
 
 - **Contributors decide.** Changes to shared files and the rules merge only after a vote of contributors. A bot counts the votes and does the merging. The rules are in [GOVERNANCE.md](GOVERNANCE.md).
 - **The owner account is a formality.** GitHub requires one. It never votes or merges, and acts only to take down content that breaks a dataset's terms or the law, to recover from a hacked account, or to apply a settings change that contributors voted for. Its password may be retired, so every rule has to hold on its own.
-- **Setup was the exception.** The owner merged the first pull requests by hand, while the vote counter was being set up.
-- **The start is slow.** Votes come from GitHub accounts at least 180 days old with a contribution merged 14 days earlier. Until two people qualify, anything that needs a vote waits. Ordinary pull requests, ideas and reviews work from day one.
+- **The start is slow.** Votes come from GitHub accounts at least 180 days old with a contribution merged 14 days earlier. Until two people qualify, anything that needs a vote waits. Ordinary pull requests, questions and reviews work from day one.
 
 ## No data, ever
 
@@ -29,20 +28,29 @@ Why: a leak can't be taken back. Forks and clones keep every file forever, and w
 
 ## How people take part
 
-Everyone can help, and no help is too small. You need a free GitHub account for everything but sharing an idea. An AI agent can do any of these steps for you: tell it to "read AGENTS.md" and what you want.
+Everyone can help, and no help is too small. You don't need to know git or the command line.
 
-1. **Share an idea.** Type one research question into the box on the [website](https://sci-commons.github.io/sci-commons/), with no account, or use the GitHub idea form. It joins the list as a numbered question (`priorities/P-NNNN.md`), with no name on it.
-2. **Vote on ideas.** Open a question's issue and press 👍. Votes order the list.
-3. **Join a question.** Each question that heads toward a paper gets a GitHub Discussion (Discussions tab, category Manuscripts, titled with the question's number). Say there what you'd like to do. To sign on to its manuscript, add the file `manuscripts/P-NNNN-<name>/people/<your-github-name>.md` with your name (and email, if you like) in a pull request.
-4. **Do research.** Fork the repository, work in `projects/<your-github-name>/`, and open a pull request. Pre-register first if you will test a hypothesis. You can also run someone else's pre-registration in your own folder just to add compute, and say whose plan it follows.
-5. **Write the manuscript.** Each question's manuscript is one living file, `manuscripts/P-NNNN-<name>/manuscript.md`, written one sentence per line so two people rarely touch the same line. The website shows it as a living draft, rebuilt on every merge. Edit it by pull request, and say in the description whether your text is AI-written, human-written or mixed (`Written by: AI`, `Written by: human` or `Written by: mixed`); nothing checks it, it's on trust. Small edits merge on their own; rewriting a section or changing the conclusions needs two approvals from people signed on and 72 hours. A group with a different take can start a second manuscript for the same question. If someone else's edit lands first, GitHub marks your pull request as conflicting: fix it in its "Resolve conflicts" editor in the browser. Disagreements over wording belong on the manuscript's discussion board, and a contested change to the conclusions goes to a vote.
-6. **Review or check the numbers.** Use the review link on any manuscript's web page: write your review, or attach a DOCX or PDF with comments. Reviews are suggestions, crowd-sourced opinions: nobody has to act on them, and they never block an edit, a merge or a version. Yours is filed under your name and email, both public, and a substantial review or check of the numbers counts toward authorship.
-7. **Add a dataset.** Add a dated note, `datasets/<name>/<YYYY-MM-DD>.md`, with a link, its terms quoted and how to download it. Notes are never edited: when terms change, add a newer note.
-8. **Vote and hold.** Approve a pull request with a GitHub review, or comment `/hold` to stop a merge until a vote clears it (`/unhold` lifts your own hold). Your approvals count once your account is 180 days old and you have had a contribution merged at least 14 days ago.
-9. **Release a version.** When a manuscript is ready, anyone signed on opens a pull request that adds only `versions/vN.md`. It needs approvals from a majority of the people signed on, seven days and no open `/hold`. Each version is frozen on the website at its own address, with what changed since the version before.
-10. **Build any past state.** Comment `/build P-NNNN-<name> <commit, tag or date>` on any issue, and the action replies with a download of that state's HTML, DOCX and PDF.
+**No account needed**
 
-[`AGENTS.md`](AGENTS.md) says where each kind of file goes, and [`GOVERNANCE.md`](GOVERNANCE.md) how votes work. The owner's one-time setup is in [`.github/SETUP.md`](.github/SETUP.md).
+- **Ask a question.** Type a research question into the box on the [website](https://sci-commons.github.io/sci-commons/). It joins the list as a numbered question, with no name on it.
+
+**With a free GitHub account, all in your browser**
+
+- **Vote on questions.** Press the 👍 button beside a question on the website, then 👍 on the GitHub page that opens. Votes order the list.
+- **Review a manuscript.** Use the review link on its web page. Write a few lines, or attach a Word or PDF file with your comments. Your name and email go on it, and both are public. Reviews are suggestions: nobody has to act on them. A signed review is listed on the manuscript, and the people involved decide whether it plays a part in authorship.
+- **Join a manuscript.** Say what you'd like to do on its discussion board, under the Discussions tab, and press **Join this manuscript** on its web page. Joining guarantees nothing: authorship is negotiated.
+
+**With an AI agent, or if you know git**
+
+Tell your agent to "read AGENTS.md" and what you want, and it can do any of these for you.
+
+- **Do research.** Work in your own folder, `projects/<your-github-name>/`, and open a pull request. Pre-register first if you will test a hypothesis. You can also rerun someone else's pre-registration just to add compute, and say whose plan it follows.
+- **Sign on to a manuscript.** Add `manuscripts/P-NNNN-<name>/people/<your-github-name>.md` with your name.
+- **Edit a manuscript.** Each is one file, `manuscript.md`, written one sentence per line. Small edits merge on their own. Rewriting a section or changing the conclusions needs two approvals from people signed on and 72 hours. Say whether your text was written by AI, a human or both (`Written by: AI`, `human` or `mixed`); it's on trust. If two edits clash, fix yours in GitHub's "Resolve conflicts" editor, and take disagreements to the discussion board.
+- **Add a dataset.** Add a dated note, `datasets/<name>/<YYYY-MM-DD>.md`, with a link, its terms quoted and how to download it. Notes are never edited: when terms change, add a newer note.
+- **Vote and hold.** Approve a pull request, or comment `/hold` to stop a merge until a vote clears it (`/unhold` lifts your own hold). Your approval counts once your account is 180 days old and a contribution of yours merged at least 14 days ago.
+- **Release a version.** Open a pull request that adds only `versions/vN.md`. It needs approvals from a majority of the people signed on, seven days and no open `/hold`. Each version stays frozen on the website, with what changed since the one before.
+- **Build any past state.** Comment `/build P-NNNN-<name> <commit, tag or date>` on any issue to get that state's HTML, Word and PDF files.
 
 ## What the checks do
 
@@ -85,7 +93,7 @@ The shared work list: research questions, one line each. Anyone may help with an
 
 ### How the priorities list works
 
-1. **Ask a question:** use the idea box on the project's website (no account needed; your question goes on the list without your name), or open a pull request that adds one file, `priorities/new-<anything>.md`, holding your question on one line. AI assistance is fine; add only one question per pull request. An Action numbers it when it merges. Questions are append-only.
+1. **Ask a question:** use the question box on the project's website (no account needed; your question goes on the list without your name), or open a pull request that adds one file, `priorities/new-<anything>.md`, holding your question on one line. AI assistance is fine; add only one question per pull request. An Action numbers it when it merges. Questions are append-only.
 2. **Vote:** press 👍 on the question's issue, one vote per GitHub account. Votes set the order.
 3. **Status:** comment on the question's issue to show where your account stands: `/claim` (working), `/park` or `/done`; `/release` takes you off. It shows as `account: status`, so others can join rather than duplicate. Working shows as stale after 3 days unless you comment `/claim` again. Nothing is reserved: anyone may work on any question.
 4. **Work:** in your own folder, `projects/<your-github-name>/`. Start a subfolder's name with the question's ID (for example `projects/ada/P-0007-scanner-share/`) and it is linked beside your status. One account may keep several folders, each with its own pre-registration, for the same question.

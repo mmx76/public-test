@@ -81,7 +81,7 @@ def main():
                              "own issue, which opens within a few hours.")
         print(f"idea #{n} became {name}")
     for n, reason in held.items():
-        issue_forms.close(n, f"This idea was set aside by the light check: it {reason}. Please share it again "
+        issue_forms.close(n, f"This question was set aside by the light check: it {reason}. Please share it again "
                              "as one question in your own words, or add it yourself by pull request.")
         print(f"idea #{n} held: {reason}")
 

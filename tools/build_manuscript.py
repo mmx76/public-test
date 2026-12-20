@@ -286,17 +286,56 @@ def version_commit(path):
     return found[-1] if found else None
 
 
+PAGE_CSS = """<style>
+  :root { color-scheme: light dark; --muted: #6b7280; --line: #d1d5db; --accent: #2563eb; --soft: rgba(37,99,235,.07); }
+  html { color: CanvasText; background: Canvas; }
+  body { font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 42rem; margin: 2rem auto;
+         padding: 0 1.1rem 4rem; hyphens: auto; overflow-wrap: break-word; }
+  header#title-block-header h1.title { font-size: 1.9rem; line-height: 1.25; margin: .6rem 0 1rem; }
+  h1, h2, h3, h4 { line-height: 1.3; }
+  h1 { font-size: 1.55rem; margin-top: 2.6rem; }
+  h2 { font-size: 1.3rem; margin-top: 2.4rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 1.08rem; margin-top: 1.8rem; }
+  a { color: var(--accent); }
+  a:visited { color: var(--accent); }
+  blockquote { margin: 1.2rem 0; padding: .6rem 1rem; border-left: 3px solid var(--accent); background: var(--soft); color: inherit; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; display: block; overflow-x: auto; }
+  th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); }
+  img { max-width: 100%; height: auto; }
+  figure { margin: 1.5rem 0; } figcaption { color: var(--muted); font-size: .92rem; margin-top: .4rem; }
+  code { font-size: .9em; } pre { overflow-x: auto; padding: .8rem; border: 1px solid var(--line); border-radius: .4rem; }
+  .csl-entry { margin: .5rem 0; padding-left: 1.5em; text-indent: -1.5em; }
+  nav.ms { border: 1px solid var(--line); border-radius: .6rem; padding: .9rem 1rem; margin: 0 0 2rem; font-size: .95rem; line-height: 1.5; }
+  nav.ms p { margin: .45rem 0; }
+  nav.ms .crumb { color: var(--muted); font-size: .9rem; margin-top: 0; }
+  nav.ms .tags span { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                      background: var(--soft); font-size: .88rem; }
+  nav.ms .actions a { display: inline-block; margin: .2rem .35rem .2rem 0; padding: .5rem .8rem; min-height: 2.6rem;
+                      box-sizing: border-box; border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; }
+  nav.ms .actions a:hover, nav.ms .actions a:focus { background: var(--accent); color: #fff; }
+  nav.ms .meta, nav.ms details { color: var(--muted); font-size: .9rem; }
+  nav.ms details p { color: CanvasText; }
+  nav.ms summary { cursor: pointer; }
+  @media (max-width: 600px) { body { font-size: 16px; margin-top: 1rem; } header#title-block-header h1.title { font-size: 1.55rem; } }
+  @media print { nav.ms { display: none; } body { max-width: none; font-size: 11pt; } }
+</style>
+"""
+
+
 def render(md, out, stem, title, top_html, html_name=None):
     """HTML, DOCX and PDF from a Markdown file, if pandoc is installed."""
     if not shutil.which("pandoc"):
         return
     top = out / f"{stem}-links.html"
     top.write_text(top_html, encoding="utf-8")
+    head = out / f"{stem}-style.html"
+    head.write_text(PAGE_CSS, encoding="utf-8")
     bare = out / f"{stem}-noimages.md"
     bare.write_text(safe(md.read_text(encoding="utf-8"), keep_images=False), encoding="utf-8")
     meta = ["--metadata", f"title={title}", "-f", READER]
     subprocess.run(["pandoc", "--sandbox", str(md), "--standalone", "--mathjax", *meta, "--include-before-body",
-                    str(top), "-o", str(out / (html_name or f"{stem}.html"))], check=True)
+                    str(top), "--include-in-header", str(head), "-o", str(out / (html_name or f"{stem}.html"))], check=True)
     subprocess.run(["pandoc", str(bare), *meta, "-o", str(out / f"{stem}.docx")], check=True)
     engine = next((e for e in ("xelatex", "pdflatex") if shutil.which(e)), None)
     if engine:
@@ -305,6 +344,7 @@ def render(md, out, stem, title, top_html, html_name=None):
         if res.returncode:
             print(f"::warning::{stem}: PDF not built: {res.stderr.strip()[-300:]}")
     top.unlink()
+    head.unlink()
     bare.unlink()
 
 
@@ -327,11 +367,14 @@ def build(folder):
         if kind.startswith("human") and person(head):
             credits.append((who, kind, head.get("date", ""), head.get("scope", "")))
         lines += [f"### {p.stem} ({kind}{', ' + who if who else ''})", "", text.strip(), ""]
-    lines += ["## Human review and verification toward authorship", "",
+    lines += ["## Signed human reviews and checks", "",
               "Reviews are suggestions: nobody has to act on them, and they never block a change. Each person below "
-              "signed a substantial review or a check of the numbers with their name, which counts toward authorship "
-              "under this repository's rules. The people involved still agree the author list under the venue's "
-              "rules.", ""]
+              "signed a review or a check of the numbers with their name. Being listed guarantees nothing: the people "
+              "involved negotiate authorship among themselves, under the venue's rules, and it reflects only human "
+              "contribution.", ""]
+    if st["written"] == "AI-written":
+        lines[2:2] = ["**This manuscript is AI-written, so it has no authors.** An AI is not a person. Joining it makes "
+                      "no one an author; people become authors only through substantial work of their own.", ""]
     if credits:
         lines += ["| Person | Contribution | Date | Scope |", "|---|---|---|---|"]
         lines += [f"| {w} | {k} | {d} | {s} |" for w, k, d, s in credits]
@@ -382,8 +425,9 @@ def changes_html(folder, n, old, new, old_at, new_at):
                if old_at else "")
     hist = f"https://github.com/{repo}/commits/main/manuscripts/{folder.name}/{TEXT}"
     return ("<!DOCTYPE html><meta charset=\"utf-8\"><title>" + html.escape(title_of(folder)) + f" v{n}: what changed</title>"
-            "<style>body{max-width:50rem;margin:2rem auto;font:16px/1.5 system-ui,sans-serif;padding:0 1rem}"
-            ".del{background:#fde8e8;margin:.1rem 0}.ins{background:#e6f6e6;margin:.1rem 0}</style>"
+            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" + PAGE_CSS +
+            "<style>.del{background:rgba(220,38,38,.12);margin:.15rem 0;padding:.1rem .4rem}"
+            ".ins{background:rgba(22,163,74,.12);margin:.15rem 0;padding:.1rem .4rem}</style>"
             f"<h1>{html.escape(title_of(folder))}</h1><p>Version {n} compared with {since}. "
             f'<a href="index.html">version {n}</a> · <a href="../">living draft</a> · {compare}'
             f'<a href="{html.escape(hist)}">every edit</a></p>'
@@ -406,29 +450,64 @@ def review_form(name):
     return f"https://github.com/{repo_name()}/issues/new?template=review.yml&manuscript={name}"
 
 
+JOIN_NOTE = ("I joined this manuscript. Joining guarantees nothing: authorship is negotiated among the people "
+             "involved, under the venue's rules, and reflects only human contribution. A fully AI-written manuscript "
+             "has no authors.")
+
+
+def join_html(folder, short=False):
+    """A Join this manuscript link: GitHub's new-file screen for people/<account>.md, filled in."""
+    base = f"https://github.com/{repo_name()}/new/main/manuscripts/{folder.name}/people"
+    value = "name: Your Name\n\n" + JOIN_NOTE + "\n"
+    script = ("var a=prompt('Your GitHub account name (the file is named after it):');"
+              "if(a){a=a.trim().replace(/^@/,'');if(/^[A-Za-z0-9-]+$/.test(a)){"
+              f"window.open('{base}?filename='+a+'.md&value='+encodeURIComponent({json.dumps(value)}));}}}}"
+              "return false;")
+    if short:
+        return f'<a href="{html.escape(base)}" onclick="{html.escape(script)}">Join this manuscript</a>'
+    return (f'<a href="{html.escape(base)}" onclick="{html.escape(script)}"><b>Join this manuscript</b></a> '
+            "(gives you a vote on big changes and versions; it guarantees no authorship, which is negotiated among "
+            "the people involved and reflects only human contribution).")
+
+
 def links_html(folder, st, version=None):
-    """The lines at the top of each page: what it is, every version, downloads, history, discussion and review."""
+    """The panel at the top of each page: what it is, downloads, review and join, versions and history."""
     repo = repo_name()
     up = "../" if version else ""
+    home = "../../../" if version else "../../"
     stem = f"v{version}" if version else "manuscript"
+    name = folder.name + (f"-v{version}" if version else "")
     hist = f"https://github.com/{repo}/commits/main/manuscripts/{folder.name}/{TEXT}"
-    parts = [f'<a href="{stem}.docx">DOCX</a>', f'<a href="{stem}.pdf">PDF</a>', f'<a href="{html.escape(hist)}">every edit</a>']
-    if st["discussion"]:
-        parts.append(f'<a href="{html.escape(st["discussion"])}">discussion and sign-on</a>')
-    vs = [f'<a href="{up}">living draft</a>'] + [f'<a href="{up}{v}/">{v}</a>' for v in st["versions"]]
     if version:
-        shown = (f"Version {version}, frozen when released · <a href=\"changes.html\">what changed since "
-                 f"{'v' + str(version - 1) if version > 1 else 'the start'}</a>")
+        shown = f"Version {version}, frozen when released"
     else:
         shown = "Living draft, rebuilt on every merge"
     where = st["category"] + (f" ({html.escape(st['venue'])}, {st['date']})" if st["venue"] else "")
-    add = (f'<a href="{html.escape(review_form(folder.name))}">Add a human review</a> (a GitHub account; text, DOCX '
-           "or PDF with comments). Reviews are suggestions that nobody has to follow; it is filed with your name, "
-           "account and email, all public, and a substantial one counts toward authorship. To build any past state, comment <code>/build " + folder.name + " &lt;commit, tag or "
-           "date&gt;</code> on any issue. Disagree with a passage? Say so on the discussion board; a change to the "
-           "conclusions goes to a vote.")
-    return (f'<p style="font-size:.95em">{shown} · {html.escape(st["written"])} · Question {st["question"]}<br>'
-            f'Versions: {" · ".join(vs)}<br>Download: {" · ".join(parts)}<br>Status: {where}<br>{add}</p>\n<hr>\n')
+    tags = [shown, html.escape(st["written"]), where]
+    actions = [f'<a href="{stem}.docx" download="{name}.docx">Download DOCX</a>',
+               f'<a href="{stem}.pdf">PDF</a>',
+               f'<a href="{html.escape(review_form(folder.name))}">Add a review</a>',
+               join_html(folder, short=True)]
+    meta = [f'<a href="{html.escape(hist)}">every edit</a>']
+    if st["discussion"]:
+        meta.append(f'<a href="{html.escape(st["discussion"])}">discussion</a>')
+    if version:
+        meta.append(f'<a href="changes.html">what changed since '
+                    f"{'v' + str(version - 1) if version > 1 else 'the start'}</a>")
+    vs = [f'<a href="{up}">living draft</a>'] + [f'<a href="{up}{v}/">{v}</a>' for v in st["versions"]]
+    about = ("Reviews are suggestions: nobody has to act on one. A review is filed with your name, GitHub account "
+             "and email, all public, as text or a DOCX or PDF with comments. Joining adds "
+             f"<code>people/&lt;your-account&gt;.md</code> and gives you a vote on big changes and versions. "
+             "Nothing guarantees authorship: the people involved negotiate it under the venue's rules, it reflects "
+             "only human contribution, and a fully AI-written manuscript has no authors. Disagree with a passage? "
+             "Say so on the discussion board; a change to the conclusions goes to a vote. To build any past state, "
+             f"comment <code>/build {folder.name} &lt;commit, tag or date&gt;</code> on any issue.")
+    return (f'<nav class="ms">\n<p class="crumb"><a href="{home}">Scientific Commons</a> · Question {st["question"]}</p>\n'
+            f'<p class="tags">{"".join(f"<span>{x}</span>" for x in tags)}</p>\n'
+            f'<p class="actions">{" ".join(actions)}</p>\n'
+            f'<p class="meta">Versions: {" · ".join(vs)} · {" · ".join(meta)}</p>\n'
+            f'<details><summary>How reviews, joining and authorship work</summary><p>{about}</p></details>\n'
+            '</nav>\n')
 
 
 def readme_list(entries, base):

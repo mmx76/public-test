@@ -4,8 +4,8 @@
 Each manuscript's page links to .github/ISSUE_TEMPLATE/review.yml with the
 manuscript filled in; the form labels the issue "review". Each run reads the
 open review issues. A review that passes the checks becomes one file with a
-header naming the reviewer (name, email and GitHub account), so it counts
-toward authorship like any tagged human review; its issue is closed with a
+header naming the reviewer (name, email and GitHub account), and is listed on
+the manuscript's page like any signed human review; its issue is closed with a
 comment linking the file. A review may come as one attached DOCX or PDF file
 (comments and tracked changes included): the original is kept beside the .md,
 and its text and comments are copied into the .md so the checks can read them.
@@ -200,7 +200,8 @@ def main():
     repo = os.environ.get("GITHUB_REPOSITORY", "")
     for n, rel in written.items():
         issue_forms.close(n, f"Thanks! Your review is filed as [`{rel}`](https://github.com/{repo}/blob/main/{rel}) "
-                             "and counts toward authorship.")
+                             "and listed on the manuscript's page. Reviews are suggestions, and listing guarantees no authorship: "
+                             "the people involved negotiate it.")
         print(f"review #{n} filed as {rel}")
     for n, reason in held.items():
         issue_forms.close(n, f"This review wasn't filed: it {reason}. Please fix that and share it again.")
