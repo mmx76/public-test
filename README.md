@@ -9,7 +9,7 @@ It works like Wikipedia for research. Anyone can edit, and every change is trace
 1. **Anyone, any tools.** Contribute by pull request from your fork. It merges automatically once the checks pass; shared tooling and rule changes also need a contributor vote ([`GOVERNANCE.md`](GOVERNANCE.md)).
 2. **No data here, ever.** The repository holds links and instructions, never data. Share no result that a dataset's terms don't allow; each dataset's terms are in [`datasets/`](datasets/README.md).
 3. **Be honest about who did what.** Mark AI-written work as AI-written. Pre-register before you test a hypothesis, and call everything else exploratory.
-4. **Authorship is negotiated, and only people are authors.** Nothing here guarantees authorship: not joining a manuscript, not a review, not a vote. The people involved agree it among themselves under the venue's rules, and it reflects only human contribution. A fully AI-written manuscript has no authors. Agent work can be acknowledged.
+4. **Authorship is negotiated, and only people are authors.** Anyone can edit, review or suggest. Authorship is different: join a manuscript, do substantial work on it, and agree on the author list with the others who did. Nothing here guarantees authorship: not joining a manuscript, not a review, not a vote. The people involved agree it among themselves under the venue's rules, and it reflects only human contribution. A fully AI-written manuscript has no authors. Agent work can be acknowledged.
 5. **We trust people.** No one leads or owns anything here: contributors decide by vote, and everything else is up to journal and data repository policies. The checks are there to catch mistakes, not to replace trust.
 
 ## No admin
