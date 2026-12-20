@@ -366,7 +366,7 @@ def build(folder):
         who = person(head) or head.get("reviewer", "")
         if kind.startswith("human") and person(head):
             credits.append((who, kind, head.get("date", ""), head.get("scope", "")))
-        lines += [f"### {p.stem} ({kind}{', ' + who if who else ''})", "", text.strip(), ""]
+        lines += [f"### {p.stem} ({kind}{', ' + who if who else ''})", "", attachment_links(p, text).strip(), ""]
     lines += ["## Signed human reviews and checks", "",
               "Reviews are suggestions: nobody has to act on them, and they never block a change. Each person below "
               "signed a review or a check of the numbers with their name. Being listed guarantees nothing: the people "
@@ -443,6 +443,22 @@ def site_config():
 
 def repo_name():
     return os.environ.get("GITHUB_REPOSITORY") or site_config().get("repo") or "sci-commons/sci-commons"
+
+
+def attachment_links(review, text):
+    """A review's own files (the DOCX or PDF it came with) linked on GitHub, since the website copies only the
+    manuscript's own pages: relative links to them are pointed there, and any not linked yet are listed."""
+    folder = review.parent
+    files = sorted(f for f in folder.glob(review.stem + ".*") if f.suffix.lower() in (".docx", ".pdf"))
+    if not files:
+        return text
+    base = f"https://github.com/{repo_name()}/blob/main/{rel(folder)}/"
+    for f in files:
+        text = text.replace(f"]({f.name})", f"]({base}{f.name})")
+    missing = [f for f in files if base + f.name not in text]
+    if missing:
+        text += "\n\n" + " · ".join(f"[Attached {f.suffix[1:].upper()}]({base}{f.name})" for f in missing)
+    return text
 
 
 def review_form(name):

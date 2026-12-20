@@ -689,3 +689,24 @@ class Authorship(unittest.TestCase):
                     ".github/ISSUE_TEMPLATE/review.yml", "tools/import_reviews.py", "tools/build_manuscript.py"):
             text = (TOOLS.parent / rel).read_text(encoding="utf-8").lower()
             self.assertNotIn("counts toward authorship", text, rel)
+
+
+class ReviewAttachments(unittest.TestCase):
+    """A review's DOCX or PDF is linked on GitHub from the manuscript page."""
+
+    def test_attachment_linked(self):
+        import tempfile
+        import build_manuscript as b
+        with tempfile.TemporaryDirectory() as d:
+            folder = pathlib.Path(d)
+            (folder / "2026-12-20-review-18.docx").write_bytes(b"x")
+            review = folder / "2026-12-20-review-18.md"
+            old_rel, b.rel = b.rel, lambda p: "manuscripts/P-0001-x/reviews/human"
+            try:
+                linked = b.attachment_links(review, "## Text ([original](2026-12-20-review-18.docx))")
+                listed = b.attachment_links(review, "No link here.")
+            finally:
+                b.rel = old_rel
+        self.assertIn("/blob/main/manuscripts/P-0001-x/reviews/human/2026-12-20-review-18.docx)", linked)
+        self.assertNotIn("](2026-12-20-review-18.docx)", linked)
+        self.assertIn("[Attached DOCX](", listed)
