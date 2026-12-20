@@ -19,7 +19,7 @@ manuscripts/P-NNNN-<short-name>/
 - **Edit the text** in `manuscript.md`. Keep one sentence per line: git compares lines, so two people only collide when they change the same sentence. The check refuses an added line that holds two sentences.
 - **Disagreements** over wording go to the manuscript's discussion board. If an edit by someone else merged first, fix the conflict in GitHub's "Resolve conflicts" editor in the browser. A change to the conclusions is a big change and goes to a vote.
 - **Say who wrote it.** A pull request that changes the text has a line `Written by: AI`, `Written by: human` or `Written by: mixed` in its description (the template has it). It's on trust: nothing checks it. The merge records it, and the website shows each manuscript as AI-written, human-written or mixed. A first draft written entirely by AI is fine; it is released as a version only once a majority of the people signed on approve it.
-- **Only added, never edited:** reviews, verifications, notes, versions, status files, sign-ons and the archive. Files under any `human/` folder hold only text people wrote: a commit there that names an AI tool is refused.
+- **Only added, never edited:** reviews, verifications, notes, versions, status files, sign-ons and the archive. Text written with AI tools goes under `ai/`, and text people wrote themselves under `human/`; this is on trust.
 - **Reviews are suggestions.** Nobody has to act on one, and a review never blocks an edit, a merge or a version. A human review or verification starts with a header naming the person and their email, both public, and is listed on the manuscript's page:
 
   ```

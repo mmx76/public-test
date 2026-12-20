@@ -11,7 +11,7 @@ These are the repository's rules: what the automated checks enforce and the few 
 | Path | Who may change it | What goes there |
 |---|---|---|
 | `projects/<your-github-name>/` | you | your work: plans, code, results, manuscripts |
-| `priorities/new-<anything>.md` | anyone, as a new file | one question, one line, one per pull request (AI help is fine); an Action numbers it |
+| `priorities/new-<anything>.md` | anyone, as a new file | one question, one line (AI help is fine); an Action numbers it |
 | `datasets/<name>/<YYYY-MM-DD>.md` | anyone, as a new file, never edited | a dated note on one dataset: link, terms, AI rules, download steps ([`datasets/README.md`](datasets/README.md)) |
 | `manuscripts/P-NNNN-<name>/` | anyone: `manuscript.md` by edit, everything else as new files; `people/<you>.md` only by you | each manuscript is one living file, and a question can have several ([`manuscripts/README.md`](manuscripts/README.md)) |
 | everything else | anyone, after a contributor vote (which adds the `infra` label) | shared tooling and these rules |

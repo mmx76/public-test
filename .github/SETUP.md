@@ -38,6 +38,5 @@ Do this before the lock: afterwards nobody can make a new token.
 | Maintain | idea or review issues, every hour | files new questions and reviews into `reviews/human/`, rebuilds lists |
 | Manuscripts | merges to manuscripts, every 3 hours | rebuilds each living draft, freezes each new version once |
 | Build request | a `/build <folder> <date, tag or commit>` comment | builds that past state as a download, three per person per hour |
-| Claim, Contributions | merges | numbers new questions, logs contributions per project |
 
 Reviews are suggestions. A review needs the reviewer's name and email, both public, and a review never blocks a merge, an edit or a version.

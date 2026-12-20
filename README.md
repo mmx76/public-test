@@ -46,7 +46,7 @@ Tell your agent to "read AGENTS.md" and what you want, and it can do any of thes
 
 - **Do research.** Work in your own folder, `projects/<your-github-name>/`, and open a pull request. Pre-register first if you will test a hypothesis. You can also rerun someone else's pre-registration just to add compute, and say whose plan it follows.
 - **Sign on to a manuscript.** Add `manuscripts/P-NNNN-<name>/people/<your-github-name>.md` with your name.
-- **Edit a manuscript.** Each is one file, `manuscript.md`, written one sentence per line. Small edits merge on their own. Rewriting a section or changing the conclusions needs two approvals from people signed on and 72 hours. Say whether your text was written by AI, a human or both (`Written by: AI`, `human` or `mixed`); it's on trust. If two edits clash, fix yours in GitHub's "Resolve conflicts" editor, and take disagreements to the discussion board.
+- **Edit a manuscript.** Each is one file, `manuscript.md`, written one sentence per line. Edits merge on their own, except that changing the abstract, summary or conclusions needs two approvals from other people signed on and 72 hours. Say whether your text was written by AI, a human or both (`Written by: AI`, `human` or `mixed`); it's on trust. If two edits clash, fix yours in GitHub's "Resolve conflicts" editor, and take disagreements to the discussion board.
 - **Add a dataset.** Add a dated note, `datasets/<name>/<YYYY-MM-DD>.md`, with a link, its terms quoted and how to download it. Notes are never edited: when terms change, add a newer note.
 - **Vote and hold.** Approve a pull request, or comment `/hold` to stop a merge until a vote clears it (`/unhold` lifts your own hold). Your approval counts once your account is 180 days old and a contribution of yours merged at least 14 days ago.
 - **Release a version.** Open a pull request that adds only `versions/vN.md`. It needs approvals from a majority of the people signed on, seven days and no open `/hold`. Each version stays frozen on the website, with what changed since the one before.
@@ -60,7 +60,7 @@ Every pull request runs the same checks, taken from `main` so a pull request can
 - **Data:** data files, per-person tables and binaries are refused everywhere (pictures only in `docs/assets/` and a manuscript's `figures/`), and so is a line that names a `restricted` dataset next to a number. No label or vote turns this off. Dataset notes are only ever added, never edited.
 - **Secrets:** keys, tokens and credential files are refused.
 - **Pre-registrations:** a `PREREGISTRATION.md` goes in before the work in its folder and is locked on merge; changes go in a dated amendment.
-- **Manuscripts:** [`manuscripts/P-NNNN-<name>/`](manuscripts/README.md) belongs to its question. `manuscript.md` takes one sentence per line; reviews, notes, versions and sign-ons are only added; `human/` folders hold only text people wrote; an edit to the text says who wrote it; a new manuscript links its question's discussion.
+- **Manuscripts:** [`manuscripts/P-NNNN-<name>/`](manuscripts/README.md) belongs to its question. `manuscript.md` takes one sentence per line; reviews, notes, versions and sign-ons are only added; a new manuscript links its question's discussion.
 - **Votes:** the Contributor vote status shows what a pull request still needs ([`GOVERNANCE.md`](GOVERNANCE.md)).
 - **Generated files:** the lists below, `PRIORITIES.md`, `status/` and `docs/` data are written by the Actions.
 
@@ -86,16 +86,15 @@ The shared work list: research questions, one line each. Anyone may help with an
 
 ### Open questions
 
-| # | ID | Question | Votes | Status |
+| # | ID | Question | Votes | Work |
 |---|---|---|---|---|
 | 1 | P-0001 | [Can harmonization cause false positives?](priorities/P-0001.md) | [1](https://github.com/sci-commons/public-test/issues/6) |  |
-| 2 | P-0002 | [Does older age pregnancy affect long term cognition](priorities/P-0002.md) | [0](https://github.com/sci-commons/public-test/issues/7) | mmx76: started ([P-0002-late-birth-maternal-cognition](projects/mmx76/P-0002-late-birth-maternal-cognition)) |
+| 2 | P-0002 | [Does older age pregnancy affect long term cognition](priorities/P-0002.md) | [0](https://github.com/sci-commons/public-test/issues/7) | mmx76 ([P-0002-late-birth-maternal-cognition](projects/mmx76/P-0002-late-birth-maternal-cognition)) |
 
 ### How the priorities list works
 
-1. **Ask a question:** use the question box on the project's website (no account needed; your question goes on the list without your name), or open a pull request that adds one file, `priorities/new-<anything>.md`, holding your question on one line. AI assistance is fine; add only one question per pull request. An Action numbers it when it merges. Questions are append-only.
+1. **Ask a question:** use the question box on the project's website (no account needed; your question goes on the list without your name), or open a pull request that adds one file, `priorities/new-<anything>.md`, holding your question on one line. AI assistance is fine. An Action numbers it when it merges. Questions are append-only.
 2. **Vote:** press 👍 on the question's issue, one vote per GitHub account. Votes set the order.
-3. **Status:** comment on the question's issue to show where your account stands: `/claim` (working), `/park` or `/done`; `/release` takes you off. It shows as `account: status`, so others can join rather than duplicate. Working shows as stale after 3 days unless you comment `/claim` again. Nothing is reserved: anyone may work on any question.
-4. **Work:** in your own folder, `projects/<your-github-name>/`. Start a subfolder's name with the question's ID (for example `projects/ada/P-0007-scanner-share/`) and it is linked beside your status. One account may keep several folders, each with its own pre-registration, for the same question.
-5. **Order:** votes, then oldest first. A question whose issue is closed (answered or dropped) moves to the closed list.
+3. **Work:** in your own folder, `projects/<your-github-name>/`. Start a subfolder's name with the question's ID (for example `projects/ada/P-0007-scanner-share/`) and it is linked beside the question, so others can see who's on it and join rather than duplicate. Nothing is reserved: anyone may work on any question, in as many folders as they like.
+4. **Order:** votes, then oldest first. A question whose issue is closed (answered or dropped) moves to the closed list.
 <!-- PRIORITIES LIST END -->

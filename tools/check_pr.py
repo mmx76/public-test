@@ -2,7 +2,7 @@
 """Pull request checks: folders, one-line questions, pre-registration lock, data and secrets.
 
 Everyone works in projects/<their-github-name>/; questions in priorities/ are
-append-only, one question per pull request; a pre-registration, where a project
+append-only, one line each; a pre-registration, where a project
 has one, is merged before the work it plans and never changes after.
 
 Usage: python3 tools/check_pr.py --base origin/main
@@ -24,7 +24,7 @@ import re
 import subprocess
 import sys
 
-from commons import (ACCESS, AI_TOOLS, AI_TRAILER, BOT_FILES, DATASET_NOTE, MANUSCRIPTS_END, MANUSCRIPTS_START, ROOT, datasets,
+from commons import (ACCESS, AI_TOOLS, BOT_FILES, DATASET_NOTE, MANUSCRIPTS_END, MANUSCRIPTS_START, ROOT, datasets,
                      dataset_header, one_line_problem, readme_priorities, readme_section, restricted_names, today)
 
 MAX_BYTES = 5_000_000
@@ -76,11 +76,6 @@ def changes(base):
     return out
 
 
-def ai_touched(base, path):
-    """True if a commit in this pull request that touches path names an AI tool."""
-    return bool(AI_TRAILER.search(git("log", "--format=%B", f"{base}..HEAD", "--", path)))
-
-
 def on_base(base, path):
     return subprocess.run(["git", "cat-file", "-e", f"{base}:{path}"], cwd=ROOT, capture_output=True).returncode == 0
 
@@ -97,8 +92,7 @@ APPEND_ONLY = ("reviews", "verifications", "notes", "versions", "status", "archi
 
 def manuscript_problems(base, ch, labels, author="", body=None):
     """Living manuscripts: manuscript.md is edited by anyone, one sentence per line; reviews, notes, versions,
-    status, the archive and sign-ons are only added; people/ holds each account's own sign-on; human/
-    folders hold only text people wrote; a pull request that changes the text says who wrote it."""
+    status, the archive and sign-ons are only added; people/ holds each account's own sign-on."""
     import build_manuscript
     probs, folders, text_changed, new_ms = [], set(), False, set()
     for st, old, new in ch:
@@ -123,10 +117,6 @@ def manuscript_problems(base, ch, labels, author="", body=None):
                             break
             if sub in APPEND_ONLY and st != "A" and "infra" not in labels:
                 probs.append((path, f"{sub}/ only takes new files: add one instead of changing or removing one"))
-            if st != "D" and len(parts) >= 5 and parts[3] == "human" and "infra" not in labels \
-                    and ai_touched(base, path):
-                probs.append((path, f"{sub}/human/ holds only text people wrote, and a commit here names an AI "
-                                    f"tool; put AI-written text in {sub}/ai/"))
             if st != "A" or "infra" in labels or path != new:
                 continue
             if sub == "people" and author and pathlib.PurePosixPath(path).name.lower() != f"{author.lower()}.md":
@@ -134,13 +124,7 @@ def manuscript_problems(base, ch, labels, author="", body=None):
             if sub == "status" and author and not on_base(base, f"manuscripts/{parts[1]}/people/{author}.md"):
                 probs.append((path, f"only people signed on (people/<account>.md merged) record submission or "
                                     "publication; sign on first"))
-    taken = {"lab", "labs", "team", "group", "mine"} | {a.lower() for a in (author,) if a}
-    taken |= {p.name.lower() for p in (ROOT / "projects").iterdir() if p.is_dir()} if (ROOT / "projects").is_dir() else set()
     for name in sorted(new_ms):
-        words = set(name.lower().split("-")[2:])
-        if words & taken:
-            probs.append((f"manuscripts/{name}/", "a manuscript folder names nobody: name it after the work, not a "
-                                                  f"person, account or lab ({', '.join(sorted(words & taken))})"))
         readme = (ROOT / "manuscripts" / name / "README.md")
         text = readme.read_text(encoding="utf-8", errors="replace") if readme.is_file() else ""
         m = build_manuscript.DISCUSSION.search(text)
@@ -283,14 +267,9 @@ def check(base, author, labels, body=None):
                 != readme_section(current, MANUSCRIPTS_START, MANUSCRIPTS_END) and "infra" not in labels):
             err("README.md", "the generated manuscripts list is written by the GitHub Actions")
 
-    # 2. Questions: append-only, one line, named new-*.md, one new question per pull request.
+    # 2. Questions: append-only, one line, named new-*.md.
     q_paths = [p for p in touched if p.startswith("priorities/")]
-    new_questions = [new for st, _, new in ch if st == "A" and new.startswith("priorities/")]
-    if len(new_questions) > 1:
-        err(new_questions[1], "add only one question per pull request")
     if q_paths and "infra" not in labels:  # infra: a passed contributor vote approves maintenance of questions
-        if any(not p.startswith("priorities/") for p in touched):
-            err(q_paths[0], "a question goes in a pull request of its own, with no other files")
         for st, old, new in ch:
             if not (old.startswith("priorities/") or new.startswith("priorities/")):
                 continue

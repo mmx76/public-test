@@ -266,7 +266,7 @@ class DecideTests(unittest.TestCase):
         self.assertEqual(merge["commit_message"], "Written-by: human")
 
     def test_big_manuscript_change_needs_two_signed_on_approvals(self):
-        files = [("modified", "manuscripts/P-0007-scanner/manuscript.md", 20, 15)]
+        files = [("removed", "manuscripts/P-0007-scanner/manuscript.md")]
         people = {"P-0007-scanner": ["ada", "bo", "cy"]}
         api = FakeApi(files, people=people, reviews=[review("bo", "APPROVED"), review("di", "APPROVED")])
         res = run(api)
@@ -284,6 +284,21 @@ class DecideTests(unittest.TestCase):
         self.assertEqual(reqs, [("big", "P-0007-x")])
         reqs, _ = g.requirements(change("@@ -2 +2 @@\n-We did it.\n+We did it twice."), "ada", base_texts={path: base})
         self.assertEqual(reqs, [])
+        long = [{"status": "modified", "filename": path, "additions": 60, "deletions": 50,
+                 "patch": "@@ -2 +2 @@\n-We did it.\n+We did it twice."}]
+        self.assertEqual(g.requirements(long, "ada", base_texts={path: base})[0], [])  # length alone is no vote
+
+    def test_no_solo_release_or_big_change(self):
+        people = {"P-0007-scanner": ["ada"]}  # the author is the only person signed on
+        for files in ([("added", "manuscripts/P-0007-scanner/versions/v1.md")],
+                      [("removed", "manuscripts/P-0007-scanner/manuscript.md")]):
+            res = run(FakeApi(files, people=people, reviews=[review("ada", "APPROVED")]))
+            self.assertFalse(res["passed"])
+            self.assertIn("no eligible people signed on", res["reason"])
+        people = {"P-0007-scanner": ["ada", "bo"]}
+        res = run(FakeApi([("added", "manuscripts/P-0007-scanner/versions/v1.md")], people=people,
+                          reviews=[review("ada", "APPROVED"), review("bo", "APPROVED")]))
+        self.assertTrue(res["passed"])
 
     def test_version_needs_signed_on_majority_seven_days_and_no_hold(self):
         files = [("added", "manuscripts/P-0007-scanner/versions/v1.md")]

@@ -16,7 +16,6 @@ import unittest
 
 TOOLS = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(TOOLS))
-import contributions
 
 AI = "\n\nCo-Authored-By: Claude <noreply@anthropic.com>"
 AGENT_COAUTHOR = "\n\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>"
@@ -82,25 +81,6 @@ class ToolTests(unittest.TestCase):
         self.r.run("assign_ids.py")
         self.assertTrue((self.r.dir / "priorities/P-0005.md").exists())
 
-    # claims
-    def test_status_commands(self):
-        self.r.write("priorities/P-0001.md", "Q?\n")
-        self.r.write("priorities/P-0002.md", "R?\n")
-        env = {"COMMENT_BODY": "/claim", "COMMENT_USER": "sci-commons", "ISSUE_TITLE": "[P-0001] Q?"}
-        self.assertIn("sci-commons: working", self.r.run("claim.py", env=env).stdout)
-        self.r.run("claim.py", env=dict(env, COMMENT_USER="lin", COMMENT_BODY="/status done"))
-        self.r.run("claim.py", env=dict(env, COMMENT_BODY="/park"))
-        got = {c["user"]: c["status"] for c in self.r.json("status/claims.json")["P-0001"]}
-        self.assertEqual(got, {"sci-commons": "park", "lin": "done"})
-        self.r.run("claim.py", env=dict(env, COMMENT_BODY="/park P-0002", ISSUE_TITLE="other"))
-        self.assertEqual(self.r.json("status/claims.json")["P-0002"][0]["status"], "park")
-        self.r.run("claim.py", env=dict(env, COMMENT_BODY="/release"))
-        self.assertEqual([c["user"] for c in self.r.json("status/claims.json")["P-0001"]], ["lin"])
-        self.assertIn("takes one of", self.r.run("claim.py", env=dict(env, COMMENT_BODY="/status maybe")).stdout)
-        bad = self.r.run("claim.py", env=dict(env, ISSUE_TITLE="hello", COMMENT_BODY="/claim")).stdout
-        self.assertIn("couldn't tell", bad)
-        self.assertEqual(self.r.run("claim.py", env=dict(env, COMMENT_BODY="/lgtm")).stdout, "")
-
     def test_build_orders_by_votes_and_lists_work(self):
         for n, q in [(1, "One?"), (2, "Two?"), (3, "Three?")]:
             self.r.write(f"priorities/P-000{n}.md", q + "\n")
@@ -108,16 +88,13 @@ class ToolTests(unittest.TestCase):
             "P-0001": {"issue": 1, "votes": 1}, "P-0002": {"issue": 2, "votes": 5},
             "P-0003": {"issue": 3, "votes": 9, "closed": True}}}))
         self.r.write("projects/ada/P-0001-thing/PREREGISTRATION.md", "x")
-        self.r.write("status/claims.json", json.dumps({"P-0001": [
-            {"user": "ada", "status": "park", "on": "2026-12-18"},
-            {"user": "sci-commons", "status": "working", "on": "2000-01-01"}]}))
         self.assertEqual(self.r.run("build_priorities.py").returncode, 0)
         text = (self.r.dir / "README.md").read_text()
         self.assertTrue(text.startswith("Front-page copy stays here."))
         self.assertIn("[README](README.md#priorities)", (self.r.dir / "PRIORITIES.md").read_text())
         self.assertLess(text.index("Two?"), text.index("One?"))
         self.assertIn("## Closed", text)
-        self.assertIn("ada: park ([P-0001-thing](projects/ada/P-0001-thing))<br>sci-commons: stale", text)
+        self.assertIn("ada ([P-0001-thing](projects/ada/P-0001-thing))", text)
         self.assertEqual(self.r.json("docs/priorities.json")["items"][0]["id"], "P-0002")
 
     # idea box
@@ -199,7 +176,7 @@ class ToolTests(unittest.TestCase):
         self.r.write("projects/ada/P-0001-y/PREREGISTRATION.md", "b")
         self.r.run("build_priorities.py")
         text = (self.r.dir / "README.md").read_text()
-        self.assertIn("ada: started ([P-0001-x](projects/ada/P-0001-x), [P-0001-y](projects/ada/P-0001-y))", text)
+        self.assertIn("ada ([P-0001-x](projects/ada/P-0001-x), [P-0001-y](projects/ada/P-0001-y))", text)
 
     def test_analysis_before_locked_prereg_fails(self):
         self.assertFails(self.pr({"projects/ada/P-0001-x/PREREGISTRATION.md": "plan\n",
@@ -320,7 +297,7 @@ class ToolTests(unittest.TestCase):
         files = {f"{self.M}/README.md": "# A title\n\nQuestion: P-0001\nDiscussion: none yet\n"}
         self.assertFails(self.pr(files, base_files=self.Q), "Discussion")
 
-    def test_manuscript_folder_starts_with_an_existing_question_and_names_nobody(self):
+    def test_manuscript_folder_starts_with_an_existing_question(self):
         readme = "# T\n\nQuestion: {q}\nDiscussion: https://github.com/o/r/discussions/1\n"
         self.assertFails(self.pr({"manuscripts/sleep/README.md": readme.format(q="P-0001")}, base_files=self.Q),
                          "named P-NNNN")
@@ -328,11 +305,8 @@ class ToolTests(unittest.TestCase):
         self.assertFails(self.pr({"manuscripts/P-0009-sleep/README.md": readme.format(q="P-0009")}, base_files=self.Q),
                          "not a question")
         self.again()
-        self.assertFails(self.pr({"manuscripts/P-0001-ada-sleep/README.md": readme.format(q="P-0001")},
-                                 base_files=self.Q, author="ada"), "names nobody")
-        self.again()
-        self.assertFails(self.pr({"manuscripts/P-0001-sleep-lab/README.md": readme.format(q="P-0001")},
-                                 base_files=self.Q), "names nobody")
+        self.assertPasses(self.pr({"manuscripts/P-0001-sleep-lab/README.md": readme.format(q="P-0001")},
+                                  base_files=self.Q))
 
     def test_anyone_edits_sections_one_sentence_per_line(self):
         edit = {f"{self.M}/manuscript.md": "# Introduction\n\nSleep matters a lot.\nIt really does, e.g. for memory.\n"}
@@ -356,12 +330,6 @@ class ToolTests(unittest.TestCase):
     def test_reviews_notes_and_versions_are_only_added(self):
         base = {**self.MS, f"{self.M}/reviews/ai/r1.md": "Old review.\n"}
         self.assertFails(self.pr({f"{self.M}/reviews/ai/r1.md": "Changed.\n"}, base_files=base), "only takes new files")
-
-    def test_human_folder_refuses_ai_commits(self):
-        self.assertFails(self.pr({f"{self.M}/reviews/human/r1.md": self.REVIEW}, base_files=self.MS,
-                                 msg="review" + AI), "holds only text people wrote")
-        self.again()
-        self.assertPasses(self.pr({f"{self.M}/reviews/human/r1.md": self.REVIEW}, base_files=self.MS, labels="infra"))
 
     def test_human_review_needs_name_and_email(self):
         self.assertFails(self.pr({f"{self.M}/reviews/human/r1.md": "Looks fine.\n"}, base_files=self.MS,
@@ -607,13 +575,9 @@ class ToolTests(unittest.TestCase):
     def test_agent_question_passes(self):
         self.assertPasses(self.pr({"priorities/new-q.md": "Q?\n"}, msg="q" + AI))
 
-    def test_multiple_questions_in_one_pr_fail(self):
-        self.assertFails(self.pr({"priorities/new-q1.md": "Q1?\n",
-                                  "priorities/new-q2.md": "Q2?\n"}), "only one question")
-
-    def test_question_with_other_files_fails(self):
-        self.assertFails(self.pr({"priorities/new-q.md": "Q?\n", "projects/ada/notes.md": "x\n"}),
-                         "pull request of its own")
+    def test_several_questions_and_other_files_in_one_pr_pass(self):
+        self.assertPasses(self.pr({"priorities/new-q1.md": "Q1?\n", "priorities/new-q2.md": "Q2?\n",
+                                   "projects/ada/notes.md": "x\n"}))
 
     def test_exploratory_folder_without_prereg_passes(self):
         self.assertPasses(self.pr({"projects/ada/P-0002-y/analysis.py": "print(1)\n"}, msg="a" + AI))
@@ -643,45 +607,6 @@ class ToolTests(unittest.TestCase):
 
     def test_bot_file_fails(self):
         self.assertFails(self.pr({"PRIORITIES.md": "x\n"}), "written by the GitHub Actions")
-
-    # contribution logs
-    def test_contributions_record_each_affected_project_and_preserve_discussion(self):
-        ada_log = "projects/ada/P-0001-x/CONTRIBUTIONS.md"
-        self.r.write(ada_log, contributions.DEFAULT_DOCUMENT.replace(
-            "_not started_", "https://github.com/sci-commons/sci-commons/issues/99"))
-        self.r.write("projects/ada/P-0001-x/analysis.py", "print(1)\n")
-        self.r.write("projects/lin/P-0001-y/model.py", "print(2)\n")
-        event = {"number": 123, "pull_request": {
-            "merged": True, "merged_at": "2026-12-19T05:00:00Z",
-            "title": "Check | model", "user": {"login": "ada"}}}
-        files = [
-            {"filename": "projects/ada/P-0001-x/analysis.py"},
-            {"filename": "projects/lin/P-0001-y/model.py"},
-            {"filename": "README.md"},
-        ]
-        commits = [{"author": {"login": "lin"}}, {"author": {"login": "github-actions[bot]"}}]
-
-        updated = contributions.update_logs(self.r.dir, event, files, commits, "sci-commons/sci-commons")
-        self.assertEqual(len(updated), 2)
-        ada_text = (self.r.dir / ada_log).read_text()
-        self.assertIn("`@ada`, `@lin`", ada_text)
-        self.assertIn("Check \\| model", ada_text)
-        self.assertIn("https://github.com/sci-commons/sci-commons/issues/99", ada_text)
-        self.assertIn("## Credit discussion", ada_text)
-        lin_text = (self.r.dir / "projects/lin/P-0001-y/CONTRIBUTIONS.md").read_text()
-        self.assertIn("[#123](https://github.com/sci-commons/sci-commons/pull/123)", lin_text)
-        self.assertEqual(contributions.update_logs(self.r.dir, event, files, commits, "sci-commons/sci-commons"), [])
-
-    def test_contributions_ignore_unmerged_pull_requests_and_log_only_changes(self):
-        event = {"number": 123, "pull_request": {"merged": False}}
-        self.assertEqual(contributions.update_logs(
-            self.r.dir, event,
-            [{"filename": "projects/ada/P-0001-x/analysis.py"}], [], "sci-commons/sci-commons"), [])
-        event["pull_request"].update(
-            merged=True, merged_at="2026-12-19T05:00:00Z", user={"login": "ada"})
-        self.assertEqual(contributions.update_logs(
-            self.r.dir, event,
-            [{"filename": "projects/ada/P-0001-x/CONTRIBUTIONS.md"}], [], "sci-commons/sci-commons"), [])
 
     def test_generated_readme_priorities_fails_without_infra_label(self):
         priorities = ("## Priorities\n\n<!-- PRIORITIES LIST START -->\n"

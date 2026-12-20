@@ -74,7 +74,6 @@ def is_bot(login, kind=""):
 
 MANUSCRIPT = re.compile(r"^manuscripts/([^/]+)/(.*)$")
 CONCLUDING = re.compile(r"abstract|conclusion|summary", re.I)
-BIG_DELETIONS, BIG_CHANGES = 10, 40
 
 
 def concluding_lines(text):
@@ -129,10 +128,6 @@ def requirements(files, author, added_dataset_access=None, base_texts=None):
                 big = []
                 if status in ("removed", "renamed"):
                     big.append(f"{path} is {status}")
-                if f.get("deletions", 0) > BIG_DELETIONS:
-                    big.append(f"{f['deletions']} lines removed from {name}")
-                if f.get("additions", 0) + f.get("deletions", 0) > BIG_CHANGES:
-                    big.append(f"{f.get('additions', 0) + f.get('deletions', 0)} lines changed in {name}")
                 if removed_lines(f.get("patch")) & concluding_lines(base_texts.get(path, "")):
                     big.append(f"{name}'s abstract, summary or conclusions change")
                 if big:
@@ -415,8 +410,7 @@ def decide(api, number, now, dry=False, people_cache=None, out=print):
             body["commit_message"] = f"Written-by: {written.group(1).lower()}"
         api.call("PUT", f"/repos/{{repo}}/pulls/{number}/merge", body)
         out(f"#{number}: merged")
-        for wf, inputs in (("maintain.yml", {}), ("contributions.yml", {"pr_number": str(number)}),
-                           ("manuscripts.yml", {})):
+        for wf, inputs in (("maintain.yml", {}), ("manuscripts.yml", {})):
             try:
                 api.call("POST", f"/repos/{{repo}}/actions/workflows/{wf}/dispatches", {"ref": "main", "inputs": inputs})
             except urllib.error.HTTPError:
