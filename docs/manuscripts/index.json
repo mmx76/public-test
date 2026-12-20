@@ -1,7 +1,7 @@
 {
  "categories": [
   "Published",
-  "Submitted",
+  "Preprint",
   "Human reviewed",
   "Pending human review"
  ],
@@ -23,6 +23,7 @@
    "date": "",
    "venue": "",
    "link": "",
+   "badges": [],
    "files": [
     "index.html",
     "manuscript.docx",
