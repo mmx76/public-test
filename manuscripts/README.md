@@ -2,6 +2,12 @@
 
 Each manuscript is one living file, `manuscript.md`, in a folder that starts with its question's number. A question can have several manuscripts: a group with a different take starts its own beside the others. Nobody leads or owns one: anyone edits it by pull request, git records every edit, and the people signed on vote on big changes and versions ([`../GOVERNANCE.md`](../GOVERNANCE.md)).
 
+**How a manuscript works** (the same three lines sit beside the buttons on each manuscript's page):
+
+1. **Join:** Sign on to get a vote on this manuscript. It doesn't make you an author.
+2. **Edit:** Anyone can suggest edits. Big changes need a yes from people signed on.
+3. **Release:** Freezing a version takes 7 days of voting by people signed on, and passes if more say yes than no and nobody has put it on hold.
+
 ```
 manuscripts/P-NNNN-<short-name>/
   README.md               "# <title>", "Question: P-NNNN", "Discussion: <link>"
@@ -18,7 +24,7 @@ manuscripts/P-NNNN-<short-name>/
 - **Start one** by adding the folder with its `README.md`. Every question and every manuscript gets its own GitHub Discussion automatically, where people say they'd like to take part; a `Discussion:` line in the `README.md` is optional and keeps a discussion you already have.
 - **Edit the text** in `manuscript.md`. Keep one sentence per line: git compares lines, so two people only collide when they change the same sentence. The check refuses an added line that holds two sentences.
 - **Disagreements** over wording go to the manuscript's discussion board. If an edit by someone else merged first, fix the conflict in GitHub's "Resolve conflicts" editor in the browser. A change to the conclusions is a big change and goes to a vote.
-- **Say who wrote it.** A pull request that changes the text has a line `Written by: AI`, `Written by: human` or `Written by: mixed` in its description (the template has it). It's on trust: nothing checks it. The merge records it, and the website shows each manuscript as AI-written, human-written or mixed. A first draft written entirely by AI is fine; it is released as a version only once a majority of the people signed on approve it.
+- **Say who wrote it.** A pull request that changes the text has a line `Written by: AI`, `Written by: human` or `Written by: mixed` in its description (the template has it). It's on trust: nothing checks it. The merge records it, and the website shows each manuscript as AI-written, human-written or mixed. A first draft written entirely by AI is fine; it is released as a version only once people signed on vote for it.
 - **Only added, never edited:** reviews, verifications, notes, versions, status files, sign-ons and the archive. Text written with AI tools goes under `ai/`, and text people wrote themselves under `human/`; this is on trust.
 - **Reviews are suggestions.** Nobody has to act on one, and a review never blocks an edit, a merge or a version. A human review or verification starts with a header naming the person and their email, both public, and is listed on the manuscript's page:
 
@@ -32,9 +38,9 @@ manuscripts/P-NNNN-<short-name>/
   ```
 
   The review form on each manuscript's web page files one for you, from text or from a DOCX or PDF with comments.
-- **A version** is a pull request that adds only `versions/vN.md` (a short note on what's in it). The website freezes the text as it stood when it merged, at `manuscripts/<folder>/vN/`, with what changed since the version before, and never rebuilds it.
+- **A version** is a pull request that adds only `versions/vN.md` (a short note on what's in it); the **Release this draft** button opens it. It needs at least one yes from someone else signed on, more yes than no among those who vote, seven days and no open `/hold`. The website freezes the text as it stood when it merged, at `manuscripts/<folder>/vN/`, with what changed since the version before, and never rebuilds it.
 - **Any past state** can be built on request: comment `/build <folder> <commit, tag or date>` on any issue.
-- **Joining** means adding `people/<your-github-account>.md` (the **Join this manuscript** button on the web page opens it ready to propose). Joining gives you a vote on big changes and versions, and nothing else.
+- **Joining** means adding `people/<your-github-account>.md` (the **Join this manuscript** button on the web page opens it ready to propose). Joining gives you a vote on big changes and versions, and nothing else. Your sign-on counts while you've had an edit to the manuscript merged in the last six months; joining counts as one.
 - **Other files** (a to-do list, say) are up to the people working on the manuscript.
 - **Preprint and Published badges** are for released versions only. Someone signed on adds `status/YYYY-MM-DD-preprint.md` or `-published.md`, starting with `by: Name`, `venue: <server or journal>` and `version: vN` (a released version), and `link: https://...` once it's out. The check refuses a status that names no released version, so nobody can post an unapproved draft as the commons' work.
 - **Check your target journal's preprint policy before you release a version.** A few journals refuse papers that are already public, and a draft on GitHub may not count as a preprint server, so posting each released version to a real preprint server fits the usual rules best.

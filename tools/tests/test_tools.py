@@ -574,7 +574,7 @@ class ToolTests(unittest.TestCase):
         out = (self.r.dir / f"{self.M}/_build/living.md").read_text()
         self.assertIn("It really does", out)
         self.assertIn("Living draft", out)
-        self.assertIn("| Ada Lovelace <ada@example.org> | human review |", out)
+        self.assertIn("| Ada Lovelace (ada at example.org) | human review |", out)
 
     def test_question_rules(self):
         self.assertPasses(self.pr({"priorities/new-sleep.md": "Does sleep matter?\n"}))
@@ -790,6 +790,18 @@ class ChangeButtons(unittest.TestCase):
         html_ = " ".join(b.change_buttons(pathlib.Path("manuscripts/P-0001-x"), st))
         self.assertIn("/edit/main/manuscripts/P-0001-x/manuscript.md", html_)
         self.assertIn("versions?filename=v3.md", html_)
+        self.assertIn("Release this draft as v3", html_)
+        box = b.how_box(pathlib.Path("manuscripts/P-0001-x"), st)
+        self.assertIn("How this manuscript works", box)
+        for word in ("Join this manuscript", "Suggest an edit", "Release this draft as v3", "doesn&#x27;t make you an author"):
+            self.assertIn(word, box)
         self.assertIn("Mark v2 preprint", html_)
         self.assertIn("version%3A%20v2", html_)
         self.assertNotIn("Mark", " ".join(b.change_buttons(pathlib.Path("manuscripts/P-0001-x"), {"versions": []})))
+
+
+class EmailShown(unittest.TestCase):
+    def test_email_is_not_a_bare_address_on_pages(self):
+        import build_manuscript as b
+        self.assertEqual(b.shown("Ada Lovelace <ada@example.org>"), "Ada Lovelace (ada at example.org)")
+        self.assertEqual(b.shown("Ada Lovelace"), "Ada Lovelace")

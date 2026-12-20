@@ -4,7 +4,7 @@ Contributors decide everything here. No person or account leads, owns or can ove
 
 ## Who votes
 
-An **eligible contributor** has a GitHub account at least 180 days old and a contribution merged into `main` at least 14 days ago. The repository owner's account and bots never vote. An **active contributor** is eligible and has had something merged in the last 180 days. A person is **signed on** to a manuscript once their `manuscripts/<name>/people/<account>.md` is merged.
+An **eligible contributor** has a GitHub account at least 180 days old and a contribution merged into `main` at least 14 days ago. The repository owner's account and bots never vote. An **active contributor** is eligible and has had something merged in the last 180 days. A person is **signed on** to a manuscript once their `manuscripts/<name>/people/<account>.md` is merged, and their sign-on counts while they have had an edit to that manuscript merged in the last six months (joining counts as one). An idle sign-on counts again after their next merged edit, so a crowd of idle or hostile sign-ups can't hold a manuscript up.
 
 You vote with a pull request review: **Approve** counts for the latest commit only, so a new push asks for new approvals. **Request changes** is an objection. Anyone with a merged contribution can comment `/hold` to stop a merge, and `/unhold` lifts their own hold. A hold from an eligible contributor counts as an objection. A pull request author's own approval never counts, so nobody can release a version or make a big change alone: if the author is the only person signed on, it waits until someone else signs on and approves.
 
@@ -14,11 +14,11 @@ You vote with a pull request review: **Approve** counts for the latest commit on
 |---|---|---|---|
 | Your own `projects/<you>/` folder, a new question, new review or note files, small manuscript edits | nobody: the checks | none | none |
 | Shared tooling, `.github/`, the website, other people's folders | eligible contributors | 2 (or every eligible contributor, if fewer) | 72 hours |
-| A big manuscript change: any line under the abstract, summary or conclusions headings of `manuscript.md` removed or changed, or the file removed or renamed | people signed on | 2 (or all of them, if fewer) | 72 hours |
-| A manuscript version (`versions/vN.md`, in a pull request of its own) | people signed on | a majority | 7 days, and no open `/hold` |
+| A big manuscript change: any line under the abstract, summary or conclusions headings of `manuscript.md` removed or changed, or the file removed or renamed | people signed on | 2 (or all of them, if fewer), and more yes than no | 72 hours |
+| A manuscript version (`versions/vN.md`, in a pull request of its own) | people signed on, counting only those who vote | at least 1, and more yes than no | 7 days, and no open `/hold` |
 | The rules: this file, `AGENTS.md`, `README.md`, the licences, the checks and the vote counter, and a `public` dataset note or one that loosens its `ai_tools` rule | active contributors | a majority | 7 days |
 
-Objections must be outvoted: approvals have to be at least twice the objections. A `/hold` on an ordinary pull request turns it into one that needs a vote. A passed vote on shared files adds the `infra` label, so the checks allow them. A Preprint or Published badge can only go on a released version, so the text the commons posts or publishes is always one that a majority of the people signed on approved.
+For shared files and the rules, objections must be outvoted: approvals have to be at least twice the objections. For big manuscript changes and versions, approvals have to outnumber objections among the people signed on who vote; silence counts for nothing. A `/hold` on an ordinary pull request turns it into one that needs a vote. A passed vote on shared files adds the `infra` label, so the checks allow them. A Preprint or Published badge can only go on a released version, so the text the commons posts or publishes is always one that the people signed on voted to release.
 
 ## Authorship
 
