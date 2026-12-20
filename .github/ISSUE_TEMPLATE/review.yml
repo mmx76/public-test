@@ -23,7 +23,7 @@ body:
     id: email
     attributes:
       label: Email
-      description: "Required, and shown publicly on the review with your name."
+      description: "Required. This is shown publicly. A work or throwaway address is fine."
     validations:
       required: true
   - type: input

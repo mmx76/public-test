@@ -134,6 +134,13 @@ def person(head, key="reviewer"):
     return who if who and re.fullmatch(r"[^<>@\n]{2,120}", who) else ""
 
 
+def shown(who):
+    """A person as the website shows them: 'Ada Lovelace (ada at example.org)', never a bare address or a
+    mailto link, so address-harvesting bots miss it. The files keep the address as written."""
+    m = PERSON.match(who)
+    return f"{m.group('name')} ({m.group('email').replace('@', ' at ')})" if m else who
+
+
 def name_of(who):
     m = PERSON.match(who)
     return m.group("name") if m else who
@@ -393,8 +400,8 @@ def build(folder):
         head, text = header(read(p))
         who = person(head) or head.get("reviewer", "")
         if kind.startswith("human") and person(head):
-            credits.append((who, kind, head.get("date", ""), head.get("scope", "")))
-        lines += [f"### {p.stem} ({kind}{', ' + who if who else ''})", "", attachment_links(p, text).strip(), ""]
+            credits.append((shown(who), kind, head.get("date", ""), head.get("scope", "")))
+        lines += [f"### {p.stem} ({kind}{', ' + shown(who) if who else ''})", "", attachment_links(p, text).strip(), ""]
     lines += ["## Signed human reviews and checks", "",
               "Reviews are suggestions: nobody has to act on them, and they never block a change. Each person below "
               "signed a review or a check of the numbers with their name. Being listed guarantees nothing: the people "
