@@ -13,8 +13,9 @@ and holds:
                           reviews and checks of the numbers, one file each, never edited
   notes/ai/, notes/human/ anything else (responses, change notes)
   versions/vN.md          a released version; the site keeps every one
-  status/YYYY-MM-DD-submitted.md, YYYY-MM-DD-published.md
-                          a signed-on person recording a submission or publication
+  status/YYYY-MM-DD-preprint.md, YYYY-MM-DD-published.md
+                          a signed-on person recording that a released version
+                          was posted as a preprint or published
   figures/                images the text shows
   archive/                earlier drafts kept for the record, never edited
 
@@ -34,9 +35,10 @@ A human review or verification starts with a header naming the person:
   scope: what was reviewed or which numbers were re-derived
   ---
 
-Each manuscript is listed as Published, Submitted, Human reviewed (a person
+Each manuscript is listed as Published, Preprint, Human reviewed (a person
 reviewed or checked its newest version, or its current text if it has no
-version yet) or Pending human review.
+version yet) or Pending human review, and carries a Preprint or Published badge
+for each released version recorded that way.
 
 Usage:
   python3 tools/build_manuscript.py manuscripts/<name>   build into manuscripts/<name>/_build/
@@ -71,14 +73,14 @@ PERSON = re.compile(r"^\s*(?P<name>[^<>]+?)\s*<(?P<email>[^<>@\s]+@[^<>@\s]+\.[^
 NAME = re.compile(r"^(P-\d{4})-[a-z0-9][a-z0-9-]*$")
 SECTION = re.compile(r"^(\d{2})-[a-z0-9][a-z0-9-]*\.md$")
 VERSION = re.compile(r"^v(\d+)\.md$")
-STATUS_FILE = re.compile(r"^(\d{4}-\d{2}-\d{2})-(submitted|published)\.md$")
+STATUS_FILE = re.compile(r"^(\d{4}-\d{2}-\d{2})-(preprint|published)\.md$")
 ACCOUNT = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})\.md$")
 QUESTION = re.compile(r"^Question: (P-\d{4})\s*$", re.M)
 DISCUSSION = re.compile(r"^Discussion: (\S+)\s*$", re.M)
 DISCUSSION_URL = re.compile(r"^https://github\.com/[\w.-]+/[\w.-]+/discussions/\d+$")
 WRITTEN = re.compile(r"^Written-by: (ai|human|mixed)\s*$", re.M | re.I)
 INITIAL = re.compile(r"^Initial text: (AI-written|human-written|mixed)", re.M)
-CATEGORIES = ("Published", "Submitted", "Human reviewed", "Pending human review")
+CATEGORIES = ("Published", "Preprint", "Human reviewed", "Pending human review")
 TEXT = "manuscript.md"
 READER = "markdown-raw_tex-raw_attribute"
 SUBS = {"reviews": ("ai", "human"), "verifications": ("human",), "notes": ("ai", "human")}
@@ -210,10 +212,14 @@ def check(folder, numbered=None):
     if d.is_dir():
         for p in d.iterdir():
             head = header(read(p))[0] if p.is_file() else {}
+            released = {f"v{n}" for n, _ in versions(folder)}
             if not STATUS_FILE.match(p.name):
-                problems.append(f"{rel(p)}: status files are named YYYY-MM-DD-submitted.md or YYYY-MM-DD-published.md")
+                problems.append(f"{rel(p)}: status files are named YYYY-MM-DD-preprint.md or YYYY-MM-DD-published.md")
             elif not person(head, "by") or not head.get("venue"):
                 problems.append(f"{rel(p)}: a status file starts with 'by: Name' and 'venue: <where>'")
+            elif head.get("version", "") not in released:
+                problems.append(f"{rel(p)}: only a released version can be a preprint or published; name it as "
+                                f"'version: vN' ({', '.join(sorted(released)) or 'no version is released yet'})")
     return problems
 
 
@@ -243,7 +249,7 @@ def status(folder):
     newest = f"v{vs[-1][0]}" if vs else ""
     out = {"category": "Pending human review", "question": folder.name[:6], "versions": [f"v{n}" for n, _ in vs],
            "written": written(folder), "people": people(folder), "discussion": discussion(folder),
-           "reviewers": [], "date": "", "venue": "", "link": ""}
+           "reviewers": [], "date": "", "venue": "", "link": "", "badges": []}
     for sub in ("reviews", "verifications"):
         for p in files(folder, sub, "human"):
             head = header(read(p))[0]
@@ -257,12 +263,18 @@ def status(folder):
                 out["category"] = "Human reviewed"
     d = folder / "status"
     marks = sorted(p for p in d.glob("*.md") if STATUS_FILE.match(p.name)) if d.is_dir() else []
-    if marks:
-        p = max(marks, key=lambda p: (p.name[:10], p.name.endswith("published.md")))
+    released = {f"v{n}" for n, _ in vs}
+    for p in marks:
         head = header(read(p))[0]
-        out.update(category="Published" if p.name.endswith("published.md") else "Submitted", date=p.name[:10],
-                   venue=head.get("venue", ""),
-                   link=head.get("link", "") if head.get("link", "").startswith("https://") else "")
+        if head.get("version", "") not in released:
+            continue  # only a released version gets a badge
+        link = head.get("link", "") if head.get("link", "").startswith("https://") else ""
+        kind = "Published" if p.name.endswith("published.md") else "Preprint"
+        out["badges"].append({"kind": kind, "version": head["version"], "venue": head.get("venue", ""),
+                              "date": p.name[:10], "link": link})
+    if out["badges"]:
+        best = max(out["badges"], key=lambda b: (b["kind"] == "Published", b["date"]))
+        out.update(category=best["kind"], date=best["date"], venue=best["venue"], link=best["link"])
     return out
 
 
@@ -314,6 +326,8 @@ PAGE_CSS = """<style>
   nav.ms .actions a { display: inline-block; margin: .2rem .35rem .2rem 0; padding: .5rem .8rem; min-height: 2.6rem;
                       box-sizing: border-box; border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; }
   nav.ms .actions a:hover, nav.ms .actions a:focus { background: var(--accent); color: #fff; }
+  nav.ms .tags a.badge { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                        border: 1px solid var(--accent); font-size: .88rem; text-decoration: none; }
   nav.ms .meta, nav.ms details { color: var(--muted); font-size: .9rem; }
   nav.ms details p { color: CanvasText; }
   nav.ms summary { cursor: pointer; }
@@ -504,8 +518,12 @@ def links_html(folder, st, version=None):
         shown = f"Version {version}, frozen when released"
     else:
         shown = "Living draft, rebuilt on every merge"
-    where = st["category"] + (f" ({html.escape(st['venue'])}, {st['date']})" if st["venue"] else "")
-    tags = [shown, html.escape(st["written"]), where]
+    tags = [shown, html.escape(st["written"])]
+    if not st["badges"]:
+        tags.append(st["category"])
+    for b in st["badges"]:
+        label = html.escape(f"{b['kind']} {b['version']}: {b['venue']}")
+        tags.append(f'<a class="badge" href="{html.escape(b["link"])}">{label}</a>' if b["link"] else label)
     actions = [f'<a href="{stem}.docx" download="{name}.docx">DOCX</a>',
                f'<a href="{stem}.pdf">PDF</a>',
                f'<a href="{html.escape(review_form(folder.name))}">Add a review</a>',
@@ -525,7 +543,7 @@ def links_html(folder, st, version=None):
              "Say so on the discussion board; a change to the conclusions goes to a vote. To build any past state, "
              f"comment <code>/build {folder.name} &lt;commit, tag or date&gt;</code> on any issue.")
     return (f'<nav class="ms">\n<p class="crumb"><a href="{home}">Scientific Commons</a> · Question {st["question"]}</p>\n'
-            f'<p class="tags">{"".join(f"<span>{x}</span>" for x in tags)}</p>\n'
+            f'<p class="tags">{"".join(x if x.startswith("<a ") else f"<span>{x}</span>" for x in tags)}</p>\n'
             f'<p class="actions">{" ".join(actions)}</p>\n'
             f'<p class="meta">Versions: {" · ".join(vs)} · {" · ".join(meta)}</p>\n'
             f'<details><summary>How reviews, joining and authorship work</summary><p>{about}</p></details>\n'
@@ -544,10 +562,9 @@ def readme_list(entries, base):
         for e in items:
             facts = [e["question"], e["written"],
                      f"{len(e['versions'])} version(s)" if e["versions"] else "no version yet"]
-            if e["venue"]:
-                facts.append(f"{e['venue']}, {e['date']}")
-            if e["link"]:
-                facts.append(f"[published version]({e['link']})")
+            for b in e["badges"]:
+                label = f"{b['kind']} {b['version']}: {b['venue']}"
+                facts.append(f"[{label}]({b['link']})" if b["link"] else label)
             if e["discussion"]:
                 facts.append(f"[discussion]({e['discussion']})")
             if e["reviewers"]:

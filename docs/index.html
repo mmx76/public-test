@@ -19,6 +19,8 @@
   ul.ms { list-style: none; padding: 0; margin: 0; }
   ul.ms li { margin: .6rem 0; }
   .meta { color: var(--muted); font-size: .9rem; }
+  .badge { display: inline-block; margin: .15rem .3rem .25rem 0; padding: .05rem .55rem; border-radius: 1rem;
+           border: 1px solid var(--accent); font-size: .82rem; text-decoration: none; }
   a.vote { display: inline-block; min-height: 2.75rem; min-width: 5.5rem; box-sizing: border-box; padding: .6rem .8rem;
            border: 1px solid var(--accent); border-radius: .5rem; text-align: center; text-decoration: none; white-space: nowrap; }
   a.vote:hover, a.vote:focus { background: var(--accent); color: #fff; }
@@ -205,13 +207,17 @@ function https(u) { return typeof u === "string" && u.startsWith("https://") ? u
         const review = reviewLink(m.name);
         if (review) bits.push(link(review, "add a review"));
         if (https(m.discussion)) bits.push(link(m.discussion, "discussion"));
-        if (https(m.link)) bits.push(link(m.link, "published version"));
         for (const v of m.versions || []) bits.push(link("manuscripts/" + encodeURIComponent(m.name) + "/" + v + "/", v));
         const facts = [m.category, m.written, (m.versions || []).length ? m.versions.length + " version(s)" : "no version yet"];
         if ((m.people || []).length) facts.push(m.people.length + " signed on");
         if (m.reviewers.length) facts.push("reviewed by " + m.reviewers.join(", "));
-        if (m.venue) facts.push(m.venue + ", " + m.date);
         meta.append(facts.filter(Boolean).join(" · "));
+        for (const b of m.badges || []) {
+          const label = b.kind + " " + b.version + ": " + b.venue;
+          const badge = https(b.link) ? link(b.link, label) : el("span", label);
+          badge.className = "badge";
+          li.append(badge, " ");
+        }
         for (const b of bits) meta.append(" · ", b);
         li.append(meta);
         ul.append(li);

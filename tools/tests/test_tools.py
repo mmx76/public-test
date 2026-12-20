@@ -277,7 +277,7 @@ class ToolTests(unittest.TestCase):
     MS = {**Q, f"{M}/README.md": "# A title\n\nQuestion: P-0001\nDiscussion: https://github.com/o/r/discussions/1\n",
           f"{M}/manuscript.md": "# Introduction\n\nSleep matters.\nIt really does, e.g. for memory.\n"}
     REVIEW = "---\nreviewer: Ada Lovelace <ada@example.org>\ndate: 2026-12-19\nscope: all\n---\nLooks fine.\n"
-    STATUS = "---\nby: Ada Lovelace <ada@example.org>\nvenue: A Journal\n---\n"
+    STATUS = "---\nby: Ada Lovelace <ada@example.org>\nvenue: A Journal\nversion: v1\n---\n"
 
     def new_ms(self, **kw):
         files = {k: v for k, v in self.MS.items() if k not in self.Q}
@@ -347,12 +347,19 @@ class ToolTests(unittest.TestCase):
         self.assertFails(self.pr({f"{self.M}/people/ada.md": "Ada\n"}, base_files=self.MS, author="lin"),
                          "your own file only")
 
-    def test_only_people_signed_on_record_submission(self):
-        status = {f"{self.M}/status/2026-12-20-submitted.md": self.STATUS}
-        self.assertFails(self.pr(status, base_files=self.MS, author="lin", agent=False), "sign on first")
+    def test_only_people_signed_on_record_a_preprint(self):
+        status = {f"{self.M}/status/2026-12-20-preprint.md": self.STATUS}
+        released = {**self.MS, f"{self.M}/versions/v1.md": "First version.\n"}
+        self.assertFails(self.pr(status, base_files=released, author="lin", agent=False), "sign on first")
         self.again()
-        signed = {**self.MS, f"{self.M}/people/lin.md": "Lin\n"}
+        signed = {**released, f"{self.M}/people/lin.md": "Lin\n"}
         self.assertPasses(self.pr(status, base_files=signed, author="lin", agent=False))
+        self.again()
+        self.assertFails(self.pr({f"{self.M}/status/2026-12-20-preprint.md": self.STATUS.replace("v1", "v2")},
+                                 base_files=signed, author="lin", agent=False), "only a released version")
+        self.again()
+        self.assertFails(self.pr({f"{self.M}/status/2026-12-20-submitted.md": self.STATUS}, base_files=signed,
+                                 author="lin", agent=False), "preprint.md or YYYY-MM-DD-published.md")
         self.again()
         self.assertFails(self.pr({f"{self.M}/status/2026-12-20-published.md": "Out!\n"}, base_files=signed,
                                  author="lin", agent=False), "venue")
@@ -398,11 +405,13 @@ class ToolTests(unittest.TestCase):
         self.assertEqual(publish()["category"], "Pending human review")
         self.r.write(f"{self.M}/reviews/human/r1.md", self.REVIEW.replace("date:", "version: v2\ndate:"))
         self.assertEqual(publish()["category"], "Human reviewed")
-        self.r.write(f"{self.M}/status/2026-12-20-submitted.md", self.STATUS)
-        self.assertEqual(publish()["category"], "Submitted")
-        self.r.write(f"{self.M}/status/2026-12-21-published.md", self.STATUS + "link: https://doi.org/x\n")
+        self.r.write(f"{self.M}/status/2026-12-20-preprint.md", self.STATUS.replace("A Journal", "bioRxiv"))
+        e = publish()
+        self.assertEqual((e["category"], [b["kind"] for b in e["badges"]]), ("Preprint", ["Preprint"]))
+        self.r.write(f"{self.M}/status/2026-12-21-published.md", self.STATUS.replace("v1", "v2") + "link: https://doi.org/x\n")
         e = publish()
         self.assertEqual((e["category"], e["venue"]), ("Published", "A Journal"))
+        self.assertEqual([(b["kind"], b["version"]) for b in e["badges"]], [("Preprint", "v1"), ("Published", "v2")])
         readme = (self.r.dir / "README.md").read_text()
         self.assertIn("### Published", readme)
         self.assertIn(f"(https://o.github.io/r/{self.M}/)", readme)
