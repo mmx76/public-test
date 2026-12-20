@@ -57,10 +57,10 @@ ClinicalTrials.gov records, downloaded once, on one recorded date, that are:
 
 - interventional, with allocation "Randomized";
 - primary purpose "Treatment" or "Prevention";
-- linked to at least one reference of type "RESULT" with a PubMed ID;
+- linked to at least one reference of type "RESULT" (added by the trial's sponsor) or "DERIVED" (added by ClinicalTrials.gov when a PubMed abstract names the trial's NCT number) with a PubMed ID, published on or after the trial's primary completion date (its start date if none is given);
 - mapped by ClinicalTrials.gov to at least one intervention MeSH term and one condition MeSH term (its derived browse fields, the `meshes` lists, not their ancestors).
 
-A trial's **report** is its earliest-published RESULT reference, dated by OpenAlex's publication date.
+A trial's **report** is the earliest-published of those references, dated by OpenAlex's publication date. Huser and Cimino (2013, *PLoS ONE* 8(7):e68409) found that sponsor-added links cover only a small share of published trials and NCT numbers in abstracts a much larger one, which is why both kinds count. The validation step below also checks that the chosen reference is the trial's main results report.
 
 ### Questions (clusters)
 
@@ -77,7 +77,7 @@ Intervention or condition terms that map to more than 1,000 eligible trials are 
 
 Registry MeSH terms can join trials that a reviewer would not call the same question.
 Before the main analysis, a random sample of 200 index-citable pairs (seed 5005) is read by a rater who sees both registry records (title, arms, condition, population) and does **not** see whether the index report cites the citable trial.
-A pair counts as the same question if a systematic review of that treatment for that condition would include both trials. The first rater may be an AI model working from a written rubric; a person reads a random 50 of the 200 independently, and the agreement (Cohen's kappa) is reported.
+A pair counts as the same question if a systematic review of that treatment for that condition would include both trials. For the same 200 pairs, the rater also judges whether each chosen report is the trial's main results report (not a protocol, secondary analysis or commentary); the share that are is reported, and if it is under 80%, M1 is labelled as resting on imprecise report matching. The first rater may be an AI model working from a written rubric; a person reads a random 50 of the 200 independently, and the agreement (Cohen's kappa) is reported.
 
 - If at least 70% of pairs are judged the same question, M1 goes ahead as confirmatory.
 - If 50% to 70% are, M1 goes ahead, but the main estimate is the H1 median corrected as in section 6, and all M1 results are labelled as resting on an imprecise clustering.
@@ -100,12 +100,14 @@ These figures come from a normal approximation, not from the data. If fewer inde
 
 ### M2 (exploratory)
 
-From every `metadat` dataset whose documentation describes a meta-analysis of randomized trials with a binary outcome, per-trial event counts in both arms, a year for every trial, and at least 5 trials:
+From every `metadat` dataset (version 1.7-4) whose documentation describes a meta-analysis of controlled trials of a treatment with a binary outcome, event counts in both arms and a year for every trial, and at least 5 trials. Where a dataset holds several binary outcomes, the first one listed in its documentation is used. A dataset that repeats another's trials (`dat.colditz1994` repeats `dat.bcg`) counts once.
+
+At registration this rule selects 12 datasets: `dat.anand1999`, `dat.bcg`, `dat.collins1985b`, `dat.damico2009`, `dat.dorn2007`, `dat.egger2001`, `dat.karner2014`, `dat.laopaiboon2015`, `dat.lau1992`, `dat.lee2004`, `dat.li2007` and `dat.nielweise2007`. Each is analysed as follows:
 
 - trials ordered by year (ties kept in the dataset's order);
 - cumulative random-effects meta-analysis of the log risk ratio (DerSimonian-Laird, 0.5 added to all cells of a trial with a zero cell);
 - the point of **conclusion**: the first trial after which the cumulative Z statistic crosses a Lan-DeMets O'Brien-Fleming boundary (two-sided alpha 0.05), with the information fraction set by accrued participants over a required information size for a 20% relative risk reduction at the pooled control event rate, 80% power, adjusted for heterogeneity (D-squared); or, for futility, accrued participants reach the required information size without crossing;
-- **outcomes:** the number of trials, and of participants, randomized in trials whose year is later than the year of conclusion.
+- **outcomes:** the number of trials, and of participants enrolled in trials, whose year is later than the year of conclusion.
 
 ### D1 (descriptive)
 
@@ -155,6 +157,7 @@ In this folder, after this file is merged and locked: code to download and proce
 
 - Read the abstracts of Robinson and Goodman (2011) and Fergusson et al. (2005).
 - Computed the power figures in section 4 from a normal approximation; no data were used.
-- No trial records, reference lists or meta-analysis data were downloaded or looked at.
+- No trial records, reference lists or meta-analysis data were downloaded or looked at before the first version of this file was committed.
+- After that first commit, and before this version: a feasibility screen read the `metadat` documentation and the column names, row counts and missing values of its datasets, and summed their participant counts. No effect size or cumulative analysis was computed. Because some datasets that meet the rule otherwise are documented as "trials" without the word "randomized", or include trials allocated alternately, the M2 rule was changed from randomized trials to controlled trials, the outcome and duplicate rules were added, and the list of 12 datasets was fixed from that screen. Huser and Cimino (2013) was read, and the M1 rule was widened from sponsor-added links alone to include links made from NCT numbers in abstracts.
 
 After this file is committed, a feasibility check will count eligible trials, index reports and reference-list coverage, without computing any citation outcome. Its counts will be reported in an amendment or in the analysis pull request, labelled as a feasibility check.
