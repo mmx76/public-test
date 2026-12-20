@@ -1,6 +1,6 @@
 # Manuscripts
 
-One living manuscript per question. Nobody leads or owns one: anyone edits it by pull request, git records every edit, and the people signed on vote on big changes and versions ([`../GOVERNANCE.md`](../GOVERNANCE.md)). A group with a different take on the same question can start a second manuscript beside it.
+Each manuscript is one living file, `manuscript.md`, in a folder that starts with its question's number. A question can have several manuscripts: a group with a different take starts its own beside the others. Nobody leads or owns one: anyone edits it by pull request, git records every edit, and the people signed on vote on big changes and versions ([`../GOVERNANCE.md`](../GOVERNANCE.md)).
 
 ```
 manuscripts/P-NNNN-<short-name>/
@@ -20,7 +20,7 @@ manuscripts/P-NNNN-<short-name>/
 - **Disagreements** over wording go to the manuscript's discussion board. If an edit by someone else merged first, fix the conflict in GitHub's "Resolve conflicts" editor in the browser. A change to the conclusions is a big change and goes to a vote.
 - **Say who wrote it.** A pull request that changes the text has a line `Written by: AI`, `Written by: human` or `Written by: mixed` in its description (the template has it). It's on trust: nothing checks it. The merge records it, and the website shows each manuscript as AI-written, human-written or mixed. A first draft written entirely by AI is fine; it is released as a version only once a majority of the people signed on approve it.
 - **Only added, never edited:** reviews, verifications, notes, versions, status files, sign-ons and the archive. Files under any `human/` folder hold only text people wrote: a commit there that names an AI tool is refused.
-- **Reviews are suggestions.** Nobody has to act on one, and a review never blocks an edit, a merge or a version. A human review or verification starts with a header naming the person and their email, both public; a substantial one counts toward authorship:
+- **Reviews are suggestions.** Nobody has to act on one, and a review never blocks an edit, a merge or a version. A human review or verification starts with a header naming the person and their email, both public, and is listed on the manuscript's page:
 
   ```
   ---
@@ -34,7 +34,12 @@ manuscripts/P-NNNN-<short-name>/
   The review form on each manuscript's web page files one for you, from text or from a DOCX or PDF with comments.
 - **A version** is a pull request that adds only `versions/vN.md` (a short note on what's in it). The website freezes the text as it stood when it merged, at `manuscripts/<folder>/vN/`, with what changed since the version before, and never rebuilds it.
 - **Any past state** can be built on request: comment `/build <folder> <commit, tag or date>` on any issue.
+- **Joining** means adding `people/<your-github-account>.md` (the **Join this manuscript** button on the web page opens it ready to propose). Joining gives you a vote on big changes and versions, and nothing else.
 - **Other files** (a to-do list, say) are up to the people working on the manuscript.
 - **Submission and publication** are recorded by someone signed on, as `status/YYYY-MM-DD-submitted.md` or `-published.md`, starting with `by: Name` and `venue: <journal or server>` (and `link: https://...` once published).
+
+## Authorship
+
+Nothing guarantees authorship: not joining, not a review, not a vote, not a listing on the page. The people involved negotiate the author list among themselves, under the venue's rules, and it reflects only human contribution. An AI is not a person, so an agent is never an author and a fully AI-written manuscript has no authors: the website shows it as AI-written with no author list, and joining it makes no one an author. Most journals require human authors, so a fully AI-written manuscript stays on the website unless people make substantial contributions of their own.
 
 The website opens each manuscript on its living draft and lists it as Published, Submitted, Human reviewed (a person reviewed its newest version) or Pending human review, with links to every version, every edit and its discussion. `tools/build_manuscript.py` builds the pages; nothing in a manuscript is executed.

@@ -747,3 +747,20 @@ class VoteTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Authorship(unittest.TestCase):
+    """Nothing promises authorship, and the join link opens the right sign-on file."""
+
+    def test_join_link(self):
+        import build_manuscript as b
+        link = b.join_html(pathlib.Path("manuscripts/P-0001-example"))
+        self.assertIn("/new/main/manuscripts/P-0001-example/people", link)
+        self.assertIn("Join this manuscript", link)
+        self.assertIn("guarantees no authorship", link)
+
+    def test_no_promise_of_authorship(self):
+        for rel in ("README.md", "AGENTS.md", "GOVERNANCE.md", "manuscripts/README.md", "docs/index.html",
+                    ".github/ISSUE_TEMPLATE/review.yml", "tools/import_reviews.py", "tools/build_manuscript.py"):
+            text = (TOOLS.parent / rel).read_text(encoding="utf-8").lower()
+            self.assertNotIn("counts toward authorship", text, rel)

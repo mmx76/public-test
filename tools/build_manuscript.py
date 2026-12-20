@@ -327,11 +327,14 @@ def build(folder):
         if kind.startswith("human") and person(head):
             credits.append((who, kind, head.get("date", ""), head.get("scope", "")))
         lines += [f"### {p.stem} ({kind}{', ' + who if who else ''})", "", text.strip(), ""]
-    lines += ["## Human review and verification toward authorship", "",
+    lines += ["## Signed human reviews and checks", "",
               "Reviews are suggestions: nobody has to act on them, and they never block a change. Each person below "
-              "signed a substantial review or a check of the numbers with their name, which counts toward authorship "
-              "under this repository's rules. The people involved still agree the author list under the venue's "
-              "rules.", ""]
+              "signed a review or a check of the numbers with their name. Being listed guarantees nothing: the people "
+              "involved negotiate authorship among themselves, under the venue's rules, and it reflects only human "
+              "contribution.", ""]
+    if st["written"] == "AI-written":
+        lines[2:2] = ["**This manuscript is AI-written, so it has no authors.** An AI is not a person. Joining it makes "
+                      "no one an author; people become authors only through substantial work of their own.", ""]
     if credits:
         lines += ["| Person | Contribution | Date | Scope |", "|---|---|---|---|"]
         lines += [f"| {w} | {k} | {d} | {s} |" for w, k, d, s in credits]
@@ -406,6 +409,24 @@ def review_form(name):
     return f"https://github.com/{repo_name()}/issues/new?template=review.yml&manuscript={name}"
 
 
+JOIN_NOTE = ("I joined this manuscript. Joining guarantees nothing: authorship is negotiated among the people "
+             "involved, under the venue's rules, and reflects only human contribution. A fully AI-written manuscript "
+             "has no authors.")
+
+
+def join_html(folder):
+    """A Join this manuscript link: GitHub's new-file screen for people/<account>.md, filled in."""
+    base = f"https://github.com/{repo_name()}/new/main/manuscripts/{folder.name}/people"
+    value = "name: Your Name\n\n" + JOIN_NOTE + "\n"
+    script = ("var a=prompt('Your GitHub account name (the file is named after it):');"
+              "if(a){a=a.trim().replace(/^@/,'');if(/^[A-Za-z0-9-]+$/.test(a)){"
+              f"window.open('{base}?filename='+a+'.md&value='+encodeURIComponent({json.dumps(value)}));}}}}"
+              "return false;")
+    return (f'<a href="{html.escape(base)}" onclick="{html.escape(script)}"><b>Join this manuscript</b></a> '
+            "(gives you a vote on big changes and versions; it guarantees no authorship, which is negotiated among "
+            "the people involved and reflects only human contribution).")
+
+
 def links_html(folder, st, version=None):
     """The lines at the top of each page: what it is, every version, downloads, history, discussion and review."""
     repo = repo_name()
@@ -424,7 +445,8 @@ def links_html(folder, st, version=None):
     where = st["category"] + (f" ({html.escape(st['venue'])}, {st['date']})" if st["venue"] else "")
     add = (f'<a href="{html.escape(review_form(folder.name))}">Add a human review</a> (a GitHub account; text, DOCX '
            "or PDF with comments). Reviews are suggestions that nobody has to follow; it is filed with your name, "
-           "account and email, all public, and a substantial one counts toward authorship. To build any past state, comment <code>/build " + folder.name + " &lt;commit, tag or "
+           "account and email, all public, and it guarantees no authorship. " + join_html(folder) +
+           " To build any past state, comment <code>/build " + folder.name + " &lt;commit, tag or "
            "date&gt;</code> on any issue. Disagree with a passage? Say so on the discussion board; a change to the "
            "conclusions goes to a vote.")
     return (f'<p style="font-size:.95em">{shown} · {html.escape(st["written"])} · Question {st["question"]}<br>'

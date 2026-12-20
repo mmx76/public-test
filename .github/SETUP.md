@@ -35,7 +35,7 @@ Do this before the lock: afterwards nobody can make a new token.
 |---|---|---|
 | Checks | every pull request | folders, questions, pre-registrations, data, secrets, manuscripts, tool tests |
 | Automerge | after the checks, on reviews and comments, every 30 minutes | counts votes, sets the `Contributor vote` status, merges what passed |
-| Maintain | idea or review issues, every 3 hours | files ideas as questions and reviews into `reviews/human/`, rebuilds lists |
+| Maintain | idea or review issues, every hour | files ideas as questions and reviews into `reviews/human/`, rebuilds lists |
 | Manuscripts | merges to manuscripts, every 3 hours | rebuilds each living draft, freezes each new version once |
 | Build request | a `/build <folder> <date, tag or commit>` comment | builds that past state as a download, three per person per hour |
 | Claim, Contributions | merges | numbers new questions, logs contributions per project |
