@@ -484,7 +484,7 @@ def links_html(folder, st, version=None):
         shown = "Living draft, rebuilt on every merge"
     where = st["category"] + (f" ({html.escape(st['venue'])}, {st['date']})" if st["venue"] else "")
     tags = [shown, html.escape(st["written"]), where]
-    actions = [f'<a href="{stem}.docx" download="{name}.docx">Download DOCX</a>',
+    actions = [f'<a href="{stem}.docx" download="{name}.docx">DOCX</a>',
                f'<a href="{stem}.pdf">PDF</a>',
                f'<a href="{html.escape(review_form(folder.name))}">Add a review</a>',
                join_html(folder, short=True)]
