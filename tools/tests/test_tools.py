@@ -481,17 +481,23 @@ class ToolTests(unittest.TestCase):
         self.assertFails(self.r.run("check_pr.py", "--base", base, env={"PR_AUTHOR": "ada", "PR_LABELS": ""}),
                          "generated manuscripts list")
 
-    def test_website_rules_match_readme(self):
-        root = TOOLS.parent
-        readme = (root / "README.md").read_text(encoding="utf-8")
-        page = re.sub(r"<[^>]+>", "", (root / "docs/index.html").read_text(encoding="utf-8"))
-        page = re.sub(r"\s+", " ", page)
-        section = readme.split("## Rules", 1)[1].split("\n## ", 1)[0]
-        rules = re.findall(r"^\d\. (.+)$", section, re.M)
-        self.assertEqual(len(rules), 5)
-        for line in [readme.splitlines()[2]] + rules:
-            line = re.sub(r"\[`?([^\]`]+)`?\]\([^)]*\)", r"\1", line).replace("**", "")
-            self.assertIn(line.strip(), page)
+    def test_website_matches_readme(self):
+        res = subprocess.run([sys.executable, str(TOOLS / "build_site.py"), "--check"], capture_output=True, text=True,
+                             env={**os.environ, "SCI_COMMONS_ROOT": str(TOOLS.parent)})
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+
+    def test_website_builder_turns_markdown_into_html(self):
+        sys.path.insert(0, str(TOOLS))
+        try:
+            import build_site
+        finally:
+            sys.path.pop(0)
+        out = build_site.blocks("Hi **you** <x> and [rules](GOVERNANCE.md), `a<b`.\n\n1. **One:** [site](https://e.org)\n2. Two")
+        self.assertIn("<b>you</b> &lt;x&gt;", out)
+        self.assertIn('data-path="/blob/main/GOVERNANCE.md"', out)
+        self.assertIn("<code>a&lt;b</code>", out)
+        self.assertIn('<ol>\n  <li><b>One:</b> <a href="https://e.org">site</a></li>\n  <li>Two</li>\n</ol>', out)
+        self.assertIn('data-path="/tree/main/datasets/"', build_site.blocks("[d](datasets/)"))
 
     def test_vote_counter_never_checks_out_pull_request_code(self):
         flow = (TOOLS.parent / ".github/workflows/automerge.yml").read_text()
