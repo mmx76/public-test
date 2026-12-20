@@ -8,7 +8,9 @@ header naming the reviewer (name, email and GitHub account), and is listed on
 the manuscript's page like any signed human review; its issue is closed with a
 comment linking the file. A review may come as one attached DOCX or PDF file
 (comments and tracked changes included): the original is kept beside the .md,
-and its text and comments are copied into the .md so the checks can read them.
+which links it and keeps the file's comments. The file's own text is read only
+for the checks, never copied in, since most attachments are a marked-up copy of
+the manuscript.
 A file over 10 MB, a DOCX with macros, embedded objects or charts, a PDF with
 embedded files or scripts, a PDF whose text can't be read, or any other kind
 of attachment is refused. So is a review that names a restricted dataset next
@@ -63,6 +65,17 @@ def fetch_attachment(url):
         return r.read(MAX_FILE + 1)
 
 
+def anchored(doc, cid, limit=80):
+    """The text a Word comment is attached to: the words between its range markers, shortened."""
+    m = re.search(rf'<w:commentRangeStart [^>]*w:id="{re.escape(cid)}"[^>]*/>(.*?)'
+                  rf'<w:commentRangeEnd [^>]*w:id="{re.escape(cid)}"[^>]*/>', doc, re.S)
+    if not m:
+        return ""
+    words = " ".join(unescape(w) for w in re.findall(r"<w:t(?: [^>]*)?>(.*?)</w:t>", m.group(1), re.S))
+    words = re.sub(r"\s+", " ", words).strip()
+    return words if len(words) <= limit else words[:limit - 1].rstrip() + "…"
+
+
 def docx_text(raw):
     """(text, comments, problem) from a .docx file's bytes."""
     try:
@@ -85,14 +98,17 @@ def docx_text(raw):
                 out.append(unescape("".join(words)))
         return out
 
-    body = paragraphs(z.read("word/document.xml").decode("utf-8", "replace"))
+    doc = z.read("word/document.xml").decode("utf-8", "replace")
+    body = paragraphs(doc)
     comments = []
     if "word/comments.xml" in names:
         xml = z.read("word/comments.xml").decode("utf-8", "replace")
         for c in re.findall(r"<w:comment [^>]*>.*?</w:comment>", xml, re.S):
             who = re.search(r'w:author="([^"]*)"', c)
+            cid = re.search(r'w:id="([^"]*)"', c)
+            on = anchored(doc, cid.group(1)) if cid else ""
             text = " ".join(paragraphs(c))
-            comments.append(f"- {unescape(who.group(1)) + ': ' if who else ''}{text}")
+            comments.append(f"- {unescape(who.group(1)) if who else 'Comment'}{f' on “{on}”' if on else ''}: {text}")
     return "\n\n".join(body), "\n".join(comments), ""
 
 
@@ -146,7 +162,7 @@ def take(reviews, day=None):
                 extracted, comments, problem = (docx_text if kind == "docx" else pdf_text)(raw)
                 if problem:
                     reason = f"has a {kind.upper()} file that {problem}"
-            note = f"(attached {kind.upper()}, copied below)"
+            note = f"[Attached {kind.upper()}](ATTACHMENT)"  # the link to the kept file, where the reviewer put it
             # GitHub writes an attachment as [name](link): replace the whole link, not just the address
             text = re.sub(r"!?\[[^\]\n]*\]\(\s*" + FILE_LINK.pattern + r"\s*\)", note, text, flags=re.I)
             text = FILE_LINK.sub(note, text)
@@ -174,17 +190,17 @@ def take(reviews, day=None):
         path = folder / "reviews" / "human" / f"{day}-review-{number}.md"
         path.parent.mkdir(parents=True, exist_ok=True)
         original = path.with_suffix(f".{kind}") if kind else None
-        body = text
-        if kind:
-            body += (f"\n\n## Text of the attached {kind.upper()} ([original]({original.name}))\n\n{extracted}")
-            if comments:
-                body += f"\n\n## Comments in the {kind.upper()}\n\n{comments}"
-        path.write_text(
-            f"---\nreviewer: {name} <{email}>\n{account}date: {day}\nversion: {version}\n"
-            f"scope: {scope}\nsource: review form, issue #{number}; name and email as given\n---\n\n"
-            f"{body.strip()}\n", encoding="utf-8")
+        head = (f"---\nreviewer: {name} <{email}>\n{account}date: {day}\nversion: {version}\n"
+                f"scope: {scope}\nsource: review form, issue #{number}; name and email as given\n---\n\n")
+        # The checks read the attachment's text and comments too; the saved review only links the file.
+        path.write_text(head + "\n\n".join(x for x in (text, extracted, comments) if x).strip() + "\n",
+                        encoding="utf-8")
         rel = path.relative_to(ROOT).as_posix()
         restricted, secret = check_pr.restricted_problems(rel, names), check_pr.secret_problems(rel)
+        body = text.replace("](ATTACHMENT)", f"]({original.name})") if kind else text
+        if kind and comments:
+            body += f"\n\n**Comments in the attached {kind.upper()}:**\n\n{comments}"
+        path.write_text(head + body.strip() + "\n", encoding="utf-8")
         if not (restricted or secret) and original:
             original.write_bytes(raw)
         if restricted or secret:
