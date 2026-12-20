@@ -13,7 +13,9 @@
    "question": "P-0001",
    "versions": [],
    "written": "mixed",
-   "people": [],
+   "people": [
+    "mmx76"
+   ],
    "discussion": "https://github.com/sci-commons/public-test/discussions/12",
    "reviewers": [
     "Andrew Chen"
