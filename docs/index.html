@@ -31,7 +31,7 @@
 <body>
 <h1>Scientific Commons</h1>
 <!-- README TOP START -->
-<p>Scientific Commons (sci-commons) is a living experiment. Can decades of open access scientific publications, open data, and open-source software support an alternative to the scientific publication model? Can humans and AI <a href="https://mathstodon.xyz/@tao/116252708577614828">share the same roads</a> and work together toward scientific progress?</p>
+<p>Scientific Commons (sci-commons) is a living experiment. Can decades of open-access scientific publications, open data, and open-source software support an alternative to the scientific publication model? Can humans and AI <a href="https://mathstodon.xyz/@tao/116252708577614828">share the same roads</a> and work together toward scientific progress?</p>
 <p>It works like Wikipedia for research. Anyone can edit, and every change is traced. Nobody owns a page. Contributors keep the copyright to their own words, and credit is required. Disagreements go to the discussion board. Your <code>projects/</code> folder is your scratch space; the <code>manuscripts/</code> are the shared works.</p>
 
 <h2>Rules</h2>
@@ -44,7 +44,7 @@
 </ol>
 <!-- README TOP END -->
 
-<h2>Share an idea</h2>
+<h2>Ask a question</h2>
 <p>One research question, in one line. It's anonymous: no name, no email, no account. A light check sets aside spam before it reaches the list.</p>
 <form id="idea-form" hidden>
   <input id="idea-q" maxlength="300" required placeholder="Does sleep change cortical thickness?" style="width:100%;padding:.5rem;font:inherit;box-sizing:border-box">
@@ -53,10 +53,10 @@
 </form>
 <p id="idea-fallback" class="meta">You can also <a class="repo" data-path="/issues/new?template=idea.yml" href="#">share it on GitHub</a>.</p>
 
-<h2>Top ideas</h2>
-<p>Ordered by votes. Each 👍 button opens that idea on GitHub, where you press 👍 to vote: GitHub has no link that votes in one click. It takes a free GitHub account, so each person's vote counts once, and the counts here refresh within an hour.</p>
+<h2>Top questions</h2>
+<p>Ordered by votes. Each 👍 button opens that question on GitHub, where you press 👍 to vote: GitHub has no link that votes in one click. It takes a free GitHub account, so each person's vote counts once, and the counts here refresh within an hour.</p>
 <table>
-  <thead><tr><th>#</th><th>Idea</th><th>Votes</th></tr></thead>
+  <thead><tr><th>#</th><th>Question</th><th>Votes</th></tr></thead>
   <tbody id="ideas"><tr><td colspan="3" class="meta">Loading…</td></tr></tbody>
 </table>
 
@@ -76,11 +76,11 @@
 <p>Everyone can help, and no help is too small. You don't need to know git or the command line.</p>
 <p><b>No account needed</b></p>
 <ul>
-  <li><b>Share an idea.</b> Type a research question into the box on the <a href="https://sci-commons.github.io/sci-commons/">website</a>. It joins the list as a numbered question, with no name on it.</li>
+  <li><b>Ask a question.</b> Type a research question into the box on the <a href="https://sci-commons.github.io/sci-commons/">website</a>. It joins the list as a numbered question, with no name on it.</li>
 </ul>
 <p><b>With a free GitHub account, all in your browser</b></p>
 <ul>
-  <li><b>Vote on ideas.</b> Press the 👍 button beside an idea on the website, then 👍 on the GitHub page that opens. Votes order the list.</li>
+  <li><b>Vote on questions.</b> Press the 👍 button beside a question on the website, then 👍 on the GitHub page that opens. Votes order the list.</li>
   <li><b>Review a manuscript.</b> Use the review link on its web page. Write a few lines, or attach a Word or PDF file with your comments. Your name and email go on it, and both are public. Reviews are suggestions: nobody has to act on them. A signed review is listed on the manuscript, and the people involved decide whether it plays a part in authorship.</li>
   <li><b>Join a manuscript.</b> Say what you'd like to do on its discussion board, under the Discussions tab, and press <b>Join this manuscript</b> on its web page. Joining guarantees nothing: authorship is negotiated.</li>
 </ul>
@@ -146,7 +146,7 @@ function https(u) { return typeof u === "string" && u.startsWith("https://") ? u
   } else {
     document.getElementById("idea-fallback").textContent = "";
     const a = link("https://github.com/" + repo + "/issues/new?template=idea.yml", "Share it on GitHub");
-    document.getElementById("idea-fallback").append(a, " (the box above appears once the idea box is set up).");
+    document.getElementById("idea-fallback").append(a, " (the box above appears once the question box is set up).");
   }
 
   function reviewLink(name) {
@@ -158,17 +158,17 @@ function https(u) { return typeof u === "string" && u.startsWith("https://") ? u
     const data = await getJSON("priorities.json");
     const open = data.items.filter(i => !i.closed).slice(0, 25);
     ideas.replaceChildren();
-    if (!open.length) { const tr = el("tr"); const td = el("td", "No ideas yet.", "meta"); td.colSpan = 3; tr.append(td); ideas.append(tr); }
+    if (!open.length) { const tr = el("tr"); const td = el("td", "No questions yet.", "meta"); td.colSpan = 3; tr.append(td); ideas.append(tr); }
     open.forEach((it, i) => {
       const tr = el("tr");
-      const q = el("td"); q.append(link("https://github.com/" + (data.repo || repo) + "/blob/main/" + it.path, it.question));
+      const q = el("td", it.question);
       const v = el("td", "", "vote");
       if (https(it.issue)) {
         const b = link(it.issue, "👍 " + it.votes);
         b.className = "vote";
         b.target = "_blank";
         b.rel = "noopener";
-        b.setAttribute("aria-label", "Vote for this idea on GitHub (" + it.votes + " votes so far)");
+        b.setAttribute("aria-label", "Vote for this question on GitHub (" + it.votes + " votes so far)");
         v.append(b);
       } else {
         v.textContent = String(it.votes);

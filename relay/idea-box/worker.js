@@ -1,4 +1,4 @@
-// Idea box relay: lets anyone share an idea from the website without a GitHub account.
+// Question box relay: lets anyone ask a question on the website without a GitHub account.
 //
 // The website posts {question, website} here. This Worker checks it lightly and
 // opens an issue labelled "idea" with a bot account's token, in the same format
@@ -25,7 +25,7 @@ export function check(question) {
 }
 
 export function issueBody(q) {
-  return `### Question\n\n${q}\n\n<!-- Shared through the website's idea box, without a GitHub account. -->\n`;
+  return `### Question\n\n${q}\n\n<!-- Shared through the website's question box, without a GitHub account. -->\n`;
 }
 
 function reply(status, message, origin) {
@@ -46,8 +46,8 @@ export default {
   async fetch(request, env) {
     const origin = env.ALLOWED_ORIGIN || "";
     if (request.method === "OPTIONS") return reply(204, "", origin);
-    if (request.method !== "POST") return reply(405, "Send the idea from the website.", origin);
-    if (origin && request.headers.get("Origin") !== origin) return reply(403, "Send the idea from the website.", origin);
+    if (request.method !== "POST") return reply(405, "Send the question from the website.", origin);
+    if (origin && request.headers.get("Origin") !== origin) return reply(403, "Send the question from the website.", origin);
     if ((request.headers.get("Content-Length") || 0) > 4000) return reply(413, "That's too long.", origin);
     let data;
     try { data = await request.json(); } catch { return reply(400, "Something went wrong; please try again.", origin); }
@@ -62,9 +62,9 @@ export default {
         "User-Agent": "sci-commons-idea-box",
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ title: "Idea", body: issueBody(q), labels: ["idea"] }),
+      body: JSON.stringify({ title: "Question", body: issueBody(q), labels: ["idea"] }),
     });
-    if (!r.ok) return reply(502, "The idea box is having trouble; please try again later.", origin);
-    return reply(200, "Thanks! Your idea joins the list within a few hours if it passes the spam check.", origin);
+    if (!r.ok) return reply(502, "The question box is having trouble; please try again later.", origin);
+    return reply(200, "Thanks! Your question joins the list within an hour if it passes the spam check.", origin);
   },
 };

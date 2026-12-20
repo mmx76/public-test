@@ -1,6 +1,6 @@
-name: Share an idea
+name: Ask a question
 description: One research question, in one line.
-title: "Idea"
+title: "Question"
 labels: [idea]
 body:
   - type: markdown

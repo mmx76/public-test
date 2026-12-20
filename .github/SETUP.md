@@ -23,9 +23,9 @@ GitHub needs one owner account, and only it can change the settings below. Do th
 - **Settings > General > Features:** tick **Issues** and **Discussions**. People open a discussion for a question before its manuscript exists, to sign on; the manuscript's `README.md` links to it.
 - **Settings > Pages:** Source **Deploy from a branch**, branch `main`, folder `/docs`. The site appears at `https://<owner>.github.io/<repo>/` and finds its own repository from that address.
 
-## 4. Idea box (no account needed)
+## 4. Question box (no account needed)
 
-The website's idea box lets people suggest a question without a GitHub account. It sends ideas to a small relay on Cloudflare, which opens an `idea` issue with a token only the owner can make. [`relay/idea-box/README.md`](../relay/idea-box/README.md) walks through it step by step: the token (Issues: Read and write on this repository only, with no expiry), a free Cloudflare account, three commands, a test, and the line in `docs/config.json`. Until it's set up, the idea box links to the GitHub idea form instead.
+The website's question box lets people suggest a question without a GitHub account. It sends questions to a small relay on Cloudflare, which opens an `idea` issue with a token only the owner can make. [`relay/idea-box/README.md`](../relay/idea-box/README.md) walks through it step by step: the token (Issues: Read and write on this repository only, with no expiry), a free Cloudflare account, three commands, a test, and the line in `docs/config.json`. Until it's set up, the question box links to the GitHub idea form instead.
 
 Do this before the lock: afterwards nobody can make a new token.
 
@@ -35,7 +35,7 @@ Do this before the lock: afterwards nobody can make a new token.
 |---|---|---|
 | Checks | every pull request | folders, questions, pre-registrations, data, secrets, manuscripts, tool tests |
 | Automerge | after the checks, on reviews and comments, every 30 minutes | counts votes, sets the `Contributor vote` status, merges what passed |
-| Maintain | idea or review issues, every hour | files ideas as questions and reviews into `reviews/human/`, rebuilds lists |
+| Maintain | idea or review issues, every hour | files new questions and reviews into `reviews/human/`, rebuilds lists |
 | Manuscripts | merges to manuscripts, every 3 hours | rebuilds each living draft, freezes each new version once |
 | Build request | a `/build <folder> <date, tag or commit>` comment | builds that past state as a download, three per person per hour |
 | Claim, Contributions | merges | numbers new questions, logs contributions per project |

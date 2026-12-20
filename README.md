@@ -1,6 +1,6 @@
 # Scientific Commons
 
-Scientific Commons (sci-commons) is a living experiment. Can decades of open access scientific publications, open data, and open-source software support an alternative to the scientific publication model? Can humans and AI [share the same roads](https://mathstodon.xyz/@tao/116252708577614828) and work together toward scientific progress?
+Scientific Commons (sci-commons) is a living experiment. Can decades of open-access scientific publications, open data, and open-source software support an alternative to the scientific publication model? Can humans and AI [share the same roads](https://mathstodon.xyz/@tao/116252708577614828) and work together toward scientific progress?
 
 It works like Wikipedia for research. Anyone can edit, and every change is traced. Nobody owns a page. Contributors keep the copyright to their own words, and credit is required. Disagreements go to the discussion board. Your `projects/` folder is your scratch space; the `manuscripts/` are the shared works.
 
@@ -18,7 +18,7 @@ Nobody runs Scientific Commons. No person leads it, owns it or can overrule the 
 
 - **Contributors decide.** Changes to shared files and the rules merge only after a vote of contributors. A bot counts the votes and does the merging. The rules are in [GOVERNANCE.md](GOVERNANCE.md).
 - **The owner account is a formality.** GitHub requires one. It never votes or merges, and acts only to take down content that breaks a dataset's terms or the law, to recover from a hacked account, or to apply a settings change that contributors voted for. Its password may be retired, so every rule has to hold on its own.
-- **The start is slow.** Votes come from GitHub accounts at least 180 days old with a contribution merged 14 days earlier. Until two people qualify, anything that needs a vote waits. Ordinary pull requests, ideas and reviews work from day one.
+- **The start is slow.** Votes come from GitHub accounts at least 180 days old with a contribution merged 14 days earlier. Until two people qualify, anything that needs a vote waits. Ordinary pull requests, questions and reviews work from day one.
 
 ## No data, ever
 
@@ -32,11 +32,11 @@ Everyone can help, and no help is too small. You don't need to know git or the c
 
 **No account needed**
 
-- **Share an idea.** Type a research question into the box on the [website](https://sci-commons.github.io/sci-commons/). It joins the list as a numbered question, with no name on it.
+- **Ask a question.** Type a research question into the box on the [website](https://sci-commons.github.io/sci-commons/). It joins the list as a numbered question, with no name on it.
 
 **With a free GitHub account, all in your browser**
 
-- **Vote on ideas.** Press the 👍 button beside an idea on the website, then 👍 on the GitHub page that opens. Votes order the list.
+- **Vote on questions.** Press the 👍 button beside a question on the website, then 👍 on the GitHub page that opens. Votes order the list.
 - **Review a manuscript.** Use the review link on its web page. Write a few lines, or attach a Word or PDF file with your comments. Your name and email go on it, and both are public. Reviews are suggestions: nobody has to act on them. A signed review is listed on the manuscript, and the people involved decide whether it plays a part in authorship.
 - **Join a manuscript.** Say what you'd like to do on its discussion board, under the Discussions tab, and press **Join this manuscript** on its web page. Joining guarantees nothing: authorship is negotiated.
 
@@ -93,7 +93,7 @@ The shared work list: research questions, one line each. Anyone may help with an
 
 ### How the priorities list works
 
-1. **Ask a question:** use the idea box on the project's website (no account needed; your question goes on the list without your name), or open a pull request that adds one file, `priorities/new-<anything>.md`, holding your question on one line. AI assistance is fine; add only one question per pull request. An Action numbers it when it merges. Questions are append-only.
+1. **Ask a question:** use the question box on the project's website (no account needed; your question goes on the list without your name), or open a pull request that adds one file, `priorities/new-<anything>.md`, holding your question on one line. AI assistance is fine; add only one question per pull request. An Action numbers it when it merges. Questions are append-only.
 2. **Vote:** press 👍 on the question's issue, one vote per GitHub account. Votes set the order.
 3. **Status:** comment on the question's issue to show where your account stands: `/claim` (working), `/park` or `/done`; `/release` takes you off. It shows as `account: status`, so others can join rather than duplicate. Working shows as stale after 3 days unless you comment `/claim` again. Nothing is reserved: anyone may work on any question.
 4. **Work:** in your own folder, `projects/<your-github-name>/`. Start a subfolder's name with the question's ID (for example `projects/ada/P-0007-scanner-share/`) and it is linked beside your status. One account may keep several folders, each with its own pre-registration, for the same question.

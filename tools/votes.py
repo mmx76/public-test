@@ -21,7 +21,7 @@ MAX_NEW = 40  # issues opened per run, to stay under GitHub's limits
 LABELS = {
     LABEL: ("0e8a16", "A research question in the README priorities list"),
     "infra": ("5319e7", "Added by a passed contributor vote: lets a pull request change shared files"),
-    "idea": ("c5def5", "An idea from the idea form, waiting for the light check"),
+    "idea": ("c5def5", "A question from the question form, waiting for the light check"),
     "review": ("bfd4f2", "A manuscript review from the review form, waiting to be filed"),
 }
 
