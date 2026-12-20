@@ -91,6 +91,7 @@ The shared work list: research questions, one line each. Anyone may help with an
 | 1 | P-0001 | [Can harmonization cause false positives?](priorities/P-0001.md) | [1](https://github.com/sci-commons/public-test/issues/6) |  |
 | 2 | P-0002 | [Does older age pregnancy affect long term cognition](priorities/P-0002.md) | [1](https://github.com/sci-commons/public-test/issues/7) | mmx76 ([P-0002-late-birth-maternal-cognition](projects/mmx76/P-0002-late-birth-maternal-cognition)) |
 | 3 | P-0003 | [Can vibe coding disrupt sleep?](priorities/P-0003.md) | [1](https://github.com/sci-commons/public-test/issues/23) |  |
+| 4 | P-0004 | [Does emotional maturity result in health benefits](priorities/P-0004.md) | [0](https://github.com/sci-commons/public-test/issues/27) |  |
 
 ### How the priorities list works
 

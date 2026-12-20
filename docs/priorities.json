@@ -37,6 +37,16 @@
    "closed": false,
    "issue": "https://github.com/sci-commons/public-test/issues/23",
    "rank": 3
+  },
+  {
+   "id": "P-0004",
+   "question": "Does emotional maturity result in health benefits",
+   "path": "priorities/P-0004.md",
+   "votes": 0,
+   "accounts": [],
+   "closed": false,
+   "issue": "https://github.com/sci-commons/public-test/issues/27",
+   "rank": 4
   }
  ]
 }
