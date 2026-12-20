@@ -10,6 +10,16 @@
    "closed": false,
    "issue": "https://github.com/sci-commons/public-test/issues/6",
    "rank": 1
+  },
+  {
+   "id": "P-0002",
+   "question": "Does older age pregnancy affect long term cognition",
+   "path": "priorities/P-0002.md",
+   "votes": 0,
+   "accounts": [],
+   "closed": false,
+   "issue": "https://github.com/sci-commons/public-test/issues/7",
+   "rank": 2
   }
  ]
 }

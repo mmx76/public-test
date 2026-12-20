@@ -4,6 +4,11 @@
    "closed": false,
    "issue": 6,
    "votes": 0
+  },
+  "P-0002": {
+   "closed": false,
+   "issue": 7,
+   "votes": 0
   }
  },
  "repo": "sci-commons/public-test"

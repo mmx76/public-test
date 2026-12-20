@@ -64,6 +64,7 @@ The shared work list: research questions, one line each. Anyone may help with an
 | # | ID | Question | Votes | Status |
 |---|---|---|---|---|
 | 1 | P-0001 | [Can harmonization cause false positives?](priorities/P-0001.md) | [0](https://github.com/sci-commons/public-test/issues/6) |  |
+| 2 | P-0002 | [Does older age pregnancy affect long term cognition](priorities/P-0002.md) | [0](https://github.com/sci-commons/public-test/issues/7) |  |
 
 ### How the priorities list works
 
