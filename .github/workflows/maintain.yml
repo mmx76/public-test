@@ -3,7 +3,8 @@ name: Maintain
 # After each merge, when an idea or review issue is opened, and every hour:
 # take ideas and reviews from the GitHub issue forms, number new
 # questions, lock merged pre-registrations, open an issue per question and
-# count its votes, then rebuild the README priorities list and website data.
+# count its votes, open a discussion per question and manuscript, then rebuild
+# the README priorities list and website data.
 on:
   push:
     branches: [main]
@@ -17,6 +18,9 @@ permissions:
   contents: write
   issues: write
   actions: write  # to start the Manuscripts build after a review is filed
+  discussions: write  # to open one discussion per question and manuscript
+  pull-requests: read  # to list pull requests waiting for a vote
+  statuses: read
 
 concurrency:
   group: write-main
@@ -56,6 +60,16 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 tools/votes.py
+      - name: Open a discussion for each new question and manuscript
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 tools/discussions.py
+      - name: List pull requests waiting for a vote
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 tools/open_votes.py
       - name: Rebuild the priorities list and website data
         run: python3 tools/build_priorities.py
       - name: Copy the README into the website

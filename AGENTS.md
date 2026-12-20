@@ -35,7 +35,7 @@ These are the repository's rules: what the automated checks enforce and the few 
 
 ## 4. Manuscripts and credit
 
-- A manuscript belongs to a question, `manuscripts/P-NNNN-<name>/`, and starts from that question's GitHub Discussion. Nobody leads or owns it.
+- A manuscript belongs to a question, `manuscripts/P-NNNN-<name>/`, and gets its own GitHub Discussion automatically, as every question does. Nobody leads or owns it.
 - Edit the text in `manuscript.md`, one sentence per line. Every pull request you open says `Written by: AI` in its description, or `Written by: mixed` when a person wrote part of it. Always label your work; the commons runs on trust, and no check does it for you.
 - Reviews, verifications, notes, versions, status files and sign-ons are only added, never edited. Text written with AI tools goes under `ai/`; text a person wrote themselves goes under `human/`. Never put AI-written text under `human/`.
 - Sign on (`people/<account>.md`) only as the account you push from, and only for a person who asked to.

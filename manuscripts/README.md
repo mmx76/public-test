@@ -15,7 +15,7 @@ manuscripts/P-NNNN-<short-name>/
   figures/  archive/      images, and earlier drafts kept for the record
 ```
 
-- **Start one** from its question's GitHub Discussion (category Manuscripts), where people say they'd like to take part. The new folder's `README.md` links that discussion.
+- **Start one** by adding the folder with its `README.md`. Every question and every manuscript gets its own GitHub Discussion automatically, where people say they'd like to take part; a `Discussion:` line in the `README.md` is optional and keeps a discussion you already have.
 - **Edit the text** in `manuscript.md`. Keep one sentence per line: git compares lines, so two people only collide when they change the same sentence. The check refuses an added line that holds two sentences.
 - **Disagreements** over wording go to the manuscript's discussion board. If an edit by someone else merged first, fix the conflict in GitHub's "Resolve conflicts" editor in the browser. A change to the conclusions is a big change and goes to a vote.
 - **Say who wrote it.** A pull request that changes the text has a line `Written by: AI`, `Written by: human` or `Written by: mixed` in its description (the template has it). It's on trust: nothing checks it. The merge records it, and the website shows each manuscript as AI-written, human-written or mixed. A first draft written entirely by AI is fine; it is released as a version only once a majority of the people signed on approve it.

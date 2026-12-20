@@ -173,8 +173,15 @@ def files(folder, sub, side):
 
 
 def discussion(folder):
+    """The README's Discussion link, or else the one the Maintain action opened (status/discussions.json)."""
     m = DISCUSSION.search(readme(folder))
-    return m.group(1) if m and DISCUSSION_URL.match(m.group(1)) else ""
+    if m and DISCUSSION_URL.match(m.group(1)):
+        return m.group(1)
+    try:
+        url = json.loads((ROOT / "status" / "discussions.json").read_text(encoding="utf-8")).get(folder.name, "")
+    except (OSError, ValueError, AttributeError):
+        return ""
+    return url if DISCUSSION_URL.match(url or "") else ""
 
 
 def check(folder, numbered=None):
@@ -491,6 +498,27 @@ JOIN_NOTE = ("I joined this manuscript. Joining guarantees nothing: authorship i
              "has no authors.")
 
 
+def change_buttons(folder, st):
+    """Suggest an edit, Propose a version, and Mark preprint or published: each opens a GitHub screen filled in."""
+    repo, where = repo_name(), f"manuscripts/{folder.name}"
+    import urllib.parse
+    q = urllib.parse.quote
+    out = [f'<a href="https://github.com/{repo}/edit/main/{where}/{TEXT}">Suggest an edit</a>']
+    n = len(st["versions"]) + 1
+    note = f"What v{n} holds, in a sentence or two, and what changed since the version before.\n"
+    out.append(f'<a href="https://github.com/{repo}/new/main/{where}/versions?filename=v{n}.md&amp;value={q(note)}">'
+               f"Propose v{n}</a>")
+    if st["versions"]:
+        latest = st["versions"][-1]
+        base = f"https://github.com/{repo}/new/main/{where}/status"
+        for kind, venue in (("preprint", "the preprint server"), ("published", "the journal")):
+            value = f"---\nby: Your Name <you@example.org>\nvenue: {venue}\nversion: {latest}\nlink: \n---\n"
+            script = (f"var d=new Date().toISOString().slice(0,10);window.open('{base}?filename='+d+'-{kind}.md"
+                      f"&value={q(value)}');return false;")
+            out.append(f'<a href="{html.escape(base)}" onclick="{html.escape(script)}">Mark {latest} {kind}</a>')
+    return out
+
+
 def join_html(folder, short=False):
     """A Join this manuscript link: GitHub's new-file screen for people/<account>.md, filled in."""
     base = f"https://github.com/{repo_name()}/new/main/manuscripts/{folder.name}/people"
@@ -528,6 +556,8 @@ def links_html(folder, st, version=None):
                f'<a href="{stem}.pdf">PDF</a>',
                f'<a href="{html.escape(review_form(folder.name))}">Add a review</a>',
                join_html(folder, short=True)]
+    if not version:
+        actions += change_buttons(folder, st)
     meta = [f'<a href="{html.escape(hist)}">every edit</a>']
     if st["discussion"]:
         meta.append(f'<a href="{html.escape(st["discussion"])}">discussion</a>')
@@ -535,7 +565,11 @@ def links_html(folder, st, version=None):
         meta.append(f'<a href="changes.html">what changed since '
                     f"{'v' + str(version - 1) if version > 1 else 'the start'}</a>")
     vs = [f'<a href="{up}">living draft</a>'] + [f'<a href="{up}{v}/">{v}</a>' for v in st["versions"]]
-    about = ("Reviews are suggestions: nobody has to act on one. A review is filed with your name, GitHub account "
+    about = ("Suggest an edit opens the text in GitHub's editor: keep one sentence per line, press Propose changes, "
+             "and fill in the Written by line. Changing the abstract, summary or conclusions needs two approvals "
+             "from other people signed on. Propose a version opens the next version's file; it needs a majority of "
+             "the people signed on and seven days. Mark preprint or published records where a released version went. "
+             "Reviews are suggestions: nobody has to act on one. A review is filed with your name, GitHub account "
              "and email, all public, as text or a DOCX or PDF with comments. Joining adds "
              f"<code>people/&lt;your-account&gt;.md</code> and gives you a vote on big changes and versions. "
              "Nothing guarantees authorship: the people involved negotiate it under the venue's rules, it reflects "
