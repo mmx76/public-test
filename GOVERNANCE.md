@@ -13,12 +13,13 @@ You vote with a pull request review: **Approve** counts for the latest commit on
 | Change | Who decides | Approvals | Wait (from the latest commit) |
 |---|---|---|---|
 | Your own `projects/<you>/` folder, a new question, new review or note files, small manuscript edits | nobody: the checks | none | none |
+| Your first edit to a manuscript's text | people signed on | 1, and more yes than no; if nobody else signed on is active, none | none; or 72 hours with no open `/hold` if nobody else signed on is active |
 | Shared tooling, `.github/`, the website, other people's folders | eligible contributors | 2 (or every eligible contributor, if fewer) | 72 hours |
-| A big manuscript change: any line under the abstract, summary or conclusions headings of `manuscript.md` removed or changed, or the file removed or renamed | people signed on | 2 (or all of them, if fewer), and more yes than no | 72 hours |
+| A big manuscript change: any line under the abstract, summary or conclusions headings of `manuscript.md` removed or changed; more than 10 lines taken out (net of lines put back); a whole paragraph of two or more lines taken out and not rewritten; or the file removed or renamed | people signed on | 2 (or all of them, if fewer), and more yes than no | 72 hours |
 | A manuscript version (`versions/vN.md`, in a pull request of its own) | people signed on, counting only those who vote | at least 1, and more yes than no | 7 days, and no open `/hold` |
 | The rules: this file, `AGENTS.md`, `README.md`, the licences, the checks and the vote counter, and a `public` dataset note or one that loosens its `ai_tools` rule | active contributors | a majority | 7 days |
 
-For shared files and the rules, objections must be outvoted: approvals have to be at least twice the objections. For big manuscript changes and versions, approvals have to outnumber objections among the people signed on who vote; silence counts for nothing. A `/hold` on an ordinary pull request turns it into one that needs a vote. A passed vote on shared files adds the `infra` label, so the checks allow them. A Preprint or Published badge can only go on a released version, so the text the commons posts or publishes is always one that the people signed on voted to release.
+For shared files and the rules, objections must be outvoted: approvals have to be at least twice the objections. For big manuscript changes and versions, approvals have to outnumber objections among the people signed on who vote; silence counts for nothing. A `/hold` on an ordinary pull request turns it into one that needs a vote. A passed vote on shared files adds the `infra` label, so the checks allow them. After a change to a manuscript's text merges, everyone signed on is mentioned on its pull request, and anyone signed on can comment `/revert` there: a branch that undoes it appears, with a link that opens the undo as a pull request, which goes through the same checks and votes as any edit. A Preprint or Published badge can only go on a released version, so the text the commons posts or publishes is always one that the people signed on voted to release.
 
 ## Authorship
 

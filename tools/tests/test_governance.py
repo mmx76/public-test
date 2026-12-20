@@ -38,7 +38,7 @@ class FakeApi:
 
     def __init__(self, files, author="ada", reviews=(), comments=(), labels=(), opened_hours=200,
                  commits=None, accounts=None, checks="success", draft=False, contents=None, people=None, body="",
-                 idle=()):
+                 idle=(), edited=("ada", "bo", "cy", "di")):
         self.repo = "sci-commons/sci-commons"
         self.calls = []
         opened = iso(NOW - dt.timedelta(hours=opened_hours))
@@ -49,6 +49,7 @@ class FakeApi:
                        "deletions": f[3] if len(f) > 3 else 0, "patch": f[4] if len(f) > 4 else ""} for f in files]
         self.people = people or {}
         self.idle = set(idle)  # signed-on accounts with no edit to the manuscript in six months
+        self.edited = set(edited)  # accounts that have edited a manuscript's text before
         self.reviews, self.comments = list(reviews), list(comments)
         self.commits = commits if commits is not None else [
             commit("bo", 30), commit("cy", 30), commit("di", 30), commit("ada", 30), commit("sci-commons", 300),
@@ -93,6 +94,9 @@ class FakeApi:
             return self.reviews
         if "/comments" in path:
             return self.comments
+        if "/commits?" in path and "/manuscript.md&author=" in path:
+            who = path.split("&author=")[1].split("&")[0]
+            return [commit(who, 30)] if who in self.edited else []
         if "/commits?" in path and "&path=manuscripts/" in path:
             name = path.split("&path=manuscripts/")[1].split("&")[0]
             return [commit(l, 30) for l in self.people.get(name, []) if l not in self.idle]
@@ -355,6 +359,41 @@ class DecideTests(unittest.TestCase):
         res = run(FakeApi([("added", "manuscripts/P-0007-scanner/versions/v1.md")], people=people,
                           reviews=[review("ada", "APPROVED"), review("bo", "APPROVED")]))
         self.assertTrue(res["passed"])
+
+    def test_removing_many_lines_or_a_paragraph_is_big(self):
+        base = "# T\n\n## Methods\n\n" + "\n".join(f"Sentence {i}." for i in range(1, 16)) + "\n\nOne.\nTwo.\nThree.\n"
+        lines = base.splitlines()
+        cut = "@@ -5,15 +5,0 @@\n" + "\n".join("-" + l for l in lines[4:19])
+        reqs, why = g.requirements([{"status": "modified", "filename": "manuscripts/P-0007-x/manuscript.md", "patch": cut}],
+                                   "ada", base_texts={"manuscripts/P-0007-x/manuscript.md": base})
+        self.assertIn(("big", "P-0007-x"), reqs)
+        self.assertTrue(any("removes 15 lines" in w for w in why))
+        para = "@@ -21,3 +21,1 @@\n-One.\n-Two.\n-Three.\n+Shorter."
+        reqs, why = g.requirements([{"status": "modified", "filename": "manuscripts/P-0007-x/manuscript.md", "patch": para}],
+                                   "ada", base_texts={"manuscripts/P-0007-x/manuscript.md": base})
+        self.assertIn(("big", "P-0007-x"), reqs)
+        rewrite = "@@ -21,3 +21,3 @@\n-One.\n-Two.\n-Three.\n+Uno.\n+Dos.\n+Tres."
+        reqs, _ = g.requirements([{"status": "modified", "filename": "manuscripts/P-0007-x/manuscript.md", "patch": rewrite}],
+                                 "ada", base_texts={"manuscripts/P-0007-x/manuscript.md": base})
+        self.assertEqual(reqs, [])
+
+    def test_first_edit_waits_for_a_signed_on_yes(self):
+        files = [("modified", "manuscripts/P-0007-scanner/manuscript.md", 1, 1)]
+        people = {"P-0007-scanner": ["bo", "cy"]}
+        res = run(FakeApi(files, author="di", people=people, edited=()))
+        self.assertFalse(res["passed"])
+        self.assertIn("first edit", res["reason"])
+        self.assertTrue(run(FakeApi(files, author="di", people=people, edited=(), reviews=[review("bo", "APPROVED")]))["passed"])
+        self.assertTrue(run(FakeApi(files, author="di", people=people))["passed"])  # di has edited it before
+
+    def test_first_edit_with_nobody_else_active_waits_72_hours_with_no_hold(self):
+        files = [("modified", "manuscripts/P-0007-scanner/manuscript.md", 1, 1)]
+        people = {"P-0007-scanner": ["bo"]}
+        self.assertFalse(run(FakeApi(files, author="di", people=people, edited=(), idle={"bo"}, opened_hours=10))["passed"])
+        self.assertTrue(run(FakeApi(files, author="di", people=people, edited=(), idle={"bo"}, opened_hours=80))["passed"])
+        held = run(FakeApi(files, author="di", people=people, edited=(), idle={"bo"}, opened_hours=80,
+                           comments=[comment("cy", "/hold this deletes the methods")]))
+        self.assertFalse(held["passed"])
 
     def test_version_needs_a_signed_on_yes_seven_days_and_no_hold(self):
         files = [("added", "manuscripts/P-0007-scanner/versions/v1.md")]

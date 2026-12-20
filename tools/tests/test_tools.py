@@ -310,6 +310,14 @@ class ToolTests(unittest.TestCase):
         self.assertPasses(self.pr({"manuscripts/P-0001-sleep-lab/README.md": readme.format(q="P-0001")},
                                   base_files=self.Q))
 
+    def test_every_cited_key_is_in_references_bib(self):
+        cited = {k: v for k, v in self.MS.items() if k not in self.Q}
+        cited[f"{self.M}/manuscript.md"] = "# Introduction\n\nSleep matters [@smith2020].\n"
+        self.assertFails(self.pr(cited, base_files=self.Q, msg="m" + AI), "cites @smith2020")
+        self.again()
+        cited[f"{self.M}/references.bib"] = "@article{smith2020,\n  title={Sleep},\n  year={2020}\n}\n"
+        self.assertPasses(self.pr(cited, base_files=self.Q, msg="m" + AI))
+
     def test_anyone_edits_sections_one_sentence_per_line(self):
         edit = {f"{self.M}/manuscript.md": "# Introduction\n\nSleep matters a lot.\nIt really does, e.g. for memory.\n"}
         self.assertPasses(self.pr(edit, base_files=self.MS, author="lin", body="Written by: human"))
@@ -805,3 +813,18 @@ class EmailShown(unittest.TestCase):
         import build_manuscript as b
         self.assertEqual(b.shown("Ada Lovelace <ada@example.org>"), "Ada Lovelace (ada at example.org)")
         self.assertEqual(b.shown("Ada Lovelace"), "Ada Lovelace")
+
+
+class References(unittest.TestCase):
+    def test_cited_keys(self):
+        import build_manuscript as b
+        text = ("As shown [@smith2020; @lee-2021, p. 3].\n@jones1999 says so.\nMail ada@example.org.\n"
+                "Inline `@notakey` and [-@kim2018].\n```\n@code\n```\n")
+        self.assertEqual(b.cited_keys(text), {"smith2020", "lee-2021", "jones1999", "kim2018"})
+        self.assertEqual(b.bib_keys("@article{smith2020,\n title={x}}\n@comment{note,}\n@Book{lee-2021 ,\n}"),
+                         {"smith2020", "lee-2021"})
+
+    def test_history_link(self):
+        import build_manuscript as b
+        self.assertTrue(b.history_url(pathlib.Path("manuscripts/P-0001-x")).endswith(
+            "/commits/main/manuscripts/P-0001-x/manuscript.md"))

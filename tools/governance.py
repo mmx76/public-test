@@ -105,6 +105,55 @@ def removed_lines(patch):
     return out
 
 
+BIG_DELETION = 10  # removing more lines than this (net of lines put back) is a big change
+
+
+def hunks(patch):
+    """Each hunk of a unified diff as (old line numbers removed, number of lines added)."""
+    out, old = [], 0
+    for line in (patch or "").splitlines():
+        m = re.match(r"^@@ -(\d+)", line)
+        if m:
+            old = int(m.group(1))
+            out.append([set(), 0])
+        elif not out:
+            continue
+        elif line.startswith("-"):
+            out[-1][0].add(old)
+            old += 1
+        elif line.startswith("+"):
+            out[-1][1] += 1
+        elif not line.startswith("\\"):
+            old += 1
+    return [(r, a) for r, a in out]
+
+
+def paragraphs(text):
+    """Runs of two or more consecutive non-blank, non-heading lines, as sets of 1-based line numbers."""
+    out, cur = [], set()
+    for i, line in enumerate(text.splitlines() + [""], 1):
+        if line.strip() and not line.startswith("#"):
+            cur.add(i)
+        else:
+            if len(cur) >= 2:
+                out.append(cur)
+            cur = set()
+    return out
+
+
+def big_deletion(patch, base_text):
+    """Why an edit removes too much to be a small change, or "" if it doesn't."""
+    hs = hunks(patch)
+    net = sum(len(r) for r, _ in hs) - sum(a for _, a in hs)
+    if net > BIG_DELETION:
+        return f"removes {net} lines"
+    for para in paragraphs(base_text or ""):
+        for removed, added in hs:
+            if para <= removed and added < len(para):
+                return f"removes the paragraph at line {min(para)}"
+    return ""
+
+
 def requirements(files, author, added_dataset_access=None, base_texts=None):
     """What a pull request needs before it merges, from its changed files.
 
@@ -133,6 +182,9 @@ def requirements(files, author, added_dataset_access=None, base_texts=None):
                     big.append(f"{path} is {status}")
                 if removed_lines(f.get("patch")) & concluding_lines(base_texts.get(path, "")):
                     big.append(f"{name}'s abstract, summary or conclusions change")
+                cut = big_deletion(f.get("patch"), base_texts.get(path, ""))
+                if cut:
+                    big.append(f"{path} {cut}")
                 if big:
                     reqs.add(("big", name)); why += big
         elif path.startswith(f"projects/{author}/") or path.startswith("priorities/"):
@@ -217,6 +269,23 @@ def tally(reqs, approvals, objections, holds, eligible, active, signed_on, autho
             voters, label = active - {author}, "active contributors"
         else:
             voters, label = (signed_on.get(name, set()) & eligible) - {author}, f"people signed on to {name}"
+        if kind == "first":
+            what = f"first edit ({name})"
+            levels.append(what)
+            if holds:
+                reasons.append(f"{what}: waits while there is an open /hold")
+            if voters:
+                a, o = len(approvals & voters), len(objections & voters)
+                if a < 1:
+                    reasons.append(f"{what}: needs a yes from someone signed on to {name}")
+                elif o and a <= o:
+                    reasons.append(f"{what}: {o} objection(s) need more approvals than objections")
+            else:
+                left = first_seen + WAIT["guarded"] - now
+                if left > dt.timedelta(0):
+                    reasons.append(f"{what}: nobody else signed on is active, so it merges after "
+                                   f"{int(left.total_seconds() // 3600) + 1} more hour(s) with no hold")
+            continue
         if kind in ("guarded", "big"):
             need, wait = min(2, max(1, len(voters))), WAIT["guarded"]
         elif kind == "version":
@@ -369,6 +438,17 @@ def decide(api, number, now, dry=False, people_cache=None, out=print):
             except (urllib.error.HTTPError, KeyError):
                 pass
     reqs, why = requirements(files, author, access, base_texts)
+    # Someone's first edit to a manuscript's text waits for a yes from someone signed on, or 72 hours with
+    # no hold when nobody else signed on is active (a big change already needs more).
+    big = {name for kind, name in reqs if kind == "big"}
+    for f in files:
+        m = MANUSCRIPT.match(f["filename"])
+        if m and m.group(2) == "manuscript.md" and f["status"] == "modified" and m.group(1) not in big:
+            before = api.pages(f"/repos/{{repo}}/commits?sha={pr['base']['ref'] or 'main'}"
+                               f"&path=manuscripts/{m.group(1)}/manuscript.md&author={author}")
+            if not any(((c.get("author") or {}).get("login") or "").lower() == author.lower() for c in before):
+                reqs = sorted(set(reqs) | {("first", m.group(1))})
+                why.append(f"this is {author}'s first edit to {m.group(1)}")
     signed_on = {}
     since = (now - dt.timedelta(days=SIGN_ON_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     for kind, name in reqs:
@@ -446,6 +526,11 @@ def decide(api, number, now, dry=False, people_cache=None, out=print):
             body["commit_message"] = f"Written-by: {written.group(1).lower()}"
         api.call("PUT", f"/repos/{{repo}}/pulls/{number}/merge", body)
         out(f"#{number}: merged")
+        try:  # tell people signed on to each manuscript whose text changed (merges by the token start no workflow)
+            import manuscript_watch
+            manuscript_watch.notify(api, number)
+        except (urllib.error.HTTPError, KeyError) as e:
+            out(f"#{number}: could not tell people signed on ({e})")
         for wf, inputs in (("maintain.yml", {}), ("manuscripts.yml", {})):
             try:
                 api.call("POST", f"/repos/{{repo}}/actions/workflows/{wf}/dispatches", {"ref": "main", "inputs": inputs})

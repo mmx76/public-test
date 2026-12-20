@@ -82,6 +82,9 @@ WRITTEN = re.compile(r"^Written-by: (ai|human|mixed)\s*$", re.M | re.I)
 INITIAL = re.compile(r"^Initial text: (AI-written|human-written|mixed)", re.M)
 CATEGORIES = ("Published", "Preprint", "Human reviewed", "Pending human review")
 TEXT = "manuscript.md"
+BIB = "references.bib"
+CITE = re.compile(r"(?:^|(?<=[\s\[;-]))@([A-Za-z0-9_][\w:.#$%&\-+?<>~/]*)")
+BIB_KEY = re.compile(r"^\s*@(?!comment|string|preamble)\w+\s*\{\s*([^,\s]+)\s*,", re.M | re.I)
 READER = "markdown-raw_tex-raw_attribute"
 SUBS = {"reviews": ("ai", "human"), "verifications": ("human",), "notes": ("ai", "human")}
 LIST_START = "<!-- MANUSCRIPTS LIST START -->"  # the same markers as commons.MANUSCRIPTS_START and _END
@@ -222,6 +225,11 @@ def check(folder, numbered=None):
             if not PERSON.match(person(header(read(p))[0])):
                 problems.append(f"{rel(p)}: a human {sub[:-1]} starts with a header naming the person and "
                                 "their email: 'reviewer: Name <email>'")
+    if (folder / TEXT).is_file():
+        missing = sorted(cited_keys(read(folder / TEXT)) - bib_keys(bib_of(folder)))
+        for k in missing:
+            problems.append(f"{rel(folder / TEXT)}: cites @{k}, which isn't in {BIB}"
+                            + ("" if (folder / BIB).is_file() else " (add a references.bib)"))
     d = folder / "status"
     if d.is_dir():
         for p in d.iterdir():
@@ -292,6 +300,31 @@ def status(folder):
     return out
 
 
+def cited_keys(text):
+    """Citation keys a manuscript cites as [@key] or @key, outside code."""
+    keys, fence = set(), False
+    for line in text.splitlines():
+        if line.lstrip().startswith(("```", "~~~")):
+            fence = not fence
+            continue
+        if fence:
+            continue
+        for k in CITE.findall(re.sub(r"`[^`]*`", "", line)):
+            keys.add(k.rstrip(":.#$%&-+?<>~/"))
+    return keys
+
+
+def bib_keys(text):
+    return set(BIB_KEY.findall(text or ""))
+
+
+def bib_of(folder, at=None):
+    """The manuscript's references.bib, now or at a commit ("" if it has none)."""
+    if at is None:
+        return read(folder / BIB) if (folder / BIB).is_file() else ""
+    return git("show", f"{at}:{rel(folder / BIB)}")
+
+
 def text_of(folder, at=None):
     """The manuscript's text, now or as it stood at a commit."""
     if at is None:
@@ -358,17 +391,22 @@ PAGE_CSS = """<style>
 """
 
 
-def render(md, out, stem, title, top_html, html_name=None):
-    """HTML, DOCX and PDF from a Markdown file, if pandoc is installed."""
+def render(md, out, stem, title, top_html, html_name=None, bib=""):
+    """HTML, DOCX and PDF from a Markdown file, if pandoc is installed; bib is references.bib's text."""
     if not shutil.which("pandoc"):
         return
+    refs = out / f"{stem}-references.bib"
+    cite = []
+    if bib.strip():
+        refs.write_text(bib, encoding="utf-8")
+        cite = ["--citeproc", "--bibliography", str(refs)]
     top = out / f"{stem}-links.html"
     top.write_text(top_html, encoding="utf-8")
     head = out / f"{stem}-style.html"
     head.write_text(PAGE_CSS, encoding="utf-8")
     bare = out / f"{stem}-noimages.md"
     bare.write_text(safe(md.read_text(encoding="utf-8"), keep_images=False), encoding="utf-8")
-    meta = ["--metadata", f"title={title}", "-f", READER]
+    meta = ["--metadata", f"title={title}", "-f", READER, *cite]
     subprocess.run(["pandoc", "--sandbox", str(md), "--standalone", "--mathjax", *meta, "--include-before-body",
                     str(top), "--include-in-header", str(head), "-o", str(out / (html_name or f"{stem}.html"))], check=True)
     subprocess.run(["pandoc", str(bare), *meta, "-o", str(out / f"{stem}.docx")], check=True)
@@ -381,14 +419,20 @@ def render(md, out, stem, title, top_html, html_name=None):
     top.unlink()
     head.unlink()
     bare.unlink()
+    if cite:
+        refs.unlink()
 
 
 def build(folder):
     """The living draft: manuscript.md, then reviews, verifications and the people they credit."""
     title = title_of(folder)
     st = status(folder)
+    bib = bib_of(folder)
     lines = [f"> Living draft ({st['written']}), rebuilt on every merge. Anyone can edit it by pull request; "
              "every edit is in the git history.", "", text_of(folder).strip() or "No text yet.", ""]
+    if bib.strip():
+        lines += ["## References", "", "::: {#refs}", ":::", ""]
+    lines += [f"[Recent changes to this text]({history_url(folder)}): every edit, who made it and when.", ""]
     credits = []
     lines += ["## Reviews and verifications", ""]
     entries = [("AI-written review", p) for p in files(folder, "reviews", "ai")]
@@ -419,7 +463,7 @@ def build(folder):
     out.mkdir(exist_ok=True)
     md = out / "living.md"
     md.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    render(md, out, "manuscript", title, links_html(folder, st), html_name="index.html")
+    render(md, out, "manuscript", title, links_html(folder, st), html_name="index.html", bib=bib)
     print(f"built {rel(md)}")
 
 
@@ -435,8 +479,11 @@ def build_version(folder, n, path, outdir):
     note = header(read(path))[1].strip()
     text = text_of(folder, at)
     md = vdir / f"v{n}.md"
-    md.write_text(f"> Version {n}, released {when} and frozen. {note}\n\n{text.strip() or 'No text.'}\n", encoding="utf-8")
-    render(md, vdir, f"v{n}", f"{title} (version {n})", links_html(folder, st, version=n), html_name="index.html")
+    bib = bib_of(folder, at)
+    refs = "\n\n## References\n\n::: {#refs}\n:::\n" if bib.strip() else ""
+    md.write_text(f"> Version {n}, released {when} and frozen. {note}\n\n{text.strip() or 'No text.'}\n{refs}", encoding="utf-8")
+    render(md, vdir, f"v{n}", f"{title} (version {n})", links_html(folder, st, version=n), html_name="index.html",
+           bib=bib)
     md.unlink()
     prev_at = version_commit(folder / "versions" / f"v{n - 1}.md") if n > 1 else None
     old = text_of(folder, prev_at) if prev_at else ""
@@ -500,6 +547,11 @@ def attachment_links(review, text):
         at = text.find("\n**Comments in the attached ")
         text = text + "\n\n" + links if at < 0 else text[:at] + "\n" + links + "\n" + text[at:]
     return text.replace("](ATTACHMENT)", ")")
+
+
+def history_url(folder):
+    """GitHub's list of every commit that changed the manuscript's text."""
+    return f"https://github.com/{repo_name()}/commits/main/manuscripts/{folder.name}/{TEXT}"
 
 
 def review_form(name):
@@ -595,8 +647,11 @@ def links_html(folder, st, version=None):
                     f"{'v' + str(version - 1) if version > 1 else 'the start'}</a>")
     vs = [f'<a href="{up}">living draft</a>'] + [f'<a href="{up}{v}/">{v}</a>' for v in st["versions"]]
     about = ("Suggest an edit opens the text in GitHub's editor: keep one sentence per line, press Propose changes, "
-             "and fill in the Written by line. A big change, to the abstract, summary or conclusions, needs two "
-             "approvals from other people signed on, more yes than no, and 72 hours. Releasing a version needs at "
+             "and fill in the Written by line. Your first edit waits for a yes from someone signed on, or 72 hours "
+             "with no hold if nobody else signed on is active. A big change (to the abstract, summary or conclusions, "
+             "or taking out a paragraph or more than 10 lines) needs two approvals from other people signed on, more "
+             "yes than no, and 72 hours. People signed on are told of each merged change and can undo one with "
+             "/revert. Cite as [@key] with the entry in references.bib. Releasing a version needs at "
              "least one yes from someone else signed on, more yes than no among those who vote, seven days and no "
              "hold. A sign-on counts while that person has had an edit to the manuscript merged in the last six "
              "months; joining counts as one. Mark preprint or published records where a released version went. "
