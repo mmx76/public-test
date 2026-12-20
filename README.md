@@ -1,8 +1,6 @@
 # Scientific Commons
 
-Scientific Commons (sci-commons) is a living experiment. Can decades of open access scientific publications, open data, and open-source software improve the scientific publication model? Our hypothesis is that, with the right tools and hand verification, it can.
-
-<!-- Opening lines: write them here by hand. -->
+Scientific Commons (sci-commons) is a living experiment. Can decades of open access scientific publications, open data, and open-source software support an alternative to the scientific publication model? Can humans and AI [share the same roads](https://mathstodon.xyz/@tao/116252708577614828) and work together toward scientific progress?
 
 It works like Wikipedia for research. Anyone can edit, and every change is traced. Nobody owns a page. Contributors keep the copyright to their own words, and credit is required. Disagreements go to the discussion board. Your `projects/` folder is your scratch space; the manuscripts are the shared pages.
 
