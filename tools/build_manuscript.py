@@ -484,7 +484,11 @@ def links_html(folder, st, version=None):
         shown = "Living draft, rebuilt on every merge"
     where = st["category"] + (f" ({html.escape(st['venue'])}, {st['date']})" if st["venue"] else "")
     tags = [shown, html.escape(st["written"]), where]
-    actions = [f'<a href="{stem}.docx" download="{name}.docx">Download DOCX</a>',
+    # The raw file is served as a plain download, so browsers that open Office files in a viewer
+    # (Edge, Office add-ons) save it instead; download= covers the same-origin case.
+    raw = (f"https://raw.githubusercontent.com/{repo}/main/docs/manuscripts/{folder.name}/"
+           f"{'v' + str(version) + '/' if version else ''}{stem}.docx")
+    actions = [f'<a href="{html.escape(raw)}" download="{name}.docx">Download DOCX</a>',
                f'<a href="{stem}.pdf">PDF</a>',
                f'<a href="{html.escape(review_form(folder.name))}">Add a review</a>',
                join_html(folder, short=True)]
