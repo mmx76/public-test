@@ -203,9 +203,9 @@ def check(folder, numbered=None):
                     problems.append(f"{rel(p)}: {sub}/ holds only {' and '.join(s + '/' for s in sides)}")
     for sub in ("reviews", "verifications"):
         for p in files(folder, sub, "human"):
-            if not person(header(read(p))[0]):
-                problems.append(f"{rel(p)}: a human {sub[:-1]} starts with a header naming the person: "
-                                "'reviewer: Name' (an email is optional)")
+            if not PERSON.match(person(header(read(p))[0])):
+                problems.append(f"{rel(p)}: a human {sub[:-1]} starts with a header naming the person and "
+                                "their email: 'reviewer: Name <email>'")
     d = folder / "status"
     if d.is_dir():
         for p in d.iterdir():
@@ -424,7 +424,7 @@ def links_html(folder, st, version=None):
     where = st["category"] + (f" ({html.escape(st['venue'])}, {st['date']})" if st["venue"] else "")
     add = (f'<a href="{html.escape(review_form(folder.name))}">Add a human review</a> (a GitHub account; text, DOCX '
            "or PDF with comments). Reviews are suggestions that nobody has to follow; it is filed with your name, "
-           "account and (if you give it) email, all public, and a substantial one counts toward authorship. To build any past state, comment <code>/build " + folder.name + " &lt;commit, tag or "
+           "account and email, all public, and a substantial one counts toward authorship. To build any past state, comment <code>/build " + folder.name + " &lt;commit, tag or "
            "date&gt;</code> on any issue. Disagree with a passage? Say so on the discussion board; a change to the "
            "conclusions goes to a vote.")
     return (f'<p style="font-size:.95em">{shown} · {html.escape(st["written"])} · Question {st["question"]}<br>'

@@ -344,6 +344,9 @@ class ToolTests(unittest.TestCase):
         self.assertFails(self.pr({f"{self.M}/reviews/human/r1.md": "Looks fine.\n"}, base_files=self.MS,
                                  agent=False), "naming the person")
         self.again()
+        self.assertFails(self.pr({f"{self.M}/reviews/human/r1.md": self.REVIEW.replace(" <ada@example.org>", "")},
+                                 base_files=self.MS, agent=False), "their email")
+        self.again()
         self.assertPasses(self.pr({f"{self.M}/reviews/human/r1.md": self.REVIEW}, base_files=self.MS, agent=False))
 
     def test_people_sign_on_only_as_themselves(self):
@@ -502,14 +505,13 @@ class ToolTests(unittest.TestCase):
                 (14, "lin", {**ok, "review": "SECRETCOHORT has 412 people."}),
                 (15, "lin", {**ok, "review": table}),
                 (16, "lin", {**ok, "review": "See https://github.com/user-attachments/files/9/data.csv"}),
-                (17, "lin", {**ok, "name": "Lin", "email": ""}),
+                (17, "lin", {**ok, "name": "Lin", "email": ""}),  # email is required
             ], day="2026-12-20")
         finally:
             sys.path.pop(0)
             for m in mods:
                 sys.modules.pop(m, None)
-        self.assertEqual(written, {11: f"{self.M}/reviews/human/2026-12-20-review-11.md",
-                                   17: f"{self.M}/reviews/human/2026-12-20-review-17.md"})
+        self.assertEqual(written, {11: f"{self.M}/reviews/human/2026-12-20-review-11.md"})
         text = (self.r.dir / written[11]).read_text()
         for line in ("reviewer: Ada Lovelace <ada@example.org>", "github: @ada", "version: current text", "issue #11"):
             self.assertIn(line, text)
@@ -517,9 +519,8 @@ class ToolTests(unittest.TestCase):
             "holds more than one file, or a file other than DOCX or PDF",
             "looks like a data table; reviews are text, and data never comes in this way",
             "names a restricted dataset next to a number", "names no known manuscript",
-            "needs a name, and a valid email if one is given"])
-        self.assertIn("reviewer: Lin\n", (self.r.dir / written[17]).read_text())
-        self.assertEqual(len(list((self.r.dir / f"{self.M}/reviews/human").glob("*.md"))), 2)
+            "needs a name and a valid email", "needs a name and a valid email"])
+        self.assertEqual(len(list((self.r.dir / f"{self.M}/reviews/human").glob("*.md"))), 1)
 
     def test_review_form_takes_docx_with_comments(self):
         import io, zipfile

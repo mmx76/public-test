@@ -25,13 +25,9 @@ GitHub needs one owner account, and only it can change the settings below. Do th
 
 ## 4. Idea box (no account needed)
 
-The website's idea box posts to a small Cloudflare Worker in [`relay/idea-box/`](../relay/idea-box/README.md), which opens an `idea` issue. Until it's set up, the website links to the GitHub idea form instead.
+The website's idea box lets people suggest a question without a GitHub account. It sends ideas to a small relay on Cloudflare, which opens an `idea` issue with a token only the owner can make. [`relay/idea-box/README.md`](../relay/idea-box/README.md) walks through it step by step: the token (Issues: Read and write on this repository only, with no expiry), a free Cloudflare account, three commands, a test, and the line in `docs/config.json`. Until it's set up, the idea box links to the GitHub idea form instead.
 
-1. **A token.** From the owner account, or better a separate bot account with Write access, create a fine-grained token for this repository only, with **Issues: Read and write** and nothing else, and **no expiry date**. A token that expires after the lock can't be replaced, and the box falls back to the GitHub form.
-2. **The Worker.** With a free Cloudflare account and Node, in `relay/idea-box/`: set `ALLOWED_ORIGIN` and `REPO` in `wrangler.toml`, then `npx wrangler login`, `npx wrangler secret put GITHUB_TOKEN` (paste the token), `npx wrangler deploy`.
-3. **The website.** Put the Worker's address in `docs/config.json` as `idea_relay_url`, in the last owner commit.
-
-The Worker accepts posts only from the website, refuses fewer than four words, more than 300 characters or more than one link, and ignores bots that fill a hidden field. The Maintain action's light check and closing spam issues are the real filter.
+Do this before the lock: afterwards nobody can make a new token.
 
 ## 5. What runs by itself
 
@@ -44,4 +40,4 @@ The Worker accepts posts only from the website, refuses fewer than four words, m
 | Build request | a `/build <folder> <date, tag or commit>` comment | builds that past state as a download, three per person per hour |
 | Claim, Contributions | merges | numbers new questions, logs contributions per project |
 
-Reviews are suggestions. Reviewer email is optional, and a review never blocks a merge, an edit or a version.
+Reviews are suggestions. A review needs the reviewer's name and email, both public, and a review never blocks a merge, an edit or a version.
