@@ -1,0 +1,56 @@
+name: Auto-merge
+
+# Counts contributor votes and merges pull requests (tools/governance.py, rules in GOVERNANCE.md).
+# Runs in the base repository on main's own copy of the tools, and never checks out or runs a
+# pull request's code, so a fork can't use it to reach the write token.
+on:
+  workflow_run:
+    workflows: [Checks]
+    types: [completed]
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
+  pull_request_review:
+    types: [submitted, dismissed]
+  issue_comment:
+    types: [created, edited]
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "Pull request number (empty: every open pull request)"
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  statuses: write
+  actions: write
+  checks: read
+
+concurrency:
+  group: write-main
+  cancel-in-progress: false
+
+jobs:
+  vote:
+    if: github.event_name != 'issue_comment' || github.event.issue.pull_request
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Count the votes and merge what is ready
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number || github.event.issue.number || inputs.pr || '' }}
+          SHA: ${{ github.event.workflow_run.head_sha || '' }}
+        run: |
+          if [ -n "$PR" ]; then python3 tools/governance.py --pr "$PR"
+          elif [ -n "$SHA" ]; then python3 tools/governance.py --sha "$SHA"
+          else python3 tools/governance.py --all; fi

@@ -1,0 +1,79 @@
+name: Build request
+
+# Anyone can comment "/build <manuscript folder> <commit, tag or YYYY-MM-DD>" on an issue to get any
+# past state of a manuscript on main as HTML, DOCX and PDF (tools/build_request.py). The build job
+# has a read-only token and runs the default branch's tools; it never runs a pull request's code.
+on:
+  issue_comment:
+    types: [created]
+
+concurrency:
+  group: build-request-${{ github.event.comment.user.login }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: startsWith(github.event.comment.body, '/build ') && !github.event.issue.pull_request
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      error: ${{ steps.check.outputs.error }}
+      folder: ${{ steps.check.outputs.folder }}
+      commit: ${{ steps.check.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check the request
+        id: check
+        env:
+          COMMENT_BODY: ${{ github.event.comment.body }}
+          COMMENTER: ${{ github.event.comment.user.login }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/build_request.py check
+      - name: Install pandoc and LaTeX
+        if: steps.check.outputs.error == ''
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q pandoc texlive-xetex texlive-fonts-recommended lmodern
+      - name: Build
+        if: steps.check.outputs.error == ''
+        env:
+          FOLDER: ${{ steps.check.outputs.folder }}
+          COMMIT: ${{ steps.check.outputs.commit }}
+        run: python3 tools/build_request.py build --folder "$FOLDER" --commit "$COMMIT" --out out
+      - uses: actions/upload-artifact@v4
+        if: steps.check.outputs.error == ''
+        with:
+          name: ${{ steps.check.outputs.folder }}-${{ steps.check.outputs.commit }}
+          path: out/
+          retention-days: 14
+
+  reply:
+    needs: build
+    if: always() && needs.build.result != 'skipped'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Reply with the download or the reason
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ERROR: ${{ needs.build.outputs.error }}
+          FOLDER: ${{ needs.build.outputs.folder }}
+          COMMIT: ${{ needs.build.outputs.commit }}
+          RESULT: ${{ needs.build.result }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -n "$ERROR" ]; then body="Build request not run: $ERROR."
+          elif [ "$RESULT" != "success" ]; then body="The build failed; the log is at $RUN."
+          else body="Built \`$FOLDER\` at \`${COMMIT:0:12}\`: download the HTML, DOCX and PDF from the Artifacts section of $RUN (kept 14 days, needs a GitHub account). This is not a released version."; fi
+          gh api "repos/${{ github.repository }}/issues/${{ github.event.issue.number }}/comments" -f body="$body" >/dev/null

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scientific Commons</title>
+<style>
+  :root { color-scheme: light dark; --muted: #6b7280; --line: #d1d5db; --accent: #2563eb; }
+  body { font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 48rem; margin: 2.5rem auto; padding: 0 1rem; }
+  h1 { font-size: 1.8rem; margin-bottom: .3rem; }
+  h2 { font-size: 1.25rem; margin-top: 2.4rem; }
+  h3 { font-size: 1rem; margin: 1.4rem 0 .4rem; }
+  a { color: var(--accent); }
+  ol.rules li { margin: .4rem 0; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: .45rem .4rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; font-size: .9rem; color: var(--muted); }
+  td.n { white-space: nowrap; }
+  ul.ms { list-style: none; padding: 0; margin: 0; }
+  ul.ms li { margin: .6rem 0; }
+  .meta { color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>Scientific Commons</h1>
+<!-- The description and rules are copied from the repository README; a test keeps them the same. -->
+<p>Scientific Commons (sci-commons) is a living experiment. Can decades of open access scientific publications, open data, and open-source software improve the scientific publication model? Our hypothesis is that, with the right tools and hand verification, it can.</p>
+<h2>Rules</h2>
+<ol class="rules">
+  <li><b>Anyone, any tools.</b> Contribute by pull request from your fork. It merges automatically once the checks pass; data, shared tooling and rule changes also need a contributor vote (<a class="repo" data-path="/blob/main/GOVERNANCE.md" href="#">GOVERNANCE.md</a>).</li>
+  <li><b>Respect data terms.</b> Share no data or result that a dataset's terms don't allow. Each dataset's access level is in <a class="repo" data-path="/tree/main/datasets" href="#">datasets/</a>.</li>
+  <li><b>Be honest about who did what.</b> Mark AI-written work as AI-written. Pre-register before you test a hypothesis, and call everything else exploratory.</li>
+  <li><b>People earn authorship.</b> A substantial human review or check of the numbers, filed with your name, counts toward authorship. Agent work is credited and acknowledged.</li>
+  <li><b>We trust people.</b> No one leads or owns anything here: contributors decide by vote, and everything else is up to journal and data repository policies. The checks are there to catch mistakes, not to replace trust.</li>
+</ol>
+
+<p><b>Everyone can help.</b> Share an idea, vote, review a manuscript, check someone's numbers, or run someone else's pre-registration just to add compute.</p>
+
+<h2>Share an idea</h2>
+<p>One research question, in one line. It's anonymous: no name, no email, no account. A light check sets aside spam before it reaches the list.</p>
+<form id="idea-form" hidden>
+  <input id="idea-q" maxlength="300" required placeholder="Does sleep change cortical thickness?" style="width:100%;padding:.5rem;font:inherit;box-sizing:border-box">
+  <input name="website" id="idea-hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+  <p><button type="submit">Share</button> <span id="idea-msg" class="meta"></span></p>
+</form>
+<p id="idea-fallback" class="meta">You can also <a class="repo" data-path="/issues/new?template=idea.yml" href="#">share it on GitHub</a>.</p>
+
+<h2>Top ideas</h2>
+<p>Ordered by votes. To vote, open an idea's issue and press 👍 (one vote per GitHub account).</p>
+<table>
+  <thead><tr><th>#</th><th>Idea</th><th>Votes</th><th></th></tr></thead>
+  <tbody id="ideas"><tr><td colspan="4" class="meta">Loading…</td></tr></tbody>
+</table>
+
+<h2>Manuscripts</h2>
+<p>One living manuscript per question, edited by anyone through pull requests. Each opens on its living draft, rebuilt on every merge, with every released version frozen beside it, and DOCX and PDF. Reviews are suggestions that nobody has to follow; a substantial one, filed on GitHub with your name, counts toward authorship.</p>
+<div id="manuscripts"><p class="meta">Loading…</p></div>
+
+<p class="meta" style="margin-top:2.5rem">Everything here is built from the repository: <a class="repo" data-path="" href="#">source and rules</a>.</p>
+
+<script>
+async function getJSON(path) {
+  const r = await fetch(path, { cache: "no-store" });
+  if (!r.ok) throw new Error(path);
+  return r.json();
+}
+function el(tag, text, cls) { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
+function link(href, text) { const a = el("a", text); a.href = href; return a; }
+function https(u) { return typeof u === "string" && u.startsWith("https://") ? u : ""; }
+(async () => {
+  let cfg = {};
+  try { cfg = await getJSON("config.json"); } catch (e) {}
+  // On GitHub Pages the address names the repository (owner.github.io/repo/), so a copy of this
+  // repository under another name links to itself; config.json's repo is the fallback elsewhere.
+  const here = location.hostname.endsWith(".github.io") && location.pathname.split("/")[1]
+    ? location.hostname.split(".")[0] + "/" + location.pathname.split("/")[1] : "";
+  const repo = here || cfg.repo || "sci-commons/sci-commons";
+  for (const a of document.querySelectorAll("a.repo")) a.href = "https://github.com/" + repo + a.dataset.path;
+  const relay = cfg.idea_relay_url || "";
+  if (relay.startsWith("https://")) {
+    const form = document.getElementById("idea-form"), msg = document.getElementById("idea-msg");
+    form.hidden = false;
+    form.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const button = form.querySelector("button");
+      button.disabled = true; msg.textContent = "Sending…";
+      try {
+        const r = await fetch(relay, { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: document.getElementById("idea-q").value,
+                                 website: document.getElementById("idea-hp").value }) });
+        const data = await r.json().catch(() => ({}));
+        msg.textContent = data.message || (r.ok ? "Thanks!" : "Something went wrong; please try again.");
+        if (r.ok) form.reset();
+      } catch (e) { msg.textContent = "Something went wrong; please try again."; }
+      button.disabled = false;
+    });
+  } else {
+    document.getElementById("idea-fallback").textContent = "";
+    const a = link("https://github.com/" + repo + "/issues/new?template=idea.yml", "Share it on GitHub");
+    document.getElementById("idea-fallback").append(a, " (the box above appears once the idea box is set up).");
+  }
+
+  function reviewLink(name) {
+    return "https://github.com/" + repo + "/issues/new?template=review.yml&manuscript=" + encodeURIComponent(name);
+  }
+
+  const ideas = document.getElementById("ideas");
+  try {
+    const data = await getJSON("priorities.json");
+    const open = data.items.filter(i => !i.closed).slice(0, 25);
+    ideas.replaceChildren();
+    if (!open.length) { const tr = el("tr"); const td = el("td", "No ideas yet.", "meta"); td.colSpan = 4; tr.append(td); ideas.append(tr); }
+    open.forEach((it, i) => {
+      const tr = el("tr");
+      const q = el("td"); q.append(link("https://github.com/" + (data.repo || repo) + "/blob/main/" + it.path, it.question));
+      const v = el("td"); if (https(it.issue)) v.append(link(it.issue, "vote"));
+      tr.append(el("td", String(i + 1), "n"), q, el("td", String(it.votes), "n"), v);
+      ideas.append(tr);
+    });
+  } catch (e) {
+    const tr = el("tr"); const td = el("td", "The list appears after the first run of the Maintain action.", "meta"); td.colSpan = 4; tr.append(td);
+    ideas.replaceChildren(tr);
+  }
+
+  const box = document.getElementById("manuscripts");
+  try {
+    const data = await getJSON("manuscripts/index.json");
+    box.replaceChildren();
+    if (!data.manuscripts.length) box.append(el("p", "No manuscripts yet.", "meta"));
+    for (const cat of data.categories) {
+      const items = data.manuscripts.filter(m => m.category === cat);
+      if (!items.length) continue;
+      box.append(el("h3", cat));
+      const ul = el("ul", "", "ms");
+      for (const m of items) {
+        const li = el("li");
+        const base = "manuscripts/" + encodeURIComponent(m.name) + "/manuscript.";
+        li.append(m.files.includes("index.html") ? link("manuscripts/" + encodeURIComponent(m.name) + "/", m.title) : el("span", m.title), el("br"));
+        const meta = el("span", "", "meta");
+        const bits = [];
+        for (const kind of ["docx", "pdf"]) if (m.files.includes("manuscript." + kind)) bits.push(link(base + kind, kind.toUpperCase()));
+        const review = reviewLink(m.name);
+        if (review) bits.push(link(review, "add a review"));
+        if (https(m.discussion)) bits.push(link(m.discussion, "discussion"));
+        if (https(m.link)) bits.push(link(m.link, "published version"));
+        for (const v of m.versions || []) bits.push(link("manuscripts/" + encodeURIComponent(m.name) + "/" + v + "/", v));
+        const facts = [m.question, m.written, (m.versions || []).length ? m.versions.length + " version(s)" : "no version yet"];
+        if ((m.people || []).length) facts.push(m.people.length + " signed on");
+        if (m.reviewers.length) facts.push("reviewed by " + m.reviewers.join(", "));
+        if (m.venue) facts.push(m.venue + ", " + m.date);
+        meta.append(facts.filter(Boolean).join(" · "));
+        for (const b of bits) meta.append(" · ", b);
+        li.append(meta);
+        ul.append(li);
+      }
+      box.append(ul);
+    }
+  } catch (e) {
+    box.replaceChildren(el("p", "The list appears after the first run of the Manuscripts action.", "meta"));
+  }
+})();
+</script>
+</body>
+</html>

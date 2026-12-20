@@ -1,0 +1,65 @@
+name: Checks
+
+# Runs on every pull request. Reads only; never writes to the repository.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+
+jobs:
+  guard:
+    name: Folders, questions, pre-registrations, data and secrets
+    runs-on: ubuntu-latest
+    steps:
+      # The pull request's files, with history so the base branch can be read.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: pr
+      # The checks themselves come from the base branch, so a pull request
+      # can't change the rules it is judged by.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: trusted
+          sparse-checkout: tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Labels as they are now: a passed contributor vote adds infra and reruns this job.
+      - name: Read the labels
+        id: labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "labels=$(gh api repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/labels --jq '[.[].name] | join(",")')" >> "$GITHUB_OUTPUT"
+      - name: Check the pull request
+        working-directory: pr
+        env:
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_LABELS: ${{ steps.labels.outputs.labels }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          SCI_COMMONS_ROOT: ${{ github.workspace }}/pr
+        run: |
+          # The checks come from main, so a pull request can't change its own checks.
+          # Only the very first pull request, before main has any checks, uses its own.
+          T=../trusted/tools; [ -f "$T/check_pr.py" ] || T=tools
+          python3 "$T/check_pr.py" --base "$BASE_SHA"
+          python3 "$T/build_manuscript.py" --all --check
+
+  tools:
+    name: Tool tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m unittest discover -s tools/tests -v
+      - run: python3 tools/build_priorities.py --validate
+      - run: node relay/idea-box/test.mjs

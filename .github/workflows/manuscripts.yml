@@ -1,0 +1,52 @@
+name: Manuscripts
+
+# Builds every manuscript's current text and each released version into HTML,
+# DOCX and PDF, copies them to docs/manuscripts/ for the website, and rebuilds the
+# README manuscripts list. (A manuscript's discussion is opened by people, before
+# the manuscript, in the Discussions tab.)
+# Runs after a merge that touches manuscripts, after the maintenance run (which
+# takes review-box answers), and when started by hand or by the auto-merge.
+# Nothing in a manuscript is executed; pandoc only converts text.
+on:
+  push:
+    branches: [main]
+    paths: ["manuscripts/**", "tools/build_manuscript.py"]
+  schedule:
+    - cron: "53 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: write-main
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0   # versions are rebuilt from the commits that released them
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pandoc and LaTeX for PDF
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q pandoc texlive-xetex texlive-fonts-recommended lmodern
+      - name: Build and publish
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 tools/build_manuscript.py --all --publish docs/manuscripts --readme README.md
+      - name: Commit if anything changed
+        run: |
+          git add -A docs/manuscripts README.md
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Manuscripts: HTML, DOCX and PDF, and the manuscripts list"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1

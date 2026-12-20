@@ -1,0 +1,734 @@
+"""Tests for the Scientific Commons tools. Run: python3 -m unittest discover -s tools/tests
+
+Each test copies tools/ into a fresh temporary git repository and runs the
+scripts there, so nothing touches the real repository.
+"""
+import datetime as dt
+import json
+import os
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+TOOLS = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(TOOLS))
+import contributions
+
+AI = "\n\nCo-Authored-By: Claude <noreply@anthropic.com>"
+AGENT_COAUTHOR = "\n\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>"
+
+
+class Repo:
+    def __init__(self):
+        self.dir = pathlib.Path(tempfile.mkdtemp())
+        shutil.copytree(TOOLS, self.dir / "tools", ignore=shutil.ignore_patterns("tests", "__pycache__"))
+        (self.dir / "priorities").mkdir()
+        (self.dir / "docs").mkdir()
+        (self.dir / "README.md").write_text(
+            "Front-page copy stays here.\n\n<!-- PRIORITIES LIST START -->\n<!-- PRIORITIES LIST END -->\n",
+            encoding="utf-8")
+        self.git("init", "-q", "-b", "main")
+        self.git("config", "user.email", "t@example.org")
+        self.git("config", "user.name", "Test")
+
+    def git(self, *args):
+        return subprocess.run(["git", *args], cwd=self.dir, check=True, capture_output=True, text=True).stdout
+
+    def write(self, rel, text):
+        p = self.dir / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding="utf-8")
+
+    def commit(self, msg="change", agent=True):
+        self.git("add", "-A")
+        self.git("commit", "-q", "--allow-empty", "-m", msg + (AGENT_COAUTHOR if agent else ""))
+        return self.git("rev-parse", "HEAD").strip()
+
+    def run(self, script, *args, env=None):
+        # The Actions set GITHUB_REPOSITORY; a test repository names its own in docs/config.json.
+        e = {k: v for k, v in os.environ.items() if k != "GITHUB_REPOSITORY"}
+        e.update(env or {})
+        return subprocess.run([sys.executable, f"tools/{script}", *args], cwd=self.dir,
+                              capture_output=True, text=True, env=e)
+
+    def json(self, rel):
+        return json.loads((self.dir / rel).read_text())
+
+    def close(self):
+        shutil.rmtree(self.dir)
+
+
+class ToolTests(unittest.TestCase):
+    def setUp(self):
+        self.r = Repo()
+
+    def tearDown(self):
+        self.r.close()
+
+    # ids
+    def test_assign_ids_numbers_new_questions_and_never_reuses(self):
+        self.r.write("priorities/P-0002.md", "Old question?\n")
+        self.r.write("priorities/new-b.md", "Second\nline?\n")
+        self.r.write("priorities/new-a.md", "First?\n")
+        out = self.r.run("assign_ids.py").stdout
+        self.assertIn("new-a.md -> P-0003.md", out)
+        self.assertEqual((self.r.dir / "priorities/P-0004.md").read_text(), "Second line?\n")
+        (self.r.dir / "priorities/P-0004.md").unlink()
+        self.r.write("priorities/new-c.md", "Third?\n")
+        self.r.run("assign_ids.py")
+        self.assertTrue((self.r.dir / "priorities/P-0005.md").exists())
+
+    # claims
+    def test_status_commands(self):
+        self.r.write("priorities/P-0001.md", "Q?\n")
+        self.r.write("priorities/P-0002.md", "R?\n")
+        env = {"COMMENT_BODY": "/claim", "COMMENT_USER": "sci-commons", "ISSUE_TITLE": "[P-0001] Q?"}
+        self.assertIn("sci-commons: working", self.r.run("claim.py", env=env).stdout)
+        self.r.run("claim.py", env=dict(env, COMMENT_USER="lin", COMMENT_BODY="/status done"))
+        self.r.run("claim.py", env=dict(env, COMMENT_BODY="/park"))
+        got = {c["user"]: c["status"] for c in self.r.json("status/claims.json")["P-0001"]}
+        self.assertEqual(got, {"sci-commons": "park", "lin": "done"})
+        self.r.run("claim.py", env=dict(env, COMMENT_BODY="/park P-0002", ISSUE_TITLE="other"))
+        self.assertEqual(self.r.json("status/claims.json")["P-0002"][0]["status"], "park")
+        self.r.run("claim.py", env=dict(env, COMMENT_BODY="/release"))
+        self.assertEqual([c["user"] for c in self.r.json("status/claims.json")["P-0001"]], ["lin"])
+        self.assertIn("takes one of", self.r.run("claim.py", env=dict(env, COMMENT_BODY="/status maybe")).stdout)
+        bad = self.r.run("claim.py", env=dict(env, ISSUE_TITLE="hello", COMMENT_BODY="/claim")).stdout
+        self.assertIn("couldn't tell", bad)
+        self.assertEqual(self.r.run("claim.py", env=dict(env, COMMENT_BODY="/lgtm")).stdout, "")
+
+    def test_build_orders_by_votes_and_lists_work(self):
+        for n, q in [(1, "One?"), (2, "Two?"), (3, "Three?")]:
+            self.r.write(f"priorities/P-000{n}.md", q + "\n")
+        self.r.write("status/votes.json", json.dumps({"repo": "o/r", "items": {
+            "P-0001": {"issue": 1, "votes": 1}, "P-0002": {"issue": 2, "votes": 5},
+            "P-0003": {"issue": 3, "votes": 9, "closed": True}}}))
+        self.r.write("projects/ada/P-0001-thing/PREREGISTRATION.md", "x")
+        self.r.write("status/claims.json", json.dumps({"P-0001": [
+            {"user": "ada", "status": "park", "on": "2026-12-18"},
+            {"user": "sci-commons", "status": "working", "on": "2000-01-01"}]}))
+        self.assertEqual(self.r.run("build_priorities.py").returncode, 0)
+        text = (self.r.dir / "README.md").read_text()
+        self.assertTrue(text.startswith("Front-page copy stays here."))
+        self.assertIn("[README](README.md#priorities)", (self.r.dir / "PRIORITIES.md").read_text())
+        self.assertLess(text.index("Two?"), text.index("One?"))
+        self.assertIn("## Closed", text)
+        self.assertIn("ada: park ([P-0001-thing](projects/ada/P-0001-thing))<br>sci-commons: stale", text)
+        self.assertEqual(self.r.json("docs/priorities.json")["items"][0]["id"], "P-0002")
+
+    # idea box
+    def test_import_ideas_light_check(self):
+        sys.path.insert(0, str(self.r.dir / "tools"))
+        try:
+            for m in ("commons", "assign_ids", "import_ideas", "issue_forms", "votes"):
+                sys.modules.pop(m, None)
+            import import_ideas
+            ideas = [(1, "Does sleep\nchange cortical thickness?"), (2, "see http://a http://b http://c"),
+                     (3, "buy now"), (4, "Does sleep change cortical thickness?"),
+                     (5, "Write me at x@example.org about cortical thickness"),
+                     (6, "Is this scan normal? https://github.com/user-attachments/files/1/x.csv")]
+            new, held = import_ideas.take(ideas)
+            self.assertEqual(new, {1: "P-0001.md"})
+            self.assertEqual(held, {2: "more than 1 link", 3: "fewer than four words", 4: "already on the list",
+                                    5: "holds an email address or phone number", 6: "holds an attached file"})
+            q = (self.r.dir / "priorities/P-0001.md").read_text()
+            self.assertEqual(q, "Does sleep change cortical thickness?\n")
+        finally:
+            sys.path.pop(0)
+            for m in ("commons", "assign_ids", "import_ideas", "issue_forms", "votes"):
+                sys.modules.pop(m, None)
+
+    def test_issue_form_parse(self):
+        sys.path.insert(0, str(TOOLS))
+        try:
+            from issue_forms import parse
+        finally:
+            sys.path.pop(0)
+        body = "### Manuscript\n\nm\n\n### Draft\n\n_No response_\n\n### Review\n\nLine one.\n\nLine two.\n"
+        self.assertEqual(parse(body), {"manuscript": "m", "draft": "", "review": "Line one.\n\nLine two."})
+        relayed = "### Question\n\nDoes sleep matter?\n\n<!-- Shared through the website's idea box. -->\n"
+        self.assertEqual(parse(relayed), {"question": "Does sleep matter?"})
+
+    def test_prereg_lock_detects_change(self):
+        self.r.write("projects/ada/P-0001-x/PREREGISTRATION.md", "plan\n")
+        self.assertEqual(self.r.run("prereg_lock.py").returncode, 0)
+        self.assertIn("projects/ada/P-0001-x/PREREGISTRATION.md", self.r.json("status/prereg-lock.json"))
+        self.r.write("projects/ada/P-0001-x/PREREGISTRATION.md", "new plan\n")
+        self.assertEqual(self.r.run("prereg_lock.py").returncode, 1)
+
+    # pull request checks
+    def pr(self, files, msg="change", author="ada", labels="", base_files=None, agent=True, body=None):
+        self.r.write("README.md", "x\n")
+        for rel, text in (base_files or {}).items():
+            self.r.write(rel, text)
+        base = self.r.commit("base")
+        self.r.git("checkout", "-q", "-b", "pr")
+        for rel, text in files.items():
+            if text is None:
+                (self.r.dir / rel).unlink()
+            else:
+                self.r.write(rel, text)
+        self.r.commit(msg, agent=agent)
+        env = {"PR_AUTHOR": author, "PR_LABELS": labels}
+        if body is not None:
+            env["PR_BODY"] = body
+        return self.r.run("check_pr.py", "--base", base, env=env)
+
+    def assertFails(self, res, words):
+        self.assertEqual(res.returncode, 1, res.stdout + res.stderr)
+        self.assertIn(words, res.stdout)
+
+    def assertPasses(self, res):
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+
+    def test_prereg_in_own_folder_passes_even_if_agent_written(self):
+        self.assertPasses(self.pr({"projects/ada/P-0001-x/PREREGISTRATION.md": "plan\n"}, msg="prereg" + AI))
+
+    def test_several_preregs_for_one_question_in_one_folder_pass(self):
+        lock = json.dumps({"projects/ada/P-0001-x/PREREGISTRATION.md": {"sha256": "x"}})
+        base = {"projects/ada/P-0001-x/PREREGISTRATION.md": "plan\n", "status/prereg-lock.json": lock}
+        self.assertPasses(self.pr({"projects/ada/P-0001-y/PREREGISTRATION.md": "second plan\n"}, base_files=base))
+
+    def test_build_links_every_folder_for_a_question(self):
+        self.r.write("priorities/P-0001.md", "Q?\n")
+        self.r.write("projects/ada/P-0001-x/PREREGISTRATION.md", "a")
+        self.r.write("projects/ada/P-0001-y/PREREGISTRATION.md", "b")
+        self.r.run("build_priorities.py")
+        text = (self.r.dir / "README.md").read_text()
+        self.assertIn("ada: started ([P-0001-x](projects/ada/P-0001-x), [P-0001-y](projects/ada/P-0001-y))", text)
+
+    def test_analysis_before_locked_prereg_fails(self):
+        self.assertFails(self.pr({"projects/ada/P-0001-x/PREREGISTRATION.md": "plan\n",
+                                  "projects/ada/P-0001-x/analysis.py": "print(1)\n"}), "must wait until")
+
+    def test_analysis_after_lock_passes_and_locked_prereg_cannot_change(self):
+        lock = json.dumps({"projects/ada/P-0001-x/PREREGISTRATION.md": {"sha256": "x"}})
+        base = {"projects/ada/P-0001-x/PREREGISTRATION.md": "plan\n", "status/prereg-lock.json": lock}
+        self.assertPasses(self.pr({"projects/ada/P-0001-x/analysis.py": "print(1)\n"}, msg="a" + AI,
+                                  base_files=base))
+
+    def test_locked_prereg_edit_fails(self):
+        lock = json.dumps({"projects/ada/P-0001-x/PREREGISTRATION.md": {"sha256": "x"}})
+        base = {"projects/ada/P-0001-x/PREREGISTRATION.md": "plan\n", "status/prereg-lock.json": lock}
+        self.assertFails(self.pr({"projects/ada/P-0001-x/PREREGISTRATION.md": "new plan\n"}, base_files=base),
+                         "locked pre-registration")
+
+    # datasets and data
+    RBC = "---\nname: RBC\naccess: derivatives-allowed\nlicense: CC BY-NC-SA 4.0\naliases: RBC\n---\n"
+    LBCC = "---\nname: LBCC\naccess: restricted\nlicense: DUAs\naliases: LBCC\n---\n"
+
+    def test_derived_table_passes_for_dataset_that_allows_it(self):
+        base = {"datasets/rbc.md": self.RBC}
+        self.assertPasses(self.pr({"data/rbc/thickness.csv": "participant_id,ct\nsub-1,2.5\n"}, base_files=base))
+
+    def test_derived_table_fails_when_dataset_added_in_same_pull_request(self):
+        self.assertFails(self.pr({"datasets/rbc.md": self.RBC, "data/rbc/t.csv": "participant_id,ct\nsub-1,2.5\n"}),
+                         "doesn't exist")
+
+    def test_restricted_dataset_folder_fails(self):
+        base = {"datasets/lbcc.md": self.LBCC}
+        self.assertFails(self.pr({"data/lbcc/t.csv": "a,b\n1,2\n"}, base_files=base), "only datasets marked")
+
+    def test_identifying_column_in_derived_table_fails(self):
+        base = {"datasets/rbc.md": self.RBC}
+        self.assertFails(self.pr({"data/rbc/t.csv": "participant_id,dob\nsub-1,2001-01-01\n"}, base_files=base),
+                         "identifying column")
+
+    def test_number_next_to_restricted_dataset_fails_until_reviewed(self):
+        base = {"datasets/lbcc.md": self.LBCC}
+        text = "In LBCC the effect was 0.42 (2026-12-18).\n"
+        self.assertFails(self.pr({"projects/ada/x/RESULT.md": text}, base_files=base), "restricted dataset LBCC")
+        self.r.git("checkout", "-q", "main")
+        self.r.git("branch", "-q", "-D", "pr")
+        self.assertPasses(self.pr({"projects/ada/x/RESULT.md": text}, base_files=base, labels="data-reviewed"))
+
+    def test_naming_restricted_dataset_with_only_dates_passes(self):
+        base = {"datasets/lbcc.md": self.LBCC}
+        self.assertPasses(self.pr({"projects/ada/x/PLAN.md": "Uses LBCC, checked 2026-12-18 and in 2025.\n"},
+                                  base_files=base))
+
+    def test_new_dataset_file_passes_and_edit_needs_infra(self):
+        self.assertPasses(self.pr({"datasets/rbc.md": self.RBC}))
+        self.r.git("checkout", "-q", "main")
+        self.r.git("branch", "-q", "-D", "pr")
+        base = {"datasets/rbc.md": self.RBC}
+        self.assertFails(self.pr({"datasets/rbc.md": self.RBC.replace("derivatives-allowed", "public")},
+                                 base_files=base), "contributor vote")
+
+    def test_new_dataset_file_needs_access_level(self):
+        self.assertFails(self.pr({"datasets/x.md": "---\nname: X\n---\n"}), "needs a header with access")
+
+    def test_locked_prereg_can_be_withdrawn_only_with_infra(self):
+        lock = json.dumps({"projects/ada/P-0001-x/PREREGISTRATION.md": {"sha256": "x"}})
+        base = {"projects/ada/P-0001-x/PREREGISTRATION.md": "plan\n", "status/prereg-lock.json": lock}
+        self.assertFails(self.pr({"projects/ada/P-0001-x/PREREGISTRATION.md": None}, base_files=base),
+                         "locked pre-registration")
+        self.r.git("checkout", "-q", "main")
+        self.r.git("branch", "-q", "-D", "pr")
+        self.assertPasses(self.pr({"projects/ada/P-0001-x/PREREGISTRATION.md": None}, base_files=base, labels="infra"))
+
+    # manuscripts
+    Q = {"priorities/P-0001.md": "Does sleep matter?\n"}
+    M = "manuscripts/P-0001-sleep"
+    MS = {**Q, f"{M}/README.md": "# A title\n\nQuestion: P-0001\nDiscussion: https://github.com/o/r/discussions/1\n",
+          f"{M}/manuscript.md": "# Introduction\n\nSleep matters.\nIt really does, e.g. for memory.\n"}
+    REVIEW = "---\nreviewer: Ada Lovelace <ada@example.org>\ndate: 2026-12-19\nscope: all\n---\nLooks fine.\n"
+    STATUS = "---\nby: Ada Lovelace <ada@example.org>\nvenue: A Journal\n---\n"
+
+    def new_ms(self, **kw):
+        files = {k: v for k, v in self.MS.items() if k not in self.Q}
+        return self.pr(files, base_files=self.Q, msg="m" + AI, **kw)
+
+    def again(self):
+        self.r.git("checkout", "-q", "main")
+        self.r.git("branch", "-q", "-D", "pr")
+
+    def test_new_manuscript_passes_and_says_who_wrote_it(self):
+        self.assertPasses(self.new_ms(body="First draft.\n\nWritten by: AI"))
+        self.again()
+        # Labelling is on trust: a pull request without the line still passes.
+        self.assertPasses(self.new_ms(body="First draft."))
+
+    def test_new_manuscript_starts_from_its_discussion(self):
+        files = {f"{self.M}/README.md": "# A title\n\nQuestion: P-0001\nDiscussion: none yet\n"}
+        self.assertFails(self.pr(files, base_files=self.Q), "Discussion")
+
+    def test_manuscript_folder_starts_with_an_existing_question_and_names_nobody(self):
+        readme = "# T\n\nQuestion: {q}\nDiscussion: https://github.com/o/r/discussions/1\n"
+        self.assertFails(self.pr({"manuscripts/sleep/README.md": readme.format(q="P-0001")}, base_files=self.Q),
+                         "named P-NNNN")
+        self.again()
+        self.assertFails(self.pr({"manuscripts/P-0009-sleep/README.md": readme.format(q="P-0009")}, base_files=self.Q),
+                         "not a question")
+        self.again()
+        self.assertFails(self.pr({"manuscripts/P-0001-ada-sleep/README.md": readme.format(q="P-0001")},
+                                 base_files=self.Q, author="ada"), "names nobody")
+        self.again()
+        self.assertFails(self.pr({"manuscripts/P-0001-sleep-lab/README.md": readme.format(q="P-0001")},
+                                 base_files=self.Q), "names nobody")
+
+    def test_anyone_edits_sections_one_sentence_per_line(self):
+        edit = {f"{self.M}/manuscript.md": "# Introduction\n\nSleep matters a lot.\nIt really does, e.g. for memory.\n"}
+        self.assertPasses(self.pr(edit, base_files=self.MS, author="lin", body="Written by: human"))
+        self.again()
+        two = {f"{self.M}/manuscript.md": "# Introduction\n\nSleep matters. It really does.\n"}
+        self.assertFails(self.pr(two, base_files=self.MS, body="Written by: human"), "one sentence per line")
+
+    def test_sentence_counter(self):
+        sys.path.insert(0, str(TOOLS))
+        try:
+            import build_manuscript as bm
+        finally:
+            sys.path.pop(0)
+        for line in ("One sentence, e.g. this one.", "As Smith et al. showed (Fig. 2).", "| a. B | c. D |",
+                     "- A list item.", "## Heading. Another", "Values were 1.5 and 2.5 here.", "See J. R. R. Tolkien."):
+            self.assertEqual(bm.sentences_on_line(line), 1, line)
+        for line in ("Two sentences. Here.", "Is it? Yes it is.", "- One. Two.", "It ended (as planned). Then more."):
+            self.assertEqual(bm.sentences_on_line(line), 2, line)
+
+    def test_reviews_notes_and_versions_are_only_added(self):
+        base = {**self.MS, f"{self.M}/reviews/ai/r1.md": "Old review.\n"}
+        self.assertFails(self.pr({f"{self.M}/reviews/ai/r1.md": "Changed.\n"}, base_files=base), "only takes new files")
+
+    def test_human_folder_refuses_ai_commits(self):
+        self.assertFails(self.pr({f"{self.M}/reviews/human/r1.md": self.REVIEW}, base_files=self.MS,
+                                 msg="review" + AI), "holds only text people wrote")
+        self.again()
+        self.assertPasses(self.pr({f"{self.M}/reviews/human/r1.md": self.REVIEW}, base_files=self.MS, labels="infra"))
+
+    def test_human_review_needs_name_and_email(self):
+        self.assertFails(self.pr({f"{self.M}/reviews/human/r1.md": "Looks fine.\n"}, base_files=self.MS,
+                                 agent=False), "naming the person")
+        self.again()
+        self.assertPasses(self.pr({f"{self.M}/reviews/human/r1.md": self.REVIEW}, base_files=self.MS, agent=False))
+
+    def test_people_sign_on_only_as_themselves(self):
+        self.assertPasses(self.pr({f"{self.M}/people/lin.md": "Lin <lin@example.org>\n"}, base_files=self.MS,
+                                  author="lin", agent=False))
+        self.again()
+        self.assertFails(self.pr({f"{self.M}/people/ada.md": "Ada\n"}, base_files=self.MS, author="lin"),
+                         "your own file only")
+
+    def test_only_people_signed_on_record_submission(self):
+        status = {f"{self.M}/status/2026-12-20-submitted.md": self.STATUS}
+        self.assertFails(self.pr(status, base_files=self.MS, author="lin", agent=False), "sign on first")
+        self.again()
+        signed = {**self.MS, f"{self.M}/people/lin.md": "Lin\n"}
+        self.assertPasses(self.pr(status, base_files=signed, author="lin", agent=False))
+        self.again()
+        self.assertFails(self.pr({f"{self.M}/status/2026-12-20-published.md": "Out!\n"}, base_files=signed,
+                                 author="lin", agent=False), "venue")
+
+    def test_version_comes_alone_and_in_order(self):
+        self.assertPasses(self.pr({f"{self.M}/versions/v1.md": "First release.\n"}, base_files=self.MS))
+        self.again()
+        self.assertFails(self.pr({f"{self.M}/versions/v1.md": "First.\n", f"{self.M}/manuscript.md": "# Methods\n"},
+                                 base_files=self.MS, body="Written by: human"), "pull request of its own")
+        self.again()
+        self.assertFails(self.pr({f"{self.M}/versions/v2.md": "Second.\n"}, base_files=self.MS), "no gaps")
+
+    def test_living_draft_frozen_versions_and_publish(self):
+        for rel, text in self.MS.items():
+            self.r.write(rel, text)
+        self.r.write("docs/config.json", '{"repo": "o/r"}')
+        self.r.write("README.md", "Intro.\n")
+        self.r.commit("start\n\nWritten-by: ai", agent=False)
+        self.r.write(f"{self.M}/versions/v1.md", "First release.\n")
+        self.r.commit("v1", agent=False)
+        self.r.write(f"{self.M}/manuscript.md", "# Introduction\n\nSleep matters a lot.\n")
+        self.r.commit("edit\n\nWritten-by: human", agent=False)
+        self.r.write(f"{self.M}/versions/v2.md", "Second release.\n")
+        self.r.commit("v2", agent=False)
+        out = self.r.dir / "docs/manuscripts" / "P-0001-sleep"
+
+        def publish():
+            res = self.r.run("build_manuscript.py", "--all", "--publish", "docs/manuscripts", "--readme", "README.md")
+            self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+            return self.r.json("docs/manuscripts/index.json")["manuscripts"][0]
+        e = publish()
+        self.assertEqual((e["category"], e["written"], e["versions"], e["question"], e["built"]),
+                         ("Pending human review", "mixed", ["v1", "v2"], "P-0001", ["v1", "v2"]))
+        changes = (out / "v2/changes.html").read_text()
+        self.assertIn("− It really does, e.g. for memory.", changes)
+        self.assertIn("+ Sleep matters a lot.", changes)
+        (out / "v1/marker").write_text("kept")
+        self.r.write(f"{self.M}/manuscript.md", "# Introduction\n\nSleep matters most.\n")
+        self.r.commit("edit again\n\nWritten-by: human", agent=False)
+        self.assertEqual(publish()["built"], [])  # versions are frozen: never rebuilt
+        self.assertTrue((out / "v1/marker").is_file())
+        self.r.write(f"{self.M}/reviews/human/r0.md", self.REVIEW)  # names no version: not the newest
+        self.assertEqual(publish()["category"], "Pending human review")
+        self.r.write(f"{self.M}/reviews/human/r1.md", self.REVIEW.replace("date:", "version: v2\ndate:"))
+        self.assertEqual(publish()["category"], "Human reviewed")
+        self.r.write(f"{self.M}/status/2026-12-20-submitted.md", self.STATUS)
+        self.assertEqual(publish()["category"], "Submitted")
+        self.r.write(f"{self.M}/status/2026-12-21-published.md", self.STATUS + "link: https://doi.org/x\n")
+        e = publish()
+        self.assertEqual((e["category"], e["venue"]), ("Published", "A Journal"))
+        readme = (self.r.dir / "README.md").read_text()
+        self.assertIn("### Published", readme)
+        self.assertIn(f"(https://o.github.io/r/{self.M}/)", readme)
+        self.assertEqual(readme.count("<!-- MANUSCRIPTS LIST START -->"), 1)
+        publish()
+        self.assertEqual((self.r.dir / "README.md").read_text(), readme)
+
+    def test_build_request_names_a_folder_and_a_state_of_main(self):
+        for rel, text in self.MS.items():
+            self.r.write(rel, text)
+        first = self.r.commit("start", agent=False)
+        self.r.write(f"{self.M}/manuscript.md", "# Introduction\n\nLater.\n")
+        self.r.commit("later", agent=False)
+        self.r.git("tag", "v-test")
+        self.r.git("checkout", "-q", "-b", "side")
+        self.r.write(f"{self.M}/manuscript.md", "Unmerged.\n")
+        side = self.r.commit("side", agent=False)
+        self.r.git("checkout", "-q", "main")
+        code = ("import build_request as b, json;"
+                "print(json.dumps([b.parse('/build P-0001-sleep v-test'), b.parse('/build ../etc x'),"
+                f"b.resolve('P-0001-sleep', '{first[:10]}'), b.resolve('P-0001-sleep', 'v-test'),"
+                f"b.resolve('P-0001-sleep', '{side}'), b.resolve('P-0001-sleep', '2001-01-01'),"
+                "b.resolve('P-0009-none', 'v-test'), b.resolve('P-0001-sleep', '$(rm -rf)')]))")
+        res = subprocess.run([sys.executable, "-c", code], cwd=self.r.dir / "tools", capture_output=True, text=True,
+                             env=dict(os.environ, SCI_COMMONS_ROOT=str(self.r.dir)))
+        out = json.loads(res.stdout or "null")
+        self.assertIsNotNone(out, res.stderr)
+        self.assertEqual(out[0], ["P-0001-sleep", "v-test", ""])
+        self.assertIn("not a manuscript folder", out[1][2])
+        self.assertEqual(out[2], [first, ""])
+        self.assertEqual(out[3][1], "")
+        self.assertIn("only states of main", out[4][1])
+        self.assertIn("nothing on main", out[5][1])
+        self.assertIn("did not exist", out[6][1])
+        self.assertIn("not a commit, tag or date", out[7][1])
+
+    def test_manuscripts_list_is_generated(self):
+        start, end = "<!-- MANUSCRIPTS LIST START -->", "<!-- MANUSCRIPTS LIST END -->"
+        self.r.write("README.md", f"x\n{start}\nold\n{end}\n")
+        base = self.r.commit("base")
+        self.r.git("checkout", "-q", "-b", "pr")
+        self.r.write("README.md", f"x\n{start}\nmine\n{end}\n")
+        self.r.commit("edit")
+        self.assertFails(self.r.run("check_pr.py", "--base", base, env={"PR_AUTHOR": "ada", "PR_LABELS": ""}),
+                         "generated manuscripts list")
+
+    def test_website_rules_match_readme(self):
+        root = TOOLS.parent
+        readme = (root / "README.md").read_text(encoding="utf-8")
+        page = re.sub(r"<[^>]+>", "", (root / "docs/index.html").read_text(encoding="utf-8"))
+        page = re.sub(r"\s+", " ", page)
+        section = readme.split("## Rules", 1)[1].split("\n## ", 1)[0]
+        rules = re.findall(r"^\d\. (.+)$", section, re.M)
+        self.assertEqual(len(rules), 5)
+        for line in [readme.splitlines()[2]] + rules:
+            line = re.sub(r"\[`?([^\]`]+)`?\]\([^)]*\)", r"\1", line).replace("**", "")
+            self.assertIn(line.strip(), page)
+
+    def test_votes_hold_back_data(self):
+        sys.path.insert(0, str(TOOLS))
+        try:
+            from commons import DATA_REVIEW
+            import governance
+        finally:
+            sys.path.pop(0)
+        for path in ("data/rbc/x.tsv", "projects/ada/out/table.csv", "projects/ada/scan.nii.gz", "a/data/b.md"):
+            self.assertTrue(DATA_REVIEW.search(path), path)
+            self.assertEqual(governance.level_of([("added", path)], "ada")[0], "guarded", path)
+        for path in ("projects/ada/README.md", "projects/ada/metadata.md"):
+            self.assertFalse(DATA_REVIEW.search(path), path)
+        flow = (TOOLS.parent / ".github/workflows/automerge.yml").read_text()
+        self.assertIn("tools/governance.py", flow)
+        self.assertNotIn("pull_request.head", flow)  # never checks out a pull request's code
+
+    def test_review_form_import(self):
+        for rel, text in self.MS.items():
+            self.r.write(rel, text)
+        self.r.write("datasets/secret-cohort.md", "---\naccess: restricted\naliases: SECRETCOHORT\n---\n")
+        sys.path.insert(0, str(self.r.dir / "tools"))
+        mods = ("commons", "build_manuscript", "check_pr", "import_reviews", "issue_forms", "votes")
+        try:
+            for m in mods:
+                sys.modules.pop(m, None)
+            import import_reviews
+            ok = {"manuscript": "P-0001-sleep", "name": "Ada Lovelace", "email": "ada@example.org", "review": "Clear and careful."}
+            table = "\n".join(f"{i},1.{i},2.{i}" for i in range(6))
+            written, held = import_reviews.take([
+                (11, "ada", ok),
+                (12, "lin", {**ok, "email": "not-an-email"}),
+                (13, "lin", {**ok, "manuscript": "nope"}),
+                (14, "lin", {**ok, "review": "SECRETCOHORT has 412 people."}),
+                (15, "lin", {**ok, "review": table}),
+                (16, "lin", {**ok, "review": "See https://github.com/user-attachments/files/9/data.csv"}),
+                (17, "lin", {**ok, "name": "Lin", "email": ""}),
+            ], day="2026-12-20")
+        finally:
+            sys.path.pop(0)
+            for m in mods:
+                sys.modules.pop(m, None)
+        self.assertEqual(written, {11: f"{self.M}/reviews/human/2026-12-20-review-11.md",
+                                   17: f"{self.M}/reviews/human/2026-12-20-review-17.md"})
+        text = (self.r.dir / written[11]).read_text()
+        for line in ("reviewer: Ada Lovelace <ada@example.org>", "github: @ada", "version: current text", "issue #11"):
+            self.assertIn(line, text)
+        self.assertEqual(sorted(held.values()), [
+            "holds more than one file, or a file other than DOCX or PDF",
+            "looks like a data table; reviews are text, and data never comes in this way",
+            "names a restricted dataset next to a number", "names no known manuscript",
+            "needs a name, and a valid email if one is given"])
+        self.assertIn("reviewer: Lin\n", (self.r.dir / written[17]).read_text())
+        self.assertEqual(len(list((self.r.dir / f"{self.M}/reviews/human").glob("*.md"))), 2)
+
+    def test_review_form_takes_docx_with_comments(self):
+        import io, zipfile
+        def docx(extra=None):
+            buf = io.BytesIO()
+            with zipfile.ZipFile(buf, "w") as z:
+                z.writestr("word/document.xml", '<w:document><w:body><w:p><w:r><w:t>The methods are sound.</w:t>'
+                                                '</w:r></w:p></w:body></w:document>')
+                z.writestr("word/comments.xml", '<w:comments><w:comment w:id="0" w:author="Ada"><w:p><w:r>'
+                                                '<w:t>Cite the RBC paper here.</w:t></w:r></w:p></w:comment></w:comments>')
+                for name, data in (extra or {}).items():
+                    z.writestr(name, data)
+            return buf.getvalue()
+        for rel, text in self.MS.items():
+            self.r.write(rel, text)
+        sys.path.insert(0, str(self.r.dir / "tools"))
+        mods = ("commons", "build_manuscript", "check_pr", "import_reviews", "issue_forms", "votes")
+        try:
+            for m in mods:
+                sys.modules.pop(m, None)
+            import import_reviews
+            files = {"1/review.docx": docx(), "2/review.docx": docx({"word/vbaProject.bin": "x"}),
+                     "3/review.docx": docx({"word/embeddings/sheet.xlsx": "x"}), "4/notes.xlsx": b"x"}
+            import_reviews.fetch_attachment = lambda url: files[url.split("files/")[1]]
+            base = {"manuscript": "P-0001-sleep", "name": "Ada Lovelace", "email": "ada@example.org"}
+            link = "https://github.com/user-attachments/files/{}"
+            written, held = import_reviews.take([
+                (21, "ada", {**base, "review": "My review: " + link.format("1/review.docx")}),
+                (22, "ada", {**base, "review": link.format("2/review.docx")}),
+                (23, "ada", {**base, "review": link.format("3/review.docx")}),
+                (24, "ada", {**base, "review": link.format("4/notes.xlsx")}),
+            ], day="2026-12-20")
+        finally:
+            sys.path.pop(0)
+            for m in mods:
+                sys.modules.pop(m, None)
+        self.assertEqual(list(written), [21])
+        md = (self.r.dir / written[21]).read_text()
+        self.assertIn("The methods are sound.", md)
+        self.assertIn("- Ada: Cite the RBC paper here.", md)
+        self.assertTrue((self.r.dir / f"{self.M}/reviews/human/2026-12-20-review-21.docx").is_file())
+        self.assertEqual(held, {22: "has a DOCX file that holds macros",
+                                23: "has a DOCX file that holds embedded objects or charts, which can carry data",
+                                24: "holds more than one file, or a file other than DOCX or PDF"})
+
+    def test_build_lists_tagged_reviewers(self):
+        for rel, text in {**self.MS, f"{self.M}/reviews/human/r1.md": self.REVIEW,
+                          f"{self.M}/todo.md": "Anything people like.\n"}.items():
+            self.r.write(rel, text)
+        res = self.r.run("build_manuscript.py", self.M)
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        out = (self.r.dir / f"{self.M}/_build/living.md").read_text()
+        self.assertIn("It really does", out)
+        self.assertIn("Living draft", out)
+        self.assertIn("| Ada Lovelace <ada@example.org> | human review |", out)
+
+    def test_question_rules(self):
+        self.assertPasses(self.pr({"priorities/new-sleep.md": "Does sleep matter?\n"}))
+
+    def test_two_line_question_fails(self):
+        self.assertFails(self.pr({"priorities/new-sleep.md": "Does sleep\n\nmatter?\n"}), "exactly one line")
+
+    def test_numbered_or_agent_or_mixed_question_fails(self):
+        self.assertFails(self.pr({"priorities/P-0099.md": "Q?\n"}), "new-<anything>")
+
+    def test_agent_question_passes(self):
+        self.assertPasses(self.pr({"priorities/new-q.md": "Q?\n"}, msg="q" + AI))
+
+    def test_multiple_questions_in_one_pr_fail(self):
+        self.assertFails(self.pr({"priorities/new-q1.md": "Q1?\n",
+                                  "priorities/new-q2.md": "Q2?\n"}), "only one question")
+
+    def test_question_with_other_files_fails(self):
+        self.assertFails(self.pr({"priorities/new-q.md": "Q?\n", "projects/ada/notes.md": "x\n"}),
+                         "pull request of its own")
+
+    def test_exploratory_folder_without_prereg_passes(self):
+        self.assertPasses(self.pr({"projects/ada/P-0002-y/analysis.py": "print(1)\n"}, msg="a" + AI))
+
+    def test_prereg_after_existing_work_fails(self):
+        base = {"projects/ada/P-0002-y/analysis.py": "print(1)\n"}
+        self.assertFails(self.pr({"projects/ada/P-0002-y/PREREGISTRATION.md": "plan\n"}, base_files=base),
+                         "comes after work already")
+
+    def test_existing_question_is_append_only(self):
+        base = {"priorities/P-0001.md": "Old?\n"}
+        self.assertFails(self.pr({"priorities/P-0001.md": "Reworded?\n"}, base_files=base), "append-only")
+
+    def test_infra_label_allows_question_maintenance(self):
+        base = {"priorities/P-0001.md": "Old?\n"}
+        self.assertPasses(self.pr({"priorities/P-0001.md": None}, msg="spam" + AI, labels="infra",
+                                  base_files=base))
+
+    def test_outside_own_folder_needs_infra(self):
+        self.assertFails(self.pr({"tools/new.py": "x = 1\n"}, msg="t" + AI), "outside projects/ada/")
+
+    def test_agent_tooling_with_infra_passes(self):
+        self.assertPasses(self.pr({"tools/new.py": "x = 1\n"}, msg="t" + AI, labels="infra"))
+
+    def test_someone_elses_folder_fails(self):
+        self.assertFails(self.pr({"projects/bob/notes.md": "x\n"}), "outside projects/ada/")
+
+    def test_bot_file_fails(self):
+        self.assertFails(self.pr({"PRIORITIES.md": "x\n"}), "written by the GitHub Actions")
+
+    # contribution logs
+    def test_contributions_record_each_affected_project_and_preserve_discussion(self):
+        ada_log = "projects/ada/P-0001-x/CONTRIBUTIONS.md"
+        self.r.write(ada_log, contributions.DEFAULT_DOCUMENT.replace(
+            "_not started_", "https://github.com/sci-commons/sci-commons/issues/99"))
+        self.r.write("projects/ada/P-0001-x/analysis.py", "print(1)\n")
+        self.r.write("projects/lin/P-0001-y/model.py", "print(2)\n")
+        event = {"number": 123, "pull_request": {
+            "merged": True, "merged_at": "2026-12-19T05:00:00Z",
+            "title": "Check | model", "user": {"login": "ada"}}}
+        files = [
+            {"filename": "projects/ada/P-0001-x/analysis.py"},
+            {"filename": "projects/lin/P-0001-y/model.py"},
+            {"filename": "README.md"},
+        ]
+        commits = [{"author": {"login": "lin"}}, {"author": {"login": "github-actions[bot]"}}]
+
+        updated = contributions.update_logs(self.r.dir, event, files, commits, "sci-commons/sci-commons")
+        self.assertEqual(len(updated), 2)
+        ada_text = (self.r.dir / ada_log).read_text()
+        self.assertIn("`@ada`, `@lin`", ada_text)
+        self.assertIn("Check \\| model", ada_text)
+        self.assertIn("https://github.com/sci-commons/sci-commons/issues/99", ada_text)
+        self.assertIn("## Credit discussion", ada_text)
+        lin_text = (self.r.dir / "projects/lin/P-0001-y/CONTRIBUTIONS.md").read_text()
+        self.assertIn("[#123](https://github.com/sci-commons/sci-commons/pull/123)", lin_text)
+        self.assertEqual(contributions.update_logs(self.r.dir, event, files, commits, "sci-commons/sci-commons"), [])
+
+    def test_contributions_ignore_unmerged_pull_requests_and_log_only_changes(self):
+        event = {"number": 123, "pull_request": {"merged": False}}
+        self.assertEqual(contributions.update_logs(
+            self.r.dir, event,
+            [{"filename": "projects/ada/P-0001-x/analysis.py"}], [], "sci-commons/sci-commons"), [])
+        event["pull_request"].update(
+            merged=True, merged_at="2026-12-19T05:00:00Z", user={"login": "ada"})
+        self.assertEqual(contributions.update_logs(
+            self.r.dir, event,
+            [{"filename": "projects/ada/P-0001-x/CONTRIBUTIONS.md"}], [], "sci-commons/sci-commons"), [])
+
+    def test_generated_readme_priorities_fails_without_infra_label(self):
+        priorities = ("## Priorities\n\n<!-- PRIORITIES LIST START -->\n"
+                      "edited\n<!-- PRIORITIES LIST END -->\n")
+        base_priorities = priorities.replace("edited", "original")
+        self.assertFails(self.pr({"README.md": priorities}, base_files={"README.md": base_priorities}),
+                         "generated priorities list")
+
+    def test_data_guard(self):
+        rows = "subject_id,thickness\n" + "".join(f"s{i},2.5\n" for i in range(10))
+        self.assertFails(self.pr({"projects/ada/table.csv": rows}), "participant-level column")
+
+    def test_data_in_synthetic_folder_passes(self):
+        rows = "subject_id,thickness\n" + "".join(f"s{i},2.5\n" for i in range(3000))
+        lock = json.dumps({"projects/ada/P-0001-x/PREREGISTRATION.md": {"sha256": "x"}})
+        base = {"projects/ada/P-0001-x/PREREGISTRATION.md": "plan\n", "status/prereg-lock.json": lock}
+        self.assertPasses(self.pr({"projects/ada/P-0001-x/synthetic/table.csv": rows}, base_files=base))
+
+    def test_imaging_file_fails_unless_reviewed(self):
+        self.assertFails(self.pr({"projects/ada/brain.nii.gz": "x"}), "looks like a data file")
+
+    def test_reviewed_label_skips_data_but_not_secrets(self):
+        key = "AKIA" + "ABCDEFGHIJKLMNOP"
+        res = self.pr({"projects/ada/brain.nii.gz": "x", "projects/ada/conf.txt": f"key={key}\n"},
+                      labels="data-reviewed")
+        self.assertFails(res, "AWS access key")
+        self.assertNotIn("looks like a data file", res.stdout)
+
+    def test_freesurfer_license_fails(self):
+        lic = "someone@example.org\n12345\n *" + "CabcdefGHIJ12\n FSxyzabc\n"
+        self.assertFails(self.pr({"projects/ada/fs.txt": lic}), "FreeSurfer license key")
+
+
+class VoteTests(unittest.TestCase):
+    def test_sync_opens_missing_issues_and_counts_votes(self):
+        r = Repo()
+        try:
+            r.write("priorities/P-0001.md", "One?\n")
+            r.write("priorities/P-0002.md", "Two @someone?\n")
+            sys.path.insert(0, str(r.dir / "tools"))
+            for m in ("commons", "votes"):
+                sys.modules.pop(m, None)
+            import votes
+            votes.time.sleep = lambda s: None
+            calls = []
+
+            def fake(method, path, token, body=None):
+                calls.append((method, path, body))
+                if path.endswith("/labels"):
+                    return {}
+                if method == "GET":
+                    return [{"number": 7, "title": "[P-0001] One?", "state": "open", "reactions": {"+1": 4}}]
+                return {"number": 8, "title": body["title"], "state": "open", "reactions": {}}
+            votes.call = fake
+            self.assertTrue(votes.sync("o/r", "t"))
+            data = r.json("status/votes.json")
+            self.assertEqual(data["items"]["P-0001"], {"issue": 7, "votes": 4, "closed": False})
+            self.assertEqual(data["items"]["P-0002"]["issue"], 8)
+            made = [b for m, p, b in calls if p.endswith("/issues")]
+            self.assertNotIn("@someone", made[0]["title"])
+        finally:
+            sys.path.pop(0)
+            for m in ("commons", "votes"):
+                sys.modules.pop(m, None)
+            r.close()
+
+
+if __name__ == "__main__":
+    unittest.main()
