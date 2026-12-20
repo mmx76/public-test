@@ -5,7 +5,7 @@
    "id": "P-0001",
    "question": "Can harmonization cause false positives?",
    "path": "priorities/P-0001.md",
-   "votes": 0,
+   "votes": 1,
    "accounts": [],
    "closed": false,
    "issue": "https://github.com/sci-commons/public-test/issues/6",
@@ -16,7 +16,15 @@
    "question": "Does older age pregnancy affect long term cognition",
    "path": "priorities/P-0002.md",
    "votes": 0,
-   "accounts": [],
+   "accounts": [
+    {
+     "user": "mmx76",
+     "status": "",
+     "folders": [
+      "projects/mmx76/P-0002-late-birth-maternal-cognition"
+     ]
+    }
+   ],
    "closed": false,
    "issue": "https://github.com/sci-commons/public-test/issues/7",
    "rank": 2
