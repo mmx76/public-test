@@ -196,6 +196,13 @@
     nav.ms .actions a:hover, nav.ms .actions a:focus { background: var(--accent); color: #fff; }
     nav.ms .tags a.badge { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
                           border: 1px solid var(--accent); font-size: .88rem; text-decoration: none; }
+    nav.ms .how { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: .6rem 0; padding: .4rem 0; }
+    nav.ms .how-title { font-weight: 600; margin: .3rem 0; }
+    nav.ms .step { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .7rem; margin: .45rem 0; }
+    nav.ms .step a { display: inline-block; padding: .5rem .8rem; min-height: 2.6rem; box-sizing: border-box;
+                     border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; white-space: nowrap; }
+    nav.ms .step a:hover, nav.ms .step a:focus { background: var(--accent); color: #fff; }
+    nav.ms .step span { flex: 1 1 16rem; font-size: .9rem; }
     nav.ms .meta, nav.ms details { color: var(--muted); font-size: .9rem; }
     nav.ms details p { color: CanvasText; }
     nav.ms summary { cursor: pointer; }
@@ -207,9 +214,14 @@
 <nav class="ms">
 <p class="crumb"><a href="../../">Scientific Commons</a> · Question P-0001</p>
 <p class="tags"><span>Living draft, rebuilt on every merge</span><span>mixed</span><span>Human reviewed</span></p>
-<p class="actions"><a href="manuscript.docx" download="P-0001-test-run.docx">DOCX</a> <a href="manuscript.pdf">PDF</a> <a href="https://github.com/sci-commons/public-test/issues/new?template=review.yml&amp;manuscript=P-0001-test-run">Add a review</a> <a href="https://github.com/sci-commons/public-test/new/main/manuscripts/P-0001-test-run/people" onclick="var a=prompt(&#x27;Your GitHub account name (the file is named after it):&#x27;);if(a){a=a.trim().replace(/^@/,&#x27;&#x27;);if(/^[A-Za-z0-9-]+$/.test(a)){window.open(&#x27;https://github.com/sci-commons/public-test/new/main/manuscripts/P-0001-test-run/people?filename=&#x27;+a+&#x27;.md&amp;value=&#x27;+encodeURIComponent(&quot;name: Your Name\n\nI joined this manuscript. Joining guarantees nothing: authorship is negotiated among the people involved, under the venue&#x27;s rules, and reflects only human contribution. A fully AI-written manuscript has no authors.\n&quot;));}}return false;">Join this manuscript</a> <a href="https://github.com/sci-commons/public-test/edit/main/manuscripts/P-0001-test-run/manuscript.md">Suggest an edit</a> <a href="https://github.com/sci-commons/public-test/new/main/manuscripts/P-0001-test-run/versions?filename=v1.md&amp;value=What%20v1%20holds%2C%20in%20a%20sentence%20or%20two%2C%20and%20what%20changed%20since%20the%20version%20before.%0A">Propose v1</a></p>
+<div class="how"><p class="how-title">How this manuscript works</p>
+<div class="step"><a href="https://github.com/sci-commons/public-test/new/main/manuscripts/P-0001-test-run/people" onclick="var a=prompt(&#x27;Your GitHub account name (the file is named after it):&#x27;);if(a){a=a.trim().replace(/^@/,&#x27;&#x27;);if(/^[A-Za-z0-9-]+$/.test(a)){window.open(&#x27;https://github.com/sci-commons/public-test/new/main/manuscripts/P-0001-test-run/people?filename=&#x27;+a+&#x27;.md&amp;value=&#x27;+encodeURIComponent(&quot;name: Your Name\n\nI joined this manuscript. Joining guarantees nothing: authorship is negotiated among the people involved, under the venue&#x27;s rules, and reflects only human contribution. A fully AI-written manuscript has no authors.\n&quot;));}}return false;">Join this manuscript</a><span><b>Join:</b> Sign on to get a vote on this manuscript. It doesn&#x27;t make you an author.</span></div>
+<div class="step"><a href="https://github.com/sci-commons/public-test/edit/main/manuscripts/P-0001-test-run/manuscript.md">Suggest an edit</a><span><b>Edit:</b> Anyone can suggest edits. Big changes need a yes from people signed on.</span></div>
+<div class="step"><a href="https://github.com/sci-commons/public-test/new/main/manuscripts/P-0001-test-run/versions?filename=v1.md&amp;value=What%20v1%20holds%2C%20in%20a%20sentence%20or%20two%2C%20and%20what%20changed%20since%20the%20version%20before.%0A">Release this draft as v1</a><span><b>Release:</b> Freezing a version takes 7 days of voting by people signed on, and passes if more say yes than no and nobody has put it on hold.</span></div>
+</div>
+<p class="actions"><a href="manuscript.docx" download="P-0001-test-run.docx">DOCX</a> <a href="manuscript.pdf">PDF</a> <a href="https://github.com/sci-commons/public-test/issues/new?template=review.yml&amp;manuscript=P-0001-test-run">Add a review</a></p>
 <p class="meta">Versions: <a href="">living draft</a> · <a href="https://github.com/sci-commons/public-test/commits/main/manuscripts/P-0001-test-run/manuscript.md">every edit</a> · <a href="https://github.com/sci-commons/public-test/discussions/12">discussion</a></p>
-<details><summary>How reviews, joining and authorship work</summary><p>Suggest an edit opens the text in GitHub's editor: keep one sentence per line, press Propose changes, and fill in the Written by line. Changing the abstract, summary or conclusions needs two approvals from other people signed on. Propose a version opens the next version's file; it needs a majority of the people signed on and seven days. Mark preprint or published records where a released version went. Reviews are suggestions: nobody has to act on one. A review is filed with your name, GitHub account and email, all public, as text or a DOCX or PDF with comments. Joining adds <code>people/&lt;your-account&gt;.md</code> and gives you a vote on big changes and versions. Nothing guarantees authorship: the people involved negotiate it under the venue's rules, it reflects only human contribution, and a fully AI-written manuscript has no authors. Disagree with a passage? Say so on the discussion board; a change to the conclusions goes to a vote. To build any past state, comment <code>/build P-0001-test-run &lt;commit, tag or date&gt;</code> on any issue.</p></details>
+<details><summary>How reviews, joining and authorship work</summary><p>Suggest an edit opens the text in GitHub's editor: keep one sentence per line, press Propose changes, and fill in the Written by line. A big change, to the abstract, summary or conclusions, needs two approvals from other people signed on, more yes than no, and 72 hours. Releasing a version needs at least one yes from someone else signed on, more yes than no among those who vote, seven days and no hold. A sign-on counts while that person has had an edit to the manuscript merged in the last six months; joining counts as one. Mark preprint or published records where a released version went. Reviews are suggestions: nobody has to act on one. A review is filed with your name, GitHub account and email, all public, as text or a DOCX or PDF with comments. Joining adds <code>people/&lt;your-account&gt;.md</code> and gives you a vote on big changes and versions. Nothing guarantees authorship: the people involved negotiate it under the venue's rules, it reflects only human contribution, and a fully AI-written manuscript has no authors. Disagree with a passage? Say so on the discussion board; a change to the conclusions goes to a vote. To build any past state, comment <code>/build P-0001-test-run &lt;commit, tag or date&gt;</code> on any issue.</p></details>
 </nav>
 <header id="title-block-header">
 <h1 class="title">TEST: a trial run of the manuscript flow</h1>
@@ -238,14 +250,12 @@ a file in the versions folder to see a release vote.</p>
 <p>There are no conclusions, because this is a test.</p>
 <h2 id="reviews-and-verifications">Reviews and verifications</h2>
 <h3
-id="review-15-human-review-andrew-chen-chen1764gmail.com">2026-12-20-review-15
-(human review, Andrew Chen <a href="mailto:chen1764@gmail.com"
-class="email">chen1764@gmail.com</a>)</h3>
+id="review-15-human-review-andrew-chen-chen1764-at-gmail.com">2026-12-20-review-15
+(human review, Andrew Chen (chen1764 at gmail.com))</h3>
 <p>Wow this paper really sucks</p>
 <h3
-id="review-18-human-review-andrew-chen-chen1764gmail.com">2026-12-20-review-18
-(human review, Andrew Chen <a href="mailto:chen1764@gmail.com"
-class="email">chen1764@gmail.com</a>)</h3>
+id="review-18-human-review-andrew-chen-chen1764-at-gmail.com">2026-12-20-review-18
+(human review, Andrew Chen (chen1764 at gmail.com))</h3>
 <p>See attached</p>
 <p><a
 href="https://github.com/sci-commons/public-test/blob/main/manuscripts/P-0001-test-run/reviews/human/2026-12-20-review-18.docx">Attached
@@ -255,9 +265,8 @@ DOCX</a></p>
 <li>Chen, Andrew A.: Horrible acronym</li>
 </ul>
 <h3
-id="review-20-human-review-andrew-chen-chen1764gmail.com">2026-12-20-review-20
-(human review, Andrew Chen <a href="mailto:chen1764@gmail.com"
-class="email">chen1764@gmail.com</a>)</h3>
+id="review-20-human-review-andrew-chen-chen1764-at-gmail.com">2026-12-20-review-20
+(human review, Andrew Chen (chen1764 at gmail.com))</h3>
 <p>It’s me again and it still sucks</p>
 <p>(attached PDF, copied below)</p>
 <p><a
@@ -292,22 +301,19 @@ and it reflects only human contribution.</p>
 </thead>
 <tbody>
 <tr>
-<td>Andrew Chen <a href="mailto:chen1764@gmail.com"
-class="email">chen1764@gmail.com</a></td>
+<td>Andrew Chen (chen1764 at gmail.com)</td>
 <td>human review</td>
 <td>2026-12-20</td>
 <td>the whole manuscript</td>
 </tr>
 <tr>
-<td>Andrew Chen <a href="mailto:chen1764@gmail.com"
-class="email">chen1764@gmail.com</a></td>
+<td>Andrew Chen (chen1764 at gmail.com)</td>
 <td>human review</td>
 <td>2026-12-20</td>
 <td>the whole manuscript</td>
 </tr>
 <tr>
-<td>Andrew Chen <a href="mailto:chen1764@gmail.com"
-class="email">chen1764@gmail.com</a></td>
+<td>Andrew Chen (chen1764 at gmail.com)</td>
 <td>human review</td>
 <td>2026-12-20</td>
 <td>the whole manuscript</td>
