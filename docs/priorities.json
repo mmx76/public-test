@@ -1,4 +1,15 @@
 {
  "repo": "sci-commons/public-test",
- "items": []
+ "items": [
+  {
+   "id": "P-0001",
+   "question": "Can harmonization cause false positives?",
+   "path": "priorities/P-0001.md",
+   "votes": 0,
+   "accounts": [],
+   "closed": false,
+   "issue": "https://github.com/sci-commons/public-test/issues/6",
+   "rank": 1
+  }
+ ]
 }
