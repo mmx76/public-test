@@ -4,7 +4,7 @@ Question: [P-0005](../../../priorities/P-0005.md), "How can knowledge be accumul
 
 Written by: AI (drafted by Claude for the account that opens the pull request). No person has run any part of this plan yet.
 
-Status of the data: nobody working on this plan has downloaded or looked at the data named below. The plan was written from published papers and the data providers' public documentation only. Section 8 lists everything done before registration.
+Status of the data: no trial reference list or citation outcome has been looked at. Registry records were downloaded once for the counts in section 8. The plan was written from published papers and the data providers' public documentation only. Section 8 lists everything done before registration.
 
 ## 1. What the question means here
 
@@ -66,6 +66,7 @@ A trial's **report** is the earliest-published of those references, dated by Ope
 
 A **question** is one intervention MeSH term paired with one condition MeSH term. A trial belongs to every question its MeSH terms form.
 Intervention or condition terms that map to more than 1,000 eligible trials are too broad to define a question and are dropped (for example, a term that covers a whole drug class or a whole organ system). The threshold is fixed here and not tuned.
+Intervention terms that name a comparator, a vehicle or dosage form, usual care, or a general kind of treatment rather than a specific one are dropped before questions are formed, because they would join trials of unrelated treatments. The list, fixed from the feasibility count in section 8 (all intervention terms mapping to at least 50 eligible trials were screened by name only), is: Sodium Chloride, Saline Solution, Glucose, Sugars, maltodextrin, Standard of Care, Control Groups, Therapeutics, Drug Therapy, Methods, Tablets, Injections, Educational Status, Population Groups, Nutrition Assessment, salicylhydroxamic acid (a registry mapping of "sham"), BID protein, human (a registry mapping of "twice daily"), Surgical Procedures, Operative, Radiation, Dietary Supplements, Vaccines, and Chemotherapy, Adjuvant. A trial left with no intervention term is not eligible.
 
 ### Index reports and citable trials
 
@@ -144,6 +145,7 @@ No imputation. A trial with no publication date in OpenAlex for its report is dr
 - **S3:** restrict to questions where both terms map to at most 200 eligible trials (narrower questions).
 - **S4:** drug and biological interventions only.
 - **S5:** exclude index reports with more than one shared question.
+- **S6:** restrict to trials with exactly one intervention term, so that a shared background treatment (for example, the same chemotherapy given in both arms) cannot join trials of different add-on treatments.
 
 ### Deviations
 
@@ -161,3 +163,12 @@ In this folder, after this file is merged and locked: code to download and proce
 - After that first commit, and before this version: a feasibility screen read the `metadat` documentation and the column names, row counts and missing values of its datasets, and summed their participant counts. No effect size or cumulative analysis was computed. Because some datasets that meet the rule otherwise are documented as "trials" without the word "randomized", or include trials allocated alternately, the M2 rule was changed from randomized trials to controlled trials, the outcome and duplicate rules were added, and the list of 12 datasets was fixed from that screen. Huser and Cimino (2013) was read, and the M1 rule was widened from sponsor-added links alone to include links made from NCT numbers in abstracts.
 
 After this file is committed, a feasibility check will count eligible trials, index reports and reference-list coverage, without computing any citation outcome. Its counts will be reported in an amendment or in the analysis pull request, labelled as a feasibility check.
+
+**Feasibility check, 2026-12-20 (before this plan was merged).** ClinicalTrials.gov registry records matching the section 4 design filters were downloaded once through its public API on 2026-12-20: 76,443 randomized treatment or prevention trials with a RESULT or DERIVED reference. Only counts were computed; no reference list was read and no citation outcome was computed. OpenAlex could not be reached from the environment used, so report dates were approximated by the year printed in the registry's citation text, and reference-list coverage (the 10-reference rule) was not counted.
+
+- 13,540 had no such reference with a PubMed ID published in or after the trial's primary completion year; 29,969 lacked an intervention or a condition MeSH term (after the exclusion list above). That leaves 32,934 eligible trials.
+- One term maps to more than 1,000 eligible trials (condition: Diabetes Mellitus, Type 2) and is dropped. No intervention term does.
+- 50,018 questions, of which 4,520 have at least 4 trials.
+- Index reports: about 12,300 if citable reports must be at least two calendar years earlier, about 13,400 if one year earlier; a median of 10 citable trials in the index report's largest question. 19,453 eligible trials have exactly one intervention term (S6).
+
+These counts led to two changes made before merging: the comparator exclusion list in section 4 (the most common intervention terms included Sodium Chloride, Saline Solution, Standard of Care and Control Groups) and sensitivity analysis S6. The sample is far larger than the few hundred index reports the power calculation in section 4 assumed, so power is not a concern for H1 to H4; the validation sample stays at 200 pairs.
