@@ -149,8 +149,8 @@ def take(reviews, day=None):
             text = FILE_LINK.sub(f"(attached {kind.upper()}, copied below)", text)
         if not re.fullmatch(r"[\w.-]+", slug) or not (folder / "README.md").is_file():
             reason = "names no known manuscript"
-        elif not name or "<" in name or ">" in name or (email and not EMAIL.match(email)):
-            reason = "needs a name, and a valid email if one is given"
+        elif not name or "<" in name or ">" in name or not EMAIL.match(email or ""):
+            reason = "needs a name and a valid email"
         elif not text and not extracted:
             reason = "has no review text"
         elif len(text) > MAX_CHARS:
@@ -177,8 +177,8 @@ def take(reviews, day=None):
             if comments:
                 body += f"\n\n## Comments in the {kind.upper()}\n\n{comments}"
         path.write_text(
-            f"---\nreviewer: {name}{f' <{email}>' if email else ''}\n{account}date: {day}\nversion: {version}\n"
-            f"scope: {scope}\nsource: review form, issue #{number}; name{' and email' if email else ''} as given\n---\n\n"
+            f"---\nreviewer: {name} <{email}>\n{account}date: {day}\nversion: {version}\n"
+            f"scope: {scope}\nsource: review form, issue #{number}; name and email as given\n---\n\n"
             f"{body.strip()}\n", encoding="utf-8")
         rel = path.relative_to(ROOT).as_posix()
         restricted, secret = check_pr.restricted_problems(rel, names), check_pr.secret_problems(rel)

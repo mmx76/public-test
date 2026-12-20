@@ -5,7 +5,7 @@ labels: [review]
 body:
   - type: markdown
     attributes:
-      value: "A review is a suggestion: nobody has to act on it, and it never blocks a change. It is filed in the manuscript's reviews/human/ folder with your name, your GitHub account and, if you give it, your email, all public. A substantial review or check of the numbers counts toward authorship. Write the review yourself. You can type it below, or attach one DOCX or PDF of it (comments and tracked changes are kept), up to 10 MB. Don't attach data: files with macros, embedded spreadsheets or charts, or embedded files are refused."
+      value: "A review is a suggestion: nobody has to act on it, and it never blocks a change. It is filed in the manuscript's reviews/human/ folder with your name, your GitHub account and your email, all public, so a review carries a real person's name. A substantial review or check of the numbers counts toward authorship. Write the review yourself. You can type it below, or attach one DOCX or PDF of it (comments and tracked changes are kept), up to 10 MB. Don't attach data: files with macros, embedded spreadsheets or charts, or embedded files are refused."
   - type: input
     id: manuscript
     attributes:
@@ -22,10 +22,10 @@ body:
   - type: input
     id: email
     attributes:
-      label: Email (optional)
-      description: "Public if you give it."
+      label: Email
+      description: "Required, and shown publicly on the review with your name."
     validations:
-      required: false
+      required: true
   - type: input
     id: version
     attributes:
