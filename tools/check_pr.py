@@ -122,16 +122,17 @@ def manuscript_problems(base, ch, labels, author="", body=None):
             if sub == "people" and author and pathlib.PurePosixPath(path).name.lower() != f"{author.lower()}.md":
                 probs.append((path, f"sign on with your own file only: people/{author}.md"))
             if sub == "status" and author and not on_base(base, f"manuscripts/{parts[1]}/people/{author}.md"):
-                probs.append((path, f"only people signed on (people/<account>.md merged) record submission or "
+                probs.append((path, f"only people signed on (people/<account>.md merged) record a preprint or "
                                     "publication; sign on first"))
     for name in sorted(new_ms):
         readme = (ROOT / "manuscripts" / name / "README.md")
         text = readme.read_text(encoding="utf-8", errors="replace") if readme.is_file() else ""
-        m = build_manuscript.DISCUSSION.search(text)
-        if not m or not build_manuscript.DISCUSSION_URL.match(m.group(1)):
+        m = build_manuscript.DISCUSSION.search(text)  # optional: an Action opens one if there's none
+        if m and not build_manuscript.DISCUSSION_URL.match(m.group(1)):
             probs.append((f"manuscripts/{name}/README.md",
-                          "a new manuscript starts from its question's GitHub Discussion, where people sign on: "
-                          "add 'Discussion: https://github.com/<owner>/<repo>/discussions/<number>'"))
+                          "a Discussion line is a link to one of this repository's discussions: "
+                          "'Discussion: https://github.com/<owner>/<repo>/discussions/<number>', or leave it out "
+                          "and one is opened for you"))
     versions = [new for st, _, new in ch if st == "A" and re.match(r"^manuscripts/[^/]+/versions/", new)]
     if versions and any(not re.match(r"^manuscripts/[^/]+/versions/", p) for st, o, n in ch for p in (o, n)):
         probs.append((versions[0], "a version is released in a pull request of its own, with only its versions/ file"))

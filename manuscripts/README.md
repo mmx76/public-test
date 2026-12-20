@@ -11,11 +11,11 @@ manuscripts/P-NNNN-<short-name>/
                           reviews and checks of the numbers, one file each
   notes/ai/  notes/human/ responses, change notes and anything else
   versions/vN.md          released versions; the website keeps every one
-  status/YYYY-MM-DD-submitted.md, YYYY-MM-DD-published.md
+  status/YYYY-MM-DD-preprint.md, YYYY-MM-DD-published.md
   figures/  archive/      images, and earlier drafts kept for the record
 ```
 
-- **Start one** from its question's GitHub Discussion (category Manuscripts), where people say they'd like to take part. The new folder's `README.md` links that discussion.
+- **Start one** by adding the folder with its `README.md`. Every question and every manuscript gets its own GitHub Discussion automatically, where people say they'd like to take part; a `Discussion:` line in the `README.md` is optional and keeps a discussion you already have.
 - **Edit the text** in `manuscript.md`. Keep one sentence per line: git compares lines, so two people only collide when they change the same sentence. The check refuses an added line that holds two sentences.
 - **Disagreements** over wording go to the manuscript's discussion board. If an edit by someone else merged first, fix the conflict in GitHub's "Resolve conflicts" editor in the browser. A change to the conclusions is a big change and goes to a vote.
 - **Say who wrote it.** A pull request that changes the text has a line `Written by: AI`, `Written by: human` or `Written by: mixed` in its description (the template has it). It's on trust: nothing checks it. The merge records it, and the website shows each manuscript as AI-written, human-written or mixed. A first draft written entirely by AI is fine; it is released as a version only once a majority of the people signed on approve it.
@@ -36,10 +36,11 @@ manuscripts/P-NNNN-<short-name>/
 - **Any past state** can be built on request: comment `/build <folder> <commit, tag or date>` on any issue.
 - **Joining** means adding `people/<your-github-account>.md` (the **Join this manuscript** button on the web page opens it ready to propose). Joining gives you a vote on big changes and versions, and nothing else.
 - **Other files** (a to-do list, say) are up to the people working on the manuscript.
-- **Submission and publication** are recorded by someone signed on, as `status/YYYY-MM-DD-submitted.md` or `-published.md`, starting with `by: Name` and `venue: <journal or server>` (and `link: https://...` once published).
+- **Preprint and Published badges** are for released versions only. Someone signed on adds `status/YYYY-MM-DD-preprint.md` or `-published.md`, starting with `by: Name`, `venue: <server or journal>` and `version: vN` (a released version), and `link: https://...` once it's out. The check refuses a status that names no released version, so nobody can post an unapproved draft as the commons' work.
+- **Check your target journal's preprint policy before you release a version.** A few journals refuse papers that are already public, and a draft on GitHub may not count as a preprint server, so posting each released version to a real preprint server fits the usual rules best.
 
 ## Authorship
 
 Nothing guarantees authorship: not joining, not a review, not a vote, not a listing on the page. The people involved negotiate the author list among themselves, under the venue's rules, and it reflects only human contribution. An AI is not a person, so an agent is never an author and a fully AI-written manuscript has no authors: the website shows it as AI-written with no author list, and joining it makes no one an author. Most journals require human authors, so a fully AI-written manuscript stays on the website unless people make substantial contributions of their own.
 
-The website opens each manuscript on its living draft and lists it as Published, Submitted, Human reviewed (a person reviewed its newest version) or Pending human review, with links to every version, every edit and its discussion. `tools/build_manuscript.py` builds the pages; nothing in a manuscript is executed.
+The website opens each manuscript on its living draft and lists it as Published, Preprint, Human reviewed (a person reviewed its newest version) or Pending human review, with links to every version, every edit and its discussion. `tools/build_manuscript.py` builds the pages; nothing in a manuscript is executed.

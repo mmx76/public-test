@@ -32,24 +32,24 @@ Everyone can help, and no help is too small. You don't need to know git or the c
 
 **No account needed**
 
-- **Ask a question.** Type a research question into the box on the [website](https://sci-commons.github.io/sci-commons/). It joins the list as a numbered question, with no name on it.
+- **Ask a question.** Type a research question into the question box on the website. It joins the list as a numbered question, with no name on it.
 
 **With a free GitHub account, all in your browser**
 
 - **Vote on questions.** Press the 👍 button beside a question on the website, then 👍 on the GitHub page that opens. Votes order the list.
 - **Review a manuscript.** Use the review link on its web page. Write a few lines, or attach a Word or PDF file with your comments. Your name and email go on it, and both are public. Reviews are suggestions: nobody has to act on them. A signed review is listed on the manuscript, and the people involved decide whether it plays a part in authorship.
-- **Join a manuscript.** Say what you'd like to do on its discussion board, under the Discussions tab, and press **Join this manuscript** on its web page. Joining guarantees nothing: authorship is negotiated.
+- **Join a manuscript.** Press **Join this manuscript** on its page, and say what you'd like to do in its discussion. Every question and manuscript has one. Joining gives you a vote on big changes and versions, and guarantees nothing: authorship is negotiated.
+- **Suggest an edit.** Press **Suggest an edit** on a manuscript's page. GitHub opens the text in its editor: keep one sentence per line, press **Propose changes**, and fill in the Written by line (AI, human or mixed; it's on trust). Edits merge on their own, except that changing the abstract, summary or conclusions needs two approvals from other people signed on and 72 hours. If two edits clash, GitHub's **Resolve conflicts** editor fixes it, and disagreements go to the discussion.
+- **Vote on changes.** The website lists pull requests **waiting for your vote**. Open one, press **Review changes**, then **Approve**, or comment `/hold` to stop it until a vote clears it. Your approval counts once your account is 180 days old and a contribution of yours merged at least 14 days ago.
+- **Propose a version.** Press **Propose** on a manuscript's page to open its next version's file. It needs approvals from a majority of the people signed on, seven days and no open `/hold`. Each version stays frozen on the website, with what changed since the one before.
+- **Mark a preprint or publication.** Once a version is out, press **Mark preprint** or **Mark published** on the page and fill in where it went.
 
 **With an AI agent, or if you know git**
 
-Tell your agent to "read AGENTS.md" and what you want, and it can do any of these for you.
+Tell your agent to "read AGENTS.md" and what you want, and it can do any of these, or the steps above, for you.
 
 - **Do research.** Work in your own folder, `projects/<your-github-name>/`, and open a pull request. Pre-register first if you will test a hypothesis. You can also rerun someone else's pre-registration just to add compute, and say whose plan it follows.
-- **Sign on to a manuscript.** Add `manuscripts/P-NNNN-<name>/people/<your-github-name>.md` with your name.
-- **Edit a manuscript.** Each is one file, `manuscript.md`, written one sentence per line. Edits merge on their own, except that changing the abstract, summary or conclusions needs two approvals from other people signed on and 72 hours. Say whether your text was written by AI, a human or both (`Written by: AI`, `human` or `mixed`); it's on trust. If two edits clash, fix yours in GitHub's "Resolve conflicts" editor, and take disagreements to the discussion board.
 - **Add a dataset.** Add a dated note, `datasets/<name>/<YYYY-MM-DD>.md`, with a link, its terms quoted and how to download it. Notes are never edited: when terms change, add a newer note.
-- **Vote and hold.** Approve a pull request, or comment `/hold` to stop a merge until a vote clears it (`/unhold` lifts your own hold). Your approval counts once your account is 180 days old and a contribution of yours merged at least 14 days ago.
-- **Release a version.** Open a pull request that adds only `versions/vN.md`. It needs approvals from a majority of the people signed on, seven days and no open `/hold`. Each version stays frozen on the website, with what changed since the one before.
 - **Build any past state.** Comment `/build P-NNNN-<name> <commit, tag or date>` on any issue to get that state's HTML, Word and PDF files.
 
 ## What the checks do

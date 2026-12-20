@@ -277,7 +277,7 @@ class ToolTests(unittest.TestCase):
     MS = {**Q, f"{M}/README.md": "# A title\n\nQuestion: P-0001\nDiscussion: https://github.com/o/r/discussions/1\n",
           f"{M}/manuscript.md": "# Introduction\n\nSleep matters.\nIt really does, e.g. for memory.\n"}
     REVIEW = "---\nreviewer: Ada Lovelace <ada@example.org>\ndate: 2026-12-19\nscope: all\n---\nLooks fine.\n"
-    STATUS = "---\nby: Ada Lovelace <ada@example.org>\nvenue: A Journal\n---\n"
+    STATUS = "---\nby: Ada Lovelace <ada@example.org>\nvenue: A Journal\nversion: v1\n---\n"
 
     def new_ms(self, **kw):
         files = {k: v for k, v in self.MS.items() if k not in self.Q}
@@ -293,9 +293,11 @@ class ToolTests(unittest.TestCase):
         # Labelling is on trust: a pull request without the line still passes.
         self.assertPasses(self.new_ms(body="First draft."))
 
-    def test_new_manuscript_starts_from_its_discussion(self):
-        files = {f"{self.M}/README.md": "# A title\n\nQuestion: P-0001\nDiscussion: none yet\n"}
-        self.assertFails(self.pr(files, base_files=self.Q), "Discussion")
+    def test_new_manuscript_discussion_line_is_optional_but_must_be_a_link(self):
+        files = {f"{self.M}/README.md": "# A title\n\nQuestion: P-0001\nDiscussion: none\n"}
+        self.assertFails(self.pr(files, base_files=self.Q), "Discussion line")
+        self.again()
+        self.assertPasses(self.pr({f"{self.M}/README.md": "# A title\n\nQuestion: P-0001\n"}, base_files=self.Q))
 
     def test_manuscript_folder_starts_with_an_existing_question(self):
         readme = "# T\n\nQuestion: {q}\nDiscussion: https://github.com/o/r/discussions/1\n"
@@ -347,12 +349,19 @@ class ToolTests(unittest.TestCase):
         self.assertFails(self.pr({f"{self.M}/people/ada.md": "Ada\n"}, base_files=self.MS, author="lin"),
                          "your own file only")
 
-    def test_only_people_signed_on_record_submission(self):
-        status = {f"{self.M}/status/2026-12-20-submitted.md": self.STATUS}
-        self.assertFails(self.pr(status, base_files=self.MS, author="lin", agent=False), "sign on first")
+    def test_only_people_signed_on_record_a_preprint(self):
+        status = {f"{self.M}/status/2026-12-20-preprint.md": self.STATUS}
+        released = {**self.MS, f"{self.M}/versions/v1.md": "First version.\n"}
+        self.assertFails(self.pr(status, base_files=released, author="lin", agent=False), "sign on first")
         self.again()
-        signed = {**self.MS, f"{self.M}/people/lin.md": "Lin\n"}
+        signed = {**released, f"{self.M}/people/lin.md": "Lin\n"}
         self.assertPasses(self.pr(status, base_files=signed, author="lin", agent=False))
+        self.again()
+        self.assertFails(self.pr({f"{self.M}/status/2026-12-20-preprint.md": self.STATUS.replace("v1", "v2")},
+                                 base_files=signed, author="lin", agent=False), "only a released version")
+        self.again()
+        self.assertFails(self.pr({f"{self.M}/status/2026-12-20-submitted.md": self.STATUS}, base_files=signed,
+                                 author="lin", agent=False), "preprint.md or YYYY-MM-DD-published.md")
         self.again()
         self.assertFails(self.pr({f"{self.M}/status/2026-12-20-published.md": "Out!\n"}, base_files=signed,
                                  author="lin", agent=False), "venue")
@@ -398,11 +407,13 @@ class ToolTests(unittest.TestCase):
         self.assertEqual(publish()["category"], "Pending human review")
         self.r.write(f"{self.M}/reviews/human/r1.md", self.REVIEW.replace("date:", "version: v2\ndate:"))
         self.assertEqual(publish()["category"], "Human reviewed")
-        self.r.write(f"{self.M}/status/2026-12-20-submitted.md", self.STATUS)
-        self.assertEqual(publish()["category"], "Submitted")
-        self.r.write(f"{self.M}/status/2026-12-21-published.md", self.STATUS + "link: https://doi.org/x\n")
+        self.r.write(f"{self.M}/status/2026-12-20-preprint.md", self.STATUS.replace("A Journal", "bioRxiv"))
+        e = publish()
+        self.assertEqual((e["category"], [b["kind"] for b in e["badges"]]), ("Preprint", ["Preprint"]))
+        self.r.write(f"{self.M}/status/2026-12-21-published.md", self.STATUS.replace("v1", "v2") + "link: https://doi.org/x\n")
         e = publish()
         self.assertEqual((e["category"], e["venue"]), ("Published", "A Journal"))
+        self.assertEqual([(b["kind"], b["version"]) for b in e["badges"]], [("Preprint", "v1"), ("Published", "v2")])
         readme = (self.r.dir / "README.md").read_text()
         self.assertIn("### Published", readme)
         self.assertIn(f"(https://o.github.io/r/{self.M}/)", readme)
@@ -734,3 +745,51 @@ class ReviewAttachments(unittest.TestCase):
                '<w:r><w:t>: a trial</w:t></w:r></w:p>')
         self.assertEqual(r.anchored(doc, "0"), "TEST")
         self.assertEqual(r.anchored(doc, "1"), "")
+
+
+class Discussions(unittest.TestCase):
+    """One discussion per question and manuscript, never opened twice."""
+
+    def test_plan_reuses_and_opens_only_whats_missing(self):
+        import discussions as d
+        items = [("P-0001", "Questions", "P-0001: Q?", "b", ""),
+                 ("P-0002", "Questions", "P-0002: R?", "b", ""),
+                 ("P-0003", "Questions", "P-0003: S?", "b", ""),
+                 ("P-0001-test-run", "Manuscripts", "P-0001-test-run: T", "b", "https://github.com/o/r/discussions/12"),
+                 ("P-0002-x", "Manuscripts", "P-0002-x: X", "b", "")]
+        known = {"P-0002": "https://github.com/o/r/discussions/3"}
+        existing = [("P-0001 who wants to take part?", "https://github.com/o/r/discussions/9"),
+                    ("P-0002-x-old: other", "https://github.com/o/r/discussions/4")]
+        settled, todo = d.plan(items, known, existing)
+        self.assertEqual(settled, {"P-0001": "https://github.com/o/r/discussions/9",
+                                   "P-0002": "https://github.com/o/r/discussions/3",
+                                   "P-0001-test-run": "https://github.com/o/r/discussions/12"})
+        self.assertEqual([k for k, *_ in todo], ["P-0003", "P-0002-x"])  # "P-0002-x-old" is another folder
+
+
+class OpenVotes(unittest.TestCase):
+    """The website lists pull requests whose vote is still pending."""
+
+    def test_waiting(self):
+        import open_votes as o
+        pulls = [{"number": 3, "title": "Tools", "html_url": "https://github.com/o/r/pull/3", "head": {"sha": "a"}},
+                 {"number": 4, "title": "Mine", "html_url": "https://github.com/o/r/pull/4", "head": {"sha": "b"}},
+                 {"number": 5, "title": "Draft", "draft": True, "html_url": "https://github.com/o/r/pull/5",
+                  "head": {"sha": "c"}}]
+        statuses = {"a": [{"context": "Contributor vote", "state": "pending", "description": "1 of 2 approvals"}],
+                    "b": [{"context": "Contributor vote", "state": "success", "description": "ordinary"}],
+                    "c": [{"context": "Contributor vote", "state": "pending", "description": "x"}]}
+        self.assertEqual(o.waiting(pulls, statuses.get), [{"number": 3, "title": "Tools",
+                         "url": "https://github.com/o/r/pull/3/files", "needs": "1 of 2 approvals"}])
+
+
+class ChangeButtons(unittest.TestCase):
+    def test_buttons(self):
+        import build_manuscript as b
+        st = {"versions": ["v1", "v2"]}
+        html_ = " ".join(b.change_buttons(pathlib.Path("manuscripts/P-0001-x"), st))
+        self.assertIn("/edit/main/manuscripts/P-0001-x/manuscript.md", html_)
+        self.assertIn("versions?filename=v3.md", html_)
+        self.assertIn("Mark v2 preprint", html_)
+        self.assertIn("version%3A%20v2", html_)
+        self.assertNotIn("Mark", " ".join(b.change_buttons(pathlib.Path("manuscripts/P-0001-x"), {"versions": []})))

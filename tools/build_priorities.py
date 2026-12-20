@@ -63,6 +63,7 @@ def cell(s):
 
 def build(day):
     data = load_json(STATUS / "votes.json", {})
+    talk = load_json(STATUS / "discussions.json", {})
     repo, votes = data.get("repo", ""), data.get("items", {})
     work = work_folders()
     rows = []
@@ -73,6 +74,7 @@ def build(day):
             "votes": v.get("votes", 0), "accounts": accounts(work.get(pid, [])),
             "closed": bool(v.get("closed")),
             "issue": f"https://github.com/{repo}/issues/{v['issue']}" if repo and v.get("issue") else "",
+            "discussion": talk.get(pid, "") if str(talk.get(pid, "")).startswith("https://github.com/") else "",
         })
     rows.sort(key=lambda r: (r["closed"], -r["votes"], r["id"]))
     lines = ["## Priorities", "",

@@ -13,7 +13,7 @@ PID = re.compile(r"^P-(\d{4})$")
 MAX_QUESTION = 300
 
 # Files only the Actions write. Pull requests may not touch them.
-BOT_FILES = ("PRIORITIES.md", "docs/priorities.json", "docs/manuscripts/", "status/")
+BOT_FILES = ("PRIORITIES.md", "docs/priorities.json", "docs/open-votes.json", "docs/manuscripts/", "status/")
 PRIORITIES_START = "<!-- PRIORITIES LIST START -->"
 PRIORITIES_END = "<!-- PRIORITIES LIST END -->"
 

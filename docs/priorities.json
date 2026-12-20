@@ -9,6 +9,7 @@
    "accounts": [],
    "closed": false,
    "issue": "https://github.com/sci-commons/public-test/issues/6",
+   "discussion": "",
    "rank": 1
   },
   {
@@ -26,6 +27,7 @@
    ],
    "closed": false,
    "issue": "https://github.com/sci-commons/public-test/issues/7",
+   "discussion": "",
    "rank": 2
   },
   {
@@ -36,6 +38,7 @@
    "accounts": [],
    "closed": false,
    "issue": "https://github.com/sci-commons/public-test/issues/23",
+   "discussion": "",
    "rank": 3
   },
   {
@@ -46,6 +49,7 @@
    "accounts": [],
    "closed": false,
    "issue": "https://github.com/sci-commons/public-test/issues/27",
+   "discussion": "",
    "rank": 4
   }
  ]

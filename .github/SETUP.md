@@ -20,7 +20,8 @@ GitHub needs one owner account, and only it can change the settings below. Do th
 
 ## 3. Issues, Discussions and Pages
 
-- **Settings > General > Features:** tick **Issues** and **Discussions**. People open a discussion for a question before its manuscript exists, to sign on; the manuscript's `README.md` links to it.
+- **Settings > General > Features:** tick **Issues** and **Discussions**. The Maintain action opens one discussion per question and per manuscript.
+- **Discussions tab > the pencil beside Categories:** add two categories, **Questions** and **Manuscripts** (format: Open-ended discussion). Without them, discussions go in **General**.
 - **Settings > Pages:** Source **Deploy from a branch**, branch `main`, folder `/docs`. The site appears at `https://<owner>.github.io/<repo>/` and finds its own repository from that address.
 
 ## 4. Question box (no account needed)

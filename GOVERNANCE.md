@@ -18,7 +18,7 @@ You vote with a pull request review: **Approve** counts for the latest commit on
 | A manuscript version (`versions/vN.md`, in a pull request of its own) | people signed on | a majority | 7 days, and no open `/hold` |
 | The rules: this file, `AGENTS.md`, `README.md`, the licences, the checks and the vote counter, and a `public` dataset note or one that loosens its `ai_tools` rule | active contributors | a majority | 7 days |
 
-Objections must be outvoted: approvals have to be at least twice the objections. A `/hold` on an ordinary pull request turns it into one that needs a vote. A passed vote on shared files adds the `infra` label, so the checks allow them.
+Objections must be outvoted: approvals have to be at least twice the objections. A `/hold` on an ordinary pull request turns it into one that needs a vote. A passed vote on shared files adds the `infra` label, so the checks allow them. A Preprint or Published badge can only go on a released version, so the text the commons posts or publishes is always one that a majority of the people signed on approved.
 
 ## Authorship
 
