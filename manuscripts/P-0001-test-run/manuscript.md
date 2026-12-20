@@ -8,6 +8,7 @@ It makes no scientific claims and uses no data.
 
 ## Introduction
 
+The reviewer comments made me very sad.
 Question P-0001 asks whether harmonization can cause false positives.
 This test does not answer that question.
 It gives contributors something small to edit, review and release.
