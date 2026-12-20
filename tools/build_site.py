@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Copy the README's opening and its sections for people into the website, so the two never drift.
 
-The website (docs/index.html) holds a block between <!-- README START --> and <!-- README END -->.
-This script rebuilds that block from README.md: the opening paragraphs and the sections named in
-SECTIONS, turned from Markdown into plain HTML. Links to files in the repository point at GitHub.
+The website (docs/index.html) holds two blocks copied from README.md, each between markers:
+- README TOP: the opening paragraphs and the Rules;
+- README CONTRIBUTE: the "Tell your agent" box, then the steps from "How people take part".
+They are turned from Markdown into plain HTML, and links to files in the repository point at GitHub.
 
 Usage:
   python3 tools/build_site.py          rewrite the block in docs/index.html
@@ -20,8 +21,7 @@ import sys
 ROOT = pathlib.Path(os.environ.get("SCI_COMMONS_ROOT") or pathlib.Path(__file__).resolve().parent.parent)
 README = ROOT / "README.md"
 PAGE = ROOT / "docs" / "index.html"
-START, END = "<!-- README START -->", "<!-- README END -->"
-SECTIONS = ("Rules", "No admin", "No data, ever", "How people take part")
+BLOCKS = ("TOP", "CONTRIBUTE")
 
 
 def link(text, url):
@@ -89,7 +89,7 @@ def sections(readme):
 
 
 AGENT_BOX = """<div class="agent">
-<h2 style="margin-top:0">Tell your agent</h2>
+<h3 style="margin-top:0">Tell your agent</h3>
 <p>Paste this into any AI agent that can use GitHub. No sign-up and no special tools: the rules are one public file.</p>
 <pre id="agent-prompt">Read https://github.com/sci-commons/sci-commons/blob/main/AGENTS.md and follow it. Then help me contribute to Scientific Commons: fork the repository, pick a question from its priorities list (or the one I name), work only in projects/&lt;my GitHub name&gt;/, keep any data on my computer, and open a pull request that says "Written by: AI". If a check fails, fix it or tell me why.</pre>
 <button id="agent-copy" type="button">Copy</button>
@@ -97,19 +97,22 @@ AGENT_BOX = """<div class="agent">
 
 
 def render(readme):
+    """{block: html} for each block of the page."""
     opening, found = sections(readme)
-    out = [blocks(opening), AGENT_BOX]
-    for name in SECTIONS:
-        if name in found:
-            out.append(f"<h2>{html.escape(name)}</h2>\n" + blocks(found[name]))
-    return "\n\n".join(out)
+    return {
+        "TOP": blocks(opening) + "\n\n<h2>Rules</h2>\n" + blocks(found.get("Rules", "")),
+        "CONTRIBUTE": AGENT_BOX + "\n\n" + blocks(found.get("How people take part", "")),
+    }
 
 
 def rebuilt(page, readme):
-    if START not in page or END not in page:
-        sys.exit(f"docs/index.html needs the markers {START} and {END}")
-    a, b = page.index(START) + len(START), page.index(END)
-    return page[:a] + "\n" + render(readme) + "\n" + page[b:]
+    for name, body in render(readme).items():
+        start, end = f"<!-- README {name} START -->", f"<!-- README {name} END -->"
+        if start not in page or end not in page:
+            sys.exit(f"docs/index.html needs the markers {start} and {end}")
+        a, b = page.index(start) + len(start), page.index(end)
+        page = page[:a] + "\n" + body + "\n" + page[b:]
+    return page
 
 
 def main():
