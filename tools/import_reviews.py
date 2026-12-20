@@ -146,7 +146,10 @@ def take(reviews, day=None):
                 extracted, comments, problem = (docx_text if kind == "docx" else pdf_text)(raw)
                 if problem:
                     reason = f"has a {kind.upper()} file that {problem}"
-            text = FILE_LINK.sub(f"(attached {kind.upper()}, copied below)", text)
+            note = f"(attached {kind.upper()}, copied below)"
+            # GitHub writes an attachment as [name](link): replace the whole link, not just the address
+            text = re.sub(r"!?\[[^\]\n]*\]\(\s*" + FILE_LINK.pattern + r"\s*\)", note, text, flags=re.I)
+            text = FILE_LINK.sub(note, text)
         if not re.fullmatch(r"[\w.-]+", slug) or not (folder / "README.md").is_file():
             reason = "names no known manuscript"
         elif not name or "<" in name or ">" in name or not EMAIL.match(email or ""):

@@ -16,6 +16,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: write  # to start the Manuscripts build after a review is filed
 
 concurrency:
   group: write-main
@@ -60,11 +61,20 @@ jobs:
       - name: Copy the README into the website
         run: python3 tools/build_site.py
       - name: Commit if anything changed
+        id: commit
         run: |
           git add -A priorities status docs manuscripts PRIORITIES.md README.md
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          if ! git diff --cached --quiet -- manuscripts; then echo "reviews=1" >> "$GITHUB_OUTPUT"; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -q -m "Maintain: number questions, lock pre-registrations, rebuild priorities"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
           exit 1
+      # A push made with the Actions token starts no other workflow, so start the Manuscripts
+      # build here when a review was filed, and its page shows the review right away.
+      - name: Rebuild manuscript pages after a new review
+        if: steps.commit.outputs.reviews == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/manuscripts.yml/dispatches" -f ref=main

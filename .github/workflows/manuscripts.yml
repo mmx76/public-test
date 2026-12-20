@@ -4,8 +4,8 @@ name: Manuscripts
 # DOCX and PDF, copies them to docs/manuscripts/ for the website, and rebuilds the
 # README manuscripts list. (A manuscript's discussion is opened by people, before
 # the manuscript, in the Discussions tab.)
-# Runs after a merge that touches manuscripts, after the maintenance run (which
-# takes review-box answers), and when started by hand or by the auto-merge.
+# Runs after a merge that touches manuscripts, when the Maintain run files a
+# review, every three hours, and when started by hand or by the auto-merge.
 # Nothing in a manuscript is executed; pandoc only converts text.
 on:
   push:
