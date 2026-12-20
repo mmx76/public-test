@@ -73,7 +73,7 @@ Built from [`manuscripts/`](manuscripts/README.md) by the Manuscripts action. Ea
 
 ### Human reviewed
 
-- [TEST: a trial run of the manuscript flow](https://sci-commons.github.io/public-test/manuscripts/P-0001-test-run/) (P-0001 · mixed · no version yet · [discussion](https://github.com/sci-commons/public-test/discussions/12) · reviewed by Andrew Chen)
+- [TEST: a trial run of the manuscript flow](https://sci-commons.github.io/public-test/manuscripts/P-0001-test-run/) (P-0001 · mixed · no version yet · [discussion](https://github.com/sci-commons/public-test/discussions/12) · reviewed by Andrew Chen, Boen)
 
 <!-- MANUSCRIPTS LIST END -->
 
