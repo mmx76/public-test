@@ -4,7 +4,7 @@ main = "worker.js"
 compatibility_date = "2026-12-01"
 
 [vars]
-REPO = "sci-commons/sci-commons"
+REPO = "sci-commons/public-test"
 ALLOWED_ORIGIN = "https://sci-commons.github.io"
 
 [observability]
