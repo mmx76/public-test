@@ -7,4 +7,4 @@ The repository owns nothing. There is no copyright assignment and no contributor
 
 A project that uses data under a license with further terms follows those terms too. For example, work derived from Reproducible Brain Charts (CC BY-NC-SA 4.0) keeps its non-commercial and share-alike conditions, and says so in the project's `README.md`.
 
-Files in `data/<dataset>/` keep the licence of their source dataset, given in `datasets/<dataset>.md`; RBC derivatives, for example, stay CC BY-NC-SA 4.0. See [`datasets/README.md`](datasets/README.md).
+This repository never holds data, so no data licence applies to its files. Each dataset's own terms are quoted in its newest note in [`datasets/`](datasets/README.md).

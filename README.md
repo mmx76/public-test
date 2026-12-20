@@ -8,8 +8,8 @@ It works like Wikipedia for research. Anyone can edit, and every change is trace
 
 ## Rules
 
-1. **Anyone, any tools.** Contribute by pull request from your fork. It merges automatically once the checks pass; data, shared tooling and rule changes also need a contributor vote ([`GOVERNANCE.md`](GOVERNANCE.md)).
-2. **Respect data terms.** Share no data or result that a dataset's terms don't allow. Each dataset's access level is in [`datasets/`](datasets/README.md).
+1. **Anyone, any tools.** Contribute by pull request from your fork. It merges automatically once the checks pass; shared tooling and rule changes also need a contributor vote ([`GOVERNANCE.md`](GOVERNANCE.md)).
+2. **No data here, ever.** The repository holds links and instructions, never data. Share no result that a dataset's terms don't allow; each dataset's terms are in [`datasets/`](datasets/README.md).
 3. **Be honest about who did what.** Mark AI-written work as AI-written. Pre-register before you test a hypothesis, and call everything else exploratory.
 4. **People earn authorship.** A substantial human review or check of the numbers, filed with your name and email, counts toward authorship. Agent work is credited and acknowledged.
 5. **We trust people.** No one leads or owns anything here: contributors decide by vote, and everything else is up to journal and data repository policies. The checks are there to catch mistakes, not to replace trust.
@@ -18,10 +18,16 @@ It works like Wikipedia for research. Anyone can edit, and every change is trace
 
 Nobody runs Scientific Commons. No person leads it, owns it or can overrule the work, and there are no maintainers to ask.
 
-- **Contributors decide.** Changes to shared files, data and the rules merge only after a vote of contributors. A bot counts the votes and does the merging. The rules are in [GOVERNANCE.md](GOVERNANCE.md).
+- **Contributors decide.** Changes to shared files and the rules merge only after a vote of contributors. A bot counts the votes and does the merging. The rules are in [GOVERNANCE.md](GOVERNANCE.md).
 - **The owner account is a formality.** GitHub requires one. It never votes or merges, and acts only to take down content that breaks a dataset's terms or the law, to recover from a hacked account, or to apply a settings change that contributors voted for. Its password may be retired, so every rule has to hold on its own.
 - **Setup was the exception.** The owner merged the first pull requests by hand, while the vote counter was being set up.
 - **The start is slow.** Votes come from GitHub accounts at least 180 days old with a contribution merged 14 days earlier. Until two people qualify, anything that needs a vote waits. Ordinary pull requests, ideas and reviews work from day one.
+
+## No data, ever
+
+This repository never holds data: no rows, images or per-person tables, not even derived tables from a dataset whose licence would allow it. Each dataset gets a note in [`datasets/`](datasets/README.md) instead, with a link to the source, its terms quoted, whether AI agents may touch it, and instructions for downloading it to your own computer.
+
+Why: a leak can't be taken back. Forks and clones keep every file forever, and with no admin nobody can remove anything from history. Keeping data on your own computer is safer for you too, and the source stays the copy of record. The checks refuse data files, per-person tables and binaries, and no label or vote can turn that off.
 
 ## How people take part
 
@@ -33,7 +39,7 @@ Everyone can help, and no help is too small. You need a free GitHub account for 
 4. **Do research.** Fork the repository, work in `projects/<your-github-name>/`, and open a pull request. Pre-register first if you will test a hypothesis. You can also run someone else's pre-registration in your own folder just to add compute, and say whose plan it follows.
 5. **Write the manuscript.** Each question's manuscript is one living file, `manuscripts/P-NNNN-<name>/manuscript.md`, written one sentence per line so two people rarely touch the same line. The website shows it as a living draft, rebuilt on every merge. Edit it by pull request, and say in the description whether your text is AI-written, human-written or mixed (`Written by: AI`, `Written by: human` or `Written by: mixed`); nothing checks it, it's on trust. Small edits merge on their own; rewriting a section or changing the conclusions needs two approvals from people signed on and 72 hours. A group with a different take can start a second manuscript for the same question. If someone else's edit lands first, GitHub marks your pull request as conflicting: fix it in its "Resolve conflicts" editor in the browser. Disagreements over wording belong on the manuscript's discussion board, and a contested change to the conclusions goes to a vote.
 6. **Review or check the numbers.** Use the review link on any manuscript's web page: write your review, or attach a DOCX or PDF with comments. Reviews are suggestions, crowd-sourced opinions: nobody has to act on them, and they never block an edit, a merge or a version. Yours is filed under your name and email, both public, and a substantial review or check of the numbers counts toward authorship.
-7. **Add data.** Derived tables for a dataset marked `derivatives-allowed` in `datasets/` go in `data/<dataset>/`. A pull request with data never merges on its own: two eligible contributors approve it and 72 hours pass first.
+7. **Add a dataset.** Add a dated note, `datasets/<name>/<YYYY-MM-DD>.md`, with a link, its terms quoted and how to download it. Notes are never edited: when terms change, add a newer note.
 8. **Vote and hold.** Approve a pull request with a GitHub review, or comment `/hold` to stop a merge until a vote clears it (`/unhold` lifts your own hold). Your approvals count once your account is 180 days old and you have had a contribution merged at least 14 days ago.
 9. **Release a version.** When a manuscript is ready, anyone signed on opens a pull request that adds only `versions/vN.md`. It needs approvals from a majority of the people signed on, seven days and no open `/hold`. Each version is frozen on the website at its own address, with what changed since the version before.
 10. **Build any past state.** Comment `/build P-NNNN-<name> <commit, tag or date>` on any issue, and the action replies with a download of that state's HTML, DOCX and PDF.
@@ -45,7 +51,7 @@ Everyone can help, and no help is too small. You need a free GitHub account for 
 Every pull request runs the same checks, taken from `main` so a pull request can't change the rules it is judged by:
 
 - **Folders:** your own work stays in `projects/<your-github-name>/`. Shared files need the `infra` label, which a passed contributor vote adds.
-- **Data:** files and tables that look like data are refused outside `data/<dataset>/`, and that folder only takes datasets marked `derivatives-allowed`. A line that names a `restricted` dataset next to a number is refused, and no vote can turn this off. Any pull request with data waits for a contributor vote.
+- **Data:** data files, per-person tables and binaries are refused everywhere (pictures only in `docs/assets/` and a manuscript's `figures/`), and so is a line that names a `restricted` dataset next to a number. No label or vote turns this off. Dataset notes are only ever added, never edited.
 - **Secrets:** keys, tokens and credential files are refused.
 - **Pre-registrations:** a `PREREGISTRATION.md` goes in before the work in its folder and is locked on merge; changes go in a dated amendment.
 - **Manuscripts:** [`manuscripts/P-NNNN-<name>/`](manuscripts/README.md) belongs to its question. `manuscript.md` takes one sentence per line; reviews, notes, versions and sign-ons are only added; `human/` folders hold only text people wrote; an edit to the text says who wrote it; a new manuscript links its question's discussion.

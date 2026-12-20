@@ -20,7 +20,7 @@ Most weight is on keeping data out, because a leak is the one mistake that can't
 3. **Auto-merge is only as good as the checks.** Anything they don't test gets in: wrong science, misleading claims, near-duplicate work, or large volumes of low-effort agent output. A `/hold` comment from any contributor and the draft state stop a merge, but only if someone is watching.
 4. **Agents produce more than people can read.** One AI agent group wrote about 2,800 files in five days elsewhere. Volume can bury the few results that matter, and earlier projects show that reviewer time, not contributor time, is what runs out.
 5. **Credit and authorship are unresolved.** Running an agent counts as contributing, but nothing here yet says how author lists are built. Deep Review's answer (tiers, random order within a tier, written down in advance) is one option.
-6. **Licences mix.** Code is MIT and text CC BY 4.0, while RBC derivatives are CC BY-NC-SA 4.0 (non-commercial, share-alike). A folder that mixes them carries the stricter terms, and contributors may not notice.
+6. **Licences mix.** Code is MIT and text CC BY 4.0, while work built on a dataset such as RBC (CC BY-NC-SA 4.0, non-commercial, share-alike) carries that dataset's terms too, and contributors may not notice.
 7. **"Every number re-derived" is a promise, not a check.** Nothing in the repository yet marks which results have been independently re-derived, so readers can't tell checked numbers from unchecked ones.
 8. **Locked pre-registrations rely on Git history.** The lock is honest only if `main` can't be force-pushed. Branch protection on `main` should block force pushes and deletions.
 9. **The repository is private.** Outside contributors can't fork a private repository unless they are invited, so the open model doesn't work yet.
@@ -28,9 +28,9 @@ Most weight is on keeping data out, because a leak is the one mistake that can't
 
 ## What this repository now does about them
 
-- Data rules by dataset: one file per dataset in `datasets/`, each marked `public`, `derivatives-allowed` or `restricted`, and a `data/` folder only for datasets that allow derivatives.
-- Checks on every pull request (`tools/check_pr.py`): no data files or per-person tables outside `data/` and `synthetic/` or `simulated/` folders; no identifying columns; no secrets or licence files; no number on a line that names a restricted dataset; data rules read from `main`, so a pull request can't approve its own data.
-- Auto-merge (`.github/workflows/automerge.yml`) runs only after the checks pass, runs none of the pull request's code, and honours the `hold` label and draft state.
+- No data at all: each dataset is a folder of dated, append-only notes in `datasets/` (link, terms, AI rules, download steps), marked `public` or `restricted`; the data itself stays on people's own computers.
+- Checks on every pull request (`tools/check_pr.py`): no data files, per-person tables or binaries anywhere (generated tables only in `synthetic/` or `simulated/` folders, pictures only in `docs/assets/` and manuscript `figures/`); no secrets or licence files; no number on a line that names a restricted dataset; dataset rules read from `main`, so a pull request can't loosen the rules it is judged by.
+- Auto-merge (`.github/workflows/automerge.yml`) runs only after the checks pass, runs none of the pull request's code, and honours `/hold` and the draft state.
 - Conflict-free layout: everyone writes only in `projects/<their-name>/`, new questions and datasets are new files, and the Actions alone write the generated files.
 
 ## Settings only the owner account can change
@@ -38,7 +38,7 @@ Most weight is on keeping data out, because a leak is the one mistake that can't
 - Make the repository public when it should accept outside contributions.
 - Protect `main`: no force pushes or deletions; allow the Actions to push the maintenance commits.
 - Under Actions settings, decide whether first-time contributors' workflows run without approval.
-- Give the `infra`, `data-reviewed` and `hold` labels to people you trust; they are the only overrides.
+- No label overrides the data guard; the `infra` label comes only from a passed contributor vote.
 
 ## Sources
 

@@ -18,12 +18,6 @@ PRIORITIES_START = "<!-- PRIORITIES LIST START -->"
 PRIORITIES_END = "<!-- PRIORITIES LIST END -->"
 
 
-# Paths a person must look at before they merge: anything in data/, data files and tables anywhere.
-# .github/workflows/automerge.yml uses this same pattern (a test keeps the two equal).
-DATA_REVIEW_PATTERN = (r"(^|/)data/|\.(csv|tsv|nii|mgz|mgh|dcm|ima|gii|cifti|h5|hdf5|parquet|feather|arrow|sav|dta|"
-                       r"sas7bdat|rds|rda|rdata|mat|npy|npz|pkl|pickle|xlsx|xls|edf|bdf|set|fif|zip|tar|gz|tgz|"
-                       r"7z|bz2|xz|db|sqlite|sqlite3)$")
-DATA_REVIEW = re.compile(DATA_REVIEW_PATTERN, re.I)
 MANUSCRIPTS_START = "<!-- MANUSCRIPTS LIST START -->"
 MANUSCRIPTS_END = "<!-- MANUSCRIPTS LIST END -->"
 
@@ -56,7 +50,8 @@ AI_TRAILER = re.compile(
     re.I | re.M)
 
 DATASETS = ROOT / "datasets"
-ACCESS = ("public", "derivatives-allowed", "restricted")
+ACCESS = ("public", "restricted")
+AI_TOOLS = ("allowed", "barred", "check the terms")
 
 
 def dataset_header(text):
@@ -72,15 +67,27 @@ def dataset_header(text):
     return out
 
 
-def datasets(root=None):
-    """{slug: header} for every datasets/<slug>.md."""
-    folder = pathlib.Path(root or ROOT) / "datasets"
+# Each dataset is a folder of dated notes, datasets/<slug>/<YYYY-MM-DD>.md. The newest note counts;
+# older ones stay as history, and a change is always a new note.
+DATASET_NOTE = re.compile(r"^datasets/([a-z0-9][a-z0-9-]*)/(\d{4}-\d{2}-\d{2})\.md$")
+
+
+def latest_notes(paths):
+    """{slug: path of its newest note} from a list of repository paths."""
     out = {}
-    if folder.is_dir():
-        for p in sorted(folder.glob("*.md")):
-            if p.name.lower() != "readme.md":
-                out[p.stem] = dataset_header(p.read_text(encoding="utf-8", errors="replace"))
+    for p in sorted(paths):
+        m = DATASET_NOTE.match(p)
+        if m:
+            out[m.group(1)] = p
     return out
+
+
+def datasets(root=None):
+    """{slug: header} from the newest note of every dataset."""
+    root = pathlib.Path(root or ROOT)
+    paths = [p.relative_to(root).as_posix() for p in (root / "datasets").glob("*/*.md")] if (root / "datasets").is_dir() else []
+    return {slug: dataset_header((root / p).read_text(encoding="utf-8", errors="replace"))
+            for slug, p in latest_notes(paths).items()}
 
 
 def restricted_names(sets):

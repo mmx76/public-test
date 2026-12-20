@@ -217,50 +217,73 @@ class ToolTests(unittest.TestCase):
         self.assertFails(self.pr({"projects/ada/P-0001-x/PREREGISTRATION.md": "new plan\n"}, base_files=base),
                          "locked pre-registration")
 
-    # datasets and data
-    RBC = "---\nname: RBC\naccess: derivatives-allowed\nlicense: CC BY-NC-SA 4.0\naliases: RBC\n---\n"
-    LBCC = "---\nname: LBCC\naccess: restricted\nlicense: DUAs\naliases: LBCC\n---\n"
+    # datasets and data: the repository never holds data
+    RBC = "---\nname: RBC\naccess: public\nlicense: CC BY-NC-SA 4.0\nai_tools: allowed\naliases: RBC\n---\n"
+    LBCC = "---\nname: LBCC\naccess: restricted\nlicense: DUAs\nai_tools: barred\naliases: LBCC\n---\n"
 
-    def test_derived_table_passes_for_dataset_that_allows_it(self):
-        base = {"datasets/rbc.md": self.RBC}
-        self.assertPasses(self.pr({"data/rbc/thickness.csv": "participant_id,ct\nsub-1,2.5\n"}, base_files=base))
+    def test_no_data_folder_even_for_a_public_dataset(self):
+        base = {"datasets/rbc/2026-01-01.md": self.RBC}
+        self.assertFails(self.pr({"data/rbc/thickness.tsv": "participant_id\tct\nsub-1\t2.5\n"}, base_files=base),
+                         "participant-level column")
 
-    def test_derived_table_fails_when_dataset_added_in_same_pull_request(self):
-        self.assertFails(self.pr({"datasets/rbc.md": self.RBC, "data/rbc/t.csv": "participant_id,ct\nsub-1,2.5\n"}),
-                         "doesn't exist")
+    def test_data_files_fail_whatever_the_labels(self):
+        self.assertFails(self.pr({"projects/ada/brain.nii.gz": "x"}, labels="infra,data-reviewed"), "never holds data")
 
-    def test_restricted_dataset_folder_fails(self):
-        base = {"datasets/lbcc.md": self.LBCC}
-        self.assertFails(self.pr({"data/lbcc/t.csv": "a,b\n1,2\n"}, base_files=base), "only datasets marked")
+    def test_binaries_fail_outside_the_picture_folders(self):
+        png = "\x89PNG\r\n\x1a\n\0\0"
+        self.assertFails(self.pr({"projects/ada/fig.png": png}), "only pictures in docs/assets/")
+        self.again()
+        self.assertFails(self.pr({"projects/ada/report.pdf": "%PDF-1.4\0"}), "is a binary file")
+        self.again()
+        self.assertFails(self.pr({"projects/ada/tool": "MZ\0\0\0"}), "is a binary file")
+        self.again()
+        self.assertPasses(self.pr({"docs/assets/logo.png": png}, labels="infra"))
 
-    def test_identifying_column_in_derived_table_fails(self):
-        base = {"datasets/rbc.md": self.RBC}
-        self.assertFails(self.pr({"data/rbc/t.csv": "participant_id,dob\nsub-1,2001-01-01\n"}, base_files=base),
-                         "identifying column")
-
-    def test_number_next_to_restricted_dataset_fails_until_reviewed(self):
-        base = {"datasets/lbcc.md": self.LBCC}
+    def test_number_next_to_restricted_dataset_fails_whatever_the_labels(self):
+        base = {"datasets/lbcc/2026-01-01.md": self.LBCC}
         text = "In LBCC the effect was 0.42 (2026-12-18).\n"
         self.assertFails(self.pr({"projects/ada/x/RESULT.md": text}, base_files=base), "restricted dataset LBCC")
-        self.r.git("checkout", "-q", "main")
-        self.r.git("branch", "-q", "-D", "pr")
-        self.assertPasses(self.pr({"projects/ada/x/RESULT.md": text}, base_files=base, labels="data-reviewed"))
+        self.again()
+        self.assertFails(self.pr({"projects/ada/x/RESULT.md": text}, base_files=base, labels="infra,data-reviewed"),
+                         "restricted dataset LBCC")
 
     def test_naming_restricted_dataset_with_only_dates_passes(self):
-        base = {"datasets/lbcc.md": self.LBCC}
+        base = {"datasets/lbcc/2026-01-01.md": self.LBCC}
         self.assertPasses(self.pr({"projects/ada/x/PLAN.md": "Uses LBCC, checked 2026-12-18 and in 2025.\n"},
                                   base_files=base))
 
-    def test_new_dataset_file_passes_and_edit_needs_infra(self):
-        self.assertPasses(self.pr({"datasets/rbc.md": self.RBC}))
-        self.r.git("checkout", "-q", "main")
-        self.r.git("branch", "-q", "-D", "pr")
-        base = {"datasets/rbc.md": self.RBC}
-        self.assertFails(self.pr({"datasets/rbc.md": self.RBC.replace("derivatives-allowed", "public")},
-                                 base_files=base), "contributor vote")
+    def test_dataset_notes_are_append_only(self):
+        self.assertPasses(self.pr({"datasets/rbc/2026-01-01.md": self.RBC}))
+        self.again()
+        base = {"datasets/rbc/2026-01-01.md": self.RBC}
+        tighter = self.RBC.replace("access: public", "access: restricted")
+        self.assertPasses(self.pr({"datasets/rbc/2026-02-01.md": tighter}, base_files=base))
+        self.again()
+        self.assertFails(self.pr({"datasets/rbc/2026-01-01.md": tighter}, base_files=base, labels="infra"),
+                         "never edited or deleted")
+        self.again()
+        self.assertFails(self.pr({"datasets/rbc/2025-12-01.md": tighter}, base_files=base), "dated after the newest")
+        self.again()
+        self.assertFails(self.pr({"datasets/rbc/2999-01-01.md": tighter}, base_files=base), "in the future")
+        self.again()
+        self.assertFails(self.pr({"datasets/rbc.md": self.RBC}), "datasets/<name>/<YYYY-MM-DD>.md")
+
+    def test_newest_dataset_note_counts(self):
+        base = {"datasets/lbcc/2026-01-01.md": self.LBCC.replace("access: restricted", "access: public"),
+                "datasets/lbcc/2026-02-01.md": self.LBCC}
+        self.assertFails(self.pr({"projects/ada/x/RESULT.md": "In LBCC the effect was 0.42.\n"}, base_files=base),
+                         "restricted dataset LBCC")
+
+    def test_dataset_note_needs_ai_tools(self):
+        self.assertFails(self.pr({"datasets/x/2026-01-01.md": "---\nname: X\naccess: public\n---\n"}),
+                         "needs a header with ai_tools")
+
+    def test_derivatives_allowed_is_no_longer_an_access_level(self):
+        self.assertFails(self.pr({"datasets/x/2026-01-01.md": "---\nname: X\naccess: derivatives-allowed\n---\n"}),
+                         "needs a header with access")
 
     def test_new_dataset_file_needs_access_level(self):
-        self.assertFails(self.pr({"datasets/x.md": "---\nname: X\n---\n"}), "needs a header with access")
+        self.assertFails(self.pr({"datasets/x/2026-01-01.md": "---\nname: X\n---\n"}), "needs a header with access")
 
     def test_locked_prereg_can_be_withdrawn_only_with_infra(self):
         lock = json.dumps({"projects/ada/P-0001-x/PREREGISTRATION.md": {"sha256": "x"}})
@@ -470,26 +493,15 @@ class ToolTests(unittest.TestCase):
             line = re.sub(r"\[`?([^\]`]+)`?\]\([^)]*\)", r"\1", line).replace("**", "")
             self.assertIn(line.strip(), page)
 
-    def test_votes_hold_back_data(self):
-        sys.path.insert(0, str(TOOLS))
-        try:
-            from commons import DATA_REVIEW
-            import governance
-        finally:
-            sys.path.pop(0)
-        for path in ("data/rbc/x.tsv", "projects/ada/out/table.csv", "projects/ada/scan.nii.gz", "a/data/b.md"):
-            self.assertTrue(DATA_REVIEW.search(path), path)
-            self.assertEqual(governance.level_of([("added", path)], "ada")[0], "guarded", path)
-        for path in ("projects/ada/README.md", "projects/ada/metadata.md"):
-            self.assertFalse(DATA_REVIEW.search(path), path)
+    def test_vote_counter_never_checks_out_pull_request_code(self):
         flow = (TOOLS.parent / ".github/workflows/automerge.yml").read_text()
         self.assertIn("tools/governance.py", flow)
-        self.assertNotIn("pull_request.head", flow)  # never checks out a pull request's code
+        self.assertNotIn("pull_request.head", flow)
 
     def test_review_form_import(self):
         for rel, text in self.MS.items():
             self.r.write(rel, text)
-        self.r.write("datasets/secret-cohort.md", "---\naccess: restricted\naliases: SECRETCOHORT\n---\n")
+        self.r.write("datasets/secret-cohort/2026-01-01.md", "---\naccess: restricted\naliases: SECRETCOHORT\n---\n")
         sys.path.insert(0, str(self.r.dir / "tools"))
         mods = ("commons", "build_manuscript", "check_pr", "import_reviews", "issue_forms", "votes")
         try:
@@ -682,15 +694,11 @@ class ToolTests(unittest.TestCase):
         base = {"projects/ada/P-0001-x/PREREGISTRATION.md": "plan\n", "status/prereg-lock.json": lock}
         self.assertPasses(self.pr({"projects/ada/P-0001-x/synthetic/table.csv": rows}, base_files=base))
 
-    def test_imaging_file_fails_unless_reviewed(self):
-        self.assertFails(self.pr({"projects/ada/brain.nii.gz": "x"}), "looks like a data file")
-
-    def test_reviewed_label_skips_data_but_not_secrets(self):
+    def test_secrets_fail_alongside_data(self):
         key = "AKIA" + "ABCDEFGHIJKLMNOP"
-        res = self.pr({"projects/ada/brain.nii.gz": "x", "projects/ada/conf.txt": f"key={key}\n"},
-                      labels="data-reviewed")
+        res = self.pr({"projects/ada/brain.nii.gz": "x", "projects/ada/conf.txt": f"key={key}\n"})
         self.assertFails(res, "AWS access key")
-        self.assertNotIn("looks like a data file", res.stdout)
+        self.assertIn("never holds data", res.stdout)
 
     def test_freesurfer_license_fails(self):
         lic = "someone@example.org\n12345\n *" + "CabcdefGHIJ12\n FSxyzabc\n"

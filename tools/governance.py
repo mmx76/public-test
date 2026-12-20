@@ -4,7 +4,7 @@
 The rules are in GOVERNANCE.md. In short:
 - ordinary pull requests (your own projects/<you>/ folder, a new question, new
   manuscript files) merge once the checks pass;
-- guarded ones (data, shared tooling, .github/, the website, anything else
+- guarded ones (shared tooling, .github/, the website, anything else
   outside your own folder) need approvals from eligible contributors and 72
   hours with the latest commit unchanged;
 - rule changes (GOVERNANCE.md, AGENTS.md, README.md, the licences, datasets/,
@@ -24,8 +24,8 @@ This tool never checks out or runs a pull request's code. It reads the GitHub
 API, sets a "Contributor vote" commit status, keeps one comment up to date on
 the pull request, grants the `infra` label once a vote passes (so the checks
 allow shared files), and merges when the vote has passed and the checks are
-green. Nothing a vote does can turn off the data guard: the `data-reviewed`
-label is never granted by a vote.
+green. Nothing a vote does can turn off the data guard: the checks refuse data
+files whatever the labels.
 
 Usage (GitHub Actions sets GH_TOKEN and GITHUB_REPOSITORY):
   python3 tools/governance.py --pr 12      one pull request
@@ -44,11 +44,12 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from commons import DATA_REVIEW, dataset_header
+from commons import dataset_header
 
 API = "https://api.github.com"
 CONTEXT = "Contributor vote"
 MARKER = "<!-- contributor-vote -->"
+AI_RANK = {"allowed": 0, "check the terms": 1, "barred": 2}
 REQUIRED_CHECKS = ("Folders, questions, pre-registrations, data and secrets", "Tool tests")
 ACCOUNT_DAYS = 180
 FIRST_COMMIT_DAYS = 14
@@ -120,8 +121,6 @@ def requirements(files, author, added_dataset_access=None, base_texts=None):
         elif path.startswith("datasets/"):
             if not (status == "added" and path.endswith(".md") and added_dataset_access.get(path) == "restricted"):
                 reqs.add(("rules", "")); why.append(f"{path} sets what data may be shared")
-        elif DATA_REVIEW.search(path):
-            reqs.add(("guarded", "")); why.append(f"{path} is data")
         elif m:
             name, sub = m.groups()
             if sub.startswith("versions/") and status == "added":
@@ -318,12 +317,24 @@ def decide(api, number, now, dry=False, people_cache=None, out=print):
     owner = api.repo.split("/")[0]
     labels = {l["name"] for l in pr.get("labels", [])}
     files = api.pages(f"/repos/{{repo}}/pulls/{number}/files")
-    access = {}
+    access = {}  # a new dataset note needs no vote only if it is restricted and no looser than the one before
     for status, path in [(f["status"], f["filename"]) for f in files]:
         if status == "added" and path.startswith("datasets/") and path.endswith(".md"):
             try:
                 raw = api.get(f"/repos/{{repo}}/contents/{urllib.parse.quote(path)}?ref={sha}")
-                access[path] = dataset_header(base64.b64decode(raw["content"]).decode("utf-8", "replace")).get("access", "")
+                new = dataset_header(base64.b64decode(raw["content"]).decode("utf-8", "replace"))
+                folder = path.rsplit("/", 1)[0]
+                try:
+                    listing = api.get(f"/repos/{{repo}}/contents/{urllib.parse.quote(folder)}?ref={pr['base']['sha']}")
+                    older = sorted(x["path"] for x in listing if x["path"].endswith(".md") and x["path"] < path)
+                except urllib.error.HTTPError:
+                    older = []
+                old = {}
+                if older:
+                    raw = api.get(f"/repos/{{repo}}/contents/{urllib.parse.quote(older[-1])}?ref={pr['base']['sha']}")
+                    old = dataset_header(base64.b64decode(raw["content"]).decode("utf-8", "replace"))
+                looser = AI_RANK.get(new.get("ai_tools"), 0) < AI_RANK.get(old.get("ai_tools"), 0)
+                access[path] = "loosens" if looser else new.get("access", "")
             except urllib.error.HTTPError:
                 pass
     base_texts = {}
