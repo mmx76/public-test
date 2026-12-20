@@ -27,6 +27,16 @@
    "closed": false,
    "issue": "https://github.com/sci-commons/public-test/issues/7",
    "rank": 2
+  },
+  {
+   "id": "P-0003",
+   "question": "Can vibe coding disrupt sleep?",
+   "path": "priorities/P-0003.md",
+   "votes": 0,
+   "accounts": [],
+   "closed": false,
+   "issue": "https://github.com/sci-commons/public-test/issues/23",
+   "rank": 3
   }
  ]
 }
