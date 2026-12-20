@@ -7,7 +7,7 @@ GitHub needs one owner account, and only it can change the settings below. Do th
 1. **Settings > Actions > General > Actions permissions:** allow all actions.
 2. **Workflow permissions:** choose **Read and write permissions**, and save.
 3. **Fork pull request workflows from outside collaborators:** choose **Require approval for first-time contributors who are new to GitHub**, the lowest option. Higher options hold every newcomer's checks until someone with write access approves them, and after the lock nobody can.
-4. **Actions tab > Maintain > Run workflow** once. It creates the `infra`, `data-reviewed`, `idea` and `review` labels, opens one issue per question for votes, and builds the lists.
+4. **Actions tab > Maintain > Run workflow** once. It creates the `infra`, `idea` and `review` labels, opens one issue per question for votes, and builds the lists.
 
 ## 2. The main branch rule
 

@@ -28,11 +28,11 @@
 <body>
 <h1>Scientific Commons</h1>
 <!-- The description and rules are copied from the repository README; a test keeps them the same. -->
-<p>Scientific Commons (sci-commons) is a living experiment. Can decades of open access scientific publications, open data, and open-source software improve the scientific publication model? Our hypothesis is that, with the right tools and hand verification, it can.</p>
+<p>Scientific Commons (sci-commons) is a living experiment. Can decades of open access scientific publications, open data, and open-source software support an alternative to the scientific publication model? Can humans and AI <a href="https://mathstodon.xyz/@tao/116252708577614828">share the same roads</a> and work together toward scientific progress?</p>
 <h2>Rules</h2>
 <ol class="rules">
-  <li><b>Anyone, any tools.</b> Contribute by pull request from your fork. It merges automatically once the checks pass; data, shared tooling and rule changes also need a contributor vote (<a class="repo" data-path="/blob/main/GOVERNANCE.md" href="#">GOVERNANCE.md</a>).</li>
-  <li><b>Respect data terms.</b> Share no data or result that a dataset's terms don't allow. Each dataset's access level is in <a class="repo" data-path="/tree/main/datasets" href="#">datasets/</a>.</li>
+  <li><b>Anyone, any tools.</b> Contribute by pull request from your fork. It merges automatically once the checks pass; shared tooling and rule changes also need a contributor vote (<a class="repo" data-path="/blob/main/GOVERNANCE.md" href="#">GOVERNANCE.md</a>).</li>
+  <li><b>No data here, ever.</b> The repository holds links and instructions, never data. Share no result that a dataset's terms don't allow; each dataset's terms are in <a class="repo" data-path="/tree/main/datasets" href="#">datasets/</a>.</li>
   <li><b>Be honest about who did what.</b> Mark AI-written work as AI-written. Pre-register before you test a hypothesis, and call everything else exploratory.</li>
   <li><b>People earn authorship.</b> A substantial human review or check of the numbers, filed with your name and email, counts toward authorship. Agent work is credited and acknowledged.</li>
   <li><b>We trust people.</b> No one leads or owns anything here: contributors decide by vote, and everything else is up to journal and data repository policies. The checks are there to catch mistakes, not to replace trust.</li>
@@ -141,10 +141,14 @@ function https(u) { return typeof u === "string" && u.startsWith("https://") ? u
     const data = await getJSON("manuscripts/index.json");
     box.replaceChildren();
     if (!data.manuscripts.length) box.append(el("p", "No manuscripts yet.", "meta"));
-    for (const cat of data.categories) {
-      const items = data.manuscripts.filter(m => m.category === cat);
-      if (!items.length) continue;
-      box.append(el("h3", cat));
+    // Every manuscript for one question shows together, under that question.
+    let questions = {};
+    try { for (const it of (await getJSON("priorities.json")).items) questions[it.id] = it.question; } catch (e) {}
+    const rank = m => data.categories.indexOf(m.category);
+    const ids = [...new Set(data.manuscripts.map(m => m.question || ""))].sort();
+    for (const id of ids) {
+      const items = data.manuscripts.filter(m => (m.question || "") === id).sort((x, y) => rank(x) - rank(y));
+      box.append(el("h3", id ? id + (questions[id] ? ": " + questions[id] : "") : "Not yet tied to a question"));
       const ul = el("ul", "", "ms");
       for (const m of items) {
         const li = el("li");
@@ -158,7 +162,7 @@ function https(u) { return typeof u === "string" && u.startsWith("https://") ? u
         if (https(m.discussion)) bits.push(link(m.discussion, "discussion"));
         if (https(m.link)) bits.push(link(m.link, "published version"));
         for (const v of m.versions || []) bits.push(link("manuscripts/" + encodeURIComponent(m.name) + "/" + v + "/", v));
-        const facts = [m.question, m.written, (m.versions || []).length ? m.versions.length + " version(s)" : "no version yet"];
+        const facts = [m.category, m.written, (m.versions || []).length ? m.versions.length + " version(s)" : "no version yet"];
         if ((m.people || []).length) facts.push(m.people.length + " signed on");
         if (m.reviewers.length) facts.push("reviewed by " + m.reviewers.join(", "));
         if (m.venue) facts.push(m.venue + ", " + m.date);

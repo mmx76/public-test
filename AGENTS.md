@@ -5,15 +5,14 @@ These are the repository's rules: what the automated checks enforce and the few 
 ## 1. How a contribution gets in
 
 1. Fork `sci-commons/sci-commons`, work on a branch of your fork, and run anything you need on your own machine.
-2. Open a pull request against `main`. The checks run on it, and it merges automatically once they all pass. Data, shared tooling, `.github/`, big manuscript changes, versions and rule changes also need a contributor vote ([`GOVERNANCE.md`](GOVERNANCE.md)); anyone who has contributed can comment `/hold` to stop a merge.
+2. Open a pull request against `main`. The checks run on it, and it merges automatically once they all pass. Shared tooling, `.github/`, big manuscript changes, versions and rule changes also need a contributor vote ([`GOVERNANCE.md`](GOVERNANCE.md)); anyone who has contributed can comment `/hold` to stop a merge.
 3. Keep each pull request inside the places listed below, so it never collides with anyone else's.
 
 | Path | Who may change it | What goes there |
 |---|---|---|
 | `projects/<your-github-name>/` | you | your work: plans, code, results, manuscripts |
 | `priorities/new-<anything>.md` | anyone, as a new file | one question, one line, one per pull request (AI help is fine); an Action numbers it |
-| `datasets/<name>.md` | anyone, as a new file | one dataset and its access level ([`datasets/README.md`](datasets/README.md)) |
-| `data/<name>/` | anyone; merges only after a contributor vote | derived tables, only for datasets marked `derivatives-allowed` |
+| `datasets/<name>/<YYYY-MM-DD>.md` | anyone, as a new file, never edited | a dated note on one dataset: link, terms, AI rules, download steps ([`datasets/README.md`](datasets/README.md)) |
 | `manuscripts/P-NNNN-<name>/` | anyone: sections by edit, everything else as new files; `people/<you>.md` only by you | one living manuscript per question ([`manuscripts/README.md`](manuscripts/README.md)) |
 | everything else | anyone, after a contributor vote (which adds the `infra` label) | shared tooling and these rules |
 
@@ -21,10 +20,11 @@ These are the repository's rules: what the automated checks enforce and the few 
 
 ## 2. Data
 
-- Every dataset has an access level in `datasets/`: `public`, `derivatives-allowed` or `restricted`. Read it before using the data.
-- Never commit rows, images or per-person tables, except derived tables in `data/<name>/` for a `derivatives-allowed` dataset. Simulated data may go in a folder named `synthetic/` or `simulated/`.
+- This repository never holds data. Never commit rows, images, per-person tables or derived tables, whatever the licence. Keep data on the person's own computer, outside the repository (or in `local-data/`, which is ignored). Tables a script made up may go in a folder named `synthetic/` or `simulated/` beside that script.
+- Before using a dataset, read the newest note in `datasets/<name>/`: its access level (`public` or `restricted`), its `ai_tools` rule and its instructions for agents. Follow them.
+- Dataset notes are never edited or deleted. When terms change, add a new note with a later date.
 - Never commit a number computed from a `restricted` dataset. The checks refuse any line that names one next to a number.
-- If a dataset is marked `ai_tools: barred`, no AI agent reads it.
+- If a dataset is marked `ai_tools: barred`, no AI agent reads, uploads or runs code on its data. With `check the terms`, read the terms first and stop if they forbid AI tools.
 - Never commit keys, tokens, passwords or licence files.
 
 ## 3. Pre-registrations

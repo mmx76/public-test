@@ -13,16 +13,17 @@ You vote with a pull request review: **Approve** counts for the latest commit on
 | Change | Who decides | Approvals | Wait (from the latest commit) |
 |---|---|---|---|
 | Your own `projects/<you>/` folder, a new question, new review or note files, small manuscript edits | nobody: the checks | none | none |
-| Data, shared tooling, `.github/`, the website, other people's folders | eligible contributors | 2 (or every eligible contributor, if fewer) | 72 hours |
+| Shared tooling, `.github/`, the website, other people's folders | eligible contributors | 2 (or every eligible contributor, if fewer) | 72 hours |
 | A big manuscript change: more than 10 lines removed or 40 changed in `manuscript.md`, the file removed or renamed, or any line under its abstract, summary or conclusions headings removed or changed | people signed on | 2 (or all of them, if fewer) | 72 hours |
 | A manuscript version (`versions/vN.md`, in a pull request of its own) | people signed on | a majority | 7 days, and no open `/hold` |
-| The rules: this file, `AGENTS.md`, `README.md`, the licences, `datasets/`, the checks and the vote counter | active contributors | a majority | 7 days |
+| The rules: this file, `AGENTS.md`, `README.md`, the licences, the checks and the vote counter, and a `public` dataset note or one that loosens its `ai_tools` rule | active contributors | a majority | 7 days |
 
 Objections must be outvoted: approvals have to be at least twice the objections. A `/hold` on an ordinary pull request turns it into one that needs a vote. A passed vote on shared files adds the `infra` label, so the checks allow them.
 
 ## What no vote can change
 
-- The data guard. A vote never adds the `data-reviewed` label, so no pull request can publish rows from a dataset whose terms don't allow it, or a number next to a restricted dataset's name.
+- The data guard. The repository never holds data: the checks refuse data files, per-person tables, binaries and numbers next to a restricted dataset's name whatever the labels, so no vote can let data in.
+- The dataset notes' history. Notes in `datasets/` are only ever added; none can be edited or deleted.
 - Anyone's own data terms and licences (`LICENSES.md`).
 
 ## The owner account

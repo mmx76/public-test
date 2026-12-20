@@ -1,5 +1,6 @@
 """Tests for the contributor vote counter. Run: python3 -m unittest discover -s tools/tests"""
 import base64
+import urllib.error
 import datetime as dt
 import pathlib
 import sys
@@ -74,6 +75,10 @@ class FakeApi:
             return {"content": base64.b64encode(self.contents.get("base", "").encode()).decode()}
         if "/contents/" in path:
             name = path.split("/contents/")[1].split("?")[0].replace("%2F", "/")
+            if isinstance(self.contents.get(name), list):  # a folder listing
+                return [{"path": f"{name}/{n}"} for n in self.contents[name]]
+            if name not in self.contents:
+                raise urllib.error.HTTPError(path, 404, "Not Found", {}, None)
             return {"content": base64.b64encode(self.contents[name].encode()).decode()}
         if "/actions/workflows/checks.yml/runs" in path:
             return {"workflow_runs": [{"id": 77}]}
@@ -110,20 +115,35 @@ class LevelTests(unittest.TestCase):
         files = [("added", "projects/ada/x/a.py"), ("added", "priorities/new-q.md"), ("added", "manuscripts/P-0001-x/ai/drafts/002-v.md")]
         self.assertEqual(g.level_of(files, "ada")[0], "ordinary")
 
+    def test_dataset_note_that_loosens_ai_rules_needs_a_rules_vote(self):
+        old = "---\naccess: restricted\nai_tools: barred\n---\n"
+        new = "---\naccess: restricted\nai_tools: allowed\n---\n"
+        contents = {"datasets/lbcc": ["2026-01-01.md"], "datasets/lbcc/2026-01-01.md": old,
+                    "datasets/lbcc/2026-02-01.md": new}
+        res = run(FakeApi([("added", "datasets/lbcc/2026-02-01.md")], contents=contents))
+        self.assertFalse(res["passed"])
+        contents["datasets/lbcc/2026-02-01.md"] = old.replace("2026", "")
+        res = run(FakeApi([("added", "datasets/lbcc/2026-02-01.md")], contents=contents))
+        self.assertTrue(res["passed"])
+
     def test_data_tooling_and_other_folders_are_guarded(self):
-        for path in ("data/rbc/x/t.tsv", "projects/ada/x/table.csv", "tools/build_priorities.py",
+        for path in ("data/rbc/x/t.tsv", "tools/build_priorities.py",
                      ".github/workflows/maintain.yml", "docs/index.html", "projects/bo/a.md"):
             self.assertEqual(g.level_of([("modified", path)], "ada")[0], "guarded", path)
 
+    def test_a_summary_table_in_your_own_folder_is_ordinary(self):
+        # Data files are refused by the checks themselves, so no vote is involved.
+        self.assertEqual(g.level_of([("added", "projects/ada/x/table.csv")], "ada")[0], "ordinary")
+
     def test_rules_files_and_datasets_are_rules(self):
         for path in ("GOVERNANCE.md", "AGENTS.md", "README.md", "LICENSE", "tools/governance.py",
-                     "tools/check_pr.py", ".github/workflows/automerge.yml", "datasets/abcd.md"):
+                     "tools/check_pr.py", ".github/workflows/automerge.yml", "datasets/abcd/2026-01-01.md"):
             self.assertEqual(g.level_of([("modified", path)], "ada")[0], "rules", path)
 
     def test_new_restricted_dataset_is_ordinary_but_new_public_one_is_rules(self):
-        files = [("added", "datasets/newset.md")]
-        self.assertEqual(g.level_of(files, "ada", {"datasets/newset.md": "restricted"})[0], "ordinary")
-        self.assertEqual(g.level_of(files, "ada", {"datasets/newset.md": "public"})[0], "rules")
+        files = [("added", "datasets/newset/2026-01-01.md")]
+        self.assertEqual(g.level_of(files, "ada", {"datasets/newset/2026-01-01.md": "restricted"})[0], "ordinary")
+        self.assertEqual(g.level_of(files, "ada", {"datasets/newset/2026-01-01.md": "public"})[0], "rules")
 
 
 class PeopleTests(unittest.TestCase):

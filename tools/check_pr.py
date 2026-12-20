@@ -14,8 +14,6 @@ Reads from the environment (the checks Action sets these from the pull request):
                     infra        lets a pull request change files outside projects/<author>/
                                  (shared tooling), maintain questions (fix or remove spam) and
                                  withdraw (delete, never edit) a locked pre-registration
-                    data-reviewed never added by a vote; only the owner account can add it by hand,
-                                 after checking flagged files hold no data and no number computed from a restricted dataset
 Exits 1 with one ::error line per problem.
 """
 import argparse
@@ -26,12 +24,17 @@ import re
 import subprocess
 import sys
 
-from commons import (ACCESS, AI_TRAILER, BOT_FILES, DATA_REVIEW, MANUSCRIPTS_END, MANUSCRIPTS_START, ROOT, datasets,
-                     one_line_problem, readme_priorities, readme_section, restricted_names)
+from commons import (ACCESS, AI_TOOLS, AI_TRAILER, BOT_FILES, DATASET_NOTE, MANUSCRIPTS_END, MANUSCRIPTS_START, ROOT, datasets,
+                     dataset_header, one_line_problem, readme_priorities, readme_section, restricted_names, today)
 
 MAX_BYTES = 5_000_000
-MAX_ROWS = 2000
+MAX_ROWS = 500
 SAFE_DIRS = {"synthetic", "simulated"}
+# Binary files (pictures, documents, programs) are refused, except pictures in these places.
+BINARY_EXT = (".png", ".jpg", ".jpeg", ".gif", ".tif", ".tiff", ".bmp", ".webp", ".heic", ".pdf", ".doc", ".docx",
+              ".odt", ".ods", ".odp", ".ppt", ".pptx", ".key", ".numbers", ".pages", ".exe", ".dll", ".so",
+              ".dylib", ".bin", ".jar", ".whl", ".dmg", ".iso", ".mp4", ".mov", ".avi", ".wav", ".mp3")
+PICTURES = (".png", ".jpg", ".jpeg", ".gif", ".webp")
 DATA_EXT = (".nii", ".nii.gz", ".mgz", ".mgh", ".dcm", ".ima", ".gii", ".cifti", ".dscalar.nii",
             ".h5", ".hdf5", ".parquet", ".feather", ".arrow", ".sav", ".dta", ".sas7bdat", ".rds",
             ".rda", ".rdata", ".mat", ".npy", ".npz", ".pkl", ".pickle", ".xlsx", ".xls", ".edf",
@@ -157,13 +160,13 @@ def manuscript_problems(base, ch, labels, author="", body=None):
 
 
 def base_datasets(base):
-    """{slug: header} for datasets/*.md as they are on the base branch."""
-    from commons import dataset_header
+    """{slug: header} from each dataset's newest note on the base branch."""
+    from commons import dataset_header, latest_notes
     out = {}
-    for f in git("ls-tree", "--name-only", base, "--", "datasets/").split():
-        if f.endswith(".md") and not f.lower().endswith("readme.md"):
-            r = subprocess.run(["git", "show", f"{base}:{f}"], cwd=ROOT, capture_output=True, text=True)
-            out[pathlib.PurePosixPath(f).stem] = dataset_header(r.stdout)
+    paths = git("ls-tree", "-r", "--name-only", base, "--", "datasets/").split()
+    for slug, f in latest_notes(paths).items():
+        r = subprocess.run(["git", "show", f"{base}:{f}"], cwd=ROOT, capture_output=True, text=True)
+        out[slug] = dataset_header(r.stdout)
     return out
 
 
@@ -177,22 +180,19 @@ def in_safe_dir(path):
     return bool(SAFE_DIRS & {p.lower() for p in pathlib.PurePosixPath(path).parts[:-1]})
 
 
-IDENTIFYING = re.compile(r"^(mrn|dob|birth_?date|date_?of_?birth|zip(code)?|postcode|name|first_?name|last_?name|"
-                         r"email|phone|address)$", re.I)
 DATE_OR_YEAR = re.compile(r"\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}:\d{2}\b|\b(?:19|20)\d{2}\b")
 
 
-def data_folder(path, sets):
-    """The dataset slug if path is under data/<slug>/, else None."""
+def picture_allowed(path):
+    """Pictures may go in docs/assets/ and in a manuscript's figures/ folder, nowhere else."""
     parts = pathlib.PurePosixPath(path).parts
-    return parts[1] if len(parts) >= 3 and parts[0] == "data" else None
+    if not path.lower().endswith(PICTURES):
+        return False
+    return parts[:2] == ("docs", "assets") or (len(parts) >= 4 and parts[0] == "manuscripts" and parts[2] == "figures")
 
 
 def data_problems(path, sets=None):
-    sets = datasets() if sets is None else sets
-    slug = data_folder(path, sets)
-    if slug is not None:
-        return derived_data_problems(path, slug, sets)
+    """Data never goes in this repository: no data files, per-person tables or binaries."""
     full = ROOT / path
     if not full.is_file():
         return []
@@ -201,11 +201,16 @@ def data_problems(path, sets=None):
     low = path.lower()
     if size > MAX_BYTES:
         probs.append(f"is {size / 1e6:.1f} MB; files over {MAX_BYTES // 1_000_000} MB are not accepted")
-    if in_safe_dir(path):
-        return probs
+    if in_safe_dir(path) and not low.endswith(BINARY_EXT):
+        return probs  # tables a script generated, in a folder named synthetic/ or simulated/
     if low.endswith(DATA_EXT):
-        probs.append("looks like a data file; data never goes in this repository (simulated data may, "
-                     "inside a folder named synthetic/ or simulated/)")
+        probs.append("looks like a data file; this repository never holds data. Link to the source in "
+                     "datasets/ and keep the data on your own computer (generated data may go in a folder "
+                     "named synthetic/ or simulated/)")
+    elif low.endswith(BINARY_EXT) or (b"\0" in full.read_bytes()[:8000] and not low.endswith(PICTURES)):
+        if not picture_allowed(path):
+            probs.append("is a binary file (a picture, document, recording or program); only pictures in "
+                         "docs/assets/ or a manuscript's figures/ folder are accepted")
     elif low.endswith((".csv", ".tsv")):
         text = full.read_text(encoding="utf-8", errors="replace")
         lines = text.splitlines()
@@ -215,28 +220,6 @@ def data_problems(path, sets=None):
             probs.append(f"has a participant-level column ({', '.join(ids)}); only summaries may be committed")
         if len(lines) - 1 > MAX_ROWS:
             probs.append(f"has {len(lines) - 1} rows; tables over {MAX_ROWS} rows look like per-person data")
-    return probs
-
-
-def derived_data_problems(path, slug, sets):
-    """Rules for data/<slug>/: only datasets that allow derivatives, no identifying columns."""
-    probs = []
-    head = sets.get(slug)
-    if head is None:
-        return [f"is in data/{slug}/, but datasets/{slug}.md doesn't exist; add the dataset first"]
-    if head.get("access") != "derivatives-allowed":
-        return [f"is in data/{slug}/, but datasets/{slug}.md marks it {head.get('access') or 'with no access level'}; "
-                "only datasets marked derivatives-allowed may have files here"]
-    full = ROOT / path
-    if full.is_file():
-        if full.stat().st_size > MAX_BYTES:
-            probs.append(f"is {full.stat().st_size / 1e6:.1f} MB; files over {MAX_BYTES // 1_000_000} MB are not accepted")
-        if path.lower().endswith((".csv", ".tsv")):
-            first = full.read_text(encoding="utf-8", errors="replace").splitlines()[:1]
-            header = re.split(r"[,\t]", first[0]) if first else []
-            bad = [h.strip().strip('"') for h in header if IDENTIFYING.match(h.strip().strip('"'))]
-            if bad:
-                probs.append(f"has an identifying column ({', '.join(bad)}); only the dataset's own anonymous IDs may stay")
     return probs
 
 
@@ -256,7 +239,7 @@ def restricted_problems(path, names):
         m = rx.search(line)
         if m and re.search(r"\d", DATE_OR_YEAR.sub("", rx.sub("", line))):
             probs.append(f"line {i} names the restricted dataset {m.group(1)} next to a number; numbers computed "
-                         "from restricted data never go in this repository (no vote can override this)")
+                         "from restricted data never go in this repository (reword it if it's a false alarm)")
             if len(probs) >= 5:
                 break
     return probs
@@ -324,17 +307,39 @@ def check(base, author, labels, body=None):
     # 3. Folders: everyone works only in projects/<author>/ (and priorities/, above).
     own = f"projects/{author}/"
     sets = base_datasets(base)  # data rules read the base branch, so a PR can't approve its own data
-    base_sets = set(git("ls-tree", "--name-only", base, "--", "datasets/").split())
+    base_notes = git("ls-tree", "-r", "--name-only", base, "--", "datasets/").split()
+    # datasets/ is append-only: a dated note is added, never edited or deleted, by anyone.
+    for st, old, new in ch:
+        if not (old.startswith("datasets/") or new.startswith("datasets/")):
+            continue
+        if new == "datasets/README.md":
+            if "infra" not in labels:
+                err(new, "datasets/README.md changes only after a contributor vote on the rules")
+            continue
+        if st != "A":
+            err(old, "dataset notes are never edited or deleted; add a new dated note instead "
+                     "(datasets/<name>/<YYYY-MM-DD>.md)")
+            continue
+        m = DATASET_NOTE.match(new)
+        if not m:
+            err(new, "a dataset note goes in datasets/<name>/<YYYY-MM-DD>.md, with a lower-case name")
+            continue
+        slug, day = m.groups()
+        if day > today().isoformat():
+            err(new, "is dated in the future")
+        older = [p for p in base_notes if p.startswith(f"datasets/{slug}/")]
+        if any(pathlib.PurePosixPath(p).stem >= day for p in older):
+            err(new, f"must be dated after the newest note already in datasets/{slug}/")
+        if sum(1 for _, _, n in ch if n.startswith(f"datasets/{slug}/")) > 1:
+            err(new, "add one note per dataset per pull request")
+        head = dataset_header((ROOT / new).read_text(encoding="utf-8", errors="replace")) if (ROOT / new).is_file() else {}
+        if head.get("access") not in ACCESS:
+            err(new, f"needs a header with access: one of {', '.join(ACCESS)} (see datasets/README.md)")
+        if head.get("ai_tools") not in AI_TOOLS:
+            err(new, f"needs a header with ai_tools: one of {', '.join(AI_TOOLS)} (see datasets/README.md)")
     if "infra" not in labels:
-        for st, old, new in ch:
-            if old.startswith("datasets/") or new.startswith("datasets/"):
-                if st != "A" or new in base_sets:
-                    err(old, "existing dataset files change only after a contributor vote on the rules")
-                elif datasets().get(pathlib.PurePosixPath(new).stem, {}).get("access") not in ACCESS and \
-                        pathlib.PurePosixPath(new).name.lower() != "readme.md":
-                    err(new, f"needs a header with access: one of {', '.join(ACCESS)} (see datasets/README.md)")
         for p in touched:
-            if p.startswith("datasets/") or (p.startswith("data/") and data_folder(p, sets)):
+            if p.startswith("datasets/"):
                 continue
             if p.startswith("manuscripts/") and len(pathlib.PurePosixPath(p).parts) >= 3:
                 continue
@@ -376,16 +381,11 @@ def check(base, author, labels, body=None):
 
     # 5. Data, restricted numbers and 6. secrets.
     names = restricted_names({**datasets(), **sets})
-    for p in added_or_changed:
-        if "data-reviewed" not in labels:
-            for prob in data_problems(p, sets) + restricted_problems(p, names):
-                err(p, prob)
+    for p in added_or_changed:  # no label or vote overrides these
+        for prob in data_problems(p, sets) + restricted_problems(p, names):
+            err(p, prob)
         for prob in secret_problems(p):
             err(p, prob)
-    for p in sorted(touched):
-        if DATA_REVIEW.search(p):
-            warnings.append((p, "adds or changes data, so this pull request merges only after a contributor vote "
-                                "(see GOVERNANCE.md)"))
     return errors, warnings
 
 
