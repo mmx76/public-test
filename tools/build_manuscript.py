@@ -272,6 +272,8 @@ def status(folder):
     out = {"category": "Pending human review", "question": folder.name[:6], "versions": [f"v{n}" for n, _ in vs],
            "written": written(folder), "people": people(folder), "discussion": discussion(folder),
            "reviewers": [], "date": "", "venue": "", "link": "", "badges": []}
+    when = git("log", "--format=%cI", "--", rel(folder)).split()  # newest first; needs the full history
+    out.update(started=when[-1] if when else "", updated=when[0] if when else "")
     for sub in ("reviews", "verifications"):
         for p in files(folder, sub, "human"):
             head = header(read(p))[0]

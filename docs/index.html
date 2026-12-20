@@ -19,6 +19,8 @@
   ul.ms { list-style: none; padding: 0; margin: 0; }
   ul.ms li { margin: .6rem 0; }
   .meta { color: var(--muted); font-size: .9rem; }
+  .controls label { margin-right: .8rem; white-space: nowrap; }
+  .controls select { font: inherit; max-width: 12rem; }
   .badge { display: inline-block; margin: .15rem .3rem .25rem 0; padding: .05rem .55rem; border-radius: 1rem;
            border: 1px solid var(--accent); font-size: .82rem; text-decoration: none; }
   a.vote { display: inline-block; min-height: 2.75rem; min-width: 5.5rem; box-sizing: border-box; padding: .6rem .8rem;
@@ -61,6 +63,10 @@
   <thead><tr><th>#</th><th>Question</th><th>Votes</th></tr></thead>
   <tbody id="ideas"><tr><td colspan="3" class="meta">Loading…</td></tr></tbody>
 </table>
+
+<h2>Pre-registrations</h2>
+<p>Plans for each question, written before any analysis and locked when they merge. <b>Planned</b> means no manuscript names it yet, <b>In progress</b> means a manuscript names its folder, and <b>Reported</b> means a manuscript that names it has released a version. Unfinished plans come first; anyone can rerun one to add compute.</p>
+<div id="preregs"><p class="meta">Loading…</p></div>
 
 <h2>Manuscripts</h2>
 <p>Each manuscript is one living file, edited by anyone through pull requests, and a question can have several. Each opens on its living draft, rebuilt on every merge, with every released version frozen beside it, and DOCX and PDF. Reviews are suggestions that nobody has to follow. Nothing guarantees authorship: the people involved negotiate it, it reflects only human contribution, and a fully AI-written manuscript has no authors.</p>
@@ -204,47 +210,129 @@ function https(u) { return typeof u === "string" && u.startsWith("https://") ? u
     ideas.replaceChildren(tr);
   }
 
+  // Sort and filter controls for a list: each def is [key, label, [[value, text], ...]]; the first option is the default.
+  function controls(defs, redraw) {
+    const bar = el("p", "", "meta controls"), state = {};
+    for (const [key, label, options] of defs) {
+      if (options.length < 2) continue;
+      const sel = el("select");
+      sel.setAttribute("aria-label", label);
+      for (const [value, text] of options) { const o = el("option", text); o.value = value; sel.append(o); }
+      state[key] = options[0][0];
+      sel.addEventListener("change", () => { state[key] = sel.value; redraw(); });
+      const lab = el("label", label + " ");
+      lab.append(sel);
+      bar.append(lab, " ");
+    }
+    return [bar, state];
+  }
+  // Groups items under their question, sorts within each group and orders groups by their first item.
+  function grouped(items, keyOf, compare) {
+    const groups = {};
+    for (const x of items) (groups[keyOf(x)] = groups[keyOf(x)] || []).push(x);
+    return Object.entries(groups).map(([id, xs]) => [id, xs.sort(compare)])
+      .sort((a, b) => compare(a[1][0], b[1][0]) || a[0].localeCompare(b[0]));
+  }
+  const newer = (a, b) => (b || "").localeCompare(a || "");
+  let questions = {}, questionItems = [];
+  try { questionItems = (await getJSON("priorities.json")).items; } catch (e) {}
+  for (const it of questionItems) questions[it.id] = it.question;
+  const questionOptions = ids => [["", "All questions"], ...ids.sort().map(id => [id, id])];
+
+  // Pre-registrations by question. Default: unfinished first (Planned, In progress, Reported), then newest.
+  const preBox = document.getElementById("preregs");
+  const stage = { "Planned": 0, "In progress": 1, "Reported": 2 };
+  const preItems = [];
+  for (const it of questionItems)
+    for (const x of it.preregistrations || [])
+      if (/^projects\/[\w.-]+\/[\w.-]+$/.test(x.path) && x.status in stage) preItems.push({ ...x, question: it.id });
+  if (!questionItems.length) preBox.replaceChildren(el("p", "The list appears after the first run of the Maintain action.", "meta"));
+  else {
+    const [bar, st] = controls([
+      ["sort", "Sort by", [["status", "Status"], ["newest", "Newest"]]],
+      ["status", "Show", [["", "All"], ...Object.keys(stage).map(s => [s, s])]],
+      ["question", "Question", questionOptions([...new Set(preItems.map(x => x.question))])],
+    ], () => drawPre());
+    const list = el("div");
+    preBox.replaceChildren(bar, list);
+    function drawPre() {
+      const byStatus = (a, b) => stage[a.status] - stage[b.status] || newer(a.locked, b.locked);
+      const compare = st.sort === "newest" ? (a, b) => newer(a.locked, b.locked) || byStatus(a, b) : byStatus;
+      const shown = preItems.filter(x => (!st.status || x.status === st.status) && (!st.question || x.question === st.question));
+      list.replaceChildren();
+      if (!shown.length) list.append(el("p", preItems.length ? "None match." : "No pre-registrations yet.", "meta"));
+      for (const [id, xs] of grouped(shown, x => x.question, compare)) {
+        list.append(el("h3", id + (questions[id] ? ": " + questions[id] : "")));
+        const ul = el("ul");
+        for (const x of xs) {
+          const li = el("li");
+          li.append(link("https://github.com/" + repo + "/blob/main/" + x.path + "/PREREGISTRATION.md", x.user + "/" + x.folder),
+                    " ", el("span", x.status + (x.locked ? " · locked " + x.locked.slice(0, 10) : ""), "meta"));
+          ul.append(li);
+        }
+        list.append(ul);
+      }
+    }
+    drawPre();
+  }
+
   const box = document.getElementById("manuscripts");
   try {
     const data = await getJSON("manuscripts/index.json");
-    box.replaceChildren();
-    if (!data.manuscripts.length) box.append(el("p", "No manuscripts yet.", "meta"));
-    // Every manuscript for one question shows together, under that question.
-    let questions = {};
-    try { for (const it of (await getJSON("priorities.json")).items) questions[it.id] = it.question; } catch (e) {}
     const rank = m => data.categories.indexOf(m.category);
-    const ids = [...new Set(data.manuscripts.map(m => m.question || ""))].sort();
-    for (const id of ids) {
-      const items = data.manuscripts.filter(m => (m.question || "") === id).sort((x, y) => rank(x) - rank(y));
-      box.append(el("h3", id ? id + (questions[id] ? ": " + questions[id] : "") : "Not yet tied to a question"));
-      const ul = el("ul", "", "ms");
-      for (const m of items) {
-        const li = el("li");
-        const base = "manuscripts/" + encodeURIComponent(m.name) + "/manuscript.";
-        li.append(m.files.includes("index.html") ? link("manuscripts/" + encodeURIComponent(m.name) + "/", m.title) : el("span", m.title), el("br"));
-        const meta = el("span", "", "meta");
-        const bits = [];
-        for (const kind of ["docx", "pdf"]) if (m.files.includes("manuscript." + kind)) bits.push(link(base + kind, kind.toUpperCase()));
-        const review = reviewLink(m.name);
-        if (review) bits.push(link(review, "add a review"));
-        if (https(m.discussion)) bits.push(link(m.discussion, "discussion"));
-        for (const v of m.versions || []) bits.push(link("manuscripts/" + encodeURIComponent(m.name) + "/" + v + "/", v));
-        const facts = [m.category, m.written, (m.versions || []).length ? m.versions.length + " version(s)" : "no version yet"];
-        if ((m.people || []).length) facts.push(m.people.length + " signed on");
-        if (m.reviewers.length) facts.push("reviewed by " + m.reviewers.join(", "));
-        meta.append(facts.filter(Boolean).join(" · "));
-        for (const b of m.badges || []) {
-          const label = b.kind + " " + b.version + ": " + b.venue;
-          const badge = https(b.link) ? link(b.link, label) : el("span", label);
-          badge.className = "badge";
-          li.append(badge, " ");
+    const all = data.manuscripts;
+    const [bar, st] = controls([
+      ["sort", "Sort by", [["status", "Status"], ["newest", "Newest"], ["updated", "Recently updated"], ["people", "Most signed on"]]],
+      ["status", "Show", [["", "All"], ...data.categories.map(c => [c, c])]],
+      ["released", "Versions", [["", "Any"], ["yes", "Has a released version"], ["no", "No version yet"]]],
+      ["question", "Question", questionOptions([...new Set(all.map(m => m.question || ""))].filter(Boolean))],
+    ], () => drawMs());
+    const list = el("div");
+    box.replaceChildren(...(all.length ? [bar, list] : [list]));
+    function drawMs() {
+      const byStatus = (a, b) => rank(a) - rank(b) || newer(a.started, b.started);
+      const compare = { status: byStatus, newest: (a, b) => newer(a.started, b.started) || byStatus(a, b),
+                        updated: (a, b) => newer(a.updated, b.updated) || byStatus(a, b),
+                        people: (a, b) => (b.people || []).length - (a.people || []).length || byStatus(a, b) }[st.sort] || byStatus;
+      const has = m => (m.versions || []).length > 0;
+      const shown = all.filter(m => (!st.status || m.category === st.status) && (!st.question || m.question === st.question)
+                                   && (!st.released || (st.released === "yes") === has(m)));
+      list.replaceChildren();
+      if (!shown.length) list.append(el("p", all.length ? "None match." : "No manuscripts yet.", "meta"));
+      // Every manuscript for one question shows together, under that question.
+      for (const [id, items] of grouped(shown, m => m.question || "", compare)) {
+        list.append(el("h3", id ? id + (questions[id] ? ": " + questions[id] : "") : "Not yet tied to a question"));
+        const ul = el("ul", "", "ms");
+        for (const m of items) {
+          const li = el("li");
+          const base = "manuscripts/" + encodeURIComponent(m.name) + "/manuscript.";
+          li.append(m.files.includes("index.html") ? link("manuscripts/" + encodeURIComponent(m.name) + "/", m.title) : el("span", m.title), el("br"));
+          const meta = el("span", "", "meta");
+          const bits = [];
+          for (const kind of ["docx", "pdf"]) if (m.files.includes("manuscript." + kind)) bits.push(link(base + kind, kind.toUpperCase()));
+          const review = reviewLink(m.name);
+          if (review) bits.push(link(review, "add a review"));
+          if (https(m.discussion)) bits.push(link(m.discussion, "discussion"));
+          for (const v of m.versions || []) bits.push(link("manuscripts/" + encodeURIComponent(m.name) + "/" + v + "/", v));
+          const facts = [m.category, m.written, has(m) ? m.versions.length + " version(s)" : "no version yet"];
+          if ((m.people || []).length) facts.push(m.people.length + " signed on");
+          if (m.reviewers.length) facts.push("reviewed by " + m.reviewers.join(", "));
+          if (m.updated) facts.push("updated " + m.updated.slice(0, 10));
+          meta.append(facts.filter(Boolean).join(" · "));
+          for (const b of m.badges || []) {
+            const label = b.kind + " " + b.version + ": " + b.venue;
+            const badge = https(b.link) ? link(b.link, label) : el("span", label);
+            badge.className = "badge";
+            li.append(badge, " ");
+          }
+          for (const b of bits) meta.append(" · ", b);
+          li.append(meta);
+          ul.append(li);
         }
-        for (const b of bits) meta.append(" · ", b);
-        li.append(meta);
-        ul.append(li);
+        list.append(ul);
       }
-      box.append(ul);
     }
+    drawMs();
   } catch (e) {
     box.replaceChildren(el("p", "The list appears after the first run of the Manuscripts action.", "meta"));
   }

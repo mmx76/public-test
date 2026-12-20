@@ -94,8 +94,22 @@ class ToolTests(unittest.TestCase):
         self.assertIn("[README](README.md#priorities)", (self.r.dir / "PRIORITIES.md").read_text())
         self.assertLess(text.index("Two?"), text.index("One?"))
         self.assertIn("## Closed", text)
-        self.assertIn("ada ([P-0001-thing](projects/ada/P-0001-thing))", text)
+        self.assertIn("ada ([P-0001-thing](projects/ada/P-0001-thing): pre-registration planned)", text)
         self.assertEqual(self.r.json("docs/priorities.json")["items"][0]["id"], "P-0002")
+
+    def test_preregistration_status(self):
+        self.r.write("priorities/P-0001.md", "One?\n")
+        for f in ("plan", "draft", "done"):
+            self.r.write(f"projects/ada/P-0001-{f}/PREREGISTRATION.md", "x")
+        self.r.write("projects/ada/P-0001-notes/README.md", "no plan here")
+        self.r.write("manuscripts/P-0001-a/manuscript.md", "Uses projects/ada/P-0001-draft.\n")
+        self.r.write("manuscripts/P-0001-b/README.md", "From projects/ada/P-0001-done\n")
+        self.r.write("manuscripts/P-0001-b/versions/v1.md", "First.\n")
+        self.assertEqual(self.r.run("build_priorities.py").returncode, 0)
+        pre = self.r.json("docs/priorities.json")["items"][0]["preregistrations"]
+        self.assertEqual([(x["folder"], x["status"]) for x in pre],
+                         [("P-0001-plan", "Planned"), ("P-0001-draft", "In progress"), ("P-0001-done", "Reported")])
+        self.assertIn("pre-registration planned", (self.r.dir / "README.md").read_text())
 
     # idea box
     def test_import_ideas_light_check(self):
@@ -176,7 +190,7 @@ class ToolTests(unittest.TestCase):
         self.r.write("projects/ada/P-0001-y/PREREGISTRATION.md", "b")
         self.r.run("build_priorities.py")
         text = (self.r.dir / "README.md").read_text()
-        self.assertIn("ada ([P-0001-x](projects/ada/P-0001-x), [P-0001-y](projects/ada/P-0001-y))", text)
+        self.assertIn("ada ([P-0001-x](projects/ada/P-0001-x): pre-registration planned, [P-0001-y](projects/ada/P-0001-y): pre-registration planned)", text)
 
     def test_analysis_before_locked_prereg_fails(self):
         self.assertFails(self.pr({"projects/ada/P-0001-x/PREREGISTRATION.md": "plan\n",
