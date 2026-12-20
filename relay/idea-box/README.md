@@ -16,7 +16,9 @@ Until the relay is set up, or if it ever stops working, the website's idea box s
 
 - The GitHub account that will own the token. Issues from the box show as opened by this account, so use the `sci-commons` account (or a separate bot account with Write access to the repository).
 - A free Cloudflare account.
-- Node.js on your computer (the LTS version from nodejs.org), and a copy of this repository (`git clone`), so you can run commands in this folder.
+- For the command-line route only: Node.js, which brings `npm` and `npx`. On a Mac, either download the **LTS** installer from `https://nodejs.org` and run it, or, if you use Homebrew, run `brew install node`. Check it worked with `node --version` in a new terminal window. You also need a copy of this repository (`git clone`), to run commands in this folder.
+
+There are two ways to put the relay on Cloudflare. Steps 1 to 3 are the same for both; then follow **4a** (the Cloudflare website, nothing to install) or **4b** (the command line, needs Node.js).
 
 ## Setup, step by step
 
@@ -43,7 +45,21 @@ This token can open and label issues in that one repository and do nothing else:
 
 Sign up at `https://dash.cloudflare.com/sign-up` and confirm your email address. You don't need to add a website or a domain.
 
-### 4. Put the relay on Cloudflare
+### 4a. Put the relay on Cloudflare, in the Cloudflare website
+
+1. In the Cloudflare dashboard, open **Workers & Pages** (left menu, sometimes under **Compute**) and press **Create**, then **Create Worker** (the "Hello World" starter).
+2. Name it `sci-commons-idea-box` and press **Deploy**. Cloudflare shows its address, like `https://sci-commons-idea-box.<your-subdomain>.workers.dev`; the first time it asks you to pick the subdomain. Copy the address.
+3. Press **Edit code**. Delete everything in the editor, paste the whole of `worker.js` from this folder, and press **Deploy**.
+4. Go back to the Worker and open **Settings > Variables and Secrets**. Press **Add** three times:
+   - Type **Text**, name `REPO`, value the same as `REPO` in `wrangler.toml` (for example `sci-commons/public-test`).
+   - Type **Text**, name `ALLOWED_ORIGIN`, value the same as `ALLOWED_ORIGIN` in `wrangler.toml` (for example `https://sci-commons.github.io`).
+   - Type **Secret**, name `GITHUB_TOKEN`, value the token from step 2.
+   Then press **Deploy**. The token is stored encrypted and never shown again.
+5. Under **Settings > Observability**, leave **Workers Logs** off, so no request is recorded.
+
+Then go on to step 5.
+
+### 4b. Put the relay on Cloudflare, from the command line
 
 In a terminal, in this folder (`relay/idea-box/`), run these one at a time:
 
@@ -73,7 +89,7 @@ curl -X POST "https://sci-commons-idea-box.<your-subdomain>.workers.dev" \
   -d '{"question": "Does the idea box relay open an issue on GitHub?"}'
 ```
 
-Use your relay's address and your `ALLOWED_ORIGIN`. You should get back `{"message":"Thanks! ..."}`, and a new issue labelled `idea` should appear in the repository within seconds. The Maintain action then turns it into a question on the list, so a test idea becomes a real question. On public-test that doesn't matter; on the real repository, send a question you'd want listed anyway.
+Use your relay's address and your `ALLOWED_ORIGIN`. (`curl` is already on a Mac; in the Terminal app, paste all three lines at once.) You should get back `{"message":"Thanks! ..."}`, and a new issue labelled `idea` should appear in the repository within seconds. The Maintain action then turns it into a question on the list, so a test idea becomes a real question. On public-test that doesn't matter; on the real repository, send a question you'd want listed anyway.
 
 ### 6. Connect the website
 
@@ -81,10 +97,10 @@ In `docs/config.json`, set `"idea_relay_url"` to the relay's address, in a pull 
 
 ## If something goes wrong
 
-- **"Send the idea from the website" (403):** `ALLOWED_ORIGIN` doesn't match the website's address exactly. Fix it in `wrangler.toml` and run `npx wrangler deploy` again.
-- **"The idea box is having trouble" (502):** GitHub refused the token: it's missing, mistyped, expired, or lacks Issues: Read and write on that repository. Run `npx wrangler secret put GITHUB_TOKEN` again with a correct token.
-- **To see what's happening:** run `npx wrangler tail` and send an idea; each request shows up in the terminal.
-- **To turn the box off:** delete the token on GitHub, or run `npx wrangler delete`. Then set `idea_relay_url` back to `""`, and the website uses the GitHub form again.
+- **"Send the idea from the website" (403):** `ALLOWED_ORIGIN` doesn't match the website's address exactly. Fix it in **Settings > Variables and Secrets** (route 4a), or in `wrangler.toml` followed by `npx wrangler deploy` (route 4b).
+- **"The idea box is having trouble" (502):** GitHub refused the token: it's missing, mistyped, expired, or lacks Issues: Read and write on that repository. Replace `GITHUB_TOKEN` with a correct token, in **Settings > Variables and Secrets** or with `npx wrangler secret put GITHUB_TOKEN`.
+- **To see what's happening:** open the Worker's **Logs** tab and press **Begin log stream** (or run `npx wrangler tail`), then send an idea; each request shows up.
+- **To turn the box off:** delete the token on GitHub, or delete the Worker (Settings > Delete, or `npx wrangler delete`). Then set `idea_relay_url` back to `""`, and the website uses the GitHub form again.
 
 ## What the relay refuses
 
