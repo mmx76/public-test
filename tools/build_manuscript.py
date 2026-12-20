@@ -335,6 +335,13 @@ PAGE_CSS = """<style>
   nav.ms .actions a:hover, nav.ms .actions a:focus { background: var(--accent); color: #fff; }
   nav.ms .tags a.badge { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
                         border: 1px solid var(--accent); font-size: .88rem; text-decoration: none; }
+  nav.ms .how { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: .6rem 0; padding: .4rem 0; }
+  nav.ms .how-title { font-weight: 600; margin: .3rem 0; }
+  nav.ms .step { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .7rem; margin: .45rem 0; }
+  nav.ms .step a { display: inline-block; padding: .5rem .8rem; min-height: 2.6rem; box-sizing: border-box;
+                   border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; white-space: nowrap; }
+  nav.ms .step a:hover, nav.ms .step a:focus { background: var(--accent); color: #fff; }
+  nav.ms .step span { flex: 1 1 16rem; font-size: .9rem; }
   nav.ms .meta, nav.ms details { color: var(--muted); font-size: .9rem; }
   nav.ms details p { color: CanvasText; }
   nav.ms summary { cursor: pointer; }
@@ -498,6 +505,20 @@ JOIN_NOTE = ("I joined this manuscript. Joining guarantees nothing: authorship i
              "has no authors.")
 
 
+HOW = (("Join", "Sign on to get a vote on this manuscript. It doesn't make you an author."),
+       ("Edit", "Anyone can suggest edits. Big changes need a yes from people signed on."),
+       ("Release", "Freezing a version takes 7 days of voting by people signed on, and passes if more say yes "
+                   "than no and nobody has put it on hold."))
+
+
+def how_box(folder, st):
+    """The "How this manuscript works" box: each line beside the button that does it."""
+    buttons = [join_html(folder, short=True)] + change_buttons(folder, st)[:2]
+    rows = "".join(f'<div class="step">{b}<span><b>{k}:</b> {html.escape(t)}</span></div>\n'
+                   for b, (k, t) in zip(buttons, HOW))
+    return f'<div class="how"><p class="how-title">How this manuscript works</p>\n{rows}</div>\n'
+
+
 def change_buttons(folder, st):
     """Suggest an edit, Propose a version, and Mark preprint or published: each opens a GitHub screen filled in."""
     repo, where = repo_name(), f"manuscripts/{folder.name}"
@@ -507,7 +528,7 @@ def change_buttons(folder, st):
     n = len(st["versions"]) + 1
     note = f"What v{n} holds, in a sentence or two, and what changed since the version before.\n"
     out.append(f'<a href="https://github.com/{repo}/new/main/{where}/versions?filename=v{n}.md&amp;value={q(note)}">'
-               f"Propose v{n}</a>")
+               f"Release this draft as v{n}</a>")
     if st["versions"]:
         latest = st["versions"][-1]
         base = f"https://github.com/{repo}/new/main/{where}/status"
@@ -554,10 +575,11 @@ def links_html(folder, st, version=None):
         tags.append(f'<a class="badge" href="{html.escape(b["link"])}">{label}</a>' if b["link"] else label)
     actions = [f'<a href="{stem}.docx" download="{name}.docx">DOCX</a>',
                f'<a href="{stem}.pdf">PDF</a>',
-               f'<a href="{html.escape(review_form(folder.name))}">Add a review</a>',
-               join_html(folder, short=True)]
-    if not version:
-        actions += change_buttons(folder, st)
+               f'<a href="{html.escape(review_form(folder.name))}">Add a review</a>']
+    if version:
+        actions.append(join_html(folder, short=True))
+    else:
+        actions += change_buttons(folder, st)[2:]  # Mark preprint or published, once a version is out
     meta = [f'<a href="{html.escape(hist)}">every edit</a>']
     if st["discussion"]:
         meta.append(f'<a href="{html.escape(st["discussion"])}">discussion</a>')
@@ -566,9 +588,11 @@ def links_html(folder, st, version=None):
                     f"{'v' + str(version - 1) if version > 1 else 'the start'}</a>")
     vs = [f'<a href="{up}">living draft</a>'] + [f'<a href="{up}{v}/">{v}</a>' for v in st["versions"]]
     about = ("Suggest an edit opens the text in GitHub's editor: keep one sentence per line, press Propose changes, "
-             "and fill in the Written by line. Changing the abstract, summary or conclusions needs two approvals "
-             "from other people signed on. Propose a version opens the next version's file; it needs a majority of "
-             "the people signed on and seven days. Mark preprint or published records where a released version went. "
+             "and fill in the Written by line. A big change, to the abstract, summary or conclusions, needs two "
+             "approvals from other people signed on, more yes than no, and 72 hours. Releasing a version needs at "
+             "least one yes from someone else signed on, more yes than no among those who vote, seven days and no "
+             "hold. A sign-on counts while that person has had an edit to the manuscript merged in the last six "
+             "months; joining counts as one. Mark preprint or published records where a released version went. "
              "Reviews are suggestions: nobody has to act on one. A review is filed with your name, GitHub account "
              "and email, all public, as text or a DOCX or PDF with comments. Joining adds "
              f"<code>people/&lt;your-account&gt;.md</code> and gives you a vote on big changes and versions. "
@@ -578,6 +602,7 @@ def links_html(folder, st, version=None):
              f"comment <code>/build {folder.name} &lt;commit, tag or date&gt;</code> on any issue.")
     return (f'<nav class="ms">\n<p class="crumb"><a href="{home}">Scientific Commons</a> · Question {st["question"]}</p>\n'
             f'<p class="tags">{"".join(x if x.startswith("<a ") else f"<span>{x}</span>" for x in tags)}</p>\n'
+            + ("" if version else how_box(folder, st)) +
             f'<p class="actions">{" ".join(actions)}</p>\n'
             f'<p class="meta">Versions: {" · ".join(vs)} · {" · ".join(meta)}</p>\n'
             f'<details><summary>How reviews, joining and authorship work</summary><p>{about}</p></details>\n'

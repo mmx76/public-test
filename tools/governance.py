@@ -54,6 +54,7 @@ REQUIRED_CHECKS = ("Folders, questions, pre-registrations, data and secrets", "T
 ACCOUNT_DAYS = 180
 FIRST_COMMIT_DAYS = 14
 ACTIVE_DAYS = 180
+SIGN_ON_DAYS = 182  # a sign-on stops counting after six months with no merged edit to that manuscript
 WAIT = {"ordinary": dt.timedelta(0), "guarded": dt.timedelta(hours=72), "rules": dt.timedelta(days=7)}
 RULE_FILES = {"README.md", "AGENTS.md", "GOVERNANCE.md", "LICENSE", "LICENSES.md",
               "tools/governance.py", "tools/check_pr.py", "tools/commons.py",
@@ -177,6 +178,12 @@ def votes(reviews, comments, head_sha, author, eligible, contributors, owner):
     return approvals, objections, active_holds
 
 
+def active_sign_ons(signed, recent_commits):
+    """The signed-on accounts that have had an edit to the manuscript merged recently."""
+    authors = {((c.get("author") or {}).get("login") or "").lower() for c in recent_commits}
+    return {s for s in signed if s.lower() in authors}
+
+
 def tally(reqs, approvals, objections, holds, eligible, active, signed_on, author, first_seen, now, hold_label=False):
     """Whether every requirement is met, with a one-line reason."""
     reqs = list(reqs)
@@ -197,6 +204,8 @@ def tally(reqs, approvals, objections, holds, eligible, active, signed_on, autho
             voters, label = (signed_on.get(name, set()) & eligible) - {author}, f"people signed on to {name}"
         if kind in ("guarded", "big"):
             need, wait = min(2, max(1, len(voters))), WAIT["guarded"]
+        elif kind == "version":
+            need, wait = 1, WAIT["rules"]  # counted among those who vote, so idle sign-ups can't stall it
         else:
             need, wait = max(1, len(voters) // 2 + 1), WAIT["rules"]
         a = len(approvals & voters)
@@ -208,7 +217,10 @@ def tally(reqs, approvals, objections, holds, eligible, active, signed_on, autho
             continue
         if a < need:
             reasons.append(f"{what}: {a} of {need} approvals from {label}")
-        if a < 2 * o:
+        if kind in ("big", "version"):
+            if o and a <= o:
+                reasons.append(f"{what}: {o} objection(s) need more approvals than objections")
+        elif a < 2 * o:
             reasons.append(f"{what}: {o} objection(s) need at least {2 * o} approvals")
         if kind == "version" and holds:
             reasons.append(f"{what}: a version needs no open /hold")
@@ -342,13 +354,19 @@ def decide(api, number, now, dry=False, people_cache=None, out=print):
                 pass
     reqs, why = requirements(files, author, access, base_texts)
     signed_on = {}
+    since = (now - dt.timedelta(days=SIGN_ON_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     for kind, name in reqs:
         if name and name not in signed_on:
             try:
                 listing = api.get(f"/repos/{{repo}}/contents/manuscripts/{name}/people?ref={pr['base']['ref']}")
-                signed_on[name] = {x["name"][:-3] for x in listing if x["name"].endswith(".md")}
+                signed = {x["name"][:-3] for x in listing if x["name"].endswith(".md")}
             except urllib.error.HTTPError:
-                signed_on[name] = set()
+                signed = set()
+            # A sign-on counts while its account has had an edit to this manuscript merged in the last
+            # SIGN_ON_DAYS (joining is one), so a crowd of idle sign-ups can't hold a manuscript up.
+            recent = api.pages(f"/repos/{{repo}}/commits?sha={pr['base']['ref'] or 'main'}"
+                               f"&path=manuscripts/{name}&since={since}")
+            signed_on[name] = active_sign_ons(signed, recent)
     if people_cache is None or "commits" not in people_cache:
         commits = api.pages("/repos/{repo}/commits?sha=" + (pr["base"]["ref"] or "main"))
         logins = {(c.get("author") or {}).get("login") for c in commits} - {None}

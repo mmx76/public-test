@@ -37,7 +37,8 @@ class FakeApi:
     """Answers the GitHub calls decide() makes from a small in-memory repository."""
 
     def __init__(self, files, author="ada", reviews=(), comments=(), labels=(), opened_hours=200,
-                 commits=None, accounts=None, checks="success", draft=False, contents=None, people=None, body=""):
+                 commits=None, accounts=None, checks="success", draft=False, contents=None, people=None, body="",
+                 idle=()):
         self.repo = "sci-commons/sci-commons"
         self.calls = []
         opened = iso(NOW - dt.timedelta(hours=opened_hours))
@@ -47,6 +48,7 @@ class FakeApi:
         self.files = [{"status": f[0], "filename": f[1], "additions": f[2] if len(f) > 2 else 1,
                        "deletions": f[3] if len(f) > 3 else 0, "patch": f[4] if len(f) > 4 else ""} for f in files]
         self.people = people or {}
+        self.idle = set(idle)  # signed-on accounts with no edit to the manuscript in six months
         self.reviews, self.comments = list(reviews), list(comments)
         self.commits = commits if commits is not None else [
             commit("bo", 30), commit("cy", 30), commit("di", 30), commit("ada", 30), commit("sci-commons", 300),
@@ -91,6 +93,9 @@ class FakeApi:
             return self.reviews
         if "/comments" in path:
             return self.comments
+        if "/commits?" in path and "&path=manuscripts/" in path:
+            name = path.split("&path=manuscripts/")[1].split("&")[0]
+            return [commit(l, 30) for l in self.people.get(name, []) if l not in self.idle]
         if "/commits?" in path:
             return self.commits
         raise KeyError(path)
@@ -288,6 +293,30 @@ class DecideTests(unittest.TestCase):
                  "patch": "@@ -2 +2 @@\n-We did it.\n+We did it twice."}]
         self.assertEqual(g.requirements(long, "ada", base_texts={path: base})[0], [])  # length alone is no vote
 
+    def test_version_counts_only_those_who_vote(self):
+        files = [("added", "manuscripts/P-0007-scanner/versions/v1.md")]
+        people = {"P-0007-scanner": ["ada", "bo", "cy", "di"]}
+        one = [review("bo", "APPROVED")]  # cy and di stay silent: no longer a block
+        self.assertTrue(run(FakeApi(files, people=people, reviews=one, opened_hours=170))["passed"])
+        tie = [review("bo", "APPROVED"), review("cy", "CHANGES_REQUESTED")]
+        res = run(FakeApi(files, people=people, reviews=tie, opened_hours=170))
+        self.assertFalse(res["passed"])
+        self.assertIn("more approvals than objections", res["reason"])
+        two = tie + [review("di", "APPROVED")]
+        self.assertTrue(run(FakeApi(files, people=people, reviews=two, opened_hours=170))["passed"])
+
+    def test_idle_sign_ons_stop_counting(self):
+        files = [("added", "manuscripts/P-0007-scanner/versions/v1.md")]
+        people = {"P-0007-scanner": ["ada", "bo", "cy"]}
+        # cy signed on but has had nothing merged on this manuscript in six months: cy's no doesn't count
+        reviews = [review("bo", "APPROVED"), review("cy", "CHANGES_REQUESTED")]
+        self.assertTrue(run(FakeApi(files, people=people, reviews=reviews, opened_hours=170, idle={"cy"}))["passed"])
+        # only idle people besides the author: nobody can vote, so it waits
+        res = run(FakeApi(files, people=people, reviews=[review("bo", "APPROVED")], opened_hours=170,
+                          idle={"bo", "cy"}))
+        self.assertFalse(res["passed"])
+        self.assertEqual(g.active_sign_ons({"Ada", "bo"}, [commit("ada", 3)]), {"Ada"})
+
     def test_no_solo_release_or_big_change(self):
         people = {"P-0007-scanner": ["ada"]}  # the author is the only person signed on
         for files in ([("added", "manuscripts/P-0007-scanner/versions/v1.md")],
@@ -300,13 +329,13 @@ class DecideTests(unittest.TestCase):
                           reviews=[review("ada", "APPROVED"), review("bo", "APPROVED")]))
         self.assertTrue(res["passed"])
 
-    def test_version_needs_signed_on_majority_seven_days_and_no_hold(self):
+    def test_version_needs_a_signed_on_yes_seven_days_and_no_hold(self):
         files = [("added", "manuscripts/P-0007-scanner/versions/v1.md")]
         people = {"P-0007-scanner": ["ada", "bo", "cy", "di"]}
         two = [review("bo", "APPROVED"), review("cy", "APPROVED")]
         self.assertTrue(run(FakeApi(files, people=people, reviews=two, opened_hours=170))["passed"])
         self.assertFalse(run(FakeApi(files, people=people, reviews=two, opened_hours=100))["passed"])
-        self.assertFalse(run(FakeApi(files, people=people, reviews=[review("bo", "APPROVED")], opened_hours=170))["passed"])
+        self.assertFalse(run(FakeApi(files, people=people, reviews=[], opened_hours=170))["passed"])
         held = FakeApi(files, people=people, reviews=two + [review("di", "APPROVED")], opened_hours=170,
                        comments=[comment("bo", "/hold")])
         self.assertIn("no open /hold", run(held)["reason"])
