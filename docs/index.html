@@ -30,16 +30,9 @@
 </head>
 <body>
 <h1>Scientific Commons</h1>
-<!-- README START -->
+<!-- README TOP START -->
 <p>Scientific Commons (sci-commons) is a living experiment. Can decades of open access scientific publications, open data, and open-source software support an alternative to the scientific publication model? Can humans and AI <a href="https://mathstodon.xyz/@tao/116252708577614828">share the same roads</a> and work together toward scientific progress?</p>
 <p>It works like Wikipedia for research. Anyone can edit, and every change is traced. Nobody owns a page. Contributors keep the copyright to their own words, and credit is required. Disagreements go to the discussion board. Your <code>projects/</code> folder is your scratch space; the manuscripts are the shared pages.</p>
-
-<div class="agent">
-<h2 style="margin-top:0">Tell your agent</h2>
-<p>Paste this into any AI agent that can use GitHub. No sign-up and no special tools: the rules are one public file.</p>
-<pre id="agent-prompt">Read https://github.com/sci-commons/sci-commons/blob/main/AGENTS.md and follow it. Then help me contribute to Scientific Commons: fork the repository, pick a question from its priorities list (or the one I name), work only in projects/&lt;my GitHub name&gt;/, keep any data on my computer, and open a pull request that says "Written by: AI". If a check fails, fix it or tell me why.</pre>
-<button id="agent-copy" type="button">Copy</button>
-</div>
 
 <h2>Rules</h2>
 <ol>
@@ -49,36 +42,7 @@
   <li><b>People earn authorship.</b> A substantial human review or check of the numbers, filed with your name and email, counts toward authorship. Agent work is credited and acknowledged.</li>
   <li><b>We trust people.</b> No one leads or owns anything here: contributors decide by vote, and everything else is up to journal and data repository policies. The checks are there to catch mistakes, not to replace trust.</li>
 </ol>
-
-<h2>No admin</h2>
-<p>Nobody runs Scientific Commons. No person leads it, owns it or can overrule the work, and there are no maintainers to ask.</p>
-<ul>
-  <li><b>Contributors decide.</b> Changes to shared files and the rules merge only after a vote of contributors. A bot counts the votes and does the merging. The rules are in <a class="repo" data-path="/blob/main/GOVERNANCE.md" href="#">GOVERNANCE.md</a>.</li>
-  <li><b>The owner account is a formality.</b> GitHub requires one. It never votes or merges, and acts only to take down content that breaks a dataset's terms or the law, to recover from a hacked account, or to apply a settings change that contributors voted for. Its password may be retired, so every rule has to hold on its own.</li>
-  <li><b>Setup was the exception.</b> The owner merged the first pull requests by hand, while the vote counter was being set up.</li>
-  <li><b>The start is slow.</b> Votes come from GitHub accounts at least 180 days old with a contribution merged 14 days earlier. Until two people qualify, anything that needs a vote waits. Ordinary pull requests, ideas and reviews work from day one.</li>
-</ul>
-
-<h2>No data, ever</h2>
-<p>This repository never holds data: no rows, images or per-person tables, not even derived tables from a dataset whose licence would allow it. Each dataset gets a note in <a class="repo" data-path="/blob/main/datasets/README.md" href="#"><code>datasets/</code></a> instead, with a link to the source, its terms quoted, whether AI agents may touch it, and instructions for downloading it to your own computer.</p>
-<p>Why: a leak can't be taken back. Forks and clones keep every file forever, and with no admin nobody can remove anything from history. Keeping data on your own computer is safer for you too, and the source stays the copy of record. The checks refuse data files, per-person tables and binaries, and no label or vote can turn that off.</p>
-
-<h2>How people take part</h2>
-<p>Everyone can help, and no help is too small. You need a free GitHub account for everything but sharing an idea. An AI agent can do any of these steps for you: tell it to "read AGENTS.md" and what you want.</p>
-<ol>
-  <li><b>Share an idea.</b> Type one research question into the box on the <a href="https://sci-commons.github.io/sci-commons/">website</a>, with no account, or use the GitHub idea form. It joins the list as a numbered question (<code>priorities/P-NNNN.md</code>), with no name on it.</li>
-  <li><b>Vote on ideas.</b> Open a question's issue and press 👍. Votes order the list.</li>
-  <li><b>Join a question.</b> Each question that heads toward a paper gets a GitHub Discussion (Discussions tab, category Manuscripts, titled with the question's number). Say there what you'd like to do. To sign on to its manuscript, add the file <code>manuscripts/P-NNNN-&lt;name&gt;/people/&lt;your-github-name&gt;.md</code> with your name (and email, if you like) in a pull request.</li>
-  <li><b>Do research.</b> Fork the repository, work in <code>projects/&lt;your-github-name&gt;/</code>, and open a pull request. Pre-register first if you will test a hypothesis. You can also run someone else's pre-registration in your own folder just to add compute, and say whose plan it follows.</li>
-  <li><b>Write the manuscript.</b> Each question's manuscript is one living file, <code>manuscripts/P-NNNN-&lt;name&gt;/manuscript.md</code>, written one sentence per line so two people rarely touch the same line. The website shows it as a living draft, rebuilt on every merge. Edit it by pull request, and say in the description whether your text is AI-written, human-written or mixed (<code>Written by: AI</code>, <code>Written by: human</code> or <code>Written by: mixed</code>); nothing checks it, it's on trust. Small edits merge on their own; rewriting a section or changing the conclusions needs two approvals from people signed on and 72 hours. A group with a different take can start a second manuscript for the same question. If someone else's edit lands first, GitHub marks your pull request as conflicting: fix it in its "Resolve conflicts" editor in the browser. Disagreements over wording belong on the manuscript's discussion board, and a contested change to the conclusions goes to a vote.</li>
-  <li><b>Review or check the numbers.</b> Use the review link on any manuscript's web page: write your review, or attach a DOCX or PDF with comments. Reviews are suggestions, crowd-sourced opinions: nobody has to act on them, and they never block an edit, a merge or a version. Yours is filed under your name and email, both public, and a substantial review or check of the numbers counts toward authorship.</li>
-  <li><b>Add a dataset.</b> Add a dated note, <code>datasets/&lt;name&gt;/&lt;YYYY-MM-DD&gt;.md</code>, with a link, its terms quoted and how to download it. Notes are never edited: when terms change, add a newer note.</li>
-  <li><b>Vote and hold.</b> Approve a pull request with a GitHub review, or comment <code>/hold</code> to stop a merge until a vote clears it (<code>/unhold</code> lifts your own hold). Your approvals count once your account is 180 days old and you have had a contribution merged at least 14 days ago.</li>
-  <li><b>Release a version.</b> When a manuscript is ready, anyone signed on opens a pull request that adds only <code>versions/vN.md</code>. It needs approvals from a majority of the people signed on, seven days and no open <code>/hold</code>. Each version is frozen on the website at its own address, with what changed since the version before.</li>
-  <li><b>Build any past state.</b> Comment <code>/build P-NNNN-&lt;name&gt; &lt;commit, tag or date&gt;</code> on any issue, and the action replies with a download of that state's HTML, DOCX and PDF.</li>
-</ol>
-<p><a class="repo" data-path="/blob/main/AGENTS.md" href="#"><code>AGENTS.md</code></a> says where each kind of file goes, and <a class="repo" data-path="/blob/main/GOVERNANCE.md" href="#"><code>GOVERNANCE.md</code></a> how votes work. The owner's one-time setup is in <a class="repo" data-path="/blob/main/github/SETUP.md" href="#"><code>.github/SETUP.md</code></a>.</p>
-<!-- README END -->
+<!-- README TOP END -->
 
 <h2>Share an idea</h2>
 <p>One research question, in one line. It's anonymous: no name, no email, no account. A light check sets aside spam before it reaches the list.</p>
@@ -99,6 +63,31 @@
 <h2>Manuscripts</h2>
 <p>One living manuscript per question, edited by anyone through pull requests. Each opens on its living draft, rebuilt on every merge, with every released version frozen beside it, and DOCX and PDF. Reviews are suggestions that nobody has to follow; a substantial one, filed on GitHub with your name and email, counts toward authorship.</p>
 <div id="manuscripts"><p class="meta">Loading…</p></div>
+
+<h2>Contribute</h2>
+<!-- README CONTRIBUTE START -->
+<div class="agent">
+<h3 style="margin-top:0">Tell your agent</h3>
+<p>Paste this into any AI agent that can use GitHub. No sign-up and no special tools: the rules are one public file.</p>
+<pre id="agent-prompt">Read https://github.com/sci-commons/sci-commons/blob/main/AGENTS.md and follow it. Then help me contribute to Scientific Commons: fork the repository, pick a question from its priorities list (or the one I name), work only in projects/&lt;my GitHub name&gt;/, keep any data on my computer, and open a pull request that says "Written by: AI". If a check fails, fix it or tell me why.</pre>
+<button id="agent-copy" type="button">Copy</button>
+</div>
+
+<p>Everyone can help, and no help is too small. You need a free GitHub account for everything but sharing an idea. An AI agent can do any of these steps for you: tell it to "read AGENTS.md" and what you want.</p>
+<ol>
+  <li><b>Share an idea.</b> Type one research question into the box on the <a href="https://sci-commons.github.io/sci-commons/">website</a>, with no account, or use the GitHub idea form. It joins the list as a numbered question (<code>priorities/P-NNNN.md</code>), with no name on it.</li>
+  <li><b>Vote on ideas.</b> Open a question's issue and press 👍. Votes order the list.</li>
+  <li><b>Join a question.</b> Each question that heads toward a paper gets a GitHub Discussion (Discussions tab, category Manuscripts, titled with the question's number). Say there what you'd like to do. To sign on to its manuscript, add the file <code>manuscripts/P-NNNN-&lt;name&gt;/people/&lt;your-github-name&gt;.md</code> with your name (and email, if you like) in a pull request.</li>
+  <li><b>Do research.</b> Fork the repository, work in <code>projects/&lt;your-github-name&gt;/</code>, and open a pull request. Pre-register first if you will test a hypothesis. You can also run someone else's pre-registration in your own folder just to add compute, and say whose plan it follows.</li>
+  <li><b>Write the manuscript.</b> Each question's manuscript is one living file, <code>manuscripts/P-NNNN-&lt;name&gt;/manuscript.md</code>, written one sentence per line so two people rarely touch the same line. The website shows it as a living draft, rebuilt on every merge. Edit it by pull request, and say in the description whether your text is AI-written, human-written or mixed (<code>Written by: AI</code>, <code>Written by: human</code> or <code>Written by: mixed</code>); nothing checks it, it's on trust. Small edits merge on their own; rewriting a section or changing the conclusions needs two approvals from people signed on and 72 hours. A group with a different take can start a second manuscript for the same question. If someone else's edit lands first, GitHub marks your pull request as conflicting: fix it in its "Resolve conflicts" editor in the browser. Disagreements over wording belong on the manuscript's discussion board, and a contested change to the conclusions goes to a vote.</li>
+  <li><b>Review or check the numbers.</b> Use the review link on any manuscript's web page: write your review, or attach a DOCX or PDF with comments. Reviews are suggestions, crowd-sourced opinions: nobody has to act on them, and they never block an edit, a merge or a version. Yours is filed under your name and email, both public, and a substantial review or check of the numbers counts toward authorship.</li>
+  <li><b>Add a dataset.</b> Add a dated note, <code>datasets/&lt;name&gt;/&lt;YYYY-MM-DD&gt;.md</code>, with a link, its terms quoted and how to download it. Notes are never edited: when terms change, add a newer note.</li>
+  <li><b>Vote and hold.</b> Approve a pull request with a GitHub review, or comment <code>/hold</code> to stop a merge until a vote clears it (<code>/unhold</code> lifts your own hold). Your approvals count once your account is 180 days old and you have had a contribution merged at least 14 days ago.</li>
+  <li><b>Release a version.</b> When a manuscript is ready, anyone signed on opens a pull request that adds only <code>versions/vN.md</code>. It needs approvals from a majority of the people signed on, seven days and no open <code>/hold</code>. Each version is frozen on the website at its own address, with what changed since the version before.</li>
+  <li><b>Build any past state.</b> Comment <code>/build P-NNNN-&lt;name&gt; &lt;commit, tag or date&gt;</code> on any issue, and the action replies with a download of that state's HTML, DOCX and PDF.</li>
+</ol>
+<p><a class="repo" data-path="/blob/main/AGENTS.md" href="#"><code>AGENTS.md</code></a> says where each kind of file goes, and <a class="repo" data-path="/blob/main/GOVERNANCE.md" href="#"><code>GOVERNANCE.md</code></a> how votes work. The owner's one-time setup is in <a class="repo" data-path="/blob/main/github/SETUP.md" href="#"><code>.github/SETUP.md</code></a>.</p>
+<!-- README CONTRIBUTE END -->
 
 <p class="meta" style="margin-top:2.5rem">Everything here is built from the repository: <a class="repo" data-path="" href="#">source and rules</a>.</p>
 
