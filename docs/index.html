@@ -19,7 +19,6 @@
   ul.ms { list-style: none; padding: 0; margin: 0; }
   ul.ms li { margin: .6rem 0; }
   .meta { color: var(--muted); font-size: .9rem; }
-  a.prereg { font-size: .85rem; white-space: nowrap; }
   .badge { display: inline-block; margin: .15rem .3rem .25rem 0; padding: .05rem .55rem; border-radius: 1rem;
            border: 1px solid var(--accent); font-size: .82rem; text-decoration: none; }
   a.vote { display: inline-block; min-height: 2.75rem; min-width: 5.5rem; box-sizing: border-box; padding: .6rem .8rem;
@@ -57,7 +56,6 @@
 
 <h2>Top questions</h2>
 <p>Ordered by votes. Each 👍 button opens that question on GitHub, where you press 👍 to vote: GitHub has no link that votes in one click. It takes a free GitHub account, so each person's vote counts once, and the counts here refresh within an hour.</p>
-<p class="meta">Each question also has a <b>Pre-register</b> button: it opens GitHub's editor with a pre-registration template for that question, so you write your plan and press <b>Propose changes</b>. It needs a free GitHub account, and the plan locks once it merges.</p>
 <textarea id="prereg-template" hidden><!-- README PREREG START -->
 # Pre-registration: {question}
 
@@ -93,6 +91,7 @@ How each hypothesis is tested, and what result would count as support or as no s
 
 <h2>Pre-registrations</h2>
 <p>Explore anything. Pre-register when you want to test a hypothesis, and label the rest exploratory. These are the plans for each question, written before any analysis and locked when they merge. <b>Planned</b> means no manuscript names it yet, <b>In progress</b> means a manuscript names its folder, and <b>Reported</b> means a manuscript that names it has released a version. Unfinished plans come first; anyone can rerun one to add compute.</p>
+<p><a id="start-prereg" href="https://github.com/sci-commons/sci-commons/new/main/projects">Pre-register</a> <span class="meta">with a question's number; the plan goes in your own folder and locks once it merges.</span></p>
 <div id="preregs"><p class="meta">Loading…</p></div>
 
 <h2>Manuscripts</h2>
@@ -224,48 +223,55 @@ function https(u) { return typeof u === "string" && u.startsWith("https://") ? u
     return "https://github.com/" + repo + "/issues/new?template=review.yml&manuscript=" + encodeURIComponent(name);
   }
 
-  // "Pre-register" opens GitHub's new-file screen in projects/<your account>/<question>-plan/ with the template filled in.
+  // "Pre-register" and "Start a manuscript" each ask for a question's number and the person's GitHub account, then
+  // open GitHub's new-file screen with a template filled in. The account is remembered in this browser only, to
+  // prefill it next time; nothing is sent anywhere.
+  const questionText = {};
+  function askQuestion() {
+    const m = (window.prompt("Which question? Its number, like P-0005:") || "").trim().match(/^P?-?0*(\d{1,4})$/i);
+    return m ? "P-" + m[1].padStart(4, "0") : "";
+  }
+  function askAccount(why) {
+    let saved = "";
+    try { saved = localStorage.getItem("sci-commons-account") || ""; } catch (e) {}
+    const who = (window.prompt("Your GitHub account name (" + why + "):", saved) || "").trim().replace(/^@/, "");
+    if (!/^[A-Za-z0-9-]{1,39}$/.test(who)) return "";
+    try { localStorage.setItem("sci-commons-account", who); } catch (e) {}
+    return who;
+  }
+  function openNew(folder, path, body) {
+    window.open("https://github.com/" + repo + "/new/main/" + folder + "?filename=" + encodeURIComponent(path) +
+                "&value=" + encodeURIComponent(body), "_blank", "noopener");
+  }
+  function hook(id, folder, onClick) {
+    const a = document.getElementById(id);
+    if (!a) return;
+    a.href = "https://github.com/" + repo + "/new/main/" + folder;
+    a.addEventListener("click", ev => { ev.preventDefault(); onClick(); });
+  }
   const preregTemplate = (document.getElementById("prereg-template") || {}).value || "";
-  function preregLink(it) {
-    const a = link("https://github.com/" + repo + "/new/main/projects", "Pre-register");
-    a.className = "prereg";
-    a.addEventListener("click", ev => {
-      ev.preventDefault();
-      const who = (window.prompt("Your GitHub account name (your pre-registration goes in your own folder):") || "").trim().replace(/^@/, "");
-      if (!/^[A-Za-z0-9-]{1,39}$/.test(who)) return;
-      const body = preregTemplate.replace(/<!-- README PREREG (START|END) -->\n?/g, "").trim()
-        .replace("{question}", () => it.question).replace("{id}", () => it.id) + "\n";
-      const path = encodeURIComponent(who + "/" + it.id + "-plan/PREREGISTRATION.md");
-      window.open("https://github.com/" + repo + "/new/main/projects?filename=" + path + "&value=" + encodeURIComponent(body), "_blank", "noopener");
-    });
-    return a;
-  }
-
-  // "Start a manuscript": asks for the question's number and the person's account, then opens GitHub's editor
-  // with the template's README.md filled in. They can rename the folder there before pressing Propose.
+  hook("start-prereg", "projects", () => {
+    const id = askQuestion(); if (!id) return;
+    const who = askAccount("your pre-registration goes in your own folder"); if (!who) return;
+    const body = preregTemplate.replace(/<!-- README PREREG (START|END) -->\n?/g, "").trim()
+      .replace("{question}", () => questionText[id] || "").replace("{id}", () => id) + "\n";
+    openNew("projects", who + "/" + id + "-plan/PREREGISTRATION.md", body);
+  });
   const msTemplate = (document.getElementById("ms-template") || {}).value || "";
-  const startMs = document.getElementById("start-ms");
-  if (startMs) {
-    startMs.href = "https://github.com/" + repo + "/new/main/manuscripts";
-    startMs.addEventListener("click", ev => {
-      ev.preventDefault();
-      const m = (window.prompt("Which question? Its number, like P-0005:") || "").trim().match(/^P?-?0*(\d{1,4})$/i);
-      if (!m) return;
-      const id = "P-" + m[1].padStart(4, "0");
-      const who = (window.prompt("Your GitHub account name (you become the corresponding author):") || "").trim().replace(/^@/, "");
-      if (!/^[A-Za-z0-9-]{1,39}$/.test(who)) return;
-      const body = msTemplate.replace(/<!-- README MSTEMPLATE (START|END) -->\n?/g, "").trim()
-        .replace("Question: P-NNNN", () => "Question: " + id)
-        .replace("(@your-github-account)", () => "(@" + who + ")") + "\n";
-      const day = new Date().toISOString().slice(0, 10).replace(/-/g, "");
-      const path = encodeURIComponent(id + "-draft-" + day + "/README.md");
-      window.open("https://github.com/" + repo + "/new/main/manuscripts?filename=" + path + "&value=" + encodeURIComponent(body), "_blank", "noopener");
-    });
-  }
+  hook("start-ms", "manuscripts", () => {
+    const id = askQuestion(); if (!id) return;
+    const who = askAccount("you become the corresponding author"); if (!who) return;
+    const body = msTemplate.replace(/<!-- README MSTEMPLATE (START|END) -->\n?/g, "").trim()
+      .replace("Question: P-NNNN", () => "Question: " + id)
+      .replace("(@your-github-account)", () => "(@" + who + ")") + "\n";
+    const day = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+    openNew("manuscripts", id + "-draft-" + day + "/README.md", body);
+  });
 
   const ideas = document.getElementById("ideas");
   try {
     const data = await getJSON("priorities.json");
+    for (const it of data.items) questionText[it.id] = it.question;
     const open = data.items.filter(i => !i.closed).slice(0, 25);
     ideas.replaceChildren();
     if (!open.length) { const tr = el("tr"); const td = el("td", "No questions yet.", "meta"); td.colSpan = 3; tr.append(td); ideas.append(tr); }
@@ -273,7 +279,6 @@ function https(u) { return typeof u === "string" && u.startsWith("https://") ? u
       const tr = el("tr");
       const q = el("td", it.question);
       if (https(it.discussion)) q.append(" ", link(it.discussion, "discuss"));
-      q.append(" ", preregLink(it));
       const v = el("td", "", "vote");
       if (https(it.issue)) {
         const b = link(it.issue, "👍 " + it.votes);
