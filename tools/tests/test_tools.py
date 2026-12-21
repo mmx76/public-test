@@ -600,9 +600,9 @@ class ToolTests(unittest.TestCase):
         self.assertEqual(list(written), [21, 25])
         md = (self.r.dir / written[21]).read_text()
         self.assertIn("My review: [Attached DOCX](2026-12-20-review-21.docx)", md)
-        self.assertLess(md.index("[Attached DOCX]"), md.index("Comments in the attached DOCX"))
+        self.assertNotIn("Comments in the attached", md)
         self.assertNotIn("The methods are sound.", md)  # the attachment is linked, never copied in
-        self.assertIn("- Ada: Cite the RBC paper here.", md)  # the file's comments are kept
+        self.assertNotIn("Cite the RBC paper here.", md)  # nor are its comments
         self.assertTrue((self.r.dir / f"{self.M}/reviews/human/2026-12-20-review-21.docx").is_file())
         self.assertEqual(held, {22: "has a DOCX file that holds macros",
                                 23: "has a DOCX file that holds embedded files, which can carry data or programs",
@@ -774,10 +774,20 @@ class ReviewAttachments(unittest.TestCase):
             finally:
                 b.rel = old_rel
         self.assertNotIn("Whole text.", shown)
-        self.assertIn("**Comments in the attached DOCX:**", shown)
-        self.assertIn("- Ada: Nice.", shown)
+        self.assertNotIn("Comments in the", shown)
+        self.assertNotIn("- Ada: Nice.", shown)
         self.assertIn("See attached\n\n[Attached DOCX](https://github.com/", shown)
-        self.assertLess(shown.index("[Attached DOCX]"), shown.index("Comments in the attached"))
+        newer = "Looks good.\n\n[Attached DOCX](2026-12-20-review-18.docx)\n\n**Comments in the attached DOCX:**\n\n- Ada: Ha.\n"
+        with tempfile.TemporaryDirectory() as d:
+            folder = pathlib.Path(d)
+            (folder / "2026-12-20-review-18.docx").write_bytes(b"x")
+            b.rel = lambda p: "manuscripts/P-0001-x/reviews/human"
+            try:
+                shown = b.attachment_links(folder / "2026-12-20-review-18.md", newer)
+            finally:
+                b.rel = old_rel
+        self.assertNotIn("Ha.", shown)
+        self.assertIn("Looks good.", shown)
 
     def test_comment_shows_the_words_it_is_on(self):
         import import_reviews as r

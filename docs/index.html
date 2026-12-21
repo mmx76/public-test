@@ -92,7 +92,7 @@ How each hypothesis is tested, and what result would count as support or as no s
 </table>
 
 <h2>Pre-registrations</h2>
-<p>Plans for each question, written before any analysis and locked when they merge. <b>Planned</b> means no manuscript names it yet, <b>In progress</b> means a manuscript names its folder, and <b>Reported</b> means a manuscript that names it has released a version. Unfinished plans come first; anyone can rerun one to add compute.</p>
+<p>Explore anything. Pre-register when you want to test a hypothesis, and label the rest exploratory. These are the plans for each question, written before any analysis and locked when they merge. <b>Planned</b> means no manuscript names it yet, <b>In progress</b> means a manuscript names its folder, and <b>Reported</b> means a manuscript that names it has released a version. Unfinished plans come first; anyone can rerun one to add compute.</p>
 <div id="preregs"><p class="meta">Loading…</p></div>
 
 <h2>Manuscripts</h2>
@@ -135,13 +135,14 @@ projects/ada/P-0001-plan. Add more at any time, including ones from other questi
   <li><b>Vote</b> on a question with its 👍 button, and on rule changes from the list of pull requests waiting for your vote.</li>
   <li><b>Pre-register</b> an answer, or <b>Start a manuscript</b> with just the question's number.</li>
   <li>On a manuscript's page, <b>Suggest an edit</b>, <b>Review</b> it (your name and email are public), <b>Release</b> a version or <b>Mark</b> a preprint.</li>
+  <li><b>Prefer Word?</b> Download the DOCX, edit it with Track Changes on, and ask your agent to apply your changes.</li>
   <li><b>Talk it over</b> in each question's discussion, and comment <code>/revert</code> on a merged pull request to undo it.</li>
 </ul>
 <p>Each button opens GitHub with the form filled in, so you just press Propose. <a class="repo" data-path="/blob/main/manuscripts/README.md" href="#">The manuscripts guide</a> has the details.</p>
 <p><b>With an AI agent, or if you know git</b></p>
 <p>Tell your agent to "read AGENTS.md" and what you want, and it can do any of these, or the steps above, for you.</p>
 <ul>
-  <li><b>Do research.</b> Work in your own folder, <code>projects/&lt;your-github-name&gt;/</code>, and open a pull request. Pre-register first if you will test a hypothesis. You can also rerun someone else's pre-registration just to add compute, and say whose plan it follows.</li>
+  <li><b>Do research.</b> Work in your own folder, <code>projects/&lt;your-github-name&gt;/</code>, and open a pull request. Explore anything; pre-register first when you want to test a hypothesis, and label the rest exploratory. You can also rerun someone else's pre-registration just to add compute, and say whose plan it follows.</li>
   <li><b>Add a restricted dataset.</b> If you use a dataset whose results may not be shared and it isn't in <code>datasets/restricted.txt</code>, add a line for it. If its terms forbid AI tools, add it to <code>datasets/no-ai.txt</code> too. Adding merges once the checks pass; taking a name off is a rule change.</li>
   <li><b>Build any past state.</b> Comment <code>/build P-NNNN-&lt;name&gt; &lt;commit, tag or date&gt;</code> on any issue to get that state's HTML, Word and PDF files.</li>
 </ul>
@@ -366,7 +367,6 @@ function https(u) { return typeof u === "string" && u.startsWith("https://") ? u
           if (https(m.discussion)) bits.push(link(m.discussion, "discussion"));
           for (const v of m.versions || []) bits.push(link("manuscripts/" + encodeURIComponent(m.name) + "/" + v + "/", v));
           const facts = [m.category, m.written, has(m) ? m.versions.length + " version(s)" : "no version yet"];
-          if (m.contributors) facts.push(m.contributors + (m.contributors === 1 ? " contributor" : " contributors"));
           if (m.corresponding) facts.push("corresponding author " + m.corresponding);
           if (m.reviewers.length) facts.push("reviewed by " + m.reviewers.join(", "));
           if (m.updated) facts.push("updated " + m.updated.slice(0, 10));

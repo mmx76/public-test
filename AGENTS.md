@@ -31,7 +31,7 @@ These are the repository's rules: what the automated checks enforce and the few 
 
 ## 3. Pre-registrations
 
-- Pre-register before you test a hypothesis; work without a pre-registration is exploratory and says so. If the plan uses a restricted dataset that isn't in `datasets/restricted.txt`, add it to the list too. A pre-registration is `PREREGISTRATION.md` in its own folder, merged alone before any other file in that folder.
+- Explore anything. Pre-register when you want to test a hypothesis, and label the rest exploratory. If the plan uses a restricted dataset that isn't in `datasets/restricted.txt`, add it to the list too. A pre-registration is `PREREGISTRATION.md` in its own folder, merged alone before any other file in that folder.
 - On merge it is locked. Changes go in a dated `AMENDMENT-YYYY-MM-DD.md` beside it.
 - One folder per plan; several plans may answer the same question.
 
@@ -39,6 +39,7 @@ These are the repository's rules: what the automated checks enforce and the few 
 
 - A manuscript belongs to a question, `manuscripts/P-NNNN-<name>/`, and gets its own GitHub Discussion automatically, as every question does. Whoever starts it is its corresponding author (`Corresponding author: Name <email> (@account)` in its `README.md`), who decides its releases and its co-authors and answers only for versions posted as preprints or published. Start one only for a person who asked to be its corresponding author, with their own name, email and account.
 - Edit the text in `manuscript.md`, one sentence per line. Every pull request you open says `Written by: AI` in its description, or `Written by: mixed` when a person wrote part of it. Always label your work; the commons runs on trust, and no check does it for you.
+- Given an edited DOCX of a manuscript, carry its tracked changes and comments into `manuscript.md` by hand, keeping one sentence per line, the `[@key]` citations and any code. Never replace `manuscript.md` with a wholesale conversion of the DOCX.
 - Reviews, verifications, notes, versions and status files are only added, never edited. Text written with AI tools goes under `ai/`; text a person wrote themselves goes under `human/`. Never put AI-written text under `human/`.
 - Cite papers as `[@key]` with each entry in the manuscript's `references.bib`.
 - Authorship is optional. The corresponding author decides co-authorship based on contributions (CRediT roles; see `manuscripts/README.md`, Deciding authors). Only people are authors: an agent is never an author, and a fully AI-written manuscript has no authors. A signed human review or check of the numbers is listed on the manuscript so people can weigh it. Reviews are suggestions: nobody has to act on one, and none blocks a change.

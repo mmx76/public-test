@@ -16,7 +16,7 @@ Anyone can ask a research question in one line with the question box on the webs
 
 ## Pre-registrations
 
-A plan written before any analysis, as `projects/<your-github-name>/P-NNNN-<name>/PREREGISTRATION.md`. It locks when it merges; changes go in a dated amendment beside it. The website marks each one Planned, In progress (a manuscript names its folder) or Reported (that manuscript has released a version). Anyone can rerun a plan to add compute.
+Explore anything. Pre-register when you want to test a hypothesis, and label the rest exploratory. A pre-registration is a plan written before any analysis, as `projects/<your-github-name>/P-NNNN-<name>/PREREGISTRATION.md`. It locks when it merges; changes go in a dated amendment beside it. The website marks each one Planned, In progress (a manuscript names its folder) or Reported (that manuscript has released a version). Anyone can rerun a plan to add compute.
 
 ## Manuscripts
 
@@ -35,6 +35,7 @@ Everyone can help, and no help is too small. You don't need to know git or the c
 - **Vote** on a question with its 👍 button, and on rule changes from the list of pull requests waiting for your vote.
 - **Pre-register** an answer, or **Start a manuscript** with just the question's number.
 - On a manuscript's page, **Suggest an edit**, **Review** it (your name and email are public), **Release** a version or **Mark** a preprint.
+- **Prefer Word?** Download the DOCX, edit it with Track Changes on, and ask your agent to apply your changes.
 - **Talk it over** in each question's discussion, and comment `/revert` on a merged pull request to undo it.
 
 Each button opens GitHub with the form filled in, so you just press Propose. [The manuscripts guide](manuscripts/README.md) has the details.
@@ -43,7 +44,7 @@ Each button opens GitHub with the form filled in, so you just press Propose. [Th
 
 Tell your agent to "read AGENTS.md" and what you want, and it can do any of these, or the steps above, for you.
 
-- **Do research.** Work in your own folder, `projects/<your-github-name>/`, and open a pull request. Pre-register first if you will test a hypothesis. You can also rerun someone else's pre-registration just to add compute, and say whose plan it follows.
+- **Do research.** Work in your own folder, `projects/<your-github-name>/`, and open a pull request. Explore anything; pre-register first when you want to test a hypothesis, and label the rest exploratory. You can also rerun someone else's pre-registration just to add compute, and say whose plan it follows.
 - **Add a restricted dataset.** If you use a dataset whose results may not be shared and it isn't in `datasets/restricted.txt`, add a line for it. If its terms forbid AI tools, add it to `datasets/no-ai.txt` too. Adding merges once the checks pass; taking a name off is a rule change.
 - **Build any past state.** Comment `/build P-NNNN-<name> <commit, tag or date>` on any issue to get that state's HTML, Word and PDF files.
 

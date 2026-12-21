@@ -190,14 +190,13 @@ def take(reviews, day=None):
         original = path.with_suffix(f".{kind}") if kind else None
         head = (f"---\nreviewer: {name} <{email}>\n{account}date: {day}\nversion: {version}\n"
                 f"scope: {scope}\nsource: review form, issue #{number}; name and email as given\n---\n\n")
-        # The checks read the attachment's text and comments too; the saved review only links the file.
+        # The checks read the attachment's text and comments too; the saved review only links the file, since
+        # copied comments read badly.
         path.write_text(head + "\n\n".join(x for x in (text, extracted, comments) if x).strip() + "\n",
                         encoding="utf-8")
         rel = path.relative_to(ROOT).as_posix()
         restricted, secret = check_pr.restricted_problems(rel, names), check_pr.secret_problems(rel)
         body = text.replace("](ATTACHMENT)", f"]({original.name})") if kind else text
-        if kind and comments:
-            body += f"\n\n**Comments in the attached {kind.upper()}:**\n\n{comments}"
         path.write_text(head + body.strip() + "\n", encoding="utf-8")
         if not (restricted or secret) and original:
             original.write_bytes(raw)

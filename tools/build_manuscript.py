@@ -175,12 +175,6 @@ def versions(folder):
     return sorted(found)
 
 
-def contributors(folder):
-    """How many people have had a change to this manuscript merged (distinct commit authors)."""
-    rows = git("log", "--format=%an%x09%ae", "--", rel(folder)).splitlines()
-    return len({r.split("\t")[-1].lower() for r in rows if r.strip() and "[bot]" not in r})
-
-
 def corresponding_author(folder):
     """(name, account) of the corresponding author from README.md, or ("", "")."""
     m = CORRESPONDING.search(readme(folder))
@@ -282,7 +276,7 @@ def status(folder):
     vs = versions(folder)
     newest = f"v{vs[-1][0]}" if vs else ""
     out = {"category": "Pending human review", "question": folder.name[:6], "versions": [f"v{n}" for n, _ in vs],
-           "written": written(folder), "contributors": contributors(folder),
+           "written": written(folder),
            "corresponding": corresponding_author(folder)[0], "discussion": discussion(folder),
            "discussions": discussions(folder),
            "reviewers": [], "date": "", "venue": "", "link": "", "badges": []}
@@ -545,9 +539,11 @@ def repo_name():
 def attachment_links(review, text):
     """A review's own files (the DOCX or PDF it came with) linked on GitHub, since the website copies only the
     manuscript's own pages: relative links to them are pointed there, and any not linked yet are listed."""
-    # Reviews filed before attachments were only linked hold the file's whole text: show its comments only.
+    # Reviews filed earlier may hold the file's whole text or its comments, copied in: the page shows neither,
+    # since copied text and comments read badly. The file itself is linked.
     text = re.sub(r"\n## Text of the attached (DOCX|PDF)[^\n]*\n.*?(?=\n## Comments in the |\Z)", "", text, flags=re.S)
-    text = re.sub(r"\n## Comments in the (DOCX|PDF)\n", r"\n**Comments in the attached \1:**\n", text)
+    text = re.sub(r"\n(## Comments in the (DOCX|PDF)|\*\*Comments in the attached (DOCX|PDF):\*\*)\n.*?(?=\n## |\Z)", "",
+                  text, flags=re.S)
     text = re.sub(r"!?\[[^\]\n]*\]\(\(attached (DOCX|PDF), copied below\)\)", r"[Attached \1](ATTACHMENT)", text)
     folder = review.parent
     files = sorted(f for f in folder.glob(review.stem + ".*") if f.suffix.lower() in (".docx", ".pdf"))
@@ -557,10 +553,9 @@ def attachment_links(review, text):
     for f in files:
         text = text.replace(f"]({f.name})", f"]({base}{f.name})").replace("](ATTACHMENT)", f"]({base}{f.name})", 1)
     missing = [f for f in files if base + f.name not in text]
-    if missing:  # the link goes first, before the file's comments
+    if missing:
         links = " · ".join(f"[Attached {f.suffix[1:].upper()}]({base}{f.name})" for f in missing)
-        at = text.find("\n**Comments in the attached ")
-        text = text + "\n\n" + links if at < 0 else text[:at] + "\n" + links + "\n" + text[at:]
+        text = text.rstrip() + "\n\n" + links
     return text.replace("](ATTACHMENT)", ")")
 
 
