@@ -29,8 +29,10 @@ permissions:
   actions: write
   checks: read
 
+# Its own queue; it merges through the API and never pushes. If a waiting run for one pull request
+# is replaced by a newer one, the scheduled run every half hour covers every open pull request.
 concurrency:
-  group: write-main
+  group: automerge
   cancel-in-progress: false
 
 jobs:
