@@ -1,221 +1,221 @@
 outcome	level	feature	A0	A1	A1s	A2	A2s	A3	B0	B1	B1s	B3
-case	0.0000	Cortex_MeanThickness_lh	0.0450	0.0370	0.0370	0.0480	0.0470	0.0490				
-case	0.0000	Cortex_MeanThickness_rh	0.0530	0.0380	0.0380	0.0480	0.0470	0.0480				
-case	0.0000	Cortex_PialSurfArea_lh	0.0520	0.0530	0.0530	0.0530	0.0530	0.0530				
-case	0.0000	Cortex_PialSurfArea_rh	0.0600	0.0550	0.0550	0.0570	0.0560	0.0550				
-case	0.0000	EstimatedTotalIntraCranialVol_eTIV	0.0500	0.0530	0.0530	0.0530	0.0530	0.0530				
-case	0.0000	Left_Accumbens_area_Volume_mm3	0.0450	0.0430	0.0430	0.0470	0.0470	0.0460				
-case	0.0000	Left_Amygdala_Volume_mm3	0.0490	0.0530	0.0530	0.0540	0.0540	0.0540				
-case	0.0000	Left_Caudate_Volume_mm3	0.0500	0.0490	0.0480	0.0490	0.0500	0.0490				
-case	0.0000	Left_Hippocampus_Volume_mm3	0.0500	0.0510	0.0510	0.0500	0.0500	0.0500				
-case	0.0000	Left_Pallidum_Volume_mm3	0.0500	0.0500	0.0500	0.0510	0.0510	0.0500				
-case	0.0000	Left_Putamen_Volume_mm3	0.0530	0.0480	0.0480	0.0500	0.0490	0.0500				
-case	0.0000	Left_Thalamus_Proper_Volume_mm3	0.0480	0.0500	0.0490	0.0500	0.0500	0.0500				
-case	0.0000	Right_Accumbens_area_Volume_mm3	0.0550	0.0490	0.0490	0.0530	0.0530	0.0540				
-case	0.0000	Right_Amygdala_Volume_mm3	0.0490	0.0510	0.0510	0.0510	0.0510	0.0510				
-case	0.0000	Right_Caudate_Volume_mm3	0.0480	0.0470	0.0470	0.0490	0.0490	0.0470				
-case	0.0000	Right_Hippocampus_Volume_mm3	0.0510	0.0560	0.0550	0.0590	0.0590	0.0570				
-case	0.0000	Right_Pallidum_Volume_mm3	0.0370	0.0410	0.0410	0.0400	0.0400	0.0410				
-case	0.0000	Right_Putamen_Volume_mm3	0.0510	0.0540	0.0540	0.0570	0.0570	0.0550				
-case	0.0000	Right_Thalamus_Proper_Volume_mm3	0.0400	0.0390	0.0390	0.0390	0.0390	0.0400				
-case	0.0000	TotalGray_TotalGrayVol	0.0550	0.0500	0.0500	0.0560	0.0550	0.0530				
-case	0.5000	Cortex_MeanThickness_lh	0.0580	0.0480	0.0430	0.0630	0.0540	0.0520				
-case	0.5000	Cortex_MeanThickness_rh	0.0470	0.0440	0.0400	0.0520	0.0480	0.0460				
-case	0.5000	Cortex_PialSurfArea_lh	0.0470	0.0480	0.0450	0.0550	0.0470	0.0420				
-case	0.5000	Cortex_PialSurfArea_rh	0.0490	0.0530	0.0480	0.0600	0.0480	0.0460				
-case	0.5000	EstimatedTotalIntraCranialVol_eTIV	0.0460	0.0450	0.0420	0.0490	0.0420	0.0400				
-case	0.5000	Left_Accumbens_area_Volume_mm3	0.0520	0.0490	0.0460	0.0560	0.0510	0.0460				
-case	0.5000	Left_Amygdala_Volume_mm3	0.0400	0.0460	0.0400	0.0530	0.0430	0.0390				
-case	0.5000	Left_Caudate_Volume_mm3	0.0480	0.0470	0.0450	0.0540	0.0460	0.0440				
-case	0.5000	Left_Hippocampus_Volume_mm3	0.0480	0.0560	0.0510	0.0540	0.0510	0.0450				
-case	0.5000	Left_Pallidum_Volume_mm3	0.0570	0.0580	0.0550	0.0620	0.0570	0.0520				
-case	0.5000	Left_Putamen_Volume_mm3	0.0550	0.0580	0.0570	0.0640	0.0580	0.0530				
-case	0.5000	Left_Thalamus_Proper_Volume_mm3	0.0520	0.0570	0.0520	0.0610	0.0500	0.0490				
-case	0.5000	Right_Accumbens_area_Volume_mm3	0.0450	0.0450	0.0420	0.0560	0.0460	0.0430				
-case	0.5000	Right_Amygdala_Volume_mm3	0.0480	0.0530	0.0480	0.0590	0.0500	0.0440				
-case	0.5000	Right_Caudate_Volume_mm3	0.0490	0.0520	0.0500	0.0530	0.0490	0.0470				
-case	0.5000	Right_Hippocampus_Volume_mm3	0.0410	0.0450	0.0410	0.0440	0.0420	0.0370				
-case	0.5000	Right_Pallidum_Volume_mm3	0.0510	0.0580	0.0520	0.0610	0.0540	0.0510				
-case	0.5000	Right_Putamen_Volume_mm3	0.0590	0.0620	0.0560	0.0660	0.0580	0.0560				
-case	0.5000	Right_Thalamus_Proper_Volume_mm3	0.0440	0.0470	0.0400	0.0530	0.0430	0.0400				
-case	0.5000	TotalGray_TotalGrayVol	0.0470	0.0430	0.0380	0.0490	0.0400	0.0390				
-case	1.0000	Cortex_MeanThickness_lh	0.0540	0.0660	0.0420	0.0820	0.0540	0.0370				
-case	1.0000	Cortex_MeanThickness_rh	0.0520	0.0580	0.0410	0.0770	0.0490	0.0400				
-case	1.0000	Cortex_PialSurfArea_lh	0.0530	0.0750	0.0520	0.0820	0.0510	0.0310				
-case	1.0000	Cortex_PialSurfArea_rh	0.0480	0.0680	0.0490	0.0740	0.0480	0.0320				
-case	1.0000	EstimatedTotalIntraCranialVol_eTIV	0.0580	0.0770	0.0620	0.0870	0.0610	0.0350				
-case	1.0000	Left_Accumbens_area_Volume_mm3	0.0370	0.0520	0.0380	0.0820	0.0400	0.0300				
-case	1.0000	Left_Amygdala_Volume_mm3	0.0470	0.0670	0.0490	0.0800	0.0480	0.0360				
-case	1.0000	Left_Caudate_Volume_mm3	0.0510	0.0810	0.0560	0.0840	0.0560	0.0380				
-case	1.0000	Left_Hippocampus_Volume_mm3	0.0570	0.0770	0.0560	0.0860	0.0590	0.0390				
-case	1.0000	Left_Pallidum_Volume_mm3	0.0530	0.0680	0.0510	0.0820	0.0540	0.0310				
-case	1.0000	Left_Putamen_Volume_mm3	0.0510	0.0710	0.0490	0.0760	0.0500	0.0340				
-case	1.0000	Left_Thalamus_Proper_Volume_mm3	0.0440	0.0550	0.0430	0.0690	0.0420	0.0320				
-case	1.0000	Right_Accumbens_area_Volume_mm3	0.0400	0.0560	0.0390	0.0710	0.0420	0.0310				
-case	1.0000	Right_Amygdala_Volume_mm3	0.0540	0.0750	0.0540	0.0860	0.0560	0.0390				
-case	1.0000	Right_Caudate_Volume_mm3	0.0440	0.0600	0.0440	0.0630	0.0450	0.0350				
-case	1.0000	Right_Hippocampus_Volume_mm3	0.0600	0.0740	0.0590	0.0760	0.0590	0.0400				
-case	1.0000	Right_Pallidum_Volume_mm3	0.0440	0.0560	0.0450	0.0630	0.0440	0.0250				
-case	1.0000	Right_Putamen_Volume_mm3	0.0440	0.0660	0.0430	0.0750	0.0470	0.0350				
-case	1.0000	Right_Thalamus_Proper_Volume_mm3	0.0480	0.0620	0.0440	0.0740	0.0470	0.0350				
-case	1.0000	TotalGray_TotalGrayVol	0.0530	0.0690	0.0500	0.0800	0.0530	0.0330				
-case	1.5000	Cortex_MeanThickness_lh	0.0510	0.0830	0.0380	0.1200	0.0500	0.0150				
-case	1.5000	Cortex_MeanThickness_rh	0.0390	0.0830	0.0310	0.1110	0.0430	0.0160				
-case	1.5000	Cortex_PialSurfArea_lh	0.0590	0.1190	0.0600	0.1350	0.0630	0.0270				
-case	1.5000	Cortex_PialSurfArea_rh	0.0570	0.1280	0.0580	0.1310	0.0620	0.0260				
-case	1.5000	EstimatedTotalIntraCranialVol_eTIV	0.0560	0.1140	0.0580	0.1450	0.0610	0.0240				
-case	1.5000	Left_Accumbens_area_Volume_mm3	0.0480	0.1040	0.0470	0.1460	0.0530	0.0220				
-case	1.5000	Left_Amygdala_Volume_mm3	0.0470	0.0940	0.0480	0.1110	0.0490	0.0230				
-case	1.5000	Left_Caudate_Volume_mm3	0.0450	0.1010	0.0480	0.1370	0.0490	0.0260				
-case	1.5000	Left_Hippocampus_Volume_mm3	0.0530	0.0950	0.0540	0.1180	0.0550	0.0240				
-case	1.5000	Left_Pallidum_Volume_mm3	0.0500	0.0910	0.0480	0.1080	0.0500	0.0190				
-case	1.5000	Left_Putamen_Volume_mm3	0.0400	0.0940	0.0330	0.1130	0.0390	0.0120				
-case	1.5000	Left_Thalamus_Proper_Volume_mm3	0.0580	0.0990	0.0580	0.1230	0.0630	0.0220				
-case	1.5000	Right_Accumbens_area_Volume_mm3	0.0530	0.0950	0.0450	0.1230	0.0540	0.0200				
-case	1.5000	Right_Amygdala_Volume_mm3	0.0480	0.0890	0.0480	0.1270	0.0490	0.0240				
-case	1.5000	Right_Caudate_Volume_mm3	0.0490	0.1050	0.0510	0.1410	0.0510	0.0200				
-case	1.5000	Right_Hippocampus_Volume_mm3	0.0480	0.0970	0.0470	0.1180	0.0490	0.0160				
-case	1.5000	Right_Pallidum_Volume_mm3	0.0490	0.1030	0.0500	0.1240	0.0490	0.0160				
-case	1.5000	Right_Putamen_Volume_mm3	0.0450	0.0890	0.0410	0.1230	0.0440	0.0210				
-case	1.5000	Right_Thalamus_Proper_Volume_mm3	0.0450	0.0920	0.0450	0.1160	0.0520	0.0150				
-case	1.5000	TotalGray_TotalGrayVol	0.0620	0.1120	0.0570	0.1390	0.0620	0.0250				
-case	2.0000	Cortex_MeanThickness_lh	0.0470	0.1250	0.0370	0.1850	0.0390	0.0110				
-case	2.0000	Cortex_MeanThickness_rh	0.0550	0.1270	0.0470	0.1720	0.0510	0.0120				
-case	2.0000	Cortex_PialSurfArea_lh	0.0400	0.1540	0.0430	0.1830	0.0420	0.0110				
-case	2.0000	Cortex_PialSurfArea_rh	0.0480	0.1430	0.0460	0.1810	0.0470	0.0100				
-case	2.0000	EstimatedTotalIntraCranialVol_eTIV	0.0380	0.1290	0.0380	0.1820	0.0370	0.0120				
-case	2.0000	Left_Accumbens_area_Volume_mm3	0.0620	0.1430	0.0490	0.2090	0.0540	0.0100				
-case	2.0000	Left_Amygdala_Volume_mm3	0.0500	0.1580	0.0480	0.2090	0.0480	0.0090				
-case	2.0000	Left_Caudate_Volume_mm3	0.0600	0.1730	0.0570	0.2010	0.0560	0.0110				
-case	2.0000	Left_Hippocampus_Volume_mm3	0.0350	0.1380	0.0370	0.1680	0.0370	0.0070				
-case	2.0000	Left_Pallidum_Volume_mm3	0.0560	0.1730	0.0540	0.2040	0.0570	0.0090				
-case	2.0000	Left_Putamen_Volume_mm3	0.0530	0.1560	0.0500	0.2080	0.0540	0.0080				
-case	2.0000	Left_Thalamus_Proper_Volume_mm3	0.0480	0.1430	0.0450	0.1840	0.0450	0.0100				
-case	2.0000	Right_Accumbens_area_Volume_mm3	0.0580	0.1430	0.0520	0.1940	0.0540	0.0150				
-case	2.0000	Right_Amygdala_Volume_mm3	0.0600	0.1850	0.0620	0.2070	0.0660	0.0070				
-case	2.0000	Right_Caudate_Volume_mm3	0.0580	0.1720	0.0530	0.2110	0.0540	0.0100				
-case	2.0000	Right_Hippocampus_Volume_mm3	0.0490	0.1500	0.0480	0.1810	0.0510	0.0100				
-case	2.0000	Right_Pallidum_Volume_mm3	0.0580	0.1530	0.0570	0.1890	0.0600	0.0160				
-case	2.0000	Right_Putamen_Volume_mm3	0.0480	0.1510	0.0450	0.1870	0.0490	0.0090				
-case	2.0000	Right_Thalamus_Proper_Volume_mm3	0.0490	0.1520	0.0450	0.1850	0.0430	0.0110				
-case	2.0000	TotalGray_TotalGrayVol	0.0440	0.1550	0.0420	0.2080	0.0500	0.0110				
-cont	0.0000	Cortex_MeanThickness_lh							0.0480	0.0430	0.0430	0.0510
-cont	0.0000	Cortex_MeanThickness_rh							0.0450	0.0410	0.0400	0.0490
-cont	0.0000	Cortex_PialSurfArea_lh							0.0510	0.0490	0.0480	0.0480
-cont	0.0000	Cortex_PialSurfArea_rh							0.0440	0.0460	0.0460	0.0450
-cont	0.0000	EstimatedTotalIntraCranialVol_eTIV							0.0520	0.0550	0.0550	0.0550
-cont	0.0000	Left_Accumbens_area_Volume_mm3							0.0390	0.0360	0.0350	0.0430
-cont	0.0000	Left_Amygdala_Volume_mm3							0.0500	0.0460	0.0460	0.0460
-cont	0.0000	Left_Caudate_Volume_mm3							0.0560	0.0550	0.0550	0.0550
-cont	0.0000	Left_Hippocampus_Volume_mm3							0.0540	0.0570	0.0570	0.0570
-cont	0.0000	Left_Pallidum_Volume_mm3							0.0460	0.0440	0.0440	0.0440
-cont	0.0000	Left_Putamen_Volume_mm3							0.0440	0.0440	0.0440	0.0450
-cont	0.0000	Left_Thalamus_Proper_Volume_mm3							0.0470	0.0470	0.0470	0.0470
-cont	0.0000	Right_Accumbens_area_Volume_mm3							0.0380	0.0330	0.0330	0.0370
-cont	0.0000	Right_Amygdala_Volume_mm3							0.0450	0.0440	0.0440	0.0440
-cont	0.0000	Right_Caudate_Volume_mm3							0.0590	0.0620	0.0620	0.0620
-cont	0.0000	Right_Hippocampus_Volume_mm3							0.0530	0.0530	0.0530	0.0550
-cont	0.0000	Right_Pallidum_Volume_mm3							0.0560	0.0540	0.0540	0.0530
-cont	0.0000	Right_Putamen_Volume_mm3							0.0440	0.0450	0.0440	0.0450
-cont	0.0000	Right_Thalamus_Proper_Volume_mm3							0.0500	0.0500	0.0490	0.0530
-cont	0.0000	TotalGray_TotalGrayVol							0.0500	0.0490	0.0470	0.0500
-cont	0.5000	Cortex_MeanThickness_lh							0.0360	0.0530	0.0310	0.0220
-cont	0.5000	Cortex_MeanThickness_rh							0.0410	0.0590	0.0360	0.0300
-cont	0.5000	Cortex_PialSurfArea_lh							0.0530	0.0850	0.0560	0.0360
-cont	0.5000	Cortex_PialSurfArea_rh							0.0460	0.0760	0.0500	0.0340
-cont	0.5000	EstimatedTotalIntraCranialVol_eTIV							0.0530	0.0650	0.0530	0.0370
-cont	0.5000	Left_Accumbens_area_Volume_mm3							0.0600	0.0820	0.0580	0.0470
-cont	0.5000	Left_Amygdala_Volume_mm3							0.0590	0.0850	0.0580	0.0400
-cont	0.5000	Left_Caudate_Volume_mm3							0.0450	0.0690	0.0440	0.0300
-cont	0.5000	Left_Hippocampus_Volume_mm3							0.0510	0.0770	0.0500	0.0350
-cont	0.5000	Left_Pallidum_Volume_mm3							0.0440	0.0690	0.0430	0.0300
-cont	0.5000	Left_Putamen_Volume_mm3							0.0630	0.0830	0.0610	0.0470
-cont	0.5000	Left_Thalamus_Proper_Volume_mm3							0.0470	0.0720	0.0490	0.0300
-cont	0.5000	Right_Accumbens_area_Volume_mm3							0.0550	0.0730	0.0490	0.0410
-cont	0.5000	Right_Amygdala_Volume_mm3							0.0510	0.0750	0.0540	0.0380
-cont	0.5000	Right_Caudate_Volume_mm3							0.0440	0.0660	0.0450	0.0270
-cont	0.5000	Right_Hippocampus_Volume_mm3							0.0580	0.0810	0.0560	0.0440
-cont	0.5000	Right_Pallidum_Volume_mm3							0.0530	0.0690	0.0520	0.0330
-cont	0.5000	Right_Putamen_Volume_mm3							0.0600	0.0740	0.0600	0.0470
-cont	0.5000	Right_Thalamus_Proper_Volume_mm3							0.0410	0.0740	0.0490	0.0290
-cont	0.5000	TotalGray_TotalGrayVol							0.0500	0.0690	0.0480	0.0350
-cont	1.0000	Cortex_MeanThickness_lh							0.0560	0.1230	0.0320	0.0120
-cont	1.0000	Cortex_MeanThickness_rh							0.0560	0.1330	0.0410	0.0140
-cont	1.0000	Cortex_PialSurfArea_lh							0.0470	0.1200	0.0490	0.0090
-cont	1.0000	Cortex_PialSurfArea_rh							0.0450	0.1190	0.0440	0.0080
-cont	1.0000	EstimatedTotalIntraCranialVol_eTIV							0.0490	0.1290	0.0470	0.0080
-cont	1.0000	Left_Accumbens_area_Volume_mm3							0.0410	0.1380	0.0340	0.0070
-cont	1.0000	Left_Amygdala_Volume_mm3							0.0470	0.1210	0.0440	0.0090
-cont	1.0000	Left_Caudate_Volume_mm3							0.0430	0.1340	0.0430	0.0050
-cont	1.0000	Left_Hippocampus_Volume_mm3							0.0440	0.1310	0.0430	0.0070
-cont	1.0000	Left_Pallidum_Volume_mm3							0.0430	0.1150	0.0400	0.0100
-cont	1.0000	Left_Putamen_Volume_mm3							0.0470	0.1310	0.0490	0.0160
-cont	1.0000	Left_Thalamus_Proper_Volume_mm3							0.0480	0.1280	0.0510	0.0130
-cont	1.0000	Right_Accumbens_area_Volume_mm3							0.0470	0.1200	0.0390	0.0070
-cont	1.0000	Right_Amygdala_Volume_mm3							0.0430	0.1280	0.0430	0.0130
-cont	1.0000	Right_Caudate_Volume_mm3							0.0420	0.1400	0.0450	0.0080
-cont	1.0000	Right_Hippocampus_Volume_mm3							0.0460	0.1380	0.0430	0.0090
-cont	1.0000	Right_Pallidum_Volume_mm3							0.0430	0.1230	0.0440	0.0090
-cont	1.0000	Right_Putamen_Volume_mm3							0.0450	0.1230	0.0460	0.0050
-cont	1.0000	Right_Thalamus_Proper_Volume_mm3							0.0490	0.1360	0.0470	0.0150
-cont	1.0000	TotalGray_TotalGrayVol							0.0480	0.1140	0.0470	0.0130
-cont	1.5000	Cortex_MeanThickness_lh							0.0460	0.2280	0.0330	0.0020
-cont	1.5000	Cortex_MeanThickness_rh							0.0360	0.2220	0.0290	0.0030
-cont	1.5000	Cortex_PialSurfArea_lh							0.0660	0.2470	0.0650	0.0000
-cont	1.5000	Cortex_PialSurfArea_rh							0.0710	0.2440	0.0690	0.0010
-cont	1.5000	EstimatedTotalIntraCranialVol_eTIV							0.0660	0.2500	0.0660	0.0040
-cont	1.5000	Left_Accumbens_area_Volume_mm3							0.0470	0.2250	0.0440	0.0020
-cont	1.5000	Left_Amygdala_Volume_mm3							0.0540	0.2470	0.0520	0.0030
-cont	1.5000	Left_Caudate_Volume_mm3							0.0500	0.2330	0.0480	0.0060
-cont	1.5000	Left_Hippocampus_Volume_mm3							0.0570	0.2370	0.0590	0.0030
-cont	1.5000	Left_Pallidum_Volume_mm3							0.0580	0.2290	0.0530	0.0010
-cont	1.5000	Left_Putamen_Volume_mm3							0.0490	0.2110	0.0460	0.0030
-cont	1.5000	Left_Thalamus_Proper_Volume_mm3							0.0520	0.2440	0.0550	0.0030
-cont	1.5000	Right_Accumbens_area_Volume_mm3							0.0590	0.2270	0.0500	0.0040
-cont	1.5000	Right_Amygdala_Volume_mm3							0.0480	0.2300	0.0460	0.0020
-cont	1.5000	Right_Caudate_Volume_mm3							0.0570	0.2340	0.0550	0.0040
-cont	1.5000	Right_Hippocampus_Volume_mm3							0.0510	0.2440	0.0490	0.0060
-cont	1.5000	Right_Pallidum_Volume_mm3							0.0490	0.2050	0.0490	0.0020
-cont	1.5000	Right_Putamen_Volume_mm3							0.0460	0.2090	0.0510	0.0020
-cont	1.5000	Right_Thalamus_Proper_Volume_mm3							0.0560	0.2400	0.0510	0.0030
-cont	1.5000	TotalGray_TotalGrayVol							0.0600	0.2550	0.0480	0.0020
-cont	2.0000	Cortex_MeanThickness_lh							0.0440	0.3170	0.0350	0.0000
-cont	2.0000	Cortex_MeanThickness_rh							0.0420	0.3030	0.0380	0.0020
-cont	2.0000	Cortex_PialSurfArea_lh							0.0500	0.2980	0.0480	0.0010
-cont	2.0000	Cortex_PialSurfArea_rh							0.0500	0.2920	0.0520	0.0010
-cont	2.0000	EstimatedTotalIntraCranialVol_eTIV							0.0440	0.2900	0.0430	0.0010
-cont	2.0000	Left_Accumbens_area_Volume_mm3							0.0370	0.3310	0.0350	0.0000
-cont	2.0000	Left_Amygdala_Volume_mm3							0.0410	0.2880	0.0350	0.0000
-cont	2.0000	Left_Caudate_Volume_mm3							0.0480	0.3070	0.0470	0.0000
-cont	2.0000	Left_Hippocampus_Volume_mm3							0.0360	0.3150	0.0350	0.0000
-cont	2.0000	Left_Pallidum_Volume_mm3							0.0400	0.3340	0.0380	0.0010
-cont	2.0000	Left_Putamen_Volume_mm3							0.0560	0.3240	0.0540	0.0010
-cont	2.0000	Left_Thalamus_Proper_Volume_mm3							0.0470	0.3230	0.0510	0.0010
-cont	2.0000	Right_Accumbens_area_Volume_mm3							0.0420	0.3300	0.0400	0.0020
-cont	2.0000	Right_Amygdala_Volume_mm3							0.0370	0.2850	0.0360	0.0000
-cont	2.0000	Right_Caudate_Volume_mm3							0.0430	0.3030	0.0410	0.0010
-cont	2.0000	Right_Hippocampus_Volume_mm3							0.0380	0.3120	0.0430	0.0010
-cont	2.0000	Right_Pallidum_Volume_mm3							0.0400	0.3220	0.0400	0.0010
-cont	2.0000	Right_Putamen_Volume_mm3							0.0520	0.3380	0.0470	0.0000
-cont	2.0000	Right_Thalamus_Proper_Volume_mm3							0.0460	0.3250	0.0400	0.0000
-cont	2.0000	TotalGray_TotalGrayVol							0.0500	0.2900	0.0470	0.0010
-pfactor	0.0000	Cortex_MeanThickness_lh							0.0420	0.0420	0.0370	0.0330
-pfactor	0.0000	Cortex_MeanThickness_rh							0.0430	0.0420	0.0350	0.0330
-pfactor	0.0000	Cortex_PialSurfArea_lh							0.0520	0.0680	0.0560	0.0440
-pfactor	0.0000	Cortex_PialSurfArea_rh							0.0550	0.0680	0.0550	0.0430
-pfactor	0.0000	EstimatedTotalIntraCranialVol_eTIV							0.0440	0.0630	0.0460	0.0400
-pfactor	0.0000	Left_Accumbens_area_Volume_mm3							0.0510	0.0570	0.0430	0.0480
-pfactor	0.0000	Left_Amygdala_Volume_mm3							0.0450	0.0570	0.0470	0.0350
-pfactor	0.0000	Left_Caudate_Volume_mm3							0.0490	0.0660	0.0460	0.0400
-pfactor	0.0000	Left_Hippocampus_Volume_mm3							0.0370	0.0560	0.0380	0.0250
-pfactor	0.0000	Left_Pallidum_Volume_mm3							0.0500	0.0660	0.0520	0.0390
-pfactor	0.0000	Left_Putamen_Volume_mm3							0.0580	0.0750	0.0590	0.0430
-pfactor	0.0000	Left_Thalamus_Proper_Volume_mm3							0.0520	0.0600	0.0500	0.0420
-pfactor	0.0000	Right_Accumbens_area_Volume_mm3							0.0550	0.0590	0.0420	0.0400
-pfactor	0.0000	Right_Amygdala_Volume_mm3							0.0520	0.0640	0.0520	0.0420
-pfactor	0.0000	Right_Caudate_Volume_mm3							0.0580	0.0730	0.0590	0.0430
-pfactor	0.0000	Right_Hippocampus_Volume_mm3							0.0490	0.0600	0.0480	0.0390
-pfactor	0.0000	Right_Pallidum_Volume_mm3							0.0520	0.0690	0.0510	0.0410
-pfactor	0.0000	Right_Putamen_Volume_mm3							0.0570	0.0660	0.0550	0.0440
-pfactor	0.0000	Right_Thalamus_Proper_Volume_mm3							0.0540	0.0590	0.0490	0.0410
-pfactor	0.0000	TotalGray_TotalGrayVol							0.0560	0.0680	0.0510	0.0410
+case	0.0000	Cortex_MeanThickness_lh	0.0480	0.0430	0.0430	0.0520	0.0510	0.0530				
+case	0.0000	Cortex_MeanThickness_rh	0.0550	0.0430	0.0430	0.0510	0.0500	0.0500				
+case	0.0000	Cortex_PialSurfArea_lh	0.0510	0.0540	0.0540	0.0520	0.0530	0.0540				
+case	0.0000	Cortex_PialSurfArea_rh	0.0520	0.0540	0.0520	0.0540	0.0540	0.0520				
+case	0.0000	EstimatedTotalIntraCranialVol_eTIV	0.0540	0.0520	0.0520	0.0510	0.0500	0.0520				
+case	0.0000	Left_Accumbens_area_Volume_mm3	0.0440	0.0360	0.0360	0.0400	0.0410	0.0420				
+case	0.0000	Left_Amygdala_Volume_mm3	0.0430	0.0420	0.0420	0.0440	0.0440	0.0420				
+case	0.0000	Left_Caudate_Volume_mm3	0.0460	0.0440	0.0440	0.0460	0.0460	0.0440				
+case	0.0000	Left_Hippocampus_Volume_mm3	0.0460	0.0490	0.0490	0.0490	0.0480	0.0480				
+case	0.0000	Left_Pallidum_Volume_mm3	0.0430	0.0400	0.0400	0.0420	0.0430	0.0420				
+case	0.0000	Left_Putamen_Volume_mm3	0.0380	0.0330	0.0330	0.0350	0.0360	0.0340				
+case	0.0000	Left_Thalamus_Proper_Volume_mm3	0.0530	0.0500	0.0500	0.0530	0.0520	0.0500				
+case	0.0000	Right_Accumbens_area_Volume_mm3	0.0480	0.0400	0.0400	0.0510	0.0510	0.0500				
+case	0.0000	Right_Amygdala_Volume_mm3	0.0560	0.0540	0.0540	0.0560	0.0550	0.0540				
+case	0.0000	Right_Caudate_Volume_mm3	0.0410	0.0420	0.0420	0.0420	0.0430	0.0430				
+case	0.0000	Right_Hippocampus_Volume_mm3	0.0510	0.0480	0.0480	0.0480	0.0480	0.0480				
+case	0.0000	Right_Pallidum_Volume_mm3	0.0460	0.0430	0.0430	0.0430	0.0440	0.0430				
+case	0.0000	Right_Putamen_Volume_mm3	0.0470	0.0450	0.0440	0.0430	0.0430	0.0470				
+case	0.0000	Right_Thalamus_Proper_Volume_mm3	0.0460	0.0450	0.0430	0.0450	0.0450	0.0450				
+case	0.0000	TotalGray_TotalGrayVol	0.0630	0.0580	0.0580	0.0640	0.0630	0.0620				
+case	0.5000	Cortex_MeanThickness_lh	0.0510	0.0490	0.0450	0.0570	0.0500	0.0480				
+case	0.5000	Cortex_MeanThickness_rh	0.0520	0.0460	0.0410	0.0520	0.0470	0.0440				
+case	0.5000	Cortex_PialSurfArea_lh	0.0500	0.0520	0.0490	0.0570	0.0470	0.0450				
+case	0.5000	Cortex_PialSurfArea_rh	0.0510	0.0530	0.0480	0.0510	0.0490	0.0440				
+case	0.5000	EstimatedTotalIntraCranialVol_eTIV	0.0480	0.0530	0.0530	0.0570	0.0510	0.0480				
+case	0.5000	Left_Accumbens_area_Volume_mm3	0.0410	0.0370	0.0340	0.0430	0.0380	0.0340				
+case	0.5000	Left_Amygdala_Volume_mm3	0.0540	0.0600	0.0530	0.0650	0.0530	0.0500				
+case	0.5000	Left_Caudate_Volume_mm3	0.0440	0.0480	0.0430	0.0490	0.0440	0.0420				
+case	0.5000	Left_Hippocampus_Volume_mm3	0.0580	0.0610	0.0590	0.0660	0.0590	0.0540				
+case	0.5000	Left_Pallidum_Volume_mm3	0.0440	0.0510	0.0480	0.0570	0.0470	0.0430				
+case	0.5000	Left_Putamen_Volume_mm3	0.0580	0.0610	0.0550	0.0650	0.0580	0.0530				
+case	0.5000	Left_Thalamus_Proper_Volume_mm3	0.0540	0.0540	0.0520	0.0590	0.0530	0.0520				
+case	0.5000	Right_Accumbens_area_Volume_mm3	0.0520	0.0510	0.0450	0.0550	0.0510	0.0460				
+case	0.5000	Right_Amygdala_Volume_mm3	0.0620	0.0620	0.0570	0.0580	0.0580	0.0540				
+case	0.5000	Right_Caudate_Volume_mm3	0.0460	0.0480	0.0450	0.0550	0.0450	0.0410				
+case	0.5000	Right_Hippocampus_Volume_mm3	0.0580	0.0590	0.0560	0.0650	0.0570	0.0520				
+case	0.5000	Right_Pallidum_Volume_mm3	0.0470	0.0540	0.0480	0.0640	0.0490	0.0450				
+case	0.5000	Right_Putamen_Volume_mm3	0.0560	0.0640	0.0520	0.0640	0.0550	0.0490				
+case	0.5000	Right_Thalamus_Proper_Volume_mm3	0.0600	0.0630	0.0570	0.0660	0.0620	0.0580				
+case	0.5000	TotalGray_TotalGrayVol	0.0550	0.0520	0.0430	0.0580	0.0500	0.0490				
+case	1.0000	Cortex_MeanThickness_lh	0.0580	0.0670	0.0530	0.0920	0.0590	0.0470				
+case	1.0000	Cortex_MeanThickness_rh	0.0570	0.0660	0.0530	0.0850	0.0590	0.0470				
+case	1.0000	Cortex_PialSurfArea_lh	0.0540	0.0790	0.0570	0.0860	0.0580	0.0370				
+case	1.0000	Cortex_PialSurfArea_rh	0.0520	0.0760	0.0530	0.0850	0.0540	0.0360				
+case	1.0000	EstimatedTotalIntraCranialVol_eTIV	0.0580	0.0800	0.0580	0.0980	0.0580	0.0460				
+case	1.0000	Left_Accumbens_area_Volume_mm3	0.0490	0.0590	0.0440	0.0800	0.0500	0.0390				
+case	1.0000	Left_Amygdala_Volume_mm3	0.0530	0.0720	0.0530	0.0900	0.0520	0.0370				
+case	1.0000	Left_Caudate_Volume_mm3	0.0480	0.0610	0.0480	0.0850	0.0480	0.0340				
+case	1.0000	Left_Hippocampus_Volume_mm3	0.0450	0.0660	0.0440	0.0840	0.0470	0.0320				
+case	1.0000	Left_Pallidum_Volume_mm3	0.0600	0.0770	0.0560	0.0950	0.0600	0.0410				
+case	1.0000	Left_Putamen_Volume_mm3	0.0460	0.0600	0.0470	0.0690	0.0470	0.0300				
+case	1.0000	Left_Thalamus_Proper_Volume_mm3	0.0450	0.0700	0.0490	0.0750	0.0490	0.0300				
+case	1.0000	Right_Accumbens_area_Volume_mm3	0.0580	0.0680	0.0460	0.0950	0.0530	0.0380				
+case	1.0000	Right_Amygdala_Volume_mm3	0.0540	0.0790	0.0560	0.0850	0.0560	0.0420				
+case	1.0000	Right_Caudate_Volume_mm3	0.0480	0.0620	0.0460	0.0810	0.0490	0.0290				
+case	1.0000	Right_Hippocampus_Volume_mm3	0.0500	0.0610	0.0490	0.0830	0.0510	0.0360				
+case	1.0000	Right_Pallidum_Volume_mm3	0.0560	0.0810	0.0590	0.0830	0.0620	0.0410				
+case	1.0000	Right_Putamen_Volume_mm3	0.0510	0.0710	0.0480	0.0830	0.0510	0.0340				
+case	1.0000	Right_Thalamus_Proper_Volume_mm3	0.0410	0.0580	0.0430	0.0760	0.0460	0.0320				
+case	1.0000	TotalGray_TotalGrayVol	0.0610	0.0770	0.0600	0.0900	0.0660	0.0430				
+case	1.5000	Cortex_MeanThickness_lh	0.0510	0.0920	0.0460	0.1240	0.0550	0.0280				
+case	1.5000	Cortex_MeanThickness_rh	0.0570	0.0930	0.0460	0.1320	0.0590	0.0270				
+case	1.5000	Cortex_PialSurfArea_lh	0.0630	0.1120	0.0620	0.1290	0.0630	0.0290				
+case	1.5000	Cortex_PialSurfArea_rh	0.0670	0.1100	0.0660	0.1330	0.0650	0.0270				
+case	1.5000	EstimatedTotalIntraCranialVol_eTIV	0.0590	0.1000	0.0590	0.1300	0.0620	0.0310				
+case	1.5000	Left_Accumbens_area_Volume_mm3	0.0520	0.0930	0.0430	0.1350	0.0510	0.0200				
+case	1.5000	Left_Amygdala_Volume_mm3	0.0440	0.0910	0.0440	0.1310	0.0440	0.0150				
+case	1.5000	Left_Caudate_Volume_mm3	0.0560	0.1040	0.0570	0.1220	0.0600	0.0300				
+case	1.5000	Left_Hippocampus_Volume_mm3	0.0540	0.1060	0.0540	0.1360	0.0550	0.0250				
+case	1.5000	Left_Pallidum_Volume_mm3	0.0520	0.1090	0.0510	0.1180	0.0530	0.0150				
+case	1.5000	Left_Putamen_Volume_mm3	0.0530	0.1130	0.0540	0.1270	0.0560	0.0150				
+case	1.5000	Left_Thalamus_Proper_Volume_mm3	0.0520	0.0940	0.0520	0.1180	0.0570	0.0220				
+case	1.5000	Right_Accumbens_area_Volume_mm3	0.0540	0.1000	0.0470	0.1190	0.0490	0.0200				
+case	1.5000	Right_Amygdala_Volume_mm3	0.0490	0.0830	0.0490	0.1160	0.0500	0.0230				
+case	1.5000	Right_Caudate_Volume_mm3	0.0570	0.0990	0.0580	0.1280	0.0580	0.0240				
+case	1.5000	Right_Hippocampus_Volume_mm3	0.0540	0.1090	0.0550	0.1290	0.0550	0.0260				
+case	1.5000	Right_Pallidum_Volume_mm3	0.0570	0.1070	0.0550	0.1300	0.0580	0.0230				
+case	1.5000	Right_Putamen_Volume_mm3	0.0540	0.1020	0.0520	0.1220	0.0540	0.0240				
+case	1.5000	Right_Thalamus_Proper_Volume_mm3	0.0460	0.0870	0.0460	0.1050	0.0510	0.0180				
+case	1.5000	TotalGray_TotalGrayVol	0.0620	0.1090	0.0600	0.1270	0.0610	0.0290				
+case	2.0000	Cortex_MeanThickness_lh	0.0490	0.1560	0.0450	0.2050	0.0550	0.0120				
+case	2.0000	Cortex_MeanThickness_rh	0.0590	0.1410	0.0500	0.1980	0.0640	0.0120				
+case	2.0000	Cortex_PialSurfArea_lh	0.0520	0.1610	0.0540	0.1950	0.0560	0.0040				
+case	2.0000	Cortex_PialSurfArea_rh	0.0550	0.1580	0.0500	0.2020	0.0510	0.0080				
+case	2.0000	EstimatedTotalIntraCranialVol_eTIV	0.0450	0.1410	0.0450	0.1780	0.0430	0.0070				
+case	2.0000	Left_Accumbens_area_Volume_mm3	0.0460	0.1530	0.0470	0.2140	0.0560	0.0100				
+case	2.0000	Left_Amygdala_Volume_mm3	0.0500	0.1620	0.0500	0.2080	0.0540	0.0130				
+case	2.0000	Left_Caudate_Volume_mm3	0.0600	0.1440	0.0600	0.1760	0.0600	0.0130				
+case	2.0000	Left_Hippocampus_Volume_mm3	0.0490	0.1270	0.0510	0.1670	0.0490	0.0110				
+case	2.0000	Left_Pallidum_Volume_mm3	0.0460	0.1380	0.0460	0.1710	0.0470	0.0070				
+case	2.0000	Left_Putamen_Volume_mm3	0.0600	0.1520	0.0600	0.2040	0.0610	0.0120				
+case	2.0000	Left_Thalamus_Proper_Volume_mm3	0.0460	0.1370	0.0480	0.1710	0.0500	0.0060				
+case	2.0000	Right_Accumbens_area_Volume_mm3	0.0550	0.1420	0.0500	0.1830	0.0550	0.0100				
+case	2.0000	Right_Amygdala_Volume_mm3	0.0530	0.1530	0.0520	0.1940	0.0550	0.0070				
+case	2.0000	Right_Caudate_Volume_mm3	0.0540	0.1410	0.0500	0.1740	0.0520	0.0140				
+case	2.0000	Right_Hippocampus_Volume_mm3	0.0420	0.1520	0.0400	0.1930	0.0440	0.0120				
+case	2.0000	Right_Pallidum_Volume_mm3	0.0460	0.1470	0.0440	0.1900	0.0470	0.0050				
+case	2.0000	Right_Putamen_Volume_mm3	0.0530	0.1560	0.0460	0.1930	0.0500	0.0120				
+case	2.0000	Right_Thalamus_Proper_Volume_mm3	0.0540	0.1270	0.0520	0.1720	0.0540	0.0090				
+case	2.0000	TotalGray_TotalGrayVol	0.0570	0.1500	0.0540	0.2120	0.0650	0.0090				
+cont	0.0000	Cortex_MeanThickness_lh							0.0500	0.0360	0.0350	0.0460
+cont	0.0000	Cortex_MeanThickness_rh							0.0480	0.0310	0.0290	0.0470
+cont	0.0000	Cortex_PialSurfArea_lh							0.0460	0.0480	0.0480	0.0470
+cont	0.0000	Cortex_PialSurfArea_rh							0.0500	0.0530	0.0530	0.0530
+cont	0.0000	EstimatedTotalIntraCranialVol_eTIV							0.0440	0.0420	0.0420	0.0420
+cont	0.0000	Left_Accumbens_area_Volume_mm3							0.0490	0.0450	0.0450	0.0570
+cont	0.0000	Left_Amygdala_Volume_mm3							0.0430	0.0480	0.0470	0.0470
+cont	0.0000	Left_Caudate_Volume_mm3							0.0510	0.0500	0.0490	0.0500
+cont	0.0000	Left_Hippocampus_Volume_mm3							0.0530	0.0530	0.0520	0.0530
+cont	0.0000	Left_Pallidum_Volume_mm3							0.0460	0.0440	0.0430	0.0440
+cont	0.0000	Left_Putamen_Volume_mm3							0.0590	0.0560	0.0550	0.0580
+cont	0.0000	Left_Thalamus_Proper_Volume_mm3							0.0460	0.0450	0.0450	0.0450
+cont	0.0000	Right_Accumbens_area_Volume_mm3							0.0580	0.0510	0.0510	0.0560
+cont	0.0000	Right_Amygdala_Volume_mm3							0.0430	0.0450	0.0450	0.0450
+cont	0.0000	Right_Caudate_Volume_mm3							0.0470	0.0470	0.0460	0.0470
+cont	0.0000	Right_Hippocampus_Volume_mm3							0.0490	0.0520	0.0520	0.0520
+cont	0.0000	Right_Pallidum_Volume_mm3							0.0480	0.0510	0.0500	0.0510
+cont	0.0000	Right_Putamen_Volume_mm3							0.0460	0.0480	0.0470	0.0480
+cont	0.0000	Right_Thalamus_Proper_Volume_mm3							0.0430	0.0450	0.0440	0.0450
+cont	0.0000	TotalGray_TotalGrayVol							0.0430	0.0440	0.0410	0.0470
+cont	0.5000	Cortex_MeanThickness_lh							0.0490	0.0600	0.0380	0.0310
+cont	0.5000	Cortex_MeanThickness_rh							0.0390	0.0520	0.0310	0.0250
+cont	0.5000	Cortex_PialSurfArea_lh							0.0670	0.0960	0.0720	0.0450
+cont	0.5000	Cortex_PialSurfArea_rh							0.0680	0.0900	0.0680	0.0420
+cont	0.5000	EstimatedTotalIntraCranialVol_eTIV							0.0580	0.0790	0.0570	0.0390
+cont	0.5000	Left_Accumbens_area_Volume_mm3							0.0530	0.0710	0.0530	0.0450
+cont	0.5000	Left_Amygdala_Volume_mm3							0.0610	0.0810	0.0630	0.0420
+cont	0.5000	Left_Caudate_Volume_mm3							0.0480	0.0660	0.0450	0.0340
+cont	0.5000	Left_Hippocampus_Volume_mm3							0.0540	0.0740	0.0570	0.0390
+cont	0.5000	Left_Pallidum_Volume_mm3							0.0580	0.0820	0.0580	0.0360
+cont	0.5000	Left_Putamen_Volume_mm3							0.0690	0.0900	0.0640	0.0480
+cont	0.5000	Left_Thalamus_Proper_Volume_mm3							0.0630	0.0750	0.0630	0.0340
+cont	0.5000	Right_Accumbens_area_Volume_mm3							0.0470	0.0670	0.0440	0.0320
+cont	0.5000	Right_Amygdala_Volume_mm3							0.0530	0.0730	0.0520	0.0370
+cont	0.5000	Right_Caudate_Volume_mm3							0.0480	0.0710	0.0500	0.0340
+cont	0.5000	Right_Hippocampus_Volume_mm3							0.0460	0.0690	0.0440	0.0300
+cont	0.5000	Right_Pallidum_Volume_mm3							0.0650	0.0820	0.0650	0.0410
+cont	0.5000	Right_Putamen_Volume_mm3							0.0600	0.0790	0.0610	0.0380
+cont	0.5000	Right_Thalamus_Proper_Volume_mm3							0.0520	0.0810	0.0560	0.0390
+cont	0.5000	TotalGray_TotalGrayVol							0.0530	0.0680	0.0520	0.0370
+cont	1.0000	Cortex_MeanThickness_lh							0.0430	0.1320	0.0360	0.0130
+cont	1.0000	Cortex_MeanThickness_rh							0.0500	0.1370	0.0330	0.0120
+cont	1.0000	Cortex_PialSurfArea_lh							0.0320	0.1160	0.0310	0.0100
+cont	1.0000	Cortex_PialSurfArea_rh							0.0320	0.1080	0.0310	0.0100
+cont	1.0000	EstimatedTotalIntraCranialVol_eTIV							0.0510	0.1340	0.0560	0.0110
+cont	1.0000	Left_Accumbens_area_Volume_mm3							0.0590	0.1400	0.0540	0.0160
+cont	1.0000	Left_Amygdala_Volume_mm3							0.0440	0.1450	0.0460	0.0070
+cont	1.0000	Left_Caudate_Volume_mm3							0.0510	0.1370	0.0540	0.0120
+cont	1.0000	Left_Hippocampus_Volume_mm3							0.0460	0.1320	0.0470	0.0090
+cont	1.0000	Left_Pallidum_Volume_mm3							0.0360	0.1220	0.0330	0.0030
+cont	1.0000	Left_Putamen_Volume_mm3							0.0510	0.1360	0.0460	0.0060
+cont	1.0000	Left_Thalamus_Proper_Volume_mm3							0.0450	0.1330	0.0450	0.0050
+cont	1.0000	Right_Accumbens_area_Volume_mm3							0.0490	0.1480	0.0490	0.0040
+cont	1.0000	Right_Amygdala_Volume_mm3							0.0450	0.1240	0.0430	0.0080
+cont	1.0000	Right_Caudate_Volume_mm3							0.0540	0.1340	0.0530	0.0110
+cont	1.0000	Right_Hippocampus_Volume_mm3							0.0470	0.1380	0.0430	0.0090
+cont	1.0000	Right_Pallidum_Volume_mm3							0.0370	0.1140	0.0340	0.0060
+cont	1.0000	Right_Putamen_Volume_mm3							0.0380	0.1180	0.0390	0.0090
+cont	1.0000	Right_Thalamus_Proper_Volume_mm3							0.0420	0.1280	0.0380	0.0080
+cont	1.0000	TotalGray_TotalGrayVol							0.0450	0.1230	0.0390	0.0090
+cont	1.5000	Cortex_MeanThickness_lh							0.0510	0.2040	0.0360	0.0040
+cont	1.5000	Cortex_MeanThickness_rh							0.0480	0.2130	0.0390	0.0020
+cont	1.5000	Cortex_PialSurfArea_lh							0.0510	0.2380	0.0500	0.0010
+cont	1.5000	Cortex_PialSurfArea_rh							0.0580	0.2360	0.0570	0.0030
+cont	1.5000	EstimatedTotalIntraCranialVol_eTIV							0.0580	0.2260	0.0610	0.0000
+cont	1.5000	Left_Accumbens_area_Volume_mm3							0.0480	0.2110	0.0430	0.0050
+cont	1.5000	Left_Amygdala_Volume_mm3							0.0460	0.2480	0.0440	0.0060
+cont	1.5000	Left_Caudate_Volume_mm3							0.0620	0.2230	0.0610	0.0030
+cont	1.5000	Left_Hippocampus_Volume_mm3							0.0470	0.2190	0.0470	0.0010
+cont	1.5000	Left_Pallidum_Volume_mm3							0.0540	0.2320	0.0550	0.0020
+cont	1.5000	Left_Putamen_Volume_mm3							0.0470	0.2340	0.0460	0.0020
+cont	1.5000	Left_Thalamus_Proper_Volume_mm3							0.0570	0.2270	0.0610	0.0020
+cont	1.5000	Right_Accumbens_area_Volume_mm3							0.0560	0.2380	0.0550	0.0020
+cont	1.5000	Right_Amygdala_Volume_mm3							0.0470	0.2200	0.0470	0.0030
+cont	1.5000	Right_Caudate_Volume_mm3							0.0510	0.2310	0.0500	0.0050
+cont	1.5000	Right_Hippocampus_Volume_mm3							0.0550	0.2040	0.0530	0.0030
+cont	1.5000	Right_Pallidum_Volume_mm3							0.0640	0.2430	0.0650	0.0020
+cont	1.5000	Right_Putamen_Volume_mm3							0.0520	0.2340	0.0530	0.0010
+cont	1.5000	Right_Thalamus_Proper_Volume_mm3							0.0490	0.2290	0.0510	0.0020
+cont	1.5000	TotalGray_TotalGrayVol							0.0590	0.2280	0.0550	0.0000
+cont	2.0000	Cortex_MeanThickness_lh							0.0440	0.3120	0.0360	0.0000
+cont	2.0000	Cortex_MeanThickness_rh							0.0480	0.2990	0.0370	0.0000
+cont	2.0000	Cortex_PialSurfArea_lh							0.0460	0.3030	0.0460	0.0000
+cont	2.0000	Cortex_PialSurfArea_rh							0.0440	0.3000	0.0420	0.0000
+cont	2.0000	EstimatedTotalIntraCranialVol_eTIV							0.0290	0.3110	0.0330	0.0000
+cont	2.0000	Left_Accumbens_area_Volume_mm3							0.0480	0.3300	0.0490	0.0010
+cont	2.0000	Left_Amygdala_Volume_mm3							0.0390	0.3030	0.0400	0.0000
+cont	2.0000	Left_Caudate_Volume_mm3							0.0390	0.2870	0.0370	0.0010
+cont	2.0000	Left_Hippocampus_Volume_mm3							0.0410	0.3110	0.0430	0.0000
+cont	2.0000	Left_Pallidum_Volume_mm3							0.0430	0.3090	0.0420	0.0010
+cont	2.0000	Left_Putamen_Volume_mm3							0.0350	0.2900	0.0370	0.0000
+cont	2.0000	Left_Thalamus_Proper_Volume_mm3							0.0460	0.3080	0.0460	0.0000
+cont	2.0000	Right_Accumbens_area_Volume_mm3							0.0340	0.3140	0.0360	0.0000
+cont	2.0000	Right_Amygdala_Volume_mm3							0.0400	0.2940	0.0410	0.0000
+cont	2.0000	Right_Caudate_Volume_mm3							0.0370	0.2850	0.0420	0.0000
+cont	2.0000	Right_Hippocampus_Volume_mm3							0.0530	0.3200	0.0540	0.0010
+cont	2.0000	Right_Pallidum_Volume_mm3							0.0420	0.3100	0.0400	0.0000
+cont	2.0000	Right_Putamen_Volume_mm3							0.0410	0.2980	0.0400	0.0010
+cont	2.0000	Right_Thalamus_Proper_Volume_mm3							0.0450	0.3170	0.0480	0.0010
+cont	2.0000	TotalGray_TotalGrayVol							0.0430	0.2900	0.0420	0.0010
+pfactor	0.0000	Cortex_MeanThickness_lh							0.0470	0.0460	0.0350	0.0370
+pfactor	0.0000	Cortex_MeanThickness_rh							0.0430	0.0450	0.0300	0.0290
+pfactor	0.0000	Cortex_PialSurfArea_lh							0.0500	0.0640	0.0520	0.0370
+pfactor	0.0000	Cortex_PialSurfArea_rh							0.0520	0.0620	0.0510	0.0380
+pfactor	0.0000	EstimatedTotalIntraCranialVol_eTIV							0.0590	0.0690	0.0560	0.0450
+pfactor	0.0000	Left_Accumbens_area_Volume_mm3							0.0500	0.0570	0.0460	0.0460
+pfactor	0.0000	Left_Amygdala_Volume_mm3							0.0630	0.0750	0.0610	0.0500
+pfactor	0.0000	Left_Caudate_Volume_mm3							0.0570	0.0750	0.0560	0.0490
+pfactor	0.0000	Left_Hippocampus_Volume_mm3							0.0470	0.0640	0.0510	0.0360
+pfactor	0.0000	Left_Pallidum_Volume_mm3							0.0530	0.0660	0.0520	0.0410
+pfactor	0.0000	Left_Putamen_Volume_mm3							0.0540	0.0630	0.0500	0.0350
+pfactor	0.0000	Left_Thalamus_Proper_Volume_mm3							0.0460	0.0610	0.0490	0.0330
+pfactor	0.0000	Right_Accumbens_area_Volume_mm3							0.0550	0.0600	0.0480	0.0470
+pfactor	0.0000	Right_Amygdala_Volume_mm3							0.0710	0.0850	0.0710	0.0570
+pfactor	0.0000	Right_Caudate_Volume_mm3							0.0560	0.0710	0.0550	0.0390
+pfactor	0.0000	Right_Hippocampus_Volume_mm3							0.0400	0.0560	0.0430	0.0370
+pfactor	0.0000	Right_Pallidum_Volume_mm3							0.0510	0.0620	0.0500	0.0420
+pfactor	0.0000	Right_Putamen_Volume_mm3							0.0450	0.0590	0.0470	0.0370
+pfactor	0.0000	Right_Thalamus_Proper_Volume_mm3							0.0540	0.0610	0.0500	0.0400
+pfactor	0.0000	TotalGray_TotalGrayVol							0.0480	0.0580	0.0430	0.0340
