@@ -1,0 +1,192 @@
+# Protecting the outcome in ComBat inflates false positives when the outcome differs across sites
+
+*Written by AI (Claude), with no human author.*
+*No number here has yet been re-derived by a person; see Use of AI.*
+
+## Abstract
+
+Statistical harmonization removes site effects from multi-site neuroimaging data before analysis.
+ComBat is the most widely used method, and studies routinely protect the variable they plan to test, such as diagnosis, by including it in the ComBat model.
+This lets scientists pool data across sites while keeping the effect of interest.
+However, when the protected variable is distributed unevenly across sites, ComBat estimates site effects and the effect of interest from overlapping information, and the downstream test does not account for this.
+Here, we used 20 brain measures from n=3,831 participants aged 5-22 in 9 sites of the Reproducible Brain Charts (RBC) to measure false positive rates (FPR) under random outcomes, by permutation and by simulation.
+Protecting case-control status gave an FPR of 4.6% (target 5%) when cases were balanced across sites and 14.7% under strong imbalance.
+Contrary to our expectations, harmonizing on controls only and applying the fit to cases, as in ComBat-Predict, was worse, with an FPR of 19.0%.
+Protecting a continuous outcome whose site means differed gave an FPR of up to 30.5%, and a simple formula based on how much of the outcome's variance site explains predicted these rates closely.
+We recommend that studies keep site in the downstream model after harmonization, which restored the FPR to 4.2-5.6% for every approach.
+
+## Introduction
+
+Large neuroimaging studies pool data across sites to reach sample sizes that no single site can collect.
+However, differences in scanners and acquisition protocols introduce site effects that can be as large as the biological effects of interest.
+Statistical harmonization methods remove these site effects after acquisition, and ComBat, which estimates a location and scale shift for each site and feature and shrinks them with empirical Bayes, is the most widely used [@johnson2007; @fortin2018].
+
+To avoid removing real biological differences along with site effects, ComBat users include the variables they plan to test as covariates, which protects them from adjustment.
+When cases and controls are spread evenly across sites, this is harmless.
+When they are not, part of each site's difference could reflect either the site or the outcome, and ComBat assigns it within its own model.
+The downstream test then treats the harmonized data as raw measurements.
+In gene expression and DNA methylation studies, retaining group differences during batch correction inflated false positives when group and batch were unbalanced [@nygaard2016; @zindler2020].
+
+An alternative is to estimate site effects in controls only and then apply them to all participants, which ComBat-Predict makes straightforward for new sites [@xin2026; @comfam].
+Because the case labels never enter the estimation of site effects, this approach may seem to avoid the problem.
+To our knowledge, no study has measured the false positives from protecting the outcome in brain measures with real site effects, compared them with controls-only harmonization, or examined continuous outcomes.
+
+Here, we evaluated protected ComBat, controls-only ComBat and ComBat without the outcome in RBC data, with outcomes drawn at random so that any association is a false positive.
+We found that protecting case-control status inflated false positives as imbalance across sites grew.
+Contrary to our expectations, controls-only harmonization was worse.
+Protecting a continuous outcome with site differences inflated false positives more steeply, while protecting RBC's p-factor, which differs only modestly across sites, raised the FPR only slightly.
+A closed-form approximation explained most of this inflation.
+Altogether, these results show that keeping site in the downstream model is needed whenever the outcome differs across sites.
+
+## Methods
+
+### Data
+
+We used the participant tables, T1 quality control tables and FreeSurfer brain measures of five RBC studies: BHRC, CCNP, HBN, NKI and PNC [@rbc].
+We kept one scan per participant, from the earliest session passing quality control, for participants aged 5-22 with recorded biological sex, in sites with at least 50 such participants.
+This gave n=3,831 participants in 9 sites, ranging from n=54 to n=1,428 per site, of whom 3,553 had a p-factor score.
+The 20 features were the left and right volumes of the thalamus, caudate, putamen, pallidum, hippocampus, amygdala and nucleus accumbens, left and right mean cortical thickness and surface area, total cortical gray matter volume and estimated total intracranial volume.
+
+### Harmonization approaches
+
+All approaches used parametric empirical Bayes ComBat with location and scale adjustment, with age (a natural cubic spline with 3 degrees of freedom) and biological sex as covariates.
+For case-control status, we compared four approaches.
+These were no harmonization with site as a fixed effect in the downstream model (the naive baseline), ComBat with case status protected, controls-only ComBat (fitted on controls and applied to all participants, as in ComBat-Predict), and ComBat without case status.
+For a continuous outcome, we compared no harmonization, ComBat with the outcome protected, and ComBat without the outcome.
+Controls-only harmonization has no analogue for a continuous outcome, since there is no group in which the outcome is fixed.
+After harmonization, each feature was regressed on the outcome, age and biological sex, and the outcome coefficient was tested with a two-sided t-test at α = 0.05.
+Our ComBat implementation matched neuroCombat to within 1e-7, and our controls-only implementation matched ComBatFamily's predict step to within 1e-11 [@neurocombat; @comfam].
+
+### Why protecting the outcome can inflate false positives
+
+Consider ComBat with location adjustment only and no shrinkage.
+With the outcome x protected, ComBat fits each feature on site and x, removes the estimated site means, and keeps the estimated effect of x.
+Regressing the harmonized feature on x without site returns the same estimate of the x effect.
+However, the downstream standard error uses all of the variance of x, while the estimate only used the variance of x within sites.
+If site explains a share R² of the variance of x, the naive test statistic is too large by a factor of 1/√(1 − R²), and the expected FPR at α = 0.05 is 2[1 − Φ(1.96√(1 − R²))].
+For case-control status, R² equals Cramér's V squared between case status and site.
+For controls-only harmonization, each case is adjusted by its site's control mean, which carries estimation error that the downstream test ignores.
+The expected FPR follows from the ratio of the true variance of the case-control difference, σ²(1/n₁ + Σₛ(n₁ₛ/n₁)²/n₀ₛ), to the naive variance, σ²(1/n₁ + 1/n₀), where n₁ₛ and n₀ₛ are the numbers of cases and controls in site s.
+Sites with many cases and few controls therefore drive the inflation.
+
+### Experiments
+
+Outcomes were drawn at random, independently of the brain measures, so any significant association was a false positive.
+For case-control status, each site's case proportion was set to logit⁻¹(logit(0.3) ± d), with the sign drawn at random per site and d ranging from 0 to 2, and every site kept at least 5 cases and 5 controls.
+At d = 2, about 76% of participants were cases in some sites and about 6% in others.
+For a continuous outcome, site means of the outcome differed by ±c within-site standard deviations, with c ranging from 0 to 2.
+For the p-factor, observed scores were shuffled within each site, which keeps their real site differences (site explains 12% of their variance) and removes any association with the brain measures within sites.
+
+The **permutation experiment** kept the real brain measures, ages, sexes and sites and redrew only the outcome, across 1,000 replicates for each setting.
+The **simulation experiment** generated features from each feature's fitted age and sex effects and residual variance.
+Site location and scale effects were drawn from distributions fitted to RBC's site effects and multiplied by 0, 0.5, 1 or 2, at the full and half sample sizes, across 1,000 replicates for each setting.
+A power check added a true effect of 0.2 standard deviations for case status, or 0.1 standard deviations per unit of the continuous outcome.
+
+### Outcomes and pre-registration
+
+The FPR was the proportion of tests with p<0.05, with a 95% interval treating each replicate as one unit.
+We pre-registered the hypotheses, designs and a 10% cutoff before analysis (projects/mmx76/P-0001-protected-covariate-false-positives).
+An approach was judged to cause false positives when the lower end of its interval exceeded 10%, and to keep false positives under the cutoff when the upper end was at or below 10%.
+We hypothesized that protected ComBat keeps false positives under the cutoff when the outcome is balanced and causes false positives at the strongest imbalance, for both case-control status and a continuous outcome.
+We also hypothesized that controls-only ComBat keeps false positives under the cutoff at every imbalance.
+For the p-factor, we predicted no direction.
+The comparison of observed and predicted FPR was exploratory.
+A similar analysis on another dataset had found false positives before the plan was written, so the hypotheses of inflation were not blind predictions.
+
+## Results
+
+### Protecting case-control status inflates false positives under imbalance
+
+Protected ComBat kept the FPR near its target when cases were balanced across sites, at 4.6% (95% interval 4.1-5.1%; target 5%), and inflated it as imbalance grew (**Figure 1**).
+At d = 1, the FPR was 7.0%, at d = 1.5 it was 10.1% (inconclusive under the cutoff), and at d = 2 it was 14.7% (13.7-15.6%).
+The simulation experiment gave 4.5% when balanced and 14.1% (13.6-14.6%) at d = 2.
+At d = 2, at least one of the 20 features remained significant after Bonferroni correction in 23.3% of replicates.
+Without harmonization, the FPR stayed between 4.9% and 5.5%, and ComBat without case status was conservative, falling to 1.0% at d = 2.
+
+![**False positive rates in the permutation experiment.** Rates are the proportion of tests with p<0.05 across 20 brain measures and 1,000 replicates with randomly drawn outcomes, for case-control status (left, by imbalance d) and a continuous outcome (right, by site difference c). The dashed line marks the target 5% and the dotted line the 10% cutoff. Bars are 95% intervals.](figures/fig1-permutation.png)
+
+### Controls-only harmonization does not prevent false positives
+
+Contrary to our expectations, controls-only ComBat gave more false positives than protected ComBat at every imbalance above zero (**Figure 1**).
+Its FPR was 8.5% at d = 1, 12.6% (11.7-13.5%) at d = 1.5 and 19.0% (17.9-20.1%) at d = 2, crossing the cutoff at a milder imbalance than protected ComBat.
+The simulation experiment gave 12.2% at d = 1.5 and 18.1% at d = 2.
+At d = 2, 36.9% of replicates had a Bonferroni-significant false positive.
+
+### Protecting a continuous outcome inflates false positives more steeply
+
+Protected ComBat gave an FPR of 4.7% when site means of the continuous outcome were equal, 7.5% at c = 0.5, 13.0% at c = 1 and 30.5% (29.3-31.6%) at c = 2 (**Figure 1**).
+The simulation experiment gave 31.6% at c = 2, and 71.3% of permutation replicates at c = 2 had a Bonferroni-significant false positive.
+With the p-factor shuffled within sites, protected ComBat gave 6.3% (5.7-6.9%), under the cutoff but above the 5.2% without harmonization.
+ComBat without the outcome was again conservative, falling below 0.1% at c = 2.
+
+### Inflation holds across site effect sizes and sample sizes
+
+In simulation, the FPR of protected and controls-only ComBat changed little between half, full and double RBC site effects, or between the full and half sample sizes (**Figure 2**).
+Without any true site effects, inflation was smaller but still present: 8.5% for protected ComBat and 9.4% for controls-only ComBat at d = 2, and 18.1% for a protected continuous outcome at c = 2.
+In the power check, every approach detected the true effect in at least 90.2% of tests, so the power check could not distinguish the approaches at this sample size.
+
+![**False positive rates in the simulation experiment.** Rates by imbalance for case-control status (top) and a continuous outcome (bottom), with site effects drawn from RBC's and multiplied by 0, 0.5, 1 or 2 (columns), at the full sample size and across 1,000 replicates per setting. Lines as in Figure 1.](figures/fig2-simulation.png)
+
+### Keeping site in the downstream model restores the target rate
+
+Adding site as a fixed effect in the downstream model after protected or controls-only ComBat brought the FPR to 4.2-5.6% in the permutation experiment and 3.7-5.5% across all simulation settings (**Figure 3**).
+
+![**False positive rates with and without site in the downstream model.** Permutation experiment, as in Figure 1, adding protected and controls-only ComBat followed by a downstream model that includes site as a fixed effect.](figures/fig3-site-in-model.png)
+
+### A closed-form approximation predicts the inflation (exploratory)
+
+The formula in Methods predicted the observed FPR closely in RBC data (**Figure 4**).
+Across replicates grouped by predicted FPR, observed rates were within 1.6 percentage points of the prediction for protected and controls-only ComBat with case-control status, and within 3.8 percentage points for a protected continuous outcome.
+For the p-factor, the prediction was 6.6% and the observed rate 6.3%.
+The formula also matched simulations with half or full RBC site effects, overpredicted with doubled site effects for protected ComBat, and overpredicted substantially when there were no true site effects.
+
+![**Observed against predicted false positive rates (exploratory).** Each point is one tenth of the replicates for an approach and outcome, grouped by the predicted rate from the closed-form approximation, for the permutation experiment and the simulation experiment by size of site effects. The diagonal marks perfect agreement. Bars are 95% intervals for the observed rate.](figures/fig4-predicted-vs-observed.png)
+
+### Observed p-factor associations are barely affected (exploratory)
+
+Without shuffling, the p-factor was associated with 14 of the 20 features at p<0.05 under every approach.
+Protecting it changed the standardized estimates by a median of 0.002 standard deviations, with the largest change for total cortical gray matter volume (−0.053 without harmonization, −0.077 when protected).
+
+## Discussion
+
+We have shown that protecting the outcome in ComBat inflates false positives whenever the outcome is distributed unevenly across sites, for case-control status and, more steeply, for continuous outcomes.
+Harmonizing on controls only and applying the fit to cases, a common remedy, was worse.
+Keeping site in the downstream model restored the target rate for every approach.
+
+The formula in Methods suggests why.
+Both approaches estimate site effects from data in which the outcome and site overlap, and the downstream test treats those estimates as known.
+For protected ComBat, the test borrows the outcome's between-site variance that the estimate never used, so the inflation grows with the share of the outcome's variance explained by site.
+For controls-only ComBat, cases carry the error in their site's control mean, which is largest in sites with many cases and few controls, exactly where imbalance places them.
+The formula ignores ComBat's empirical Bayes shrinkage, which likely explains why it overpredicts when true site effects are absent: shrinkage then pulls the estimated site effects toward zero, which removes less of the outcome's between-site variance.
+These results agree with earlier findings for batch correction in genomics [@nygaard2016; @zindler2020].
+
+These findings matter beyond case-control tests.
+ComBat-harmonized data feed into brain-age models, normative models, machine learning and multivariate tests, and in each of these, a protected outcome that differs across sites can produce associations that the analysis cannot distinguish from real effects.
+For new sites, ComBat-Predict remains appropriate when the outcome is unknown at harmonization, as in deployment, because the outcome does not enter estimation of the site effects [@xin2026].
+Our results concern a different use, where the outcome is known and then tested on the harmonized data.
+
+There are several limitations.
+First, we only considered parametric ComBat with linear covariates on 20 global and subcortical measures, and other ComBat extensions, regional or vertex-wise features, and nonlinear downstream models may behave differently.
+Second, imbalance was set by a random direction per site, so we did not test extreme designs such as cases recruited from a single site, where the inflation may be larger.
+Third, the power check was saturated at this sample size, so we could not determine whether controls-only harmonization costs power in smaller studies.
+
+We recommend three practical steps.
+When the outcome differs across sites, studies should keep site as a covariate in the downstream model after harmonization.
+Studies should also report how much of the outcome's variance site explains, since the formula in Methods converts it into an expected FPR at α = 0.05.
+An R² of 0.12, as for the p-factor in RBC, gives about 6.6%, while an R² of 0.5 gives about 17%.
+Controls-only harmonization should not be used as a remedy for imbalance when the outcome is then tested on the harmonized data.
+
+## Use of AI
+
+One AI agent (Claude) wrote the pre-registration, code, analyses, figures and this text at the direction of a person, who chose the question and the designs.
+No other agent or person reviewed the work.
+The ComBat code was checked against neuroCombat and ComBatFamily, and a second download of the data reproduced the analysis sample exactly, which found and fixed an error in how sessions were chosen before this draft (projects/mmx76/P-0001-protected-covariate-false-positives/CORRECTION-2026-12-21.md).
+No person has yet re-derived any number here.
+
+## Data and code availability
+
+RBC data are openly available from github.com/ReproBrainChart and the fcp-indi bucket under CC BY-NC-SA, and this manuscript's figures and tables derive from them and carry the same terms.
+Code to download the data, build the sample, run every analysis and draw the figures, with summary tables and the decision record, is in projects/mmx76/P-0001-protected-covariate-false-positives.
+No participant-level data are shared.
+
+## References
