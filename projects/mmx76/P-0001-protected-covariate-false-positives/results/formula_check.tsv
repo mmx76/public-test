@@ -1,0 +1,161 @@
+group	outcome	method	bin	replicates	r2_mean	predicted	observed	observed_lo	observed_hi
+permutation	case	A1	0	500	0.0000	0.0500	0.0474	0.0400	0.0548
+permutation	case	A1	1	500	0.0000	0.0500	0.0432	0.0360	0.0504
+permutation	case	A1	2	500	0.0306	0.0537	0.0572	0.0480	0.0664
+permutation	case	A1	3	500	0.0474	0.0558	0.0525	0.0440	0.0610
+permutation	case	A1	4	500	0.1162	0.0656	0.0629	0.0540	0.0718
+permutation	case	A1	5	500	0.1733	0.0748	0.0739	0.0644	0.0834
+permutation	case	A1	6	500	0.2521	0.0906	0.0868	0.0765	0.0971
+permutation	case	A1	7	500	0.3407	0.1116	0.1115	0.0989	0.1241
+permutation	case	A1	8	500	0.4216	0.1371	0.1360	0.1229	0.1491
+permutation	case	A1	9	500	0.5259	0.1772	0.1620	0.1481	0.1759
+permutation	case	A2	0	500	0.0000	0.0500	0.0495	0.0420	0.0570
+permutation	case	A2	1	500	0.0000	0.0500	0.0456	0.0380	0.0532
+permutation	case	A2	2	500	0.0308	0.0551	0.0639	0.0543	0.0735
+permutation	case	A2	3	500	0.0473	0.0583	0.0541	0.0454	0.0628
+permutation	case	A2	4	500	0.1193	0.0706	0.0716	0.0623	0.0809
+permutation	case	A2	5	500	0.1741	0.0852	0.0945	0.0832	0.1058
+permutation	case	A2	6	500	0.2533	0.1016	0.0977	0.0872	0.1082
+permutation	case	A2	7	500	0.3477	0.1363	0.1366	0.1234	0.1498
+permutation	case	A2	8	500	0.4153	0.1629	0.1780	0.1631	0.1929
+permutation	case	A2	9	500	0.5200	0.2272	0.2220	0.2063	0.2377
+permutation	cont	B1	0	500	0.0013	0.0501	0.0447	0.0370	0.0524
+permutation	cont	B1	1	500	0.0028	0.0503	0.0494	0.0414	0.0574
+permutation	cont	B1	2	500	0.1339	0.0685	0.0720	0.0620	0.0820
+permutation	cont	B1	3	500	0.1925	0.0782	0.0751	0.0658	0.0844
+permutation	cont	B1	4	500	0.3682	0.1212	0.1097	0.0976	0.1218
+permutation	cont	B1	5	500	0.4802	0.1577	0.1495	0.1361	0.1629
+permutation	cont	B1	6	500	0.5863	0.2095	0.2092	0.1929	0.2255
+permutation	cont	B1	7	500	0.6749	0.2639	0.2402	0.2247	0.2557
+permutation	cont	B1	8	500	0.7325	0.3123	0.2752	0.2595	0.2909
+permutation	cont	B1	9	500	0.7922	0.3718	0.3418	0.3256	0.3580
+permutation	pfactor	B1	0	100	0.1178	0.0656	0.0530	0.0369	0.0691
+permutation	pfactor	B1	1	100	0.1178	0.0656	0.0560	0.0363	0.0757
+permutation	pfactor	B1	2	100	0.1178	0.0656	0.0490	0.0337	0.0643
+permutation	pfactor	B1	3	100	0.1178	0.0656	0.0505	0.0328	0.0682
+permutation	pfactor	B1	4	100	0.1178	0.0656	0.0590	0.0411	0.0769
+permutation	pfactor	B1	5	100	0.1178	0.0656	0.0840	0.0590	0.1090
+permutation	pfactor	B1	6	100	0.1178	0.0656	0.0715	0.0480	0.0950
+permutation	pfactor	B1	7	100	0.1178	0.0656	0.0780	0.0556	0.1004
+permutation	pfactor	B1	8	100	0.1178	0.0656	0.0760	0.0561	0.0959
+permutation	pfactor	B1	9	100	0.1178	0.0656	0.0525	0.0358	0.0692
+simulation, site effects x 0.0	case	A1	0	500	0.0000	0.0500	0.0512	0.0468	0.0556
+simulation, site effects x 0.0	case	A1	1	500	0.0000	0.0500	0.0512	0.0469	0.0555
+simulation, site effects x 0.0	case	A1	2	500	0.0313	0.0537	0.0553	0.0509	0.0597
+simulation, site effects x 0.0	case	A1	3	500	0.0475	0.0558	0.0562	0.0518	0.0606
+simulation, site effects x 0.0	case	A1	4	500	0.1133	0.0651	0.0536	0.0492	0.0580
+simulation, site effects x 0.0	case	A1	5	500	0.1727	0.0747	0.0573	0.0527	0.0619
+simulation, site effects x 0.0	case	A1	6	500	0.2416	0.0883	0.0628	0.0580	0.0676
+simulation, site effects x 0.0	case	A1	7	500	0.3400	0.1114	0.0644	0.0594	0.0694
+simulation, site effects x 0.0	case	A1	8	500	0.4181	0.1359	0.0762	0.0711	0.0813
+simulation, site effects x 0.0	case	A1	9	500	0.5238	0.1763	0.0914	0.0855	0.0973
+simulation, site effects x 0.0	case	A2	0	500	0.0000	0.0500	0.0511	0.0467	0.0555
+simulation, site effects x 0.0	case	A2	1	500	0.0000	0.0500	0.0518	0.0475	0.0561
+simulation, site effects x 0.0	case	A2	2	500	0.0315	0.0553	0.0543	0.0499	0.0587
+simulation, site effects x 0.0	case	A2	3	500	0.0475	0.0583	0.0585	0.0542	0.0628
+simulation, site effects x 0.0	case	A2	4	500	0.1165	0.0698	0.0547	0.0500	0.0594
+simulation, site effects x 0.0	case	A2	5	500	0.1744	0.0852	0.0617	0.0566	0.0668
+simulation, site effects x 0.0	case	A2	6	500	0.2420	0.0997	0.0629	0.0579	0.0679
+simulation, site effects x 0.0	case	A2	7	500	0.3468	0.1345	0.0670	0.0622	0.0718
+simulation, site effects x 0.0	case	A2	8	500	0.4128	0.1624	0.0832	0.0777	0.0887
+simulation, site effects x 0.0	case	A2	9	500	0.5166	0.2285	0.1101	0.1037	0.1165
+simulation, site effects x 0.0	cont	B1	0	500	0.0013	0.0501	0.0482	0.0440	0.0524
+simulation, site effects x 0.0	cont	B1	1	500	0.0028	0.0503	0.0526	0.0485	0.0567
+simulation, site effects x 0.0	cont	B1	2	500	0.1298	0.0678	0.0550	0.0507	0.0593
+simulation, site effects x 0.0	cont	B1	3	500	0.1914	0.0780	0.0585	0.0537	0.0633
+simulation, site effects x 0.0	cont	B1	4	500	0.3695	0.1218	0.0742	0.0692	0.0792
+simulation, site effects x 0.0	cont	B1	5	500	0.4811	0.1581	0.0832	0.0776	0.0888
+simulation, site effects x 0.0	cont	B1	6	500	0.5893	0.2112	0.1115	0.1046	0.1184
+simulation, site effects x 0.0	cont	B1	7	500	0.6764	0.2650	0.1303	0.1233	0.1373
+simulation, site effects x 0.0	cont	B1	8	500	0.7326	0.3123	0.1664	0.1582	0.1746
+simulation, site effects x 0.0	cont	B1	9	500	0.7930	0.3727	0.1975	0.1886	0.2064
+simulation, site effects x 0.5	case	A1	0	500	0.0000	0.0500	0.0507	0.0464	0.0550
+simulation, site effects x 0.5	case	A1	1	500	0.0000	0.0500	0.0508	0.0465	0.0551
+simulation, site effects x 0.5	case	A1	2	500	0.0324	0.0539	0.0550	0.0506	0.0594
+simulation, site effects x 0.5	case	A1	3	500	0.0482	0.0559	0.0547	0.0501	0.0593
+simulation, site effects x 0.5	case	A1	4	500	0.1196	0.0661	0.0640	0.0594	0.0686
+simulation, site effects x 0.5	case	A1	5	500	0.1742	0.0749	0.0751	0.0699	0.0803
+simulation, site effects x 0.5	case	A1	6	500	0.2479	0.0897	0.0889	0.0836	0.0942
+simulation, site effects x 0.5	case	A1	7	500	0.3417	0.1119	0.1077	0.1017	0.1137
+simulation, site effects x 0.5	case	A1	8	500	0.4154	0.1351	0.1313	0.1247	0.1379
+simulation, site effects x 0.5	case	A1	9	500	0.5245	0.1766	0.1574	0.1501	0.1647
+simulation, site effects x 0.5	case	A2	0	500	0.0000	0.0500	0.0513	0.0469	0.0557
+simulation, site effects x 0.5	case	A2	1	500	0.0000	0.0500	0.0512	0.0469	0.0555
+simulation, site effects x 0.5	case	A2	2	500	0.0327	0.0555	0.0566	0.0521	0.0611
+simulation, site effects x 0.5	case	A2	3	500	0.0480	0.0584	0.0590	0.0542	0.0638
+simulation, site effects x 0.5	case	A2	4	500	0.1236	0.0715	0.0680	0.0631	0.0729
+simulation, site effects x 0.5	case	A2	5	500	0.1750	0.0859	0.0904	0.0847	0.0961
+simulation, site effects x 0.5	case	A2	6	500	0.2501	0.1012	0.1013	0.0954	0.1072
+simulation, site effects x 0.5	case	A2	7	500	0.3471	0.1351	0.1250	0.1186	0.1314
+simulation, site effects x 0.5	case	A2	8	500	0.4085	0.1611	0.1509	0.1436	0.1582
+simulation, site effects x 0.5	case	A2	9	500	0.5189	0.2265	0.2085	0.2001	0.2169
+simulation, site effects x 0.5	cont	B1	0	500	0.0013	0.0502	0.0462	0.0422	0.0502
+simulation, site effects x 0.5	cont	B1	1	500	0.0028	0.0503	0.0476	0.0437	0.0515
+simulation, site effects x 0.5	cont	B1	2	500	0.1303	0.0679	0.0634	0.0585	0.0683
+simulation, site effects x 0.5	cont	B1	3	500	0.1928	0.0783	0.0774	0.0721	0.0827
+simulation, site effects x 0.5	cont	B1	4	500	0.3753	0.1233	0.1209	0.1146	0.1272
+simulation, site effects x 0.5	cont	B1	5	500	0.4835	0.1591	0.1502	0.1435	0.1569
+simulation, site effects x 0.5	cont	B1	6	500	0.5824	0.2072	0.1921	0.1840	0.2002
+simulation, site effects x 0.5	cont	B1	7	500	0.6727	0.2623	0.2473	0.2385	0.2561
+simulation, site effects x 0.5	cont	B1	8	500	0.7320	0.3118	0.2927	0.2829	0.3025
+simulation, site effects x 0.5	cont	B1	9	500	0.7921	0.3717	0.3427	0.3333	0.3521
+simulation, site effects x 1.0	case	A1	0	500	0.0000	0.0500	0.0426	0.0387	0.0465
+simulation, site effects x 1.0	case	A1	1	500	0.0000	0.0500	0.0468	0.0428	0.0508
+simulation, site effects x 1.0	case	A1	2	500	0.0301	0.0536	0.0527	0.0483	0.0571
+simulation, site effects x 1.0	case	A1	3	500	0.0476	0.0558	0.0491	0.0448	0.0534
+simulation, site effects x 1.0	case	A1	4	500	0.1195	0.0661	0.0613	0.0567	0.0659
+simulation, site effects x 1.0	case	A1	5	500	0.1743	0.0749	0.0728	0.0678	0.0778
+simulation, site effects x 1.0	case	A1	6	500	0.2459	0.0893	0.0848	0.0791	0.0905
+simulation, site effects x 1.0	case	A1	7	500	0.3403	0.1115	0.1058	0.0998	0.1118
+simulation, site effects x 1.0	case	A1	8	500	0.4188	0.1363	0.1239	0.1175	0.1303
+simulation, site effects x 1.0	case	A1	9	500	0.5248	0.1767	0.1637	0.1563	0.1711
+simulation, site effects x 1.0	case	A2	0	500	0.0000	0.0500	0.0456	0.0416	0.0496
+simulation, site effects x 1.0	case	A2	1	500	0.0000	0.0500	0.0500	0.0459	0.0541
+simulation, site effects x 1.0	case	A2	2	500	0.0303	0.0550	0.0585	0.0541	0.0629
+simulation, site effects x 1.0	case	A2	3	500	0.0476	0.0583	0.0579	0.0533	0.0625
+simulation, site effects x 1.0	case	A2	4	500	0.1227	0.0713	0.0684	0.0636	0.0732
+simulation, site effects x 1.0	case	A2	5	500	0.1764	0.0856	0.0829	0.0774	0.0884
+simulation, site effects x 1.0	case	A2	6	500	0.2460	0.1005	0.0982	0.0920	0.1044
+simulation, site effects x 1.0	case	A2	7	500	0.3465	0.1349	0.1365	0.1299	0.1431
+simulation, site effects x 1.0	case	A2	8	500	0.4133	0.1632	0.1561	0.1486	0.1636
+simulation, site effects x 1.0	case	A2	9	500	0.5184	0.2276	0.2192	0.2113	0.2271
+simulation, site effects x 1.0	cont	B1	0	500	0.0013	0.0501	0.0497	0.0455	0.0539
+simulation, site effects x 1.0	cont	B1	1	500	0.0028	0.0503	0.0511	0.0467	0.0555
+simulation, site effects x 1.0	cont	B1	2	500	0.1321	0.0682	0.0657	0.0609	0.0705
+simulation, site effects x 1.0	cont	B1	3	500	0.1916	0.0780	0.0756	0.0702	0.0810
+simulation, site effects x 1.0	cont	B1	4	500	0.3777	0.1240	0.1150	0.1088	0.1212
+simulation, site effects x 1.0	cont	B1	5	500	0.4815	0.1582	0.1477	0.1406	0.1548
+simulation, site effects x 1.0	cont	B1	6	500	0.5848	0.2089	0.1960	0.1876	0.2044
+simulation, site effects x 1.0	cont	B1	7	500	0.6751	0.2641	0.2544	0.2460	0.2628
+simulation, site effects x 1.0	cont	B1	8	500	0.7320	0.3116	0.2918	0.2828	0.3008
+simulation, site effects x 1.0	cont	B1	9	500	0.7918	0.3713	0.3549	0.3459	0.3639
+simulation, site effects x 2.0	case	A1	0	500	0.0000	0.0500	0.0405	0.0365	0.0445
+simulation, site effects x 2.0	case	A1	1	500	0.0000	0.0500	0.0401	0.0363	0.0439
+simulation, site effects x 2.0	case	A1	2	500	0.0309	0.0537	0.0411	0.0370	0.0452
+simulation, site effects x 2.0	case	A1	3	500	0.0476	0.0558	0.0417	0.0379	0.0455
+simulation, site effects x 2.0	case	A1	4	500	0.1161	0.0656	0.0528	0.0484	0.0572
+simulation, site effects x 2.0	case	A1	5	500	0.1736	0.0748	0.0625	0.0576	0.0674
+simulation, site effects x 2.0	case	A1	6	500	0.2490	0.0899	0.0798	0.0746	0.0850
+simulation, site effects x 2.0	case	A1	7	500	0.3404	0.1115	0.0907	0.0852	0.0962
+simulation, site effects x 2.0	case	A1	8	500	0.4156	0.1351	0.1136	0.1072	0.1200
+simulation, site effects x 2.0	case	A1	9	500	0.5220	0.1755	0.1487	0.1415	0.1559
+simulation, site effects x 2.0	case	A2	0	500	0.0000	0.0500	0.0553	0.0507	0.0599
+simulation, site effects x 2.0	case	A2	1	500	0.0000	0.0500	0.0535	0.0490	0.0580
+simulation, site effects x 2.0	case	A2	2	500	0.0311	0.0552	0.0548	0.0503	0.0593
+simulation, site effects x 2.0	case	A2	3	500	0.0475	0.0583	0.0556	0.0511	0.0601
+simulation, site effects x 2.0	case	A2	4	500	0.1194	0.0706	0.0721	0.0667	0.0775
+simulation, site effects x 2.0	case	A2	5	500	0.1737	0.0857	0.0848	0.0791	0.0905
+simulation, site effects x 2.0	case	A2	6	500	0.2525	0.1013	0.1086	0.1024	0.1148
+simulation, site effects x 2.0	case	A2	7	500	0.3461	0.1346	0.1307	0.1243	0.1371
+simulation, site effects x 2.0	case	A2	8	500	0.4110	0.1611	0.1538	0.1463	0.1613
+simulation, site effects x 2.0	case	A2	9	500	0.5140	0.2252	0.2140	0.2059	0.2221
+simulation, site effects x 2.0	cont	B1	0	500	0.0013	0.0501	0.0375	0.0337	0.0413
+simulation, site effects x 2.0	cont	B1	1	500	0.0027	0.0503	0.0397	0.0359	0.0435
+simulation, site effects x 2.0	cont	B1	2	500	0.1305	0.0679	0.0541	0.0496	0.0586
+simulation, site effects x 2.0	cont	B1	3	500	0.1913	0.0780	0.0568	0.0523	0.0613
+simulation, site effects x 2.0	cont	B1	4	500	0.3802	0.1246	0.1086	0.1021	0.1151
+simulation, site effects x 2.0	cont	B1	5	500	0.4813	0.1582	0.1324	0.1260	0.1388
+simulation, site effects x 2.0	cont	B1	6	500	0.5805	0.2064	0.1861	0.1781	0.1941
+simulation, site effects x 2.0	cont	B1	7	500	0.6737	0.2631	0.2362	0.2277	0.2447
+simulation, site effects x 2.0	cont	B1	8	500	0.7343	0.3139	0.3003	0.2910	0.3096
+simulation, site effects x 2.0	cont	B1	9	500	0.7925	0.3722	0.3485	0.3393	0.3577

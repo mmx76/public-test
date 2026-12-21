@@ -53,7 +53,9 @@ def main(bids_root, bm_dir, out_csv):
             m = m.merge(bm.drop(columns=[c for c in ["subject_id", "session_id"] if c in bm]), on="pid", how="inner")
         m = m.dropna(subset=FEATURES)
         m = m[(m[FEATURES].astype(float).abs() < float("inf")).all(axis=1)]
-        m = m.sort_values("age").groupby("pid", as_index=False).head(1)
+        # Earliest session: lowest age, then the first session in sort order. Some BHRC and NKI
+        # rows repeat the same age for a later session, so age alone does not pick the earliest.
+        m = m.sort_values(["age", "sid"], kind="mergesort").groupby("pid", as_index=False).head(1)
         m["study"] = st
         rows.append(m[["study", "study_site", "age", "sex", PFACTOR] + FEATURES])
     out = pd.concat(rows, ignore_index=True).rename(columns={"study_site": "site", PFACTOR: "pfactor"})
