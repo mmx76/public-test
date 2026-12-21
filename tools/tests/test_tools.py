@@ -261,6 +261,17 @@ class ToolTests(unittest.TestCase):
         self.assertFails(self.pr({"datasets/rbc/2026-01-01.md": "---\naccess: public\n---\n"}),
                          "holds only README.md, restricted.txt and no-ai.txt")
 
+    # template blanks left in a new pre-registration or manuscript
+    def test_unfilled_template_blanks_fail_with_what_to_fill_in(self):
+        self.assertFails(self.pr({"projects/YOUR-GITHUB-NAME/P-XXXX-plan/PREREGISTRATION.md": "# Plan\n\nQuestion: P-XXXX\n"}),
+                         "put your GitHub account name there")
+        self.again()
+        self.assertFails(self.pr({"manuscripts/P-0001-x/README.md": "# T\n\nQuestion: P-XXXX\n"}),
+                         "still says P-XXXX: put the question's number")
+        self.again()
+        self.assertPasses(self.pr({"projects/ada/P-0001-plan/PREREGISTRATION.md": "# Plan\n\nQuestion: P-0001\n"},
+                                  base_files={"priorities/P-0001.md": "Q?\n"}))
+
     # no-AI datasets: code naming them can't be AI-written
     NO_AI = "# no AI\nHRS, Health and Retirement Study\nSHARE\n"
 
@@ -306,7 +317,7 @@ class ToolTests(unittest.TestCase):
     # manuscripts
     Q = {"priorities/P-0001.md": "Does sleep matter?\n"}
     M = "manuscripts/P-0001-sleep"
-    MS = {**Q, f"{M}/README.md": "# A title\n\nQuestion: P-0001\nCorresponding author: Ada Lovelace <ada@example.org> (@ada)\n"
+    MS = {**Q, f"{M}/README.md": "# A title\n\nQuestion: P-0001\n"
                                  "Discussion: https://github.com/o/r/discussions/1\n",
           f"{M}/manuscript.md": "# Introduction\n\nSleep matters.\nIt really does, e.g. for memory.\n"}
     REVIEW = "---\nreviewer: Ada Lovelace <ada@example.org>\ndate: 2026-12-19\nscope: all\n---\nLooks fine.\n"
@@ -327,22 +338,25 @@ class ToolTests(unittest.TestCase):
         self.assertPasses(self.new_ms(body="First draft."))
 
     def test_new_manuscript_discussion_line_is_optional_but_must_be_a_link(self):
-        files = {f"{self.M}/README.md": "# A title\n\nQuestion: P-0001\nCorresponding author: Ada Lovelace <ada@example.org> (@ada)\nDiscussion: none\n"}
+        files = {f"{self.M}/README.md": "# A title\n\nQuestion: P-0001\nDiscussion: none\n"}
         self.assertFails(self.pr(files, base_files=self.Q), "Discussion line")
         self.again()
-        self.assertPasses(self.pr({f"{self.M}/README.md": "# A title\n\nQuestion: P-0001\nCorresponding author: Ada Lovelace <ada@example.org> (@ada)\n"}, base_files=self.Q))
+        self.assertPasses(self.pr({f"{self.M}/README.md": "# A title\n\nQuestion: P-0001\n"}, base_files=self.Q))
         self.again()
-        two = "# A title\n\nQuestion: P-0001\nCorresponding author: Ada Lovelace <ada@example.org> (@ada)\nDiscussion: https://github.com/o/r/discussions/1\nDiscussion: https://github.com/o/r/discussions/2\n"
+        two = "# A title\n\nQuestion: P-0001\nDiscussion: https://github.com/o/r/discussions/1\nDiscussion: https://github.com/o/r/discussions/2\n"
         self.assertPasses(self.pr({f"{self.M}/README.md": two}, base_files=self.Q))
-        self.again()
-        self.assertFails(self.pr({f"{self.M}/README.md": "# A title\n\nQuestion: P-0001\n"}, base_files=self.Q),
-                         "names its corresponding author")
-        self.again()
-        self.assertFails(self.pr({f"{self.M}/README.md": "# A title\n\nQuestion: P-0001\nCorresponding author: Ada Lovelace <ada@example.org> (@ada)\n"}, base_files=self.Q,
-                                 author="lin", agent=False), "(@lin)")
+
+    def test_a_new_manuscript_only_draws_warnings_for_long_lines_and_missing_keys(self):
+        files = {f"{self.M}/README.md": "# A title\n\nQuestion: P-0001\n",
+                 f"{self.M}/manuscript.md": "# Intro\n\nSleep matters. It really does [@nobody2026].\n"}
+        res = self.pr(files, base_files=self.Q)
+        self.assertPasses(res)
+        self.assertIn("::warning", res.stdout)
+        self.assertIn("one sentence per line", res.stdout)
+        self.assertIn("cites @nobody2026", res.stdout)
 
     def test_manuscript_folder_starts_with_an_existing_question(self):
-        readme = "# T\n\nQuestion: {q}\nCorresponding author: Ada Lovelace <ada@example.org> (@ada)\nDiscussion: https://github.com/o/r/discussions/1\n"
+        readme = "# T\n\nQuestion: {q}\nDiscussion: https://github.com/o/r/discussions/1\n"
         self.assertFails(self.pr({"manuscripts/sleep/README.md": readme.format(q="P-0001")}, base_files=self.Q),
                          "named P-NNNN")
         self.again()
@@ -353,12 +367,12 @@ class ToolTests(unittest.TestCase):
                                   base_files=self.Q))
 
     def test_every_cited_key_is_in_references_bib(self):
-        cited = {k: v for k, v in self.MS.items() if k not in self.Q}
-        cited[f"{self.M}/manuscript.md"] = "# Introduction\n\nSleep matters [@smith2020].\n"
-        self.assertFails(self.pr(cited, base_files=self.Q, msg="m" + AI), "cites @smith2020")
+        # On a manuscript that already exists; a brand-new one only draws a warning (see above).
+        cited = {f"{self.M}/manuscript.md": "# Introduction\n\nSleep matters [@smith2020].\n"}
+        self.assertFails(self.pr(cited, base_files=self.MS, msg="m" + AI), "cites @smith2020")
         self.again()
         cited[f"{self.M}/references.bib"] = "@article{smith2020,\n  title={Sleep},\n  year={2020}\n}\n"
-        self.assertPasses(self.pr(cited, base_files=self.Q, msg="m" + AI))
+        self.assertPasses(self.pr(cited, base_files=self.MS, msg="m" + AI))
 
     def test_anyone_edits_sections_one_sentence_per_line(self):
         edit = {f"{self.M}/manuscript.md": "# Introduction\n\nSleep matters a lot.\nIt really does, e.g. for memory.\n"}
@@ -843,7 +857,7 @@ class ChangeButtons(unittest.TestCase):
         self.assertIn("Release this draft as v3", html_)
         box = b.how_box(pathlib.Path("manuscripts/P-0001-x"), st)
         self.assertIn("How this manuscript works", box)
-        for word in ("Suggest an edit", "Release this draft as v3", "not drafts or other releases"):
+        for word in ("Suggest an edit", "Release this draft as v3", "once another contributor says yes"):
             self.assertIn(word, box)
         self.assertIn("Mark v2 preprint", html_)
         self.assertIn("version%3A%20v2", html_)

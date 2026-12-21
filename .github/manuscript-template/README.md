@@ -1,10 +1,9 @@
 # A short title for the manuscript
 
-Question: P-NNNN
-Corresponding author: Your Name <you@example.org> (@your-github-account)
+Question: P-XXXX
 
-<!-- The corresponding author is whoever starts the manuscript. Your name and email are public. You decide
-co-authorship, and you answer only for versions you post as preprints or publish, not for drafts. -->
+<!-- Nobody owns a manuscript and the draft has no authors: anyone edits it, and a version is released once
+another contributor says yes. -->
 
 What this manuscript sets out to answer, in a sentence or two.
 

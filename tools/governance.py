@@ -5,12 +5,12 @@ The rules are in GOVERNANCE.md. In short:
 - a contributor is any account with at least one change merged into main;
 - most pull requests merge as soon as the checks pass, and anyone can undo a
   merged change with /revert;
-- one yes: an account's first change to the repository, and starting a new
-  manuscript, each need an approval from one contributor other than the author,
-  or 7 days with no objection;
-- a manuscript's corresponding author (named in its README.md) decides its
-  releases: adding versions/ or status/ files, or changing the corresponding
-  author line, needs them as the author or an approval from them;
+- one yes: an account's first change to the repository needs an approval from
+  one contributor other than the author, or 7 days with no objection (a new
+  manuscript needs nothing more: posting one is meant to be easy);
+- manuscripts have no owner: releasing a version or recording a preprint or
+  publication (adding versions/ or status/ files) needs a yes from one
+  contributor other than the author, with no timeout, so nobody releases alone;
 - rule changes (.github/, tools/, relay/, GOVERNANCE.md, AGENTS.md, README.md,
   the licences, datasets/README.md, and taking a name off datasets/restricted.txt or datasets/no-ai.txt) are
   voted on by contributors for 7 days and pass with at least 5 votes and more
@@ -55,8 +55,6 @@ RULE_FILES = {"README.md", "AGENTS.md", "GOVERNANCE.md", "LICENSE", "LICENSES.md
 RULE_DIRS = (".github/", "tools/", "relay/")
 WRITTEN = re.compile(r"^\s*Written by:\s*(AI|human|mixed)\b", re.I | re.M)
 MANUSCRIPT = re.compile(r"^manuscripts/([^/]+)/(.*)$")
-CORRESPONDING = re.compile(r"^Corresponding author:\s*(?P<name>[^<>\n]+?)\s*<(?P<email>[^<>@\s]+@[^<>@\s]+)>\s*"
-                           r"\(@(?P<account>[A-Za-z0-9][A-Za-z0-9-]{0,38})\)\s*$", re.M)
 
 
 def parse_time(s):
@@ -73,29 +71,19 @@ def is_rule_file(path):
     return path in RULE_FILES or path.startswith(RULE_DIRS)
 
 
-def corresponding(readme_text):
-    """The corresponding author's account from a manuscript's README.md, or ""."""
-    m = CORRESPONDING.search(readme_text or "")
-    return m.group("account") if m else ""
-
-
 def requirements(files, author, restricted_removed=(), newcomer=False, new_manuscripts=(),
                  base_readmes=None, head_readmes=None):
     """What a pull request needs before it merges, from its changed files.
 
     files: [{"status", "filename"}]; restricted_removed: names this pull request takes off
     datasets/restricted.txt or datasets/no-ai.txt; newcomer: the author has nothing merged yet; new_manuscripts: manuscript
-    folders this pull request starts; base_readmes / head_readmes: {manuscript: README.md text} before and
-    after. Returns (requirements, why): a sorted list of ("rules", ""), ("yes", "") and ("author", <account>);
+    folders this pull request starts; base_readmes / head_readmes are accepted and unused (manuscripts have no
+    owner). Returns (requirements, why): a sorted list of ("rules", ""), ("yes", "") and ("release", "");
     an empty list means it merges once the checks pass.
     """
-    base_readmes, head_readmes = base_readmes or {}, head_readmes or {}
     reqs, why = set(), []
     if newcomer:
         reqs.add(("yes", "")); why.append(f"this is {author}'s first change here")
-    for name in sorted(new_manuscripts):
-        reqs.add(("yes", "")); why.append(f"it starts a new manuscript, {name}")
-    releases = set()
     for f in files:
         status, path = f.get("status", "modified"), f["filename"]
         m = MANUSCRIPT.match(path)
@@ -110,15 +98,7 @@ def requirements(files, author, restricted_removed=(), newcomer=False, new_manus
         elif m and m.group(1) not in new_manuscripts:
             name, sub = m.groups()
             if status == "added" and sub.startswith(("versions/", "status/")):
-                releases.add(name); why.append(f"{path} releases or records a version")
-            elif sub == "README.md" and corresponding(base_readmes.get(name)) != corresponding(head_readmes.get(name)):
-                releases.add(name); why.append(f"it changes {name}'s corresponding author")
-    for name in sorted(releases):
-        who = corresponding(base_readmes.get(name))
-        if not who:
-            reqs.add(("yes", "")); why.append(f"{name} names no corresponding author yet")
-        elif who.lower() != author.lower():
-            reqs.add(("author", who))
+                reqs.add(("release", "")); why.append(f"{path} releases or records a version of {name}")
     return sorted(reqs), why
 
 
@@ -164,10 +144,10 @@ def tally(reqs, approvals, objections, contributors, author, owner, first_seen, 
             elif left > dt.timedelta(0):
                 reasons.append(f"it needs a yes from another contributor, or {hours(left)} more hour(s) with "
                                "no objection")
-        elif kind == "author":
-            levels.append(f"corresponding author @{name}")
-            if name.lower() not in {a.lower() for a in approvals}:
-                reasons.append(f"releases are up to the corresponding author, @{name}: it merges once they approve it")
+        elif kind == "release":
+            levels.append("a yes for the release")
+            if not yes:
+                reasons.append("a release needs a yes from another contributor; nobody releases alone")
         elif kind == "rules":
             levels.append("rules vote")
             left = first_seen + RULES_WAIT - now

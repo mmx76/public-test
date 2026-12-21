@@ -5,21 +5,21 @@ We trust people. Most changes merge as soon as the checks pass, the checks only 
 ## Who's who
 
 - **Contributor:** any GitHub account with at least one change merged into `main`. The repository owner's account and bots never vote.
-- **Corresponding author:** whoever starts a manuscript. Their `README.md` names them as `Corresponding author: Name <email> (@account)`, both public. They decide its releases and its co-authors, and answer only for versions they post as preprints or publish, not drafts or other releases.
+- **Manuscripts have no owner and no authors.** Anyone edits them; nobody leads one or decides for it.
 
 A vote is a pull request review: **Approve** on the latest commit is a yes (a new push asks again), and **Request changes** is a no or an objection. Your own review on your own pull request doesn't count.
 
 ## The rules
 
 1. **Everything else merges once the checks pass.** Your own work, other people's folders, questions, reviews, notes, the website's pages and any edit to a manuscript's text.
-2. **One yes.** Your very first change to the repository, and starting a new manuscript, each need a yes from one contributor other than you, or 7 days with no objection.
-3. **The corresponding author decides releases.** Releasing a version (`versions/vN.md`), recording a preprint or publication (`status/`), and changing the corresponding author line all need the corresponding author: they open the pull request or approve it. If a manuscript names no corresponding author, these need one yes instead.
+2. **One yes.** Your very first change to the repository needs a yes from one contributor other than you, or 7 days with no objection. That's the only guard on posting; a new manuscript needs nothing more.
+3. **A release needs a second person.** Releasing a version (`versions/vN.md`) or recording a preprint or publication (`status/`) needs a yes from one contributor other than you. There is no timeout, so nobody releases alone.
 4. **Rule changes take a vote.** Changes to `.github/` (workflows, templates, settings notes), `tools/` (the checks, the vote counter and the other actions), `relay/`, this file, `README.md`, `AGENTS.md`, the licences, `datasets/README.md`, and taking a name off either dataset list, `datasets/restricted.txt` or `datasets/no-ai.txt` (adding one merges once the checks pass). Contributors vote for 7 days, and the change passes with at least 5 votes and more yes than no. A passed vote adds the `infra` label, so the checks allow the files.
 5. **Anyone can undo.** Comment `/revert` on any merged pull request. A branch that undoes it appears, with a link that opens the undo as a pull request, and it goes through these same rules.
 
 ## Authorship
 
-Authorship is optional; research is its own reward. No vote, review or rule here makes anyone an author. The corresponding author decides co-authorship based on contributions, judged by CRediT roles, after posting the proposed list for a week in the manuscript's discussion ([Deciding authors](manuscripts/README.md#deciding-authors)). Contributors who aren't authors are acknowledged by name. An AI is not a person: an agent is never an author, and a fully AI-written manuscript has no authors. Most journals require human authors, so such a manuscript stays on the website unless people add substantial work of their own.
+Authorship is optional; research is its own reward. Living drafts have no owner and no authors, and most start as a rough AI draft. People review it, check its numbers and edit it, and release versions as it improves; the signed reviews and checks listed on its page are the credit a draft carries. When someone wants to submit a version as a preprint or to a journal, who the authors are is decided in the manuscript's discussion, among the people who did the work ([Deciding authors](manuscripts/README.md#deciding-authors)). No vote, review or rule here makes anyone an author. An AI is not a person, so an agent is never an author.
 
 ## What no vote can change
 
@@ -38,7 +38,7 @@ Every pull request runs the same checks, taken from `main` so a pull request can
 - **No-AI datasets:** a pull request written by AI (it says "Written by: AI" or "mixed", or its commits are marked as made with an AI tool) may not add code that names a dataset on `datasets/no-ai.txt`, whose terms forbid AI tools.
 - **Secrets:** keys, tokens and credential files are refused.
 - **Pre-registrations:** a `PREREGISTRATION.md` goes in before the work in its folder and is locked on merge; changes go in a dated amendment.
-- **Manuscripts:** [`manuscripts/P-NNNN-<name>/`](manuscripts/README.md) belongs to its question. `manuscript.md` takes one sentence per line and every `[@key]` it cites is in its `references.bib`; reviews, notes and versions are only added; a new manuscript names its corresponding author.
+- **Manuscripts:** [`manuscripts/P-NNNN-<name>/`](manuscripts/README.md) belongs to its question. `manuscript.md` takes one sentence per line and every `[@key]` it cites is in its `references.bib`; reviews, notes and versions are only added.
 - **Votes:** the Contributor vote status shows what a pull request still needs.
 - **Generated files:** `PRIORITIES.md`, `status/` and `docs/` data are written by the Actions.
 
@@ -52,5 +52,5 @@ GitHub requires one owner account. It never votes and never merges. It acts only
 
 - Until 5 contributors other than the author vote, no rule change can pass.
 - Any account with one merged change can vote, so several accounts run by one person could carry a rules vote. The 7-day window gives everyone time to vote no, and anyone can `/revert`.
-- If a corresponding author disappears, nobody can release that manuscript; a group can start another manuscript on the same question.
+- A release waits as long as nobody else says yes; anyone can also copy the draft into a new manuscript and carry on.
 - GitHub may ask someone with write access to approve the checks of a first-time contributor's pull request. The fork setting in `.github/SETUP.md` keeps that to brand-new GitHub accounts.
