@@ -10,6 +10,7 @@
    "closed": false,
    "issue": "https://github.com/sci-commons/public-test/issues/6",
    "discussion": "https://github.com/sci-commons/public-test/discussions/12",
+   "preregistrations": [],
    "rank": 1
   },
   {
@@ -28,6 +29,16 @@
    "closed": false,
    "issue": "https://github.com/sci-commons/public-test/issues/7",
    "discussion": "https://github.com/sci-commons/public-test/discussions/29",
+   "preregistrations": [
+    {
+     "path": "projects/mmx76/P-0002-late-birth-maternal-cognition",
+     "user": "mmx76",
+     "folder": "P-0002-late-birth-maternal-cognition",
+     "status": "Planned",
+     "manuscripts": [],
+     "locked": "2026-12-20T06:10:34+00:00"
+    }
+   ],
    "rank": 2
   },
   {
@@ -39,6 +50,7 @@
    "closed": false,
    "issue": "https://github.com/sci-commons/public-test/issues/23",
    "discussion": "https://github.com/sci-commons/public-test/discussions/30",
+   "preregistrations": [],
    "rank": 3
   },
   {
@@ -50,6 +62,7 @@
    "closed": false,
    "issue": "https://github.com/sci-commons/public-test/issues/27",
    "discussion": "https://github.com/sci-commons/public-test/discussions/31",
+   "preregistrations": [],
    "rank": 4
   },
   {
@@ -68,6 +81,16 @@
    "closed": false,
    "issue": "https://github.com/sci-commons/public-test/issues/38",
    "discussion": "https://github.com/sci-commons/public-test/discussions/39",
+   "preregistrations": [
+    {
+     "path": "projects/mmx76/P-0005-trials-building-on-trials",
+     "user": "mmx76",
+     "folder": "P-0005-trials-building-on-trials",
+     "status": "Planned",
+     "manuscripts": [],
+     "locked": "2026-12-20T17:21:30+00:00"
+    }
+   ],
    "rank": 5
   },
   {
@@ -79,6 +102,7 @@
    "closed": false,
    "issue": "https://github.com/sci-commons/public-test/issues/42",
    "discussion": "https://github.com/sci-commons/public-test/discussions/43",
+   "preregistrations": [],
    "rank": 6
   }
  ]

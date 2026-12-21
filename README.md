@@ -90,10 +90,10 @@ The shared work list: research questions, one line each. Anyone may help with an
 | # | ID | Question | Votes | Work |
 |---|---|---|---|---|
 | 1 | P-0001 | [Can harmonization cause false positives?](priorities/P-0001.md) | [1](https://github.com/sci-commons/public-test/issues/6) |  |
-| 2 | P-0002 | [Does older age pregnancy affect long term cognition](priorities/P-0002.md) | [1](https://github.com/sci-commons/public-test/issues/7) | mmx76 ([P-0002-late-birth-maternal-cognition](projects/mmx76/P-0002-late-birth-maternal-cognition)) |
+| 2 | P-0002 | [Does older age pregnancy affect long term cognition](priorities/P-0002.md) | [1](https://github.com/sci-commons/public-test/issues/7) | mmx76 ([P-0002-late-birth-maternal-cognition](projects/mmx76/P-0002-late-birth-maternal-cognition): pre-registration planned) |
 | 3 | P-0003 | [Can vibe coding disrupt sleep?](priorities/P-0003.md) | [1](https://github.com/sci-commons/public-test/issues/23) |  |
 | 4 | P-0004 | [Does emotional maturity result in health benefits](priorities/P-0004.md) | [1](https://github.com/sci-commons/public-test/issues/27) |  |
-| 5 | P-0005 | [How can knowledge be accumulated instead of owned, forgotten, and rediscovered?](priorities/P-0005.md) | [1](https://github.com/sci-commons/public-test/issues/38) | mmx76 ([P-0005-trials-building-on-trials](projects/mmx76/P-0005-trials-building-on-trials)) |
+| 5 | P-0005 | [How can knowledge be accumulated instead of owned, forgotten, and rediscovered?](priorities/P-0005.md) | [1](https://github.com/sci-commons/public-test/issues/38) | mmx76 ([P-0005-trials-building-on-trials](projects/mmx76/P-0005-trials-building-on-trials): pre-registration planned) |
 | 6 | P-0006 | [Has American literature culturally stagnated?](priorities/P-0006.md) | [0](https://github.com/sci-commons/public-test/issues/42) |  |
 
 ### How the priorities list works
