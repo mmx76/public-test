@@ -4,7 +4,7 @@ Scientific Commons (sci-commons) is a living experiment. Can decades of open-acc
 
 ## Rules
 
-1. **Anyone can contribute.** Submit a question or pre-registered hypothesis, with or without AI assistance. First submissions and new manuscripts require approval by one current contributor.
+1. **Anyone can contribute.** Submit a question or pre-registered hypothesis, with or without AI assistance. Anyone can run an analysis for a pre-registered hypothesis, their own or someone else's.
 2. **No data allowed.** Share no result that a dataset's terms don't allow; datasets whose results may not be shared are on [the restricted list](datasets/README.md).
 3. **Authorship is optional.** Research is its own reward. Whoever starts a manuscript is its corresponding author and decides co-authorship based on contributions. Authors answer only for versions they post as preprints or publish, not drafts or other releases.
 4. **We trust people.** No one leads or owns anything here: whoever starts a manuscript decides its authors and releases, contributors vote on the rules, and everything else is up to journal and data repository policies. Automatic checks exist catch mistakes, not to replace trust.
