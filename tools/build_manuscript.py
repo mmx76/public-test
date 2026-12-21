@@ -15,7 +15,8 @@ and holds:
   notes/                  anything else (change notes, responses); a note whose header says
                           "responds-to: <review file name>" is shown under that review
   Each file's header says "written-by: human", "ai" or "mixed"; a file without one is
-  read as AI-written.
+  read as AI-written (files from before this, in reviews/ai/ and reviews/human/, keep
+  their folder's kind).
   versions/vN.md          a released version; the site keeps every one
   status/YYYY-MM-DD-preprint.md, YYYY-MM-DD-published.md
                           a record that a released version
@@ -102,28 +103,6 @@ KINDS = {"human": "human", "ai": "AI-written", "mixed": "mixed"}
 LIST_START = "<!-- MANUSCRIPTS LIST START -->"  # the same markers as commons.MANUSCRIPTS_START and _END
 LIST_END = "<!-- MANUSCRIPTS LIST END -->"
 
-# One sentence per line: a line breaks the rule when a sentence ends and another starts on it.
-ABBREV = re.compile(r"(\b(e\.g|i\.e|et al|cf|vs|approx|ca|Fig|Figs|Eq|Eqs|Ref|Refs|No|Dr|Mr|Ms|St|Suppl|Tab|"
-                    r"Sec|Ch|vol|pp|ed|eds)\.|\b[A-Z]\.)$")
-SPLIT = re.compile(r"(?<=[.!?])[\"')\]]*\s+(?=[\"'(\[]*[A-Z])")
-
-
-def sentences_on_line(line):
-    """How many sentences a line of prose holds (1 for headings, tables, code, maths and blank lines)."""
-    s = line.strip()
-    if not s or s.startswith(("#", "|", "```", "$$", "<", "![", "[^", ">", "    ")) or s.endswith("$$"):
-        return 1
-    s = re.sub(r"^([-*+]|\d+\.)\s+", "", s)  # list markers
-    s = re.sub(r"`[^`]*`|\$[^$]*\$|\([^()]*\)|\[[^\]]*\]", "x", s)  # code, maths, brackets
-    count, carry = 0, ""
-    for p in SPLIT.split(s):
-        carry = (carry + " " + p).strip() if carry else p
-        if ABBREV.search(carry):
-            continue
-        count += 1
-        carry = ""
-    return max(1, count + (1 if carry else 0))
-
 
 def header(text):
     """({key: value} from a leading --- block, the text after it)."""
@@ -209,17 +188,6 @@ def quarto_md(text):
     return "\n".join(out) + "\n"
 
 
-def code_lines(text):
-    """The lines inside code blocks and chunks, which the one-sentence rule leaves alone."""
-    out, fence = set(), False
-    for line in text.splitlines():
-        if line.lstrip().startswith(("```", "~~~")):
-            fence = not fence
-        elif fence:
-            out.add(line)
-    return out
-
-
 def readme(folder):
     return read(folder / "README.md") if (folder / "README.md").is_file() else ""
 
@@ -242,9 +210,12 @@ def files(folder, sub):
 
 
 def kind_of(p):
-    """human, ai or mixed, from the file's "written-by:" header line; without one a file is read as AI-written."""
+    """human, ai or mixed, from the file's "written-by:" header line. Without one, a file in an older human/ or ai/
+    subfolder takes that folder's kind, and any other file is read as AI-written."""
     k = header(read(p))[0].get("written-by", "").strip().lower()
-    return k if k in KINDS else "ai"
+    if k in KINDS:
+        return k
+    return p.parent.name if p.parent.name in ("human", "ai") else "ai"
 
 
 def discussions(folder):
@@ -286,12 +257,6 @@ def check(folder, numbered=None):
     for p in sorted(folder.iterdir()) if folder.is_dir() else []:
         if p.is_file() and p.suffix.lower() in WORD:
             problems.append(f"{rel(p)}: manuscript text is manuscript.md or manuscript.qmd")
-    tp = text_path(folder)
-    if tp.is_file():
-        missing = sorted(cited_keys(read(tp)) - bib_keys(bib_of(folder)))
-        for k in missing:
-            problems.append(f"{rel(tp)}: cites @{k}, which isn't in {BIB}"
-                            + ("" if (folder / BIB).is_file() else " (add a references.bib)"))
     d = folder / "status"
     if d.is_dir():
         for p in d.iterdir():

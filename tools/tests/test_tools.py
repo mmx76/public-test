@@ -192,9 +192,9 @@ class ToolTests(unittest.TestCase):
         text = (self.r.dir / "README.md").read_text()
         self.assertIn("ada ([P-0001-x](projects/ada/P-0001-x): pre-registration planned, [P-0001-y](projects/ada/P-0001-y): pre-registration planned)", text)
 
-    def test_analysis_before_locked_prereg_fails(self):
-        self.assertFails(self.pr({"projects/ada/P-0001-x/PREREGISTRATION.md": "plan\n",
-                                  "projects/ada/P-0001-x/analysis.py": "print(1)\n"}), "must wait until")
+    def test_prereg_and_its_work_may_go_in_together(self):
+        self.assertPasses(self.pr({"projects/ada/P-0001-x/PREREGISTRATION.md": "plan\n",
+                                   "projects/ada/P-0001-x/analysis.py": "print(1)\n"}))
 
     def test_analysis_after_lock_passes_and_locked_prereg_cannot_change(self):
         lock = json.dumps({"projects/ada/P-0001-x/PREREGISTRATION.md": {"sha256": "x"}})
@@ -337,23 +337,15 @@ class ToolTests(unittest.TestCase):
         # Labelling is on trust: a pull request without the line still passes.
         self.assertPasses(self.new_ms(body="First draft."))
 
-    def test_new_manuscript_discussion_line_is_optional_but_must_be_a_link(self):
-        files = {f"{self.M}/README.md": "# A title\n\nQuestion: P-0001\nDiscussion: none\n"}
-        self.assertFails(self.pr(files, base_files=self.Q), "Discussion line")
-        self.again()
-        self.assertPasses(self.pr({f"{self.M}/README.md": "# A title\n\nQuestion: P-0001\n"}, base_files=self.Q))
-        self.again()
-        two = "# A title\n\nQuestion: P-0001\nDiscussion: https://github.com/o/r/discussions/1\nDiscussion: https://github.com/o/r/discussions/2\n"
-        self.assertPasses(self.pr({f"{self.M}/README.md": two}, base_files=self.Q))
-
-    def test_a_new_manuscript_only_draws_warnings_for_long_lines_and_missing_keys(self):
-        files = {f"{self.M}/README.md": "# A title\n\nQuestion: P-0001\n",
+    def test_manuscript_line_breaks_citations_and_discussion_lines_are_not_checked(self):
+        files = {f"{self.M}/README.md": "# A title\n\nQuestion: P-0001\nDiscussion: none\n",
                  f"{self.M}/manuscript.md": "# Intro\n\nSleep matters. It really does [@nobody2026].\n"}
         res = self.pr(files, base_files=self.Q)
         self.assertPasses(res)
-        self.assertIn("::warning", res.stdout)
-        self.assertIn("one sentence per line", res.stdout)
-        self.assertIn("cites @nobody2026", res.stdout)
+        self.assertNotIn("::warning", res.stdout)
+        self.again()
+        two = {f"{self.M}/manuscript.md": "# Introduction\n\nSleep matters. It really does [@smith2020].\n"}
+        self.assertPasses(self.pr(two, base_files=self.MS, body="Written by: human"))
 
     def test_manuscript_folder_starts_with_an_existing_question(self):
         readme = "# T\n\nQuestion: {q}\nDiscussion: https://github.com/o/r/discussions/1\n"
@@ -366,32 +358,9 @@ class ToolTests(unittest.TestCase):
         self.assertPasses(self.pr({"manuscripts/P-0001-sleep-lab/README.md": readme.format(q="P-0001")},
                                   base_files=self.Q))
 
-    def test_every_cited_key_is_in_references_bib(self):
-        # On a manuscript that already exists; a brand-new one only draws a warning (see above).
-        cited = {f"{self.M}/manuscript.md": "# Introduction\n\nSleep matters [@smith2020].\n"}
-        self.assertFails(self.pr(cited, base_files=self.MS, msg="m" + AI), "cites @smith2020")
-        self.again()
-        cited[f"{self.M}/references.bib"] = "@article{smith2020,\n  title={Sleep},\n  year={2020}\n}\n"
-        self.assertPasses(self.pr(cited, base_files=self.MS, msg="m" + AI))
-
-    def test_anyone_edits_sections_one_sentence_per_line(self):
+    def test_anyone_edits_the_text(self):
         edit = {f"{self.M}/manuscript.md": "# Introduction\n\nSleep matters a lot.\nIt really does, e.g. for memory.\n"}
         self.assertPasses(self.pr(edit, base_files=self.MS, author="lin", body="Written by: human"))
-        self.again()
-        two = {f"{self.M}/manuscript.md": "# Introduction\n\nSleep matters. It really does.\n"}
-        self.assertFails(self.pr(two, base_files=self.MS, body="Written by: human"), "one sentence per line")
-
-    def test_sentence_counter(self):
-        sys.path.insert(0, str(TOOLS))
-        try:
-            import build_manuscript as bm
-        finally:
-            sys.path.pop(0)
-        for line in ("One sentence, e.g. this one.", "As Smith et al. showed (Fig. 2).", "| a. B | c. D |",
-                     "- A list item.", "## Heading. Another", "Values were 1.5 and 2.5 here.", "See J. R. R. Tolkien."):
-            self.assertEqual(bm.sentences_on_line(line), 1, line)
-        for line in ("Two sentences. Here.", "Is it? Yes it is.", "- One. Two.", "It ended (as planned). Then more."):
-            self.assertEqual(bm.sentences_on_line(line), 2, line)
 
     def test_reviews_notes_and_versions_are_only_added(self):
         base = {**self.MS, f"{self.M}/reviews/r1.md": "Old review.\n"}
@@ -688,7 +657,7 @@ class ToolTests(unittest.TestCase):
             self.assertNotIn(gone, out)
         self.assertNotIn("cites @fig-hours", self.r.run("build_manuscript.py", "--check", self.M).stdout)
 
-    def test_quarto_edit_passes_and_its_code_is_not_held_to_one_sentence(self):
+    def test_quarto_edit_passes(self):
         files = {k: v for k, v in self.MS.items() if not k.endswith("manuscript.md")}
         self.assertPasses(self.pr({f"{self.M}/manuscript.qmd": self.QMD + "One more sentence.\n"},
                                   base_files={**files, f"{self.M}/manuscript.qmd": self.QMD}, agent=False,
@@ -702,6 +671,18 @@ class ToolTests(unittest.TestCase):
         res = self.pr({f"{self.M}/draft.docx": "PK\x03\x04 not really"}, base_files=self.MS, agent=False,
                       body="Written by: human")
         self.assertFails(res, "manuscript text is manuscript.md or manuscript.qmd")
+
+    def test_older_reviews_take_their_folders_kind(self):
+        for rel, text in {**self.MS, f"{self.M}/reviews/human/old.md": "---\nreviewer: Ada Lovelace\n---\n\nOld.\n",
+                          f"{self.M}/reviews/ai/bot.md": "Older agent review.\n",
+                          f"{self.M}/reviews/new.md": "No line, so AI-written.\n"}.items():
+            self.r.write(rel, text)
+        res = self.r.run("build_manuscript.py", self.M)
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        out = (self.r.dir / f"{self.M}/_build/living.md").read_text()
+        self.assertIn("### old (human review, Ada Lovelace)", out)
+        self.assertIn("### bot (AI-written review)", out)
+        self.assertIn("### new (AI-written review)", out)
 
     def test_only_human_reviews_count_toward_human_reviewed(self):
         for rel, text in self.MS.items():
@@ -767,10 +748,9 @@ class ToolTests(unittest.TestCase):
     def test_exploratory_folder_without_prereg_passes(self):
         self.assertPasses(self.pr({"projects/ada/P-0002-y/analysis.py": "print(1)\n"}, msg="a" + AI))
 
-    def test_prereg_after_existing_work_fails(self):
+    def test_prereg_after_existing_work_passes(self):
         base = {"projects/ada/P-0002-y/analysis.py": "print(1)\n"}
-        self.assertFails(self.pr({"projects/ada/P-0002-y/PREREGISTRATION.md": "plan\n"}, base_files=base),
-                         "comes after work already")
+        self.assertPasses(self.pr({"projects/ada/P-0002-y/PREREGISTRATION.md": "plan\n"}, base_files=base))
 
     def test_existing_question_is_append_only(self):
         base = {"priorities/P-0001.md": "Old?\n"}

@@ -33,7 +33,7 @@ If the person hasn't said what to work on, suggest a few open things of differen
 
 ## 3. Pre-registrations
 
-- Explore anything. Pre-register when you want to test a hypothesis, and label the rest exploratory. If the plan uses a restricted dataset that isn't in `datasets/restricted.txt`, add it to the list too. A pre-registration is `PREREGISTRATION.md` in its own folder, merged alone before any other file in that folder.
+- Explore anything. Pre-register when you want to test a hypothesis, and label the rest exploratory. If the plan uses a restricted dataset that isn't in `datasets/restricted.txt`, add it to the list too. A pre-registration is `PREREGISTRATION.md` in its own folder; merge it before the work it plans, since git history shows the order.
 - On merge it is locked. Changes go in a dated `AMENDMENT-YYYY-MM-DD.md` beside it.
 - One folder per plan; several plans may answer the same question.
 

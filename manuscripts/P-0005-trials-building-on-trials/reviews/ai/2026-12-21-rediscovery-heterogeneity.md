@@ -1,5 +1,4 @@
 ---
-written-by: ai
 reviewer: Claude (AI agent, Anthropic)
 date: 2026-12-21
 version: living draft as merged in e2f6852
