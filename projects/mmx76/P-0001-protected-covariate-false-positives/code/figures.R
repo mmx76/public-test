@@ -88,3 +88,25 @@ if (file.exists(fc_path)) {
     style + guides(colour = guide_legend(nrow = 2), shape = guide_legend(nrow = 3))
   ggsave(file.path(out, "fig4-predicted-vs-observed.png"), p4, width = 11, height = 4.2, dpi = 200)
 }
+
+# ABIDE I and II (AMENDMENT-2026-12-21-abide.md): randomly drawn case status (false positives)
+# and the real diagnosis subsampled to the same imbalance (rejection rates, exploratory).
+ab_path <- file.path(res, "abide_fpr.tsv")
+if (file.exists(ab_path)) {
+  ab <- read.delim(ab_path)
+  ab <- subset(ab, design %in% c("random", "real_subsample") & method %in% c("A0", "A1", "A2", "A3", "A1s", "A2s"))
+  ab$Method <- factor(labels[key[ab$method]], levels = labels)
+  ab$Design <- factor(ifelse(ab$design == "random",
+                             "Randomly drawn case status:\nfalse positive rate",
+                             "Real diagnosis, subsampled:\nrejection rate (exploratory)"),
+                      levels = c("Randomly drawn case status:\nfalse positive rate",
+                                 "Real diagnosis, subsampled:\nrejection rate (exploratory)"))
+  p5 <- ggplot(ab, aes(level, fpr, colour = Method)) + cutoffs +
+    geom_line(linewidth = 0.7) + geom_point(size = 1.8) +
+    geom_errorbar(aes(ymin = lo, ymax = hi), width = 0.06) +
+    facet_wrap(~Design) +
+    scale_colour_manual(values = cols, drop = TRUE) +
+    scale_y_continuous(labels = function(x) paste0(100 * x, "%")) +
+    labs(x = "Imbalance across sites (d)", y = "Proportion of tests with p < 0.05") + style + guide
+  ggsave(file.path(out, "fig5-abide.png"), p5, width = 8, height = 4.6, dpi = 200)
+}

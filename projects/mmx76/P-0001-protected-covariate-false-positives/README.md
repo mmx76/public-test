@@ -52,3 +52,27 @@ Checks of the ComBat code: `verify_combat.py` against neuroCombat 0.2.12 (larges
 ## Exploratory: a formula for the inflation
 
 `code/formula_check.py` explains the derivation. In short, with location-only ComBat and no shrinkage, protecting x and then testing x without site makes the naive t statistic too large by a factor 1/sqrt(1 - R2), where R2 is the share of x's variance explained by site (Cramér's V squared for case status), so the predicted false positive rate at the 5% level is 2(1 - Phi(1.96 sqrt(1 - R2))). For controls-only ComBat, the cases carry the error in each site's control mean, and the prediction uses the ratio of the true to the naive variance of the case-control difference. Replicates are binned by prediction, and observed rates are compared with predicted ones in `results/formula_check.tsv`. This check was not in the plan.
+
+## ABIDE I and II
+
+Plan: [`AMENDMENT-2026-12-21-abide.md`](AMENDMENT-2026-12-21-abide.md), pushed before any ABIDE test that used diagnosis. ABIDE data are licensed CC BY-NC-SA (per ABIDE II's `dataset_description.json`), so work here derived from them carries those terms too.
+
+```
+cd projects/mmx76/P-0001-protected-covariate-false-positives/code
+export OMP_NUM_THREADS=1
+
+# 1. Download phenotype tables and FreeSurfer stats from the fcp-indi bucket (about 6,100 files, 25 MB)
+bash get_abide.sh ~/abide-p0001
+
+# 2. Build the sample (1,276 participants in 24 sites; a fresh download reproduced it exactly)
+python abide_sample.py ~/abide-p0001 ~/abide-p0001/sample.csv
+
+# 3. Run the ABIDE designs (about 1 minute on 4 cores) and apply the decision rules
+python run_abide.py ~/abide-p0001/sample.csv ../results 1000 4
+python abide_decisions.py ../results
+
+# 4. Figures (adds the ABIDE figure)
+Rscript figures.R ../results ../../../../manuscripts/P-0001-protected-covariate-false-positives/figures
+```
+
+Results: `results/abide_fpr.tsv` (designs 1 and 2, with false positive rates, and E2, where the rate is a rejection rate with the real diagnosis), `results/abide_real_diagnosis.tsv` (E1, real diagnosis, t statistics by method and feature), `results/abide_formula_check.tsv` (E3) and `results/abide_decisions.md`.
