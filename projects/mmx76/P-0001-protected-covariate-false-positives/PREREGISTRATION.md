@@ -191,6 +191,7 @@ In this folder, after this file is merged and locked: the code (download, sample
 
 ## 8. Work done before registration
 
+- Before this plan was written, the account owner ran a similar analysis on a different dataset, not named here, and found false positives. The hypotheses that protecting the outcome causes false positives (H1, H3, H5 and H6) were therefore written knowing that result, and are not blind predictions. Nothing from that analysis is used here.
 - Read the RBC README, `dataset_description.json`, participant table column names and T1 QC tables for BHRC, CCNP, HBN, NKI and PNC on GitHub, and the column names of one participant's `brainmeasures.tsv` from the `fcp-indi` bucket, to name the features.
 - Counted, from the participant and QC tables only, participants per site after the sample rules in section 3, and the number with a p-factor score.
 - Computed p-factor's mean and standard deviation by site and the share of its variance explained by site (about 12%), to place the p-factor design among the c values. No brain measure was involved. No brain measure was read for anyone apart from that one file's column names, and no case-control labels are used from RBC (they are drawn at random by design), and p-factor was not looked at beside any brain measure.
