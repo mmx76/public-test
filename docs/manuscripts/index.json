@@ -58,6 +58,31 @@
     "manuscript.pdf"
    ],
    "built": []
+  },
+  {
+   "name": "P-0001-protected-covariate-false-positives",
+   "title": "Protecting the outcome during ComBat causes false positives when it differs across sites",
+   "category": "Pending human review",
+   "question": "P-0001",
+   "versions": [],
+   "written": "AI-written",
+   "discussion": "https://github.com/sci-commons/public-test/discussions/59",
+   "discussions": [
+    "https://github.com/sci-commons/public-test/discussions/59"
+   ],
+   "reviewers": [],
+   "date": "",
+   "venue": "",
+   "link": "",
+   "badges": [],
+   "started": "2026-12-21T22:40:10Z",
+   "updated": "2026-12-21T22:40:10Z",
+   "files": [
+    "index.html",
+    "manuscript.docx",
+    "manuscript.pdf"
+   ],
+   "built": []
   }
  ]
 }
