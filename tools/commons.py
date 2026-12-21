@@ -43,7 +43,7 @@ def readme_priorities(text):
     return text[start:end + len(PRIORITIES_END)]
 
 
-# Commit trailers that mark a commit as made with an AI tool (provenance; used to keep manuscripts' human/ folders human).
+# Commit trailers that mark a commit as made with an AI tool (provenance).
 AI_TRAILER = re.compile(
     r"^(co-authored-by:.*\b(claude|anthropic|copilot|openai|chatgpt|gpt|codex|gemini|cursor|devin|aider|"
     r"sweep|codegen)\b|.*generated with \[?(claude|codex|copilot|cursor|aider))",

@@ -60,9 +60,8 @@ def resolve(folder, ref, main="HEAD"):
         return None, f"nothing on main matches {ref[:60]}"
     if subprocess.run(["git", "merge-base", "--is-ancestor", commit, main], cwd=bm.ROOT).returncode != 0:
         return None, "only states of main can be built"
-    if subprocess.run(["git", "cat-file", "-e", f"{commit}:manuscripts/{folder}/manuscript.md"],
-                      cwd=bm.ROOT, capture_output=True).returncode != 0:
-        return None, f"manuscripts/{folder}/manuscript.md did not exist at {commit[:12]}"
+    if not bm.text_name_at(bm.MANUSCRIPTS / folder, commit):
+        return None, f"manuscripts/{folder} had no manuscript.md or manuscript.qmd at {commit[:12]}"
     return commit, ""
 
 
@@ -97,7 +96,7 @@ def build(folder, commit, outdir):
     out = pathlib.Path(outdir)
     out.mkdir(parents=True, exist_ok=True)
     path = bm.MANUSCRIPTS / folder
-    text = git("show", f"{commit}:manuscripts/{folder}/manuscript.md")
+    text = bm.text_of(bm.MANUSCRIPTS / folder, commit)
     readme = git("show", f"{commit}:manuscripts/{folder}/README.md")
     m = re.search(r"^# (.+)$", readme, re.M)
     title = m.group(1).strip() if m else folder

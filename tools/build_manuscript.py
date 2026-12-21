@@ -7,11 +7,16 @@ and holds:
 
   README.md               "# <title>", "Question: P-NNNN"
                           and, optionally, one or more "Discussion: <link>" lines
-  manuscript.md           the living text, one sentence per line
+  manuscript.md           the living text, one sentence per line (or manuscript.qmd, in
+                          Quarto: built the same way, its code shown and never run)
   references.bib          the entries it cites as [@key], if it cites anything
-  reviews/ai/, reviews/human/, verifications/human/
+  reviews/, verifications/
                           reviews and checks of the numbers, one file each, never edited
-  notes/ai/, notes/human/ anything else (responses, change notes)
+  notes/                  anything else (change notes, responses); a note whose header says
+                          "responds-to: <review file name>" is shown under that review
+  Each file's header says "written-by: human", "ai" or "mixed"; a file without one is
+  read as AI-written (files from before this, in reviews/ai/ and reviews/human/, keep
+  their folder's kind).
   versions/vN.md          a released version; the site keeps every one
   status/YYYY-MM-DD-preprint.md, YYYY-MM-DD-published.md
                           a record that a released version
@@ -39,7 +44,8 @@ A human review or verification starts with a header naming the person:
 
 Each manuscript is listed as Published, Preprint, Human reviewed (a person
 reviewed or checked its newest version, or its current text if it has no
-version yet) or Pending human review, and carries a Preprint or Published badge
+version yet; only signed reviews marked "written-by: human" count, never an anonymous,
+AI-written or mixed one) or Pending human review, and carries a Preprint or Published badge
 for each released version recorded that way.
 
 Usage:
@@ -59,6 +65,7 @@ raw LaTeX and raw blocks turned off, in its sandbox where it can, and local
 image paths are dropped from DOCX and PDF so no file outside the text is read.
 """
 import argparse
+import datetime as dt
 import html
 import json
 import os
@@ -84,35 +91,17 @@ WRITTEN = re.compile(r"^Written-by: (ai|human|mixed)\s*$", re.M | re.I)
 INITIAL = re.compile(r"^Initial text: (AI-written|human-written|mixed)", re.M)
 CATEGORIES = ("Published", "Preprint", "Human reviewed", "Pending human review")
 TEXT = "manuscript.md"
+TEXTS = ("manuscript.md", "manuscript.qmd")  # Markdown or Quarto; a manuscript has one of them
+WORD = (".docx", ".doc", ".odt", ".rtf")
+CROSSREF = re.compile(r"^(fig|tbl|sec|eq|lst|thm|lem|cor|prp|cnj|def|exm|exr)-")
 BIB = "references.bib"
 CITE = re.compile(r"(?:^|(?<=[\s\[;-]))@([A-Za-z0-9_][\w:.#$%&\-+?<>~/]*)")
 BIB_KEY = re.compile(r"^\s*@(?!comment|string|preamble)\w+\s*\{\s*([^,\s]+)\s*,", re.M | re.I)
 READER = "markdown-raw_tex-raw_attribute"
-SUBS = {"reviews": ("ai", "human"), "verifications": ("human",), "notes": ("ai", "human")}
+SUBS = ("reviews", "verifications", "notes")
+KINDS = {"human": "human", "ai": "AI-written", "mixed": "mixed"}
 LIST_START = "<!-- MANUSCRIPTS LIST START -->"  # the same markers as commons.MANUSCRIPTS_START and _END
 LIST_END = "<!-- MANUSCRIPTS LIST END -->"
-
-# One sentence per line: a line breaks the rule when a sentence ends and another starts on it.
-ABBREV = re.compile(r"(\b(e\.g|i\.e|et al|cf|vs|approx|ca|Fig|Figs|Eq|Eqs|Ref|Refs|No|Dr|Mr|Ms|St|Suppl|Tab|"
-                    r"Sec|Ch|vol|pp|ed|eds)\.|\b[A-Z]\.)$")
-SPLIT = re.compile(r"(?<=[.!?])[\"')\]]*\s+(?=[\"'(\[]*[A-Z])")
-
-
-def sentences_on_line(line):
-    """How many sentences a line of prose holds (1 for headings, tables, code, maths and blank lines)."""
-    s = line.strip()
-    if not s or s.startswith(("#", "|", "```", "$$", "<", "![", "[^", ">", "    ")) or s.endswith("$$"):
-        return 1
-    s = re.sub(r"^([-*+]|\d+\.)\s+", "", s)  # list markers
-    s = re.sub(r"`[^`]*`|\$[^$]*\$|\([^()]*\)|\[[^\]]*\]", "x", s)  # code, maths, brackets
-    count, carry = 0, ""
-    for p in SPLIT.split(s):
-        carry = (carry + " " + p).strip() if carry else p
-        if ABBREV.search(carry):
-            continue
-        count += 1
-        carry = ""
-    return max(1, count + (1 if carry else 0))
 
 
 def header(text):
@@ -159,6 +148,46 @@ def read(p):
     return p.read_text(encoding="utf-8", errors="replace")
 
 
+def text_path(folder):
+    """The manuscript's text file: manuscript.qmd if there is one, else manuscript.md (which may not exist yet)."""
+    q = folder / "manuscript.qmd"
+    return q if q.is_file() else folder / TEXT
+
+
+def text_name_at(folder, at):
+    """The text file's name as it stood at a commit, or None if it had none."""
+    for name in reversed(TEXTS):
+        if subprocess.run(["git", "cat-file", "-e", f"{at}:{rel(folder / name)}"], cwd=ROOT,
+                          capture_output=True).returncode == 0:
+            return name
+    return None
+
+
+def quarto_md(text):
+    """Quarto text as plain Markdown, for pandoc: the YAML header and shortcodes dropped, and each code chunk
+    shown as code ({r} chunks become r code blocks and their #| options are left out). Nothing is run."""
+    text = re.sub(r"\A---\n.*?\n---[ \t]*\n", "", text, flags=re.S)
+    out, fence = [], None
+    for line in text.splitlines():
+        s = line.lstrip()
+        if fence is None:
+            m = re.match(r"^(`{3,}|~{3,})\s*\{\.?([A-Za-z0-9_+-]+)[^}]*\}\s*$", s)
+            if m:
+                fence = m.group(1)
+                out.append(fence + m.group(2))
+                continue
+            if s.startswith(("```", "~~~")):
+                fence = s[:3]
+            out.append(re.sub(r"\{\{<[^>]*>\}\}", "", line))
+        else:
+            if s.startswith(fence[:3]) and not s.strip("`~"):
+                fence = None
+            elif s.startswith("#|"):
+                continue
+            out.append(line)
+    return "\n".join(out) + "\n"
+
+
 def readme(folder):
     return read(folder / "README.md") if (folder / "README.md").is_file() else ""
 
@@ -174,9 +203,19 @@ def versions(folder):
     return sorted(found)
 
 
-def files(folder, sub, side):
-    d = folder / sub / side
-    return sorted(d.glob("*.md")) if d.is_dir() else []
+def files(folder, sub):
+    """A folder's files, oldest name first (files in older ai/ and human/ subfolders count too)."""
+    d = folder / sub
+    return sorted(d.rglob("*.md"), key=lambda p: p.name) if d.is_dir() else []
+
+
+def kind_of(p):
+    """human, ai or mixed, from the file's "written-by:" header line. Without one, a file in an older human/ or ai/
+    subfolder takes that folder's kind, and any other file is read as AI-written."""
+    k = header(read(p))[0].get("written-by", "").strip().lower()
+    if k in KINDS:
+        return k
+    return p.parent.name if p.parent.name in ("human", "ai") else "ai"
 
 
 def discussions(folder):
@@ -213,22 +252,11 @@ def check(folder, numbered=None):
     nums = [n for n, _ in versions(folder)]
     if nums != list(range(1, len(nums) + 1)):
         problems.append(f"{rel(folder)}/versions: versions are v1.md, v2.md, ... with no gaps")
-    for sub, sides in SUBS.items():
-        d = folder / sub
-        if d.is_dir():
-            for p in d.iterdir():
-                if p.name not in sides:
-                    problems.append(f"{rel(p)}: {sub}/ holds only {' and '.join(s + '/' for s in sides)}")
-    for sub in ("reviews", "verifications"):
-        for p in files(folder, sub, "human"):
-            if not PERSON.match(person(header(read(p))[0])):
-                problems.append(f"{rel(p)}: a human {sub[:-1]} starts with a header naming the person and "
-                                "their email: 'reviewer: Name <email>'")
-    if (folder / TEXT).is_file():
-        missing = sorted(cited_keys(read(folder / TEXT)) - bib_keys(bib_of(folder)))
-        for k in missing:
-            problems.append(f"{rel(folder / TEXT)}: cites @{k}, which isn't in {BIB}"
-                            + ("" if (folder / BIB).is_file() else " (add a references.bib)"))
+    if (folder / "manuscript.md").is_file() and (folder / "manuscript.qmd").is_file():
+        problems.append(f"{rel(folder)}: a manuscript has one text file, manuscript.md or manuscript.qmd, not both")
+    for p in sorted(folder.iterdir()) if folder.is_dir() else []:
+        if p.is_file() and p.suffix.lower() in WORD:
+            problems.append(f"{rel(p)}: manuscript text is manuscript.md or manuscript.qmd")
     d = folder / "status"
     if d.is_dir():
         for p in d.iterdir():
@@ -250,8 +278,8 @@ def git(*args):
 
 
 def written(folder):
-    """AI-written, human-written or mixed, from the Written-by trailers of merged edits to manuscript.md."""
-    kinds = [k.lower() for k in WRITTEN.findall(git("log", "--format=%B", "--", rel(folder / TEXT)))]
+    """AI-written, human-written or mixed, from the Written-by trailers of merged edits to the text."""
+    kinds = [k.lower() for k in WRITTEN.findall(git("log", "--format=%B", "--", *(rel(folder / n) for n in TEXTS)))]
     init = INITIAL.search(readme(folder))
     if init:
         kinds.append({"AI-written": "ai", "human-written": "human"}.get(init.group(1), "mixed"))
@@ -276,11 +304,13 @@ def status(folder):
     when = git("log", "--format=%cI", "--", rel(folder)).split()  # newest first; needs the full history
     out.update(started=when[-1] if when else "", updated=when[0] if when else "")
     for sub in ("reviews", "verifications"):
-        for p in files(folder, sub, "human"):
+        for p in files(folder, sub):
             head = header(read(p))[0]
+            if kind_of(p) != "human":
+                continue  # only human work counts toward Human reviewed
             who = person(head)
-            if not who:
-                continue
+            if not who or who.lower() == "anonymous":
+                continue  # only signed reviews count; anonymous ones are shown but move nothing
             name = name_of(who)
             if name not in out["reviewers"]:
                 out["reviewers"].append(name)
@@ -304,8 +334,10 @@ def status(folder):
 
 
 def cited_keys(text):
-    """Citation keys a manuscript cites as [@key] or @key, outside code."""
+    """Citation keys a manuscript cites as [@key] or @key, outside code, the YAML header and Quarto
+    cross-references such as @fig-1."""
     keys, fence = set(), False
+    text = re.sub(r"\A---\n.*?\n---[ \t]*\n", "", text, flags=re.S)
     for line in text.splitlines():
         if line.lstrip().startswith(("```", "~~~")):
             fence = not fence
@@ -313,7 +345,9 @@ def cited_keys(text):
         if fence:
             continue
         for k in CITE.findall(re.sub(r"`[^`]*`", "", line)):
-            keys.add(k.rstrip(":.#$%&-+?<>~/"))
+            k = k.rstrip(":.#$%&-+?<>~/")
+            if not CROSSREF.match(k):
+                keys.add(k)
     return keys
 
 
@@ -331,8 +365,12 @@ def bib_of(folder, at=None):
 def text_of(folder, at=None):
     """The manuscript's text, now or as it stood at a commit."""
     if at is None:
-        return read(folder / TEXT) if (folder / TEXT).is_file() else ""
-    return git("show", f"{at}:{rel(folder / TEXT)}")
+        p = text_path(folder)
+        text, name = (read(p), p.name) if p.is_file() else ("", TEXT)
+    else:
+        name = text_name_at(folder, at) or TEXT
+        text = git("show", f"{at}:{rel(folder / name)}")
+    return quarto_md(text) if name.endswith(".qmd") else text
 
 
 def safe(md_text, keep_images=True):
@@ -394,8 +432,9 @@ PAGE_CSS = """<style>
 """
 
 
-def render(md, out, stem, title, top_html, html_name=None, bib=""):
-    """HTML, DOCX and PDF from a Markdown file, if pandoc is installed; bib is references.bib's text."""
+def render(md, out, stem, title, top_html, html_name=None, bib="", doc_md=None):
+    """HTML, DOCX and PDF from a Markdown file, if pandoc is installed; bib is references.bib's text. doc_md, if
+    given, is the Markdown for the DOCX and PDF when it differs from the page's."""
     if not shutil.which("pandoc"):
         return
     refs = out / f"{stem}-references.bib"
@@ -408,7 +447,7 @@ def render(md, out, stem, title, top_html, html_name=None, bib=""):
     head = out / f"{stem}-style.html"
     head.write_text(PAGE_CSS, encoding="utf-8")
     bare = out / f"{stem}-noimages.md"
-    bare.write_text(safe(md.read_text(encoding="utf-8"), keep_images=False), encoding="utf-8")
+    bare.write_text(safe((doc_md or md).read_text(encoding="utf-8"), keep_images=False), encoding="utf-8")
     meta = ["--metadata", f"title={title}", "-f", READER, *cite]
     subprocess.run(["pandoc", "--sandbox", str(md), "--standalone", "--mathjax", *meta, "--include-before-body",
                     str(top), "--include-in-header", str(head), "-o", str(out / (html_name or f"{stem}.html"))], check=True)
@@ -427,41 +466,59 @@ def render(md, out, stem, title, top_html, html_name=None, bib=""):
 
 
 def build(folder):
-    """The living draft: manuscript.md, then reviews, verifications and the people they credit."""
+    """The living draft. Its page opens with the reviews and verifications and the people who signed them, then
+    the text; the DOCX and PDF hold the text first, then the reviews, so they read as a manuscript."""
     title = title_of(folder)
     st = status(folder)
     bib = bib_of(folder)
-    lines = [f"> Living draft ({st['written']}), rebuilt on every merge. Anyone can edit it by pull request; "
-             "every edit is in the git history.", "", text_of(folder).strip() or "No text yet.", ""]
+    text = [f"> Living draft ({st['written']}), rebuilt on every merge. Anyone can edit it by pull request; "
+            "every edit is in the git history.", "", text_of(folder).strip() or "No text yet.", ""]
     if bib.strip():
-        lines += ["## References", "", "::: {#refs}", ":::", ""]
-    lines += [f"[Recent changes to this text]({history_url(folder)}): every edit, who made it and when.", ""]
-    credits = []
-    lines += ["## Reviews and verifications", ""]
-    entries = [("AI-written review", p) for p in files(folder, "reviews", "ai")]
-    entries += [("human review", p) for p in files(folder, "reviews", "human")]
-    entries += [("human verification", p) for p in files(folder, "verifications", "human")]
+        text += ["## References", "", "::: {#refs}", ":::", ""]
+    text += [f"[Recent changes to this text]({history_url(folder)}): every edit, who made it and when.", ""]
+    credits, reviews = [], ["## Reviews and verifications", ""]
+    answers = {}  # review file stem -> [note]: notes whose header says "responds-to: <review>"
+    for p in files(folder, "notes"):
+        target = header(read(p))[0].get("responds-to", "").strip()
+        if target:
+            answers.setdefault(pathlib.PurePosixPath(target).stem, []).append(p)
+    entries = [(f"{KINDS[kind_of(p)]} review", p) for p in files(folder, "reviews")]
+    entries += [(f"{KINDS[kind_of(p)]} verification", p) for p in files(folder, "verifications")]
     if not entries:
-        lines += ["None yet.", ""]
+        reviews += ["None yet.", ""]
     for kind, p in entries:
-        head, text = header(read(p))
+        head, body = header(read(p))
         who = person(head) or head.get("reviewer", "")
-        if kind.startswith("human") and person(head):
+        if who.lower() == "anonymous":
+            who = ""
+        if kind.startswith("human") and who:
             credits.append((shown(who), kind, head.get("date", ""), head.get("scope", "")))
-        lines += [f"### {p.stem} ({kind}{', ' + shown(who) if who else ''})", "", attachment_links(p, text).strip(), ""]
-    lines += ["## Signed human reviews and checks", "",
-              "Reviews are suggestions: nobody has to act on them, and they never block a change. Each person below "
-              "signed a review or a check of the numbers with their name.", ""]
+        by = shown(who) if who else ("anonymous" if kind.startswith("human") else "")
+        full = f"https://github.com/{repo_name()}/blob/main/{rel(p)}"
+        files_line = re.findall(r"\[Attached (?:DOCX|PDF)\]\([^)\n]+\)", attachment_links(p, body))
+        reviews += [f"### {p.stem} ({kind}{', ' + by if by else ''})", "",
+                    preview(re.sub(r"\[Attached (?:DOCX|PDF)\]\([^)\n]*\)", "", body)) or "(see the attached file)", "",
+                    " · ".join([f"[Read the full review]({full})"] + files_line
+                               + [f"[Respond]({respond_link(folder, p)})"]), ""]
+        for note in answers.get(p.stem, []):
+            reviews += [f"#### Response ({KINDS[kind_of(note)]})", "",
+                        preview(header(read(note))[1]), "",
+                        f"[Read the full response](https://github.com/{repo_name()}/blob/main/{rel(note)})", ""]
+    signed = ["## Signed human reviews and checks", "",
+              "Reviews are suggestions: nobody has to act on them, and they never block a change. A name is optional; "
+              "each person below signed a review or a check of the numbers with theirs.", ""]
     if credits:
-        lines += ["| Person | Contribution | Date | Scope |", "|---|---|---|---|"]
-        lines += [f"| {w} | {k} | {d} | {s} |" for w, k, d, s in credits]
+        signed += ["| Person | Contribution | Date | Scope |", "|---|---|---|---|"]
+        signed += [f"| {w} | {k} | {d} | {s} |" for w, k, d, s in credits] + [""]
     else:
-        lines.append("None yet.")
+        signed += ["None yet.", ""]
     out = folder / "_build"
     out.mkdir(exist_ok=True)
     md = out / "living.md"
-    md.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    render(md, out, "manuscript", title, links_html(folder, st), html_name="index.html", bib=bib)
+    md.write_text("\n".join(signed + reviews + text) + "\n", encoding="utf-8")
+    doc = out / "living-doc.md"
+    doc.write_text("\n".join(text + reviews + signed) + "\n", encoding="utf-8")
+    render(md, out, "manuscript", title, links_html(folder, st), html_name="index.html", bib=bib, doc_md=doc)
     print(f"built {rel(md)}")
 
 
@@ -503,7 +560,7 @@ def changes_html(folder, n, old, new, old_at, new_at):
     since = f"v{n - 1}" if n > 1 else "nothing (first version)"
     compare = (f'<a href="https://github.com/{repo}/compare/{old_at[:12]}...{new_at[:12]}">compare on GitHub</a> · '
                if old_at else "")
-    hist = f"https://github.com/{repo}/commits/main/manuscripts/{folder.name}/{TEXT}"
+    hist = f"https://github.com/{repo}/commits/main/manuscripts/{folder.name}/{text_path(folder).name}"
     return ("<!DOCTYPE html><meta charset=\"utf-8\"><title>" + html.escape(title_of(folder)) + f" v{n}: what changed</title>"
             "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" + PAGE_CSS +
             "<style>.del{background:rgba(220,38,38,.12);margin:.15rem 0;padding:.1rem .4rem}"
@@ -523,6 +580,26 @@ def site_config():
 
 def repo_name():
     return os.environ.get("GITHUB_REPOSITORY") or site_config().get("repo") or "sci-commons/sci-commons"
+
+
+def preview(text, limit=280):
+    """A short plain-text preview of a review or response: its first words, without headings, links or markup."""
+    text = re.sub(r"!?\[([^\]\n]*)\]\([^)\n]*\)", r"\1", text)          # links and images: keep their words
+    text = re.sub(r"^\s{0,3}(#+|>|[-*+]|\d+\.)\s*", "", text, flags=re.M)  # headings, quotes, list marks
+    text = re.sub(r"[*_`]+", "", text)
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+    return text[:limit].rsplit(" ", 1)[0].rstrip(".,;:") + "…"
+
+
+def respond_link(folder, review):
+    """GitHub's editor on a new response note, its header already naming the review it answers."""
+    import urllib.parse
+    body = f"---\nresponds-to: {review.name}\nwritten-by: human\n---\n\n"
+    q = urllib.parse.urlencode({"filename": f"{dt.datetime.now(dt.timezone.utc).date().isoformat()}-response-to-{review.stem}.md", "value": body},
+                               quote_via=urllib.parse.quote)
+    return f"https://github.com/{repo_name()}/new/main/{rel(folder)}/notes?{q}"
 
 
 def attachment_links(review, text):
@@ -550,7 +627,7 @@ def attachment_links(review, text):
 
 def history_url(folder):
     """GitHub's list of every commit that changed the manuscript's text."""
-    return f"https://github.com/{repo_name()}/commits/main/manuscripts/{folder.name}/{TEXT}"
+    return f"https://github.com/{repo_name()}/commits/main/manuscripts/{folder.name}/{text_path(folder).name}"
 
 
 def review_form(name):
@@ -576,7 +653,7 @@ def change_buttons(folder, st):
     repo, where = repo_name(), f"manuscripts/{folder.name}"
     import urllib.parse
     q = urllib.parse.quote
-    out = [f'<a href="https://github.com/{repo}/edit/main/{where}/{TEXT}">Suggest an edit</a>']
+    out = [f'<a href="https://github.com/{repo}/edit/main/{where}/{text_path(folder).name}">Suggest an edit</a>']
     n = len(st["versions"]) + 1
     note = f"What v{n} holds, in a sentence or two, and what changed since the version before.\n"
     out.append(f'<a href="https://github.com/{repo}/new/main/{where}/versions?filename=v{n}.md&amp;value={q(note)}">'
@@ -599,7 +676,7 @@ def links_html(folder, st, version=None):
     home = "../../../" if version else "../../"
     stem = f"v{version}" if version else "manuscript"
     name = folder.name + (f"-v{version}" if version else "")
-    hist = f"https://github.com/{repo}/commits/main/manuscripts/{folder.name}/{TEXT}"
+    hist = f"https://github.com/{repo}/commits/main/manuscripts/{folder.name}/{text_path(folder).name}"
     if version:
         shown = f"Version {version}, frozen when released"
     else:

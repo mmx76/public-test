@@ -93,14 +93,11 @@ APPEND_ONLY = ("reviews", "verifications", "notes", "versions", "status", "archi
 
 
 def manuscript_problems(base, ch, labels, author="", body=None, warnings=None):
-    """Living manuscripts: manuscript.md is edited by anyone, one sentence per line; reviews, notes, versions,
-    status and the archive are only added. A brand-new manuscript is easy to post: its line breaks and citation
-    keys only draw warnings, to tidy later."""
+    """Living manuscripts: the text is edited by anyone; reviews, notes, versions, status and the archive are
+    only added."""
     import build_manuscript
     warnings = [] if warnings is None else warnings
-    probs, folders, text_changed, new_ms = [], set(), False, set()
-    starting = {pathlib.PurePosixPath(new).parts[1] for st, _, new in ch
-                if st == "A" and re.match(r"^manuscripts/[^/]+/README\.md$", new)}
+    probs, folders = [], set()
     for st, old, new in ch:
         for path in {old, new}:
             parts = pathlib.PurePosixPath(path).parts
@@ -111,29 +108,8 @@ def manuscript_problems(base, ch, labels, author="", body=None, warnings=None):
             if sub == "_build":
                 probs.append((path, "_build/ is the build output and is never committed"))
                 continue
-            if sub == "README.md" and st == "A" and path == new:
-                new_ms.add(parts[1])
-            if sub == "manuscript.md":
-                text_changed = True
-                if st != "D" and path == new and (ROOT / path).is_file():
-                    for line in added_lines(base, path):
-                        if build_manuscript.sentences_on_line(line) > 1:
-                            (warnings if parts[1] in starting else probs).append(
-                                (path, "one sentence per line, so edits stay small and traceable: "
-                                       f"split \"{line.strip()[:80]}\""))
-                            break
             if sub in APPEND_ONLY and st != "A" and "infra" not in labels:
                 probs.append((path, f"{sub}/ only takes new files: add one instead of changing or removing one"))
-    for name in sorted(new_ms):
-        readme = (ROOT / "manuscripts" / name / "README.md")
-        text = readme.read_text(encoding="utf-8", errors="replace") if readme.is_file() else ""
-        # Discussion lines are optional (an Action opens one if there's none), and there may be several.
-        for link in build_manuscript.DISCUSSION.findall(text):
-            if not build_manuscript.DISCUSSION_URL.match(link):
-                probs.append((f"manuscripts/{name}/README.md",
-                              "a Discussion line is a link to one of this repository's discussions: "
-                              "'Discussion: https://github.com/<owner>/<repo>/discussions/<number>', or leave it out "
-                              "and one is opened for you"))
     versions = [new for st, _, new in ch if st == "A" and re.match(r"^manuscripts/[^/]+/versions/", new)]
     if versions and any(not re.match(r"^manuscripts/[^/]+/versions/", p) for st, o, n in ch for p in (o, n)):
         probs.append((versions[0], "a version is released in a pull request of its own, with only its versions/ file"))
@@ -142,8 +118,7 @@ def manuscript_problems(base, ch, labels, author="", body=None, warnings=None):
     for f in sorted(folders):
         if f.is_dir():
             for m in build_manuscript.check(f, numbered):
-                soft = f.name in starting and ": cites @" in m
-                (warnings if soft else probs).append((f.relative_to(ROOT).as_posix(), m))
+                probs.append((f.relative_to(ROOT).as_posix(), m))
     return probs
 
 
@@ -347,35 +322,13 @@ def check(base, author, labels, body=None):
                 err(p, "is one of the rules or the machinery that runs them, which change after a rules vote "
                        "(see GOVERNANCE.md); the vote adds the infra label and these checks then pass")
 
-    # 4. Pre-registrations (optional, but binding once used): merged before the work
-    #    it plans, then locked. A folder with no PREREGISTRATION.md is exploratory.
+    # 4. Pre-registrations (optional): locked once merged. Git history shows whether a plan came before the work.
     deleted = {old for st, old, _ in ch if st == "D"}
     for p in touched:
         if p in lock and not (p in deleted and "infra" in labels):  # a passed vote may withdraw one, never edit it
             err(p, "is a locked pre-registration; add a dated AMENDMENT-YYYY-MM-DD.md beside it instead")
-    roots = {}
-    for p in added_or_changed:
-        parts = pathlib.PurePosixPath(p).parts
-        if parts[0] == "projects" and len(parts) >= 4:
-            roots.setdefault("/".join(parts[:3]), []).append(p)
-    for root, files in sorted(roots.items()):
-        prereg = f"{root}/PREREGISTRATION.md"
-        if prereg in lock:
-            continue
-        if prereg not in files:
-            continue  # no pre-registration here, or one locked: nothing to gate
-        before = [f for f in git("ls-tree", "-r", "--name-only", base, "--", root + "/").splitlines()
-                  if f != prereg]
-        if before:
-            err(prereg, f"comes after work already in {root}/ ({len(before)} file(s)); a pre-registration "
-                        "must come first, so call that work exploratory or start a new folder")
-        for p in files:
-            rel = p[len(root) + 1:]
-            if rel in ("PREREGISTRATION.md", "README.md"):
-                continue
-            err(p, f"must wait until {prereg} is merged and locked; a pre-registration goes in first, alone")
 
-    # 4b. Manuscripts: append-only, human/ kept human.
+    # 4b. Manuscripts: append-only.
     for p, m in manuscript_problems(base, ch, labels, author, body, warnings):
         err(p, m)
 
