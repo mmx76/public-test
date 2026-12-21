@@ -1,0 +1,8 @@
+arm A, other age draw key 70: N*_eq 10630.0  N*_part 3939.4  ratio 0.3706
+arm A, other age draw key 71: N*_eq 10539.2  N*_part 3824.7  ratio 0.3629
+arm A, other age draw key 72: N*_eq 11060.6  N*_part 3942.9  ratio 0.3565
+arm A, other age draw key 73: N*_eq 10971.2  N*_part 3847.3  ratio 0.3507
+arm A, other age draw key 74: N*_eq 9936.7  N*_part 3860.0  ratio 0.3885
+arm B fresh reference ages each replicate, young: ratio 1.5591 [1.3613, 1.8040] widths 5.4219 / 3.4775 pp
+arm B fresh reference ages each replicate, old: ratio 1.4828 [1.3212, 1.6252] widths 2.8116 / 1.8961 pp
+side checks 8.7 s

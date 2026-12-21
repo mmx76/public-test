@@ -1,0 +1,11 @@
+Section 6 checks (charts.py, unchanged):
+Section 6 validation (synthetic only).
+1. two SliWin5 implementations, 50 samples x 3 centiles: max abs difference 0.00e+00 (<= 1e-12): PASS
+2. SliWin5 at N 50,000, truth i, p 5%, ages 55-75: MAE 0.125 pp (<= 0.2): PASS
+3. Lin MAE slope on log N (500-50,000): -0.485 (in [-0.6, -0.4]): PASS
+4. conformal FPR at n_cal 300, p 1%, correct chart: Kolmogorov distance to Beta(3,298) 0.0050 (<= 0.02): PASS
+0. truth ii sigma > 0 on 45-80: min 168.1: PASS
+K1. sliwin_multi vs charts.sliwin_sorted, ages (M), 30 samples x 3 centiles: max abs diff 0.00e+00 (<= 1e-9): PASS
+K2. ages (M): uniform share 0.1000 (0.10); weights vs 2M draws, ages 47-78, max abs diff 0.0003 (<= 0.002): PASS; third shares [0.17, 0.489, 0.341] (plan: 0.170, 0.489, 0.341)
+K3. oracle conformal FPR, ages (M), n_cal 300, p 1%: Kolmogorov distance to Beta(3, 298) 0.0050 (<= 0.02): PASS
+K4. N* rules: never below -> >100; crossing exactly at 100 -> 100, later rise at [200]: PASS
