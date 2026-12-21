@@ -632,6 +632,10 @@ class ToolTests(unittest.TestCase):
         self.assertIn("It really does", out)
         self.assertIn("Living draft", out)
         self.assertIn("| Ada Lovelace (ada at example.org) | human review |", out)
+        # The page opens with the reviews; the DOCX and PDF open with the text.
+        self.assertLess(out.index("## Reviews and verifications"), out.index("It really does"))
+        doc = (self.r.dir / f"{self.M}/_build/living-doc.md").read_text()
+        self.assertLess(doc.index("It really does"), doc.index("## Reviews and verifications"))
 
     def test_question_rules(self):
         self.assertPasses(self.pr({"priorities/new-sleep.md": "Does sleep matter?\n"}))

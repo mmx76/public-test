@@ -394,8 +394,9 @@ PAGE_CSS = """<style>
 """
 
 
-def render(md, out, stem, title, top_html, html_name=None, bib=""):
-    """HTML, DOCX and PDF from a Markdown file, if pandoc is installed; bib is references.bib's text."""
+def render(md, out, stem, title, top_html, html_name=None, bib="", doc_md=None):
+    """HTML, DOCX and PDF from a Markdown file, if pandoc is installed; bib is references.bib's text. doc_md, if
+    given, is the Markdown for the DOCX and PDF when it differs from the page's."""
     if not shutil.which("pandoc"):
         return
     refs = out / f"{stem}-references.bib"
@@ -408,7 +409,7 @@ def render(md, out, stem, title, top_html, html_name=None, bib=""):
     head = out / f"{stem}-style.html"
     head.write_text(PAGE_CSS, encoding="utf-8")
     bare = out / f"{stem}-noimages.md"
-    bare.write_text(safe(md.read_text(encoding="utf-8"), keep_images=False), encoding="utf-8")
+    bare.write_text(safe((doc_md or md).read_text(encoding="utf-8"), keep_images=False), encoding="utf-8")
     meta = ["--metadata", f"title={title}", "-f", READER, *cite]
     subprocess.run(["pandoc", "--sandbox", str(md), "--standalone", "--mathjax", *meta, "--include-before-body",
                     str(top), "--include-in-header", str(head), "-o", str(out / (html_name or f"{stem}.html"))], check=True)
@@ -427,41 +428,43 @@ def render(md, out, stem, title, top_html, html_name=None, bib=""):
 
 
 def build(folder):
-    """The living draft: manuscript.md, then reviews, verifications and the people they credit."""
+    """The living draft. Its page opens with the reviews and verifications and the people who signed them, then
+    the text; the DOCX and PDF hold the text first, then the reviews, so they read as a manuscript."""
     title = title_of(folder)
     st = status(folder)
     bib = bib_of(folder)
-    lines = [f"> Living draft ({st['written']}), rebuilt on every merge. Anyone can edit it by pull request; "
-             "every edit is in the git history.", "", text_of(folder).strip() or "No text yet.", ""]
+    text = [f"> Living draft ({st['written']}), rebuilt on every merge. Anyone can edit it by pull request; "
+            "every edit is in the git history.", "", text_of(folder).strip() or "No text yet.", ""]
     if bib.strip():
-        lines += ["## References", "", "::: {#refs}", ":::", ""]
-    lines += [f"[Recent changes to this text]({history_url(folder)}): every edit, who made it and when.", ""]
-    credits = []
-    lines += ["## Reviews and verifications", ""]
+        text += ["## References", "", "::: {#refs}", ":::", ""]
+    text += [f"[Recent changes to this text]({history_url(folder)}): every edit, who made it and when.", ""]
+    credits, reviews = [], ["## Reviews and verifications", ""]
     entries = [("AI-written review", p) for p in files(folder, "reviews", "ai")]
     entries += [("human review", p) for p in files(folder, "reviews", "human")]
     entries += [("human verification", p) for p in files(folder, "verifications", "human")]
     if not entries:
-        lines += ["None yet.", ""]
+        reviews += ["None yet.", ""]
     for kind, p in entries:
-        head, text = header(read(p))
+        head, body = header(read(p))
         who = person(head) or head.get("reviewer", "")
         if kind.startswith("human") and person(head):
             credits.append((shown(who), kind, head.get("date", ""), head.get("scope", "")))
-        lines += [f"### {p.stem} ({kind}{', ' + shown(who) if who else ''})", "", attachment_links(p, text).strip(), ""]
-    lines += ["## Signed human reviews and checks", "",
+        reviews += [f"### {p.stem} ({kind}{', ' + shown(who) if who else ''})", "", attachment_links(p, body).strip(), ""]
+    signed = ["## Signed human reviews and checks", "",
               "Reviews are suggestions: nobody has to act on them, and they never block a change. Each person below "
               "signed a review or a check of the numbers with their name.", ""]
     if credits:
-        lines += ["| Person | Contribution | Date | Scope |", "|---|---|---|---|"]
-        lines += [f"| {w} | {k} | {d} | {s} |" for w, k, d, s in credits]
+        signed += ["| Person | Contribution | Date | Scope |", "|---|---|---|---|"]
+        signed += [f"| {w} | {k} | {d} | {s} |" for w, k, d, s in credits] + [""]
     else:
-        lines.append("None yet.")
+        signed += ["None yet.", ""]
     out = folder / "_build"
     out.mkdir(exist_ok=True)
     md = out / "living.md"
-    md.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    render(md, out, "manuscript", title, links_html(folder, st), html_name="index.html", bib=bib)
+    md.write_text("\n".join(signed + reviews + text) + "\n", encoding="utf-8")
+    doc = out / "living-doc.md"
+    doc.write_text("\n".join(text + reviews + signed) + "\n", encoding="utf-8")
+    render(md, out, "manuscript", title, links_html(folder, st), html_name="index.html", bib=bib, doc_md=doc)
     print(f"built {rel(md)}")
 
 
