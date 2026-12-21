@@ -396,6 +396,57 @@ class ToolTests(unittest.TestCase):
         self.again()
         self.assertFails(self.pr({f"{self.M}/versions/v2.md": "Second.\n"}, base_files=self.MS), "no gaps")
 
+    PNG = bytes.fromhex("89504e470d0a1a0a0000000d4948445200000001000000010806000000"
+                        "1f15c4890000000d49444154789c6360000002000154a24f5d0000000049454e44ae426082")
+
+    def test_only_the_manuscripts_own_figures_go_in_word_and_pdf(self):
+        sys.path.insert(0, str(TOOLS))
+        try:
+            import build_manuscript as b
+        finally:
+            sys.path.pop(0)
+        text = ("---\nbibliography: /etc/passwd\n---\n\n![Fig 1](figures/a.png)\n![Up](../x.png)\n"
+                "![Abs](/etc/a.png)\n![Far](https://example.org/b.png)\n![Gone](figures/c.png)\n")
+        out = b.safe(text, ["figures/a.png"])
+        self.assertIn("![Fig 1](figures/a.png)", out)
+        for gone in ("../x.png", "/etc/a.png", "example.org", "figures/c.png", "bibliography"):
+            self.assertNotIn(gone, out)
+        self.assertIn("[figure: Far]", out)
+        self.assertEqual(b.safe(text), text)  # the web page keeps every image link
+        folder = self.r.dir / self.M
+        (folder / "figures").mkdir(parents=True)
+        (folder / "figures/a.png").write_bytes(self.PNG)
+        (folder / "figures/fake.png").write_bytes(b"not a picture")
+        (folder / "figures/notes.txt").write_text("hi")
+        (folder / "figures/link.png").symlink_to(self.r.dir / "README.md")
+        old = b.ROOT
+        b.ROOT = self.r.dir
+        try:
+            self.assertEqual(sorted(b.figure_files(folder)), ["figures/a.png"])
+        finally:
+            b.ROOT = old
+
+    def test_figures_publish_with_the_page_and_leave_with_the_manuscript(self):
+        for rel, text in self.MS.items():
+            self.r.write(rel, text)
+        self.r.write(f"{self.M}/manuscript.md", "# Introduction\n\n![A sleeping sloth.](figures/a.png)\n")
+        (self.r.dir / self.M / "figures").mkdir(parents=True)
+        (self.r.dir / self.M / "figures/a.png").write_bytes(self.PNG)
+        self.r.write("docs/config.json", '{"repo": "o/r"}')
+        self.r.commit("start", agent=False)
+        self.r.write(f"{self.M}/versions/v1.md", "First release.\n")
+        self.r.commit("v1", agent=False)
+        out = self.r.dir / "docs/manuscripts" / "P-0001-sleep"
+        publish = lambda: self.r.run("build_manuscript.py", "--all", "--publish", "docs/manuscripts")
+        self.assertEqual(publish().returncode, 0)
+        self.assertEqual((out / "figures/a.png").read_bytes(), self.PNG)
+        self.assertEqual((out / "v1/figures/a.png").read_bytes(), self.PNG)
+        (self.r.dir / self.M / "figures/a.png").unlink()
+        self.r.commit("drop the figure", agent=False)
+        self.assertEqual(publish().returncode, 0)
+        self.assertFalse((out / "figures").exists())
+        self.assertTrue((out / "v1/figures/a.png").is_file())  # a released version keeps its own
+
     def test_living_draft_frozen_versions_and_publish(self):
         for rel, text in self.MS.items():
             self.r.write(rel, text)
