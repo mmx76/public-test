@@ -1,3 +1,10 @@
 {
- "pull_requests": []
+ "pull_requests": [
+  {
+   "number": 45,
+   "title": "Simpler rules, references, pre-registration list, sorting and filters",
+   "url": "https://github.com/sci-commons/public-test/pull/45/files",
+   "needs": "guarded: no eligible contributors can vote yet; rules: no eligible active contributors can vote yet"
+  }
+ ]
 }
