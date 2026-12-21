@@ -1,4 +1,14 @@
 {
+ "projects/mmx76/P-0001-protected-covariate-false-positives/AMENDMENT-2026-12-21.md": {
+  "commit": "cd5434c426ebb99f2388c3cf073252d29c86c208",
+  "locked_at": "2026-12-21T21:59:25+00:00",
+  "sha256": "1a4d87fbf040cb794a8dc55df398d54b0c70b8f53f77024b130c1407ee7744b2"
+ },
+ "projects/mmx76/P-0001-protected-covariate-false-positives/PREREGISTRATION.md": {
+  "commit": "cd5434c426ebb99f2388c3cf073252d29c86c208",
+  "locked_at": "2026-12-21T21:59:25+00:00",
+  "sha256": "4fab5649b86be1dbdf97b04d378dc43f88af65a90a021765ec643d9fa840dbb3"
+ },
  "projects/mmx76/P-0002-late-birth-maternal-cognition/PREREGISTRATION.md": {
   "commit": "389a129d4904ee69b8f748b5683fab0fbac75b40",
   "locked_at": "2026-12-20T06:10:34+00:00",
