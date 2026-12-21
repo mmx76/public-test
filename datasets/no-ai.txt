@@ -7,4 +7,5 @@ ABCD, Adolescent Brain Cognitive Development
 ADNI, Alzheimer's Disease Neuroimaging Initiative
 ELSA, English Longitudinal Study of Ageing
 HRS, Health and Retirement Study
+MIDUS, Midlife in the United States
 SHARE, Survey of Health, Ageing and Retirement in Europe
