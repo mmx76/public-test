@@ -60,6 +60,7 @@ raw LaTeX and raw blocks turned off, in its sandbox where it can, and local
 image paths are dropped from DOCX and PDF so no file outside the text is read.
 """
 import argparse
+import datetime as dt
 import html
 import json
 import os
@@ -454,10 +455,16 @@ def build(folder):
         if kind.startswith("human") and who:
             credits.append((shown(who), kind, head.get("date", ""), head.get("scope", "")))
         by = shown(who) if who else ("anonymous" if kind.startswith("human") else "")
-        reviews += [f"### {p.stem} ({kind}{', ' + by if by else ''})", "", attachment_links(p, body).strip(), ""]
+        full = f"https://github.com/{repo_name()}/blob/main/{rel(p)}"
+        files_line = re.findall(r"\[Attached (?:DOCX|PDF)\]\([^)\n]+\)", attachment_links(p, body))
+        reviews += [f"### {p.stem} ({kind}{', ' + by if by else ''})", "",
+                    preview(re.sub(r"\[Attached (?:DOCX|PDF)\]\([^)\n]*\)", "", body)) or "(see the attached file)", "",
+                    " · ".join([f"[Read the full review]({full})"] + files_line
+                               + [f"[Respond]({respond_link(folder, p)})"]), ""]
         for side, note in answers.get(p.stem, []):
             reviews += [f"#### Response ({'AI-written' if side == 'ai' else 'human'})", "",
-                        header(read(note))[1].strip(), ""]
+                        preview(header(read(note))[1]), "",
+                        f"[Read the full response](https://github.com/{repo_name()}/blob/main/{rel(note)})", ""]
     signed = ["## Signed human reviews and checks", "",
               "Reviews are suggestions: nobody has to act on them, and they never block a change. A name is optional; "
               "each person below signed a review or a check of the numbers with theirs.", ""]
@@ -534,6 +541,26 @@ def site_config():
 
 def repo_name():
     return os.environ.get("GITHUB_REPOSITORY") or site_config().get("repo") or "sci-commons/sci-commons"
+
+
+def preview(text, limit=280):
+    """A short plain-text preview of a review or response: its first words, without headings, links or markup."""
+    text = re.sub(r"!?\[([^\]\n]*)\]\([^)\n]*\)", r"\1", text)          # links and images: keep their words
+    text = re.sub(r"^\s{0,3}(#+|>|[-*+]|\d+\.)\s*", "", text, flags=re.M)  # headings, quotes, list marks
+    text = re.sub(r"[*_`]+", "", text)
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+    return text[:limit].rsplit(" ", 1)[0].rstrip(".,;:") + "…"
+
+
+def respond_link(folder, review):
+    """GitHub's editor on a new response note, its header already naming the review it answers."""
+    import urllib.parse
+    body = f"---\nresponds-to: {review.name}\n---\n\n"
+    q = urllib.parse.urlencode({"filename": f"{dt.datetime.now(dt.timezone.utc).date().isoformat()}-response-to-{review.stem}.md", "value": body},
+                               quote_via=urllib.parse.quote)
+    return f"https://github.com/{repo_name()}/new/main/{rel(folder)}/notes/human?{q}"
 
 
 def attachment_links(review, text):

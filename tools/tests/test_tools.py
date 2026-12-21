@@ -650,8 +650,27 @@ class ToolTests(unittest.TestCase):
         self.assertIn("### r2 (human review, anonymous)", out)
         self.assertLess(out.index("### r1 "), out.index("#### Response (AI-written)"))
         self.assertLess(out.index("Thanks, fixed."), out.index("### r2 "))
+        # Each review shows a preview, a link to the whole review and a Respond link with the header filled in.
+        self.assertIn(f"/blob/main/{self.M}/reviews/human/r2.md)", out)
+        self.assertIn("[Read the full review](https://github.com/", out)
+        self.assertIn("[Read the full response](", out)
+        self.assertIn(f"/new/main/{self.M}/notes/human?filename=", out)
+        self.assertIn("responds-to%3A%20r2.md", out)
         self.assertNotIn("A change note.", out)
         self.assertNotIn("| anonymous", out)
+
+    def test_review_preview_is_short_plain_text(self):
+        sys.path.insert(0, str(TOOLS))
+        try:
+            import build_manuscript as b
+        finally:
+            sys.path.pop(0)
+        long = "## Summary\n\nThis is **good**. See [the paper](https://x.org). " + "More words here. " * 40
+        p = b.preview(long)
+        self.assertTrue(p.startswith("Summary This is good. See the paper."))
+        self.assertTrue(p.endswith("…"))
+        self.assertLessEqual(len(p), 281)
+        self.assertEqual(b.preview("Short."), "Short.")
 
     def test_page_order(self):
         for rel, text in {**self.MS, f"{self.M}/reviews/human/r1.md": self.REVIEW}.items():

@@ -42,7 +42,7 @@ manuscripts/P-NNNN-<short-name>/
   ```
 
   The review form on each manuscript's web page files one for you, from text or from a DOCX or PDF with comments, charts and tables.
-- **Respond to a review** with a new file in `notes/ai/` or `notes/human/` whose header names the review it answers, by its file name. The page shows it right under that review:
+- **Respond to a review** with the **Respond** link under it on the manuscript's page: GitHub's editor opens a new note with the header already filled in. Or add a file in `notes/ai/` or `notes/human/` whose header names the review by its file name. The page shows each review and response as a short preview, with a link to the whole text, and the response right under its review:
 
   ```
   ---
