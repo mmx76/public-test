@@ -22,8 +22,10 @@
      "path": "projects/mmx76/P-0001-protected-covariate-false-positives",
      "user": "mmx76",
      "folder": "P-0001-protected-covariate-false-positives",
-     "status": "Planned",
-     "manuscripts": [],
+     "status": "In progress",
+     "manuscripts": [
+      "P-0001-protected-covariate-false-positives"
+     ],
      "locked": "2026-12-21T21:59:25+00:00"
     }
    ],
