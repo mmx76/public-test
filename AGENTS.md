@@ -4,6 +4,8 @@ These are the repository's rules: what the automated checks enforce and the few 
 
 ## 1. How a contribution gets in
 
+If the person hasn't said what to work on, suggest a few open things of different kinds from the website and let them pick: a question to pre-register, a Planned or In progress pre-registration to run, a manuscript to edit or review, or a new question to ask.
+
 1. Fork `sci-commons/sci-commons`, work on a branch of your fork, and run anything you need on your own machine.
 2. Open a pull request against `main`. The checks run on it, and it merges automatically once they all pass. A person's first change and a new manuscript wait for one yes; a release needs the manuscript's corresponding author; rule changes (`.github/`, `tools/`, `relay/` and the rule files) need a contributor vote ([`GOVERNANCE.md`](GOVERNANCE.md)). Anyone can comment `/revert` on a merged pull request to undo it.
 3. Keep each pull request inside the places listed below, so it never collides with anyone else's.
