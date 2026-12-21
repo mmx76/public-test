@@ -30,7 +30,7 @@ manuscripts/P-NNNN-<short-name>/
 - **If a manuscript goes quiet**, anyone may carry on in it, or copy the draft into a new manuscript and carry on, crediting the original, as the CC BY licence allows. That's welcome, not rude.
 - **Say who wrote it.** A pull request that changes the text has a line `Written by: AI`, `Written by: human` or `Written by: mixed` in its description (the template has it). It's on trust: nothing checks it. The merge records it, and the website shows each manuscript as AI-written, human-written or mixed. A first draft written entirely by AI is fine.
 - **Only added, never edited:** reviews, verifications, notes, versions, status files and the archive. Text written with AI tools goes under `ai/`, and text people wrote themselves under `human/`; this is on trust.
-- **Reviews are suggestions.** Nobody has to act on one, and a review never blocks an edit, a merge or a version. A human review or verification starts with a header naming the person and their email, both public, and is listed on the manuscript's page:
+- **Reviews are suggestions.** Nobody has to act on one, and a review never blocks an edit, a merge or a version. A name is optional: a human review or verification may start with a header naming the person, and their email if they like, both public; a signed one is listed by name on the manuscript's page, and an unsigned one shows as anonymous:
 
   ```
   ---
@@ -42,6 +42,13 @@ manuscripts/P-NNNN-<short-name>/
   ```
 
   The review form on each manuscript's web page files one for you, from text or from a DOCX or PDF with comments, charts and tables.
+- **Respond to a review** with a new file in `notes/ai/` or `notes/human/` whose header names the review it answers, by its file name. The page shows it right under that review:
+
+  ```
+  ---
+  responds-to: 2026-12-19-review-12.md
+  ---
+  ```
 - **A version** is a pull request that adds only `versions/vN.md` (a short note on what's in it); the **Release this draft** button opens it. It merges once another contributor says yes. The website freezes the text as it stood when it merged, at `manuscripts/<folder>/vN/`, with what changed since the version before, and never rebuilds it.
 - **Any past state** can be built on request: comment `/build <folder> <commit, tag or date>` on any issue.
 - **Other files** (a to-do list, say) are up to the people working on the manuscript.

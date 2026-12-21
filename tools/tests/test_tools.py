@@ -397,12 +397,11 @@ class ToolTests(unittest.TestCase):
         base = {**self.MS, f"{self.M}/reviews/ai/r1.md": "Old review.\n"}
         self.assertFails(self.pr({f"{self.M}/reviews/ai/r1.md": "Changed.\n"}, base_files=base), "only takes new files")
 
-    def test_human_review_needs_name_and_email(self):
-        self.assertFails(self.pr({f"{self.M}/reviews/human/r1.md": "Looks fine.\n"}, base_files=self.MS,
-                                 agent=False), "naming the person")
+    def test_human_review_name_is_optional(self):
+        self.assertPasses(self.pr({f"{self.M}/reviews/human/r1.md": "Looks fine.\n"}, base_files=self.MS, agent=False))
         self.again()
-        self.assertFails(self.pr({f"{self.M}/reviews/human/r1.md": self.REVIEW.replace(" <ada@example.org>", "")},
-                                 base_files=self.MS, agent=False), "their email")
+        self.assertPasses(self.pr({f"{self.M}/reviews/human/r1.md": self.REVIEW.replace(" <ada@example.org>", "")},
+                                  base_files=self.MS, agent=False))
         self.again()
         self.assertPasses(self.pr({f"{self.M}/reviews/human/r1.md": self.REVIEW}, base_files=self.MS, agent=False))
 
@@ -557,22 +556,27 @@ class ToolTests(unittest.TestCase):
                 (14, "lin", {**ok, "review": "SECRETCOHORT has 412 people."}),
                 (15, "lin", {**ok, "review": table}),
                 (16, "lin", {**ok, "review": "See https://github.com/user-attachments/files/9/data.csv"}),
-                (17, "lin", {**ok, "name": "Lin", "email": ""}),  # email is required
+                (17, "lin", {**ok, "name": "Lin", "email": ""}),  # a name alone is fine
+                (18, "lin", {**ok, "name": "", "email": ""}),  # so is no name at all
             ], day="2026-12-20")
         finally:
             sys.path.pop(0)
             for m in mods:
                 sys.modules.pop(m, None)
         self.assertEqual(written, {11: f"{self.M}/reviews/human/2026-12-20-review-11.md",
-                                   15: f"{self.M}/reviews/human/2026-12-20-review-15.md"})  # a pasted table is fine
+                                   15: f"{self.M}/reviews/human/2026-12-20-review-15.md",  # a pasted table is fine
+                                   17: f"{self.M}/reviews/human/2026-12-20-review-17.md",
+                                   18: f"{self.M}/reviews/human/2026-12-20-review-18.md"})
         text = (self.r.dir / written[11]).read_text()
         for line in ("reviewer: Ada Lovelace <ada@example.org>", "github: @ada", "version: current text", "issue #11"):
             self.assertIn(line, text)
+        self.assertIn("reviewer: Lin\n", (self.r.dir / written[17]).read_text())
+        self.assertIn("reviewer: anonymous\n", (self.r.dir / written[18]).read_text())
         self.assertEqual(sorted(held.values()), [
+            "has a name with < or >, or an email that isn't valid",
             "holds more than one file, or a file other than DOCX or PDF",
-            "names a restricted dataset next to a number", "names no known manuscript",
-            "needs a name and a valid email", "needs a name and a valid email"])
-        self.assertEqual(len(list((self.r.dir / f"{self.M}/reviews/human").glob("*.md"))), 2)
+            "names a restricted dataset next to a number", "names no known manuscript"])
+        self.assertEqual(len(list((self.r.dir / f"{self.M}/reviews/human").glob("*.md"))), 4)
 
     def test_review_form_takes_docx_with_comments(self):
         import io, zipfile
@@ -632,6 +636,29 @@ class ToolTests(unittest.TestCase):
         self.assertIn("It really does", out)
         self.assertIn("Living draft", out)
         self.assertIn("| Ada Lovelace (ada at example.org) | human review |", out)
+        self.assertNotIn("(human review, anonymous)", out)
+
+    def test_anonymous_reviews_and_responses_show_on_the_page(self):
+        for rel, text in {**self.MS, f"{self.M}/reviews/human/r1.md": self.REVIEW,
+                          f"{self.M}/reviews/human/r2.md": "Unsigned, and fine.\n",
+                          f"{self.M}/notes/ai/reply.md": "---\nresponds-to: r1.md\n---\n\nThanks, fixed.\n",
+                          f"{self.M}/notes/human/other.md": "A change note.\n"}.items():
+            self.r.write(rel, text)
+        res = self.r.run("build_manuscript.py", self.M)
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        out = (self.r.dir / f"{self.M}/_build/living.md").read_text()
+        self.assertIn("### r2 (human review, anonymous)", out)
+        self.assertLess(out.index("### r1 "), out.index("#### Response (AI-written)"))
+        self.assertLess(out.index("Thanks, fixed."), out.index("### r2 "))
+        self.assertNotIn("A change note.", out)
+        self.assertNotIn("| anonymous", out)
+
+    def test_page_order(self):
+        for rel, text in {**self.MS, f"{self.M}/reviews/human/r1.md": self.REVIEW}.items():
+            self.r.write(rel, text)
+        res = self.r.run("build_manuscript.py", self.M)
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        out = (self.r.dir / f"{self.M}/_build/living.md").read_text()
         # The page opens with the reviews; the DOCX and PDF open with the text.
         self.assertLess(out.index("## Reviews and verifications"), out.index("It really does"))
         doc = (self.r.dir / f"{self.M}/_build/living-doc.md").read_text()

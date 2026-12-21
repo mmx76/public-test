@@ -4,8 +4,8 @@
 Each manuscript's page links to .github/ISSUE_TEMPLATE/review.yml with the
 manuscript filled in; the form labels the issue "review". Each run reads the
 open review issues. A review that passes the checks becomes one file with a
-header naming the reviewer (name, email and GitHub account), and is listed on
-the manuscript's page like any signed human review; its issue is closed with a
+header naming the reviewer if they gave a name (and email, if given) and their
+GitHub account, and is listed on the manuscript's page; a name is optional; its issue is closed with a
 comment linking the file. A review may come as one attached DOCX or PDF file
 (comments and tracked changes included): the original is kept beside the .md,
 which links it and keeps the file's comments. The file's own text is read only
@@ -15,7 +15,7 @@ A file over 10 MB, a DOCX with macros or embedded files, a PDF with embedded
 files or scripts, a PDF whose text can't be read, or any other kind of
 attachment is refused; charts and pasted tables are fine. So is a review that
 names a restricted dataset next to a number, holds what looks like a secret, names no
-known manuscript, gives no name or an invalid email: its issue is closed with the reason. Without GITHUB_TOKEN this does
+known manuscript, or gives an email that isn't valid: its issue is closed with the reason. Without GITHUB_TOKEN this does
 nothing.
 """
 import io
@@ -168,8 +168,8 @@ def take(reviews, day=None):
             text = FILE_LINK.sub(note, text)
         if not re.fullmatch(r"[\w.-]+", slug) or not (folder / "README.md").is_file():
             reason = "names no known manuscript"
-        elif not name or "<" in name or ">" in name or not EMAIL.match(email or ""):
-            reason = "needs a name and a valid email"
+        elif "<" in name or ">" in name or (email and not EMAIL.match(email)):
+            reason = "has a name with < or >, or an email that isn't valid"
         elif not text and not extracted:
             reason = "has no review text"
         elif len(text) > MAX_CHARS:
@@ -188,8 +188,9 @@ def take(reviews, day=None):
         path = folder / "reviews" / "human" / f"{day}-review-{number}.md"
         path.parent.mkdir(parents=True, exist_ok=True)
         original = path.with_suffix(f".{kind}") if kind else None
-        head = (f"---\nreviewer: {name} <{email}>\n{account}date: {day}\nversion: {version}\n"
-                f"scope: {scope}\nsource: review form, issue #{number}; name and email as given\n---\n\n")
+        who = f"{name} <{email}>" if name and email else name or "anonymous"
+        head = (f"---\nreviewer: {who}\n{account}date: {day}\nversion: {version}\n"
+                f"scope: {scope}\nsource: review form, issue #{number}; name and email as given, if any\n---\n\n")
         # The checks read the attachment's text and comments too; the saved review only links the file, since
         # copied comments read badly.
         path.write_text(head + "\n\n".join(x for x in (text, extracted, comments) if x).strip() + "\n",

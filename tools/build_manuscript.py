@@ -11,7 +11,8 @@ and holds:
   references.bib          the entries it cites as [@key], if it cites anything
   reviews/ai/, reviews/human/, verifications/human/
                           reviews and checks of the numbers, one file each, never edited
-  notes/ai/, notes/human/ anything else (responses, change notes)
+  notes/ai/, notes/human/ anything else (change notes, responses); a note whose header says
+                          "responds-to: <review file name>" is shown under that review
   versions/vN.md          a released version; the site keeps every one
   status/YYYY-MM-DD-preprint.md, YYYY-MM-DD-published.md
                           a record that a released version
@@ -219,11 +220,6 @@ def check(folder, numbered=None):
             for p in d.iterdir():
                 if p.name not in sides:
                     problems.append(f"{rel(p)}: {sub}/ holds only {' and '.join(s + '/' for s in sides)}")
-    for sub in ("reviews", "verifications"):
-        for p in files(folder, sub, "human"):
-            if not PERSON.match(person(header(read(p))[0])):
-                problems.append(f"{rel(p)}: a human {sub[:-1]} starts with a header naming the person and "
-                                "their email: 'reviewer: Name <email>'")
     if (folder / TEXT).is_file():
         missing = sorted(cited_keys(read(folder / TEXT)) - bib_keys(bib_of(folder)))
         for k in missing:
@@ -439,6 +435,12 @@ def build(folder):
         text += ["## References", "", "::: {#refs}", ":::", ""]
     text += [f"[Recent changes to this text]({history_url(folder)}): every edit, who made it and when.", ""]
     credits, reviews = [], ["## Reviews and verifications", ""]
+    answers = {}  # review file stem -> [(kind, note)]: notes whose header says "responds-to: <review>"
+    for side in ("ai", "human"):
+        for p in files(folder, "notes", side):
+            target = header(read(p))[0].get("responds-to", "").strip()
+            if target:
+                answers.setdefault(pathlib.PurePosixPath(target).stem, []).append((side, p))
     entries = [("AI-written review", p) for p in files(folder, "reviews", "ai")]
     entries += [("human review", p) for p in files(folder, "reviews", "human")]
     entries += [("human verification", p) for p in files(folder, "verifications", "human")]
@@ -447,12 +449,18 @@ def build(folder):
     for kind, p in entries:
         head, body = header(read(p))
         who = person(head) or head.get("reviewer", "")
-        if kind.startswith("human") and person(head):
+        if who.lower() == "anonymous":
+            who = ""
+        if kind.startswith("human") and who:
             credits.append((shown(who), kind, head.get("date", ""), head.get("scope", "")))
-        reviews += [f"### {p.stem} ({kind}{', ' + shown(who) if who else ''})", "", attachment_links(p, body).strip(), ""]
+        by = shown(who) if who else ("anonymous" if kind.startswith("human") else "")
+        reviews += [f"### {p.stem} ({kind}{', ' + by if by else ''})", "", attachment_links(p, body).strip(), ""]
+        for side, note in answers.get(p.stem, []):
+            reviews += [f"#### Response ({'AI-written' if side == 'ai' else 'human'})", "",
+                        header(read(note))[1].strip(), ""]
     signed = ["## Signed human reviews and checks", "",
-              "Reviews are suggestions: nobody has to act on them, and they never block a change. Each person below "
-              "signed a review or a check of the numbers with their name.", ""]
+              "Reviews are suggestions: nobody has to act on them, and they never block a change. A name is optional; "
+              "each person below signed a review or a check of the numbers with theirs.", ""]
     if credits:
         signed += ["| Person | Contribution | Date | Scope |", "|---|---|---|---|"]
         signed += [f"| {w} | {k} | {d} | {s} |" for w, k, d, s in credits] + [""]
