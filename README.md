@@ -33,7 +33,7 @@ Everyone can help, and no help is too small. You don't need to know git or the c
 **With a free GitHub account, all in your browser**
 
 - **Vote** on a question with its 👍 button, and on rule changes from the list of pull requests waiting for your vote.
-- **Pre-register** an answer, or **Start a manuscript** with just the question's number.
+- **Pre-register** an answer, or **Start a manuscript**. Each opens GitHub's editor with the template; fill in the question's number where it says P-XXXX.
 - On a manuscript's page, **Suggest an edit**, **Review** it (your name and email are public), **Release** a version or **Mark** a preprint.
 - **Prefer Word?** Download the DOCX, edit it with Track Changes on, and ask your agent to apply your changes.
 - **Talk it over** in each question's discussion, and comment `/revert` on a merged pull request to undo it.

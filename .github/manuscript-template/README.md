@@ -1,6 +1,6 @@
 # A short title for the manuscript
 
-Question: P-NNNN
+Question: P-XXXX
 Corresponding author: Your Name <you@example.org> (@your-github-account)
 
 <!-- The corresponding author is whoever starts the manuscript. Your name and email are public. You decide

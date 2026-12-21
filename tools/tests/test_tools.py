@@ -261,6 +261,19 @@ class ToolTests(unittest.TestCase):
         self.assertFails(self.pr({"datasets/rbc/2026-01-01.md": "---\naccess: public\n---\n"}),
                          "holds only README.md, restricted.txt and no-ai.txt")
 
+    # template blanks left in a new pre-registration or manuscript
+    def test_unfilled_template_blanks_fail_with_what_to_fill_in(self):
+        self.assertFails(self.pr({"projects/YOUR-GITHUB-NAME/P-XXXX-plan/PREREGISTRATION.md": "# Plan\n\nQuestion: P-XXXX\n"}),
+                         "put your GitHub account name there")
+        self.again()
+        res = self.pr({"manuscripts/P-0001-x/README.md": "# T\n\nQuestion: P-0001\n"
+                       "Corresponding author: Your Name <you@example.org> (@your-github-account)\n"})
+        self.assertFails(res, "put your email there")
+        self.assertIn("@ and your GitHub account name", res.stdout)
+        self.again()
+        self.assertPasses(self.pr({"projects/ada/P-0001-plan/PREREGISTRATION.md": "# Plan\n\nQuestion: P-0001\n"},
+                                  base_files={"priorities/P-0001.md": "Q?\n"}))
+
     # no-AI datasets: code naming them can't be AI-written
     NO_AI = "# no AI\nHRS, Health and Retirement Study\nSHARE\n"
 

@@ -91,16 +91,16 @@ How each hypothesis is tested, and what result would count as support or as no s
 
 <h2>Pre-registrations</h2>
 <p>Explore anything. Pre-register when you want to test a hypothesis, and label the rest exploratory. These are the plans for each question, written before any analysis and locked when they merge. <b>Planned</b> means no manuscript names it yet, <b>In progress</b> means a manuscript names its folder, and <b>Reported</b> means a manuscript that names it has released a version. Unfinished plans come first; anyone can rerun one to add compute.</p>
-<p><a id="start-prereg" href="https://github.com/sci-commons/sci-commons/new/main/projects">Pre-register</a> <span class="meta">with a question's number; the plan goes in your own folder and locks once it merges.</span></p>
+<p><a id="start-prereg" href="https://github.com/sci-commons/sci-commons/new/main/projects">Pre-register</a> <span class="meta">opens GitHub's editor: fill in the question's number and your GitHub name where it says P-XXXX and YOUR-GITHUB-NAME. The plan locks once it merges.</span></p>
 <div id="preregs"><p class="meta">Loading…</p></div>
 
 <h2>Manuscripts</h2>
 <p>Each manuscript is one living file, edited by anyone through pull requests, and a question can have several. Each opens on its living draft, rebuilt on every merge, with every released version frozen beside it, and DOCX and PDF. Reviews are suggestions that nobody has to follow. Authorship is optional: whoever starts a manuscript decides its co-authors, only people are authors, and a fully AI-written manuscript has no authors.</p>
-<p><a id="start-ms" href="https://github.com/sci-commons/sci-commons/new/main/manuscripts">Start a manuscript</a> <span class="meta">with a question's number; you become its corresponding author.</span></p>
+<p><a id="start-ms" href="https://github.com/sci-commons/sci-commons/new/main/manuscripts">Start a manuscript</a> <span class="meta">opens GitHub's editor: fill in the question's number where it says P-XXXX, and your name. You become its corresponding author.</span></p>
 <textarea id="ms-template" hidden><!-- README MSTEMPLATE START -->
 # A short title for the manuscript
 
-Question: P-NNNN
+Question: P-XXXX
 Corresponding author: Your Name &lt;you@example.org&gt; (@your-github-account)
 
 &lt;!-- The corresponding author is whoever starts the manuscript. Your name and email are public. You decide
@@ -132,7 +132,7 @@ projects/ada/P-0001-plan. Add more at any time, including ones from other questi
 <p><b>With a free GitHub account, all in your browser</b></p>
 <ul>
   <li><b>Vote</b> on a question with its 👍 button, and on rule changes from the list of pull requests waiting for your vote.</li>
-  <li><b>Pre-register</b> an answer, or <b>Start a manuscript</b> with just the question's number.</li>
+  <li><b>Pre-register</b> an answer, or <b>Start a manuscript</b>. Each opens GitHub's editor with the template; fill in the question's number where it says P-XXXX.</li>
   <li>On a manuscript's page, <b>Suggest an edit</b>, <b>Review</b> it (your name and email are public), <b>Release</b> a version or <b>Mark</b> a preprint.</li>
   <li><b>Prefer Word?</b> Download the DOCX, edit it with Track Changes on, and ask your agent to apply your changes.</li>
   <li><b>Talk it over</b> in each question's discussion, and comment <code>/revert</code> on a merged pull request to undo it.</li>
@@ -223,55 +223,28 @@ function https(u) { return typeof u === "string" && u.startsWith("https://") ? u
     return "https://github.com/" + repo + "/issues/new?template=review.yml&manuscript=" + encodeURIComponent(name);
   }
 
-  // "Pre-register" and "Start a manuscript" each ask for a question's number and the person's GitHub account, then
-  // open GitHub's new-file screen with a template filled in. The account is remembered in this browser only, to
-  // prefill it next time; nothing is sent anywhere.
-  const questionText = {};
-  function askQuestion() {
-    const m = (window.prompt("Which question? Its number, like P-0005:") || "").trim().match(/^P?-?0*(\d{1,4})$/i);
-    return m ? "P-" + m[1].padStart(4, "0") : "";
-  }
-  function askAccount(why) {
-    let saved = "";
-    try { saved = localStorage.getItem("sci-commons-account") || ""; } catch (e) {}
-    const who = (window.prompt("Your GitHub account name (" + why + "):", saved) || "").trim().replace(/^@/, "");
-    if (!/^[A-Za-z0-9-]{1,39}$/.test(who)) return "";
-    try { localStorage.setItem("sci-commons-account", who); } catch (e) {}
-    return who;
-  }
-  function openNew(folder, path, body) {
-    window.open("https://github.com/" + repo + "/new/main/" + folder + "?filename=" + encodeURIComponent(path) +
-                "&value=" + encodeURIComponent(body), "_blank", "noopener");
-  }
-  function hook(id, folder, onClick) {
+  // "Pre-register" and "Start a manuscript" open GitHub's editor on a new file with its template filled in.
+  // The question's number (P-XXXX) and, for a pre-registration, your account (YOUR-GITHUB-NAME) are blanks to
+  // fill in, in the file's name and its top lines; the checks point out any left over.
+  function editorLink(id, folder, path, body) {
     const a = document.getElementById(id);
     if (!a) return;
-    a.href = "https://github.com/" + repo + "/new/main/" + folder;
-    a.addEventListener("click", ev => { ev.preventDefault(); onClick(); });
+    a.href = "https://github.com/" + repo + "/new/main/" + folder + "?filename=" + encodeURIComponent(path) +
+             "&value=" + encodeURIComponent(body);
+    a.target = "_blank";
+    a.rel = "noopener";
   }
   const preregTemplate = (document.getElementById("prereg-template") || {}).value || "";
-  hook("start-prereg", "projects", () => {
-    const id = askQuestion(); if (!id) return;
-    const who = askAccount("your pre-registration goes in your own folder"); if (!who) return;
-    const body = preregTemplate.replace(/<!-- README PREREG (START|END) -->\n?/g, "").trim()
-      .replace("{question}", () => questionText[id] || "").replace("{id}", () => id) + "\n";
-    openNew("projects", who + "/" + id + "-plan/PREREGISTRATION.md", body);
-  });
+  editorLink("start-prereg", "projects", "YOUR-GITHUB-NAME/P-XXXX-plan/PREREGISTRATION.md",
+    preregTemplate.replace(/<!-- README PREREG (START|END) -->\n?/g, "").trim()
+      .replace("{question}", "the question, in a line").replace("{id}", "P-XXXX") + "\n");
   const msTemplate = (document.getElementById("ms-template") || {}).value || "";
-  hook("start-ms", "manuscripts", () => {
-    const id = askQuestion(); if (!id) return;
-    const who = askAccount("you become the corresponding author"); if (!who) return;
-    const body = msTemplate.replace(/<!-- README MSTEMPLATE (START|END) -->\n?/g, "").trim()
-      .replace("Question: P-NNNN", () => "Question: " + id)
-      .replace("(@your-github-account)", () => "(@" + who + ")") + "\n";
-    const day = new Date().toISOString().slice(0, 10).replace(/-/g, "");
-    openNew("manuscripts", id + "-draft-" + day + "/README.md", body);
-  });
+  editorLink("start-ms", "manuscripts", "P-XXXX-short-name/README.md",
+    msTemplate.replace(/<!-- README MSTEMPLATE (START|END) -->\n?/g, "").trim() + "\n");
 
   const ideas = document.getElementById("ideas");
   try {
     const data = await getJSON("priorities.json");
-    for (const it of data.items) questionText[it.id] = it.question;
     const open = data.items.filter(i => !i.closed).slice(0, 25);
     ideas.replaceChildren();
     if (!open.length) { const tr = el("tr"); const td = el("td", "No questions yet.", "meta"); td.colSpan = 3; tr.append(td); ideas.append(tr); }

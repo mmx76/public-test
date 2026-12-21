@@ -225,6 +225,23 @@ def no_ai_problems(base, path, names):
     return []
 
 
+BLANKS = (("YOUR-GITHUB-NAME", "your GitHub account name"), ("P-XXXX", "the question's number, like P-0005"),
+          ("@your-github-account", "@ and your GitHub account name"), ("you@example.org", "your email"),
+          ("Your Name <", "your name"))
+
+
+def blank_problems(path, added):
+    """Template blanks left unfilled in a new pre-registration or manuscript (its path, or its README's top lines)."""
+    probs = [f"still has {blank} in its path: put {what} there" for blank, what in BLANKS[:2] if blank in path]
+    parts = pathlib.PurePosixPath(path).parts
+    if added and (path.endswith("/PREREGISTRATION.md") and parts[0] == "projects"
+                  or len(parts) == 3 and parts[0] == "manuscripts" and parts[2] == "README.md"):
+        full = ROOT / path
+        text = full.read_text(encoding="utf-8", errors="replace") if full.is_file() else ""
+        probs += [f"still says {blank}: put {what} there" for blank, what in BLANKS if blank in text]
+    return probs
+
+
 def restricted_problems(path, names):
     """Lines that name a restricted dataset and also hold a number (dates and years aside)."""
     if not names or path.startswith(("datasets/", "tools/tests/")):
@@ -371,6 +388,10 @@ def check(base, author, labels, body=None):
         (ROOT / RESTRICTED).read_text(encoding="utf-8", errors="replace") if (ROOT / RESTRICTED).is_file() else ""))
     no_ai = restricted_names(restricted_list(base_lists[NO_AI]) | restricted_list(now(NO_AI)))
     by_ai = ai_written(base, body)
+    added = {new for st, _, new in ch if st == "A"}
+    for p in added_or_changed:
+        for prob in blank_problems(p, p in added):
+            err(p, prob)
     for p in added_or_changed:  # no label or vote overrides these
         for prob in data_problems(p) + restricted_problems(p, names):
             err(p, prob)
