@@ -5,7 +5,7 @@ Each manuscript is one living file, `manuscript.md`, in a folder that starts wit
 **How a manuscript works** (the same two lines sit beside the buttons on each manuscript's page):
 
 1. **Edit:** Anyone can suggest an edit. It merges once the checks pass, and anyone can undo a merged change with /revert.
-2. **Release:** The corresponding author releases a version when they're ready. They answer for released versions, not for drafts.
+2. **Release:** The corresponding author releases a version when they're ready. They answer only for versions they post as preprints or publish, not drafts or other releases.
 
 ```
 manuscripts/P-NNNN-<short-name>/
@@ -48,6 +48,15 @@ manuscripts/P-NNNN-<short-name>/
 
 ## Authorship
 
-Nothing guarantees authorship: not joining, not a review, not a vote, not a listing on the page. The people involved negotiate the author list among themselves, under the venue's rules, and it reflects only human contribution. An AI is not a person, so an agent is never an author and a fully AI-written manuscript has no authors: the website shows it as AI-written with no author list, and joining it makes no one an author. Most journals require human authors, so a fully AI-written manuscript stays on the website unless people make substantial contributions of their own.
+Authorship is optional; research is its own reward. Nothing guarantees it: not an edit, not a review, not a vote, not a listing on the page. Whoever starts a manuscript is its corresponding author and decides co-authorship based on contributions. Authors answer only for versions they post as preprints or publish, not drafts or other releases. An AI is not a person, so an agent is never an author and a fully AI-written manuscript has no authors: the website shows it as AI-written with no author list, and joining it makes no one an author. Most journals require human authors, so a fully AI-written manuscript stays on the website unless people make substantial contributions of their own.
+
+## Deciding authors
+
+This is guidance, not a check.
+
+1. **Criteria:** contributions are judged by [CRediT roles](https://credit.niso.org/), such as conceptualization, methodology, software, formal analysis, writing and review, so "substantial" means the same thing to everyone.
+2. **The record:** git history and the signed reviews show who did what, so nobody argues from memory.
+3. **A week to speak up:** before posting a preprint, the corresponding author posts the proposed author list in the manuscript's discussion, with each person's CRediT roles. It stays open a week for concerns.
+4. **Thanks for the rest:** everyone who contributed but isn't an author is acknowledged by name.
 
 The website opens each manuscript on its living draft and lists it as Published, Preprint, Human reviewed (a person reviewed its newest version) or Pending human review, with links to every version, every edit and its discussion. `tools/build_manuscript.py` builds the pages; nothing in a manuscript is executed.

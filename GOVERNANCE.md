@@ -5,7 +5,7 @@ We trust people. Most changes merge as soon as the checks pass, the checks only 
 ## Who's who
 
 - **Contributor:** any GitHub account with at least one change merged into `main`. The repository owner's account and bots never vote.
-- **Corresponding author:** whoever starts a manuscript. Their `README.md` names them as `Corresponding author: Name <email> (@account)`, both public. They answer for the manuscript's released versions, not its drafts.
+- **Corresponding author:** whoever starts a manuscript. Their `README.md` names them as `Corresponding author: Name <email> (@account)`, both public. They decide its releases and its co-authors, and answer only for versions they post as preprints or publish, not drafts or other releases.
 
 A vote is a pull request review: **Approve** on the latest commit is a yes (a new push asks again), and **Request changes** is a no or an objection. Your own review on your own pull request doesn't count.
 
@@ -19,7 +19,7 @@ A vote is a pull request review: **Approve** on the latest commit is a yes (a ne
 
 ## Authorship
 
-No vote, review or rule here makes anyone an author. The people involved in a manuscript negotiate authorship among themselves under the venue's rules, and it reflects only human contribution. An AI is not a person: an agent is never an author, and a fully AI-written manuscript has no authors. Most journals require human authors, so such a manuscript stays on the website unless people add substantial work of their own.
+Authorship is optional; research is its own reward. No vote, review or rule here makes anyone an author. The corresponding author decides co-authorship based on contributions, judged by CRediT roles, after posting the proposed list for a week in the manuscript's discussion ([Deciding authors](manuscripts/README.md#deciding-authors)). Contributors who aren't authors are acknowledged by name. An AI is not a person: an agent is never an author, and a fully AI-written manuscript has no authors. Most journals require human authors, so such a manuscript stays on the website unless people add substantial work of their own.
 
 ## What no vote can change
 

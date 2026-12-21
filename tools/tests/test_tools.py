@@ -832,7 +832,7 @@ class ChangeButtons(unittest.TestCase):
         self.assertIn("Release this draft as v3", html_)
         box = b.how_box(pathlib.Path("manuscripts/P-0001-x"), st)
         self.assertIn("How this manuscript works", box)
-        for word in ("Suggest an edit", "Release this draft as v3", "answer for released versions, not for drafts"):
+        for word in ("Suggest an edit", "Release this draft as v3", "not drafts or other releases"):
             self.assertIn(word, box)
         self.assertIn("Mark v2 preprint", html_)
         self.assertIn("version%3A%20v2", html_)

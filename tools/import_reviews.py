@@ -218,7 +218,7 @@ def main():
     for n, rel in written.items():
         issue_forms.close(n, f"Thanks! Your review is filed as [`{rel}`](https://github.com/{repo}/blob/main/{rel}) "
                              "and listed on the manuscript's page. Reviews are suggestions, and listing guarantees no authorship: "
-                             "the people involved negotiate it.")
+                             "the corresponding author decides co-authorship based on contributions.")
         print(f"review #{n} filed as {rel}")
     for n, reason in held.items():
         issue_forms.close(n, f"Thanks for the review! I couldn't file it yet because it {reason}. You're welcome to "

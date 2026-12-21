@@ -51,8 +51,8 @@ def wanted(root=ROOT):
         m = DISCUSSION.search(text)
         first = text.splitlines()[0].lstrip("# ").strip() if text.strip() else folder.name
         body = (f"A place to talk about the manuscript **{first}** (`manuscripts/{folder.name}/`): who'd like to "
-                "take part, disagreements over wording, and what to change next. Joining guarantees no "
-                "authorship; the people involved negotiate it, and it reflects only human contribution.")
+                "take part, disagreements over wording, and what to change next. Authorship is optional: "
+                "the corresponding author decides co-authorship based on contributions, and only people are authors.")
         out.append((folder.name, "Manuscripts", f"{folder.name}: {first}"[:240], body, m.group(1) if m else ""))
     return out
 

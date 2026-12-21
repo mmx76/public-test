@@ -132,8 +132,8 @@ def manuscript_problems(base, ch, labels, author="", body=None):
         who = build_manuscript.CORRESPONDING.search(text)
         if not who:
             probs.append((f"manuscripts/{name}/README.md",
-                          "a new manuscript names its corresponding author, who answers for its released versions "
-                          f"(not its drafts): 'Corresponding author: Your Name <you@example.org> (@{author or 'account'})'"))
+                          "a new manuscript names its corresponding author, who decides its authors and answers for "
+                          f"preprints and publications (not drafts): 'Corresponding author: Your Name <you@example.org> (@{author or 'account'})'"))
         elif author and who.group("account").lower() != author.lower():
             probs.append((f"manuscripts/{name}/README.md",
                           f"the corresponding author is whoever starts the manuscript, so the line ends in (@{author})"))

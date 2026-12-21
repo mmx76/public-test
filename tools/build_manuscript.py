@@ -19,8 +19,9 @@ and holds:
   figures/                images the text shows
   archive/                earlier drafts kept for the record, never edited
 
-Whoever starts a manuscript is its corresponding author: they answer for its
-released versions, not its drafts, and decide when to release one. Anyone edits
+Whoever starts a manuscript is its corresponding author: they decide when to
+release a version and who its co-authors are, and answer only for versions they
+post as preprints or publish. Anyone edits
 manuscript.md by pull request and git records every edit; each pull request that
 changes it says whether its text is AI-written, human-written or mixed ("Written
 by: AI | human | mixed"), and the merge records it as a "Written-by:" trailer.
@@ -463,9 +464,8 @@ def build(folder):
         lines += [f"### {p.stem} ({kind}{', ' + shown(who) if who else ''})", "", attachment_links(p, text).strip(), ""]
     lines += ["## Signed human reviews and checks", "",
               "Reviews are suggestions: nobody has to act on them, and they never block a change. Each person below "
-              "signed a review or a check of the numbers with their name. Being listed guarantees nothing: the people "
-              "involved negotiate authorship among themselves, under the venue's rules, and it reflects only human "
-              "contribution.", ""]
+              "signed a review or a check of the numbers with their name. Being listed guarantees nothing: the "
+              "corresponding author decides co-authorship based on contributions, and only people are authors.", ""]
     if st["written"] == "AI-written":
         lines[2:2] = ["**This manuscript is AI-written, so it has no authors.** An AI is not a person. Joining it makes "
                       "no one an author; people become authors only through substantial work of their own.", ""]
@@ -576,8 +576,8 @@ def review_form(name):
 
 HOW = (("Edit", "Anyone can suggest an edit. It merges once the checks pass, and anyone can undo a merged change "
                 "with /revert."),
-       ("Release", "The corresponding author releases a version when they're ready. They answer for released "
-                   "versions, not for drafts."))
+       ("Release", "The corresponding author releases a version when they're ready. They answer only for "
+                   "versions they post as preprints or publish, not drafts or other releases."))
 
 
 def how_box(folder, st):
@@ -646,10 +646,10 @@ def links_html(folder, st, version=None):
              "repository waits for a yes from another contributor, or 72 hours with no objection. Anyone can undo a "
              "merged change by commenting /revert on its pull request. Cite as [@key] with the entry in "
              "references.bib. The corresponding author, who started the manuscript, releases versions and records "
-             "preprints and publications; they answer for released versions, not drafts. Reviews are suggestions: "
+             "preprints and publications; they answer only for those, not drafts. Reviews are suggestions: "
              "nobody has to act on one. A review is filed with your name, GitHub account and email, all public, as "
-             "text or a DOCX or PDF with comments. Nothing guarantees authorship: the people involved negotiate it "
-             "under the venue's rules, it reflects only human contribution, and a fully AI-written manuscript has no "
+             "text or a DOCX or PDF with comments. Authorship is optional: the corresponding author decides "
+             "co-authorship based on contributions, only people are authors, and a fully AI-written manuscript has no "
              "authors. Disagree with a passage? Say so on the discussion board. To build any past state, comment "
              f"<code>/build {folder.name} &lt;commit, tag or date&gt;</code> on any issue.")
     return (f'<nav class="ms">\n<p class="crumb"><a href="{home}">Scientific Commons</a> · Question {st["question"]}</p>\n'
