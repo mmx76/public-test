@@ -38,7 +38,7 @@ Every pull request runs the same checks, taken from `main` so a pull request can
 - **No-AI datasets:** a pull request written by AI (it says "Written by: AI" or "mixed", or its commits are marked as made with an AI tool) may not add code that names a dataset on `datasets/no-ai.txt`, whose terms forbid AI tools.
 - **Secrets:** keys, tokens and credential files are refused.
 - **Pre-registrations:** a `PREREGISTRATION.md` goes in before the work in its folder and is locked on merge; changes go in a dated amendment.
-- **Manuscripts:** [`manuscripts/P-NNNN-<name>/`](manuscripts/README.md) belongs to its question. `manuscript.md` takes one sentence per line and every `[@key]` it cites is in its `references.bib`; reviews, notes and versions are only added.
+- **Manuscripts:** [`manuscripts/P-NNNN-<name>/`](manuscripts/README.md) belongs to its question. Its text, `manuscript.md` or `manuscript.qmd`, takes one sentence per line and every `[@key]` it cites is in its `references.bib`; reviews, notes and versions are only added.
 - **Votes:** the Contributor vote status shows what a pull request still needs.
 - **Generated files:** `PRIORITIES.md`, `status/` and `docs/` data are written by the Actions.
 

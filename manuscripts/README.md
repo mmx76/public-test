@@ -1,6 +1,6 @@
 # Manuscripts
 
-Each manuscript is one living file, `manuscript.md`, in a folder that starts with its question's number. A question can have several manuscripts: a group with a different take starts its own beside the others. Anyone edits it by pull request and git records every edit. Nobody owns it: a version is released once another contributor says yes ([`../GOVERNANCE.md`](../GOVERNANCE.md)).
+Each manuscript is one living file, `manuscript.md` in Markdown or `manuscript.qmd` in Quarto, in a folder that starts with its question's number. A question can have several manuscripts: a group with a different take starts its own beside the others. Anyone edits it by pull request and git records every edit. Nobody owns it: a version is released once another contributor says yes ([`../GOVERNANCE.md`](../GOVERNANCE.md)).
 
 **How a manuscript works** (the same two lines sit beside the buttons on each manuscript's page):
 
@@ -12,6 +12,7 @@ manuscripts/P-NNNN-<short-name>/
   README.md               "# <title>", "Question: P-NNNN",
                           and any number of "Discussion: <link>" lines
   manuscript.md           the living text, one sentence per line
+                          (or manuscript.qmd, in Quarto)
   references.bib          the papers it cites as [@key]
   reviews/ai/  reviews/human/  verifications/human/
                           reviews and checks of the numbers, one file each
@@ -21,8 +22,9 @@ manuscripts/P-NNNN-<short-name>/
   figures/  archive/      images, and earlier drafts kept for the record
 ```
 
-- **Start one** with the **Start a manuscript** link on the website: GitHub opens the new folder's `README.md` from the template, and you fill in the question's number where it says P-XXXX and the folder's short name. List the pre-registrations it reports under its heading, then add `manuscript.md` and, if it cites anything, `references.bib`. Or copy them yourself from [`.github/manuscript-template/`](../.github/manuscript-template/). Nobody owns the manuscript, you included. A new manuscript merges once the checks pass; if it breaks the one-sentence-per-line rule or cites a key that isn't in `references.bib`, the checks only warn, so it can be tidied later. Every question and every manuscript gets its own GitHub Discussion automatically; add `Discussion:` lines to the `README.md` to link more.
+- **Start one** with the **Start a manuscript** link on the website: GitHub opens the new folder's `README.md` from the template, and you fill in the question's number where it says P-XXXX and the folder's short name. List the pre-registrations it reports under its heading, then add `manuscript.md` (or `manuscript.qmd`) and, if it cites anything, `references.bib`. Or copy them yourself from [`.github/manuscript-template/`](../.github/manuscript-template/). Nobody owns the manuscript, you included. A new manuscript merges once the checks pass; if it breaks the one-sentence-per-line rule or cites a key that isn't in `references.bib`, the checks only warn, so it can be tidied later. Every question and every manuscript gets its own GitHub Discussion automatically; add `Discussion:` lines to the `README.md` to link more.
 - **Edit the text** in `manuscript.md`. Keep one sentence per line: git compares lines, so two people only collide when they change the same sentence. The check refuses an added line that holds two sentences.
+- **Quarto** works too, as `manuscript.qmd`. Its code is shown, never run.
 - **Prefer Word?** Download the DOCX, edit it with Track Changes on, and ask your agent to apply your changes.
 - **Cite** a paper as `[@key]`, with its entry in the manuscript's `references.bib` (reference managers and Google Scholar export BibTeX). The check refuses a key that isn't there, and the website lists the references at the end of the text.
 - **Edits merge once the checks pass.** Your very first change to the repository waits for one yes, or 7 days with no objection. Anyone can comment `/revert` on a merged pull request to open an undo, and the **Recent changes** link under each living draft lists every edit, who made it and when. To hear about changes, press **Watch** on the repository's GitHub page.

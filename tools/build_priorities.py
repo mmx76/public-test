@@ -47,7 +47,7 @@ STAGES = ("Planned", "In progress", "Reported")
 def preregistrations():
     """{"projects/ada/P-0001-x": {"status", "manuscripts"}} for every project folder with a PREREGISTRATION.md.
 
-    Planned: no manuscript names the folder yet. In progress: a manuscript's manuscript.md or README.md names
+    Planned: no manuscript names the folder yet. In progress: a manuscript's text or README.md names
     its path. Reported: a manuscript that names it has released a version.
     """
     texts = {}
@@ -55,7 +55,7 @@ def preregistrations():
     if base.is_dir():
         for m in sorted(d for d in base.iterdir() if d.is_dir()):
             texts[m.name] = (" ".join(p.read_text(encoding="utf-8", errors="replace")
-                                      for p in (m / "manuscript.md", m / "README.md") if p.is_file()),
+                                      for p in (m / "manuscript.md", m / "manuscript.qmd", m / "README.md") if p.is_file()),
                              any((m / "versions").glob("v*.md")) if (m / "versions").is_dir() else False)
     locks = load_json(STATUS / "prereg-lock.json", {})
     out = {}

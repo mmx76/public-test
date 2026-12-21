@@ -20,7 +20,7 @@ Explore anything. Pre-register when you want to test a hypothesis, and label the
 
 ## Manuscripts
 
-Each manuscript is one living file, `manuscripts/P-NNNN-<name>/manuscript.md`, edited by anyone through pull requests, and a question can have several. Posting one is easy, even a rough AI draft; people then review, verify and edit it and release versions. Living drafts have no authors; if someone wants to submit a version, authorship is decided in its discussion. The website opens each on its living draft, rebuilt on every merge, with every released version frozen beside it, and DOCX and PDF. Reviews are suggestions that nobody has to follow. [The manuscripts guide](manuscripts/README.md) covers editing, citing, reviews, versions and deciding authors.
+Each manuscript is one living file, `manuscripts/P-NNNN-<name>/manuscript.md` (or `manuscript.qmd` in Quarto), edited by anyone through pull requests, and a question can have several. Posting one is easy, even a rough AI draft; people then review, verify and edit it and release versions. Living drafts have no authors; if someone wants to submit a version, authorship is decided in its discussion. The website opens each on its living draft, rebuilt on every merge, with every released version frozen beside it, and DOCX and PDF. Reviews are suggestions that nobody has to follow. [The manuscripts guide](manuscripts/README.md) covers editing, citing, reviews, versions and deciding authors.
 
 ## Contribute
 

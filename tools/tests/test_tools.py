@@ -501,7 +501,7 @@ class ToolTests(unittest.TestCase):
         self.assertEqual(out[3][1], "")
         self.assertIn("only states of main", out[4][1])
         self.assertIn("nothing on main", out[5][1])
-        self.assertIn("did not exist", out[6][1])
+        self.assertIn("had no manuscript.md or manuscript.qmd", out[6][1])
         self.assertIn("not a commit, tag or date", out[7][1])
 
     def test_manuscripts_list_is_generated(self):
@@ -670,6 +670,37 @@ class ToolTests(unittest.TestCase):
         self.assertIn("### m (mixed review)", out)
         self.assertIn("### a (AI-written review)", out)
         self.assertIn("#### Response (mixed)", out)
+
+    QMD = ("---\ntitle: Sleep\nformat: html\nbibliography: references.bib\n---\n\n# Introduction\n\n"
+           "Sleep matters, see @fig-hours.\n\n```{r}\n#| label: fig-hours\n#| echo: false\nx <- mean(y). z <- 1\n```\n\n"
+           "{{< pagebreak >}}\n")
+
+    def test_quarto_manuscript_builds_with_code_shown_not_run(self):
+        files = {k: v for k, v in self.MS.items() if not k.endswith("manuscript.md")}
+        for rel, text in {**files, f"{self.M}/manuscript.qmd": self.QMD}.items():
+            self.r.write(rel, text)
+        res = self.r.run("build_manuscript.py", self.M)
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        out = (self.r.dir / f"{self.M}/_build/living.md").read_text()
+        self.assertIn("```r\nx <- mean(y). z <- 1\n```", out)
+        for gone in ("#| echo", "format: html", "pagebreak", "{r}"):
+            self.assertNotIn(gone, out)
+        self.assertNotIn("cites @fig-hours", self.r.run("build_manuscript.py", "--check", self.M).stdout)
+
+    def test_quarto_edit_passes_and_its_code_is_not_held_to_one_sentence(self):
+        files = {k: v for k, v in self.MS.items() if not k.endswith("manuscript.md")}
+        self.assertPasses(self.pr({f"{self.M}/manuscript.qmd": self.QMD + "One more sentence.\n"},
+                                  base_files={**files, f"{self.M}/manuscript.qmd": self.QMD}, agent=False,
+                                  body="Written by: human"))
+
+    def test_manuscript_text_is_markdown_or_quarto(self):
+        res = self.pr({f"{self.M}/manuscript.qmd": self.QMD}, base_files=self.MS, agent=False, body="Written by: human")
+        self.assertFails(res, "one text file, manuscript.md or manuscript.qmd, not both")
+        self.r.git("checkout", "-q", "main")
+        self.r.git("branch", "-q", "-D", "pr")
+        res = self.pr({f"{self.M}/draft.docx": "PK\x03\x04 not really"}, base_files=self.MS, agent=False,
+                      body="Written by: human")
+        self.assertFails(res, "manuscript text is manuscript.md or manuscript.qmd")
 
     def test_only_human_reviews_count_toward_human_reviewed(self):
         for rel, text in self.MS.items():

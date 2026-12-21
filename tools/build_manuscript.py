@@ -7,7 +7,8 @@ and holds:
 
   README.md               "# <title>", "Question: P-NNNN"
                           and, optionally, one or more "Discussion: <link>" lines
-  manuscript.md           the living text, one sentence per line
+  manuscript.md           the living text, one sentence per line (or manuscript.qmd, in
+                          Quarto: built the same way, its code shown and never run)
   references.bib          the entries it cites as [@key], if it cites anything
   reviews/ai/, reviews/human/, verifications/human/
                           reviews and checks of the numbers, one file each, never edited
@@ -87,6 +88,9 @@ WRITTEN = re.compile(r"^Written-by: (ai|human|mixed)\s*$", re.M | re.I)
 INITIAL = re.compile(r"^Initial text: (AI-written|human-written|mixed)", re.M)
 CATEGORIES = ("Published", "Preprint", "Human reviewed", "Pending human review")
 TEXT = "manuscript.md"
+TEXTS = ("manuscript.md", "manuscript.qmd")  # Markdown or Quarto; a manuscript has one of them
+WORD = (".docx", ".doc", ".odt", ".rtf")
+CROSSREF = re.compile(r"^(fig|tbl|sec|eq|lst|thm|lem|cor|prp|cnj|def|exm|exr)-")
 BIB = "references.bib"
 CITE = re.compile(r"(?:^|(?<=[\s\[;-]))@([A-Za-z0-9_][\w:.#$%&\-+?<>~/]*)")
 BIB_KEY = re.compile(r"^\s*@(?!comment|string|preamble)\w+\s*\{\s*([^,\s]+)\s*,", re.M | re.I)
@@ -162,6 +166,57 @@ def read(p):
     return p.read_text(encoding="utf-8", errors="replace")
 
 
+def text_path(folder):
+    """The manuscript's text file: manuscript.qmd if there is one, else manuscript.md (which may not exist yet)."""
+    q = folder / "manuscript.qmd"
+    return q if q.is_file() else folder / TEXT
+
+
+def text_name_at(folder, at):
+    """The text file's name as it stood at a commit, or None if it had none."""
+    for name in reversed(TEXTS):
+        if subprocess.run(["git", "cat-file", "-e", f"{at}:{rel(folder / name)}"], cwd=ROOT,
+                          capture_output=True).returncode == 0:
+            return name
+    return None
+
+
+def quarto_md(text):
+    """Quarto text as plain Markdown, for pandoc: the YAML header and shortcodes dropped, and each code chunk
+    shown as code ({r} chunks become r code blocks and their #| options are left out). Nothing is run."""
+    text = re.sub(r"\A---\n.*?\n---[ \t]*\n", "", text, flags=re.S)
+    out, fence = [], None
+    for line in text.splitlines():
+        s = line.lstrip()
+        if fence is None:
+            m = re.match(r"^(`{3,}|~{3,})\s*\{\.?([A-Za-z0-9_+-]+)[^}]*\}\s*$", s)
+            if m:
+                fence = m.group(1)
+                out.append(fence + m.group(2))
+                continue
+            if s.startswith(("```", "~~~")):
+                fence = s[:3]
+            out.append(re.sub(r"\{\{<[^>]*>\}\}", "", line))
+        else:
+            if s.startswith(fence[:3]) and not s.strip("`~"):
+                fence = None
+            elif s.startswith("#|"):
+                continue
+            out.append(line)
+    return "\n".join(out) + "\n"
+
+
+def code_lines(text):
+    """The lines inside code blocks and chunks, which the one-sentence rule leaves alone."""
+    out, fence = set(), False
+    for line in text.splitlines():
+        if line.lstrip().startswith(("```", "~~~")):
+            fence = not fence
+        elif fence:
+            out.add(line)
+    return out
+
+
 def readme(folder):
     return read(folder / "README.md") if (folder / "README.md").is_file() else ""
 
@@ -222,10 +277,16 @@ def check(folder, numbered=None):
             for p in d.iterdir():
                 if p.name not in sides:
                     problems.append(f"{rel(p)}: {sub}/ holds only {' and '.join(s + '/' for s in sides)}")
-    if (folder / TEXT).is_file():
-        missing = sorted(cited_keys(read(folder / TEXT)) - bib_keys(bib_of(folder)))
+    if (folder / "manuscript.md").is_file() and (folder / "manuscript.qmd").is_file():
+        problems.append(f"{rel(folder)}: a manuscript has one text file, manuscript.md or manuscript.qmd, not both")
+    for p in sorted(folder.iterdir()) if folder.is_dir() else []:
+        if p.is_file() and p.suffix.lower() in WORD:
+            problems.append(f"{rel(p)}: manuscript text is manuscript.md or manuscript.qmd")
+    tp = text_path(folder)
+    if tp.is_file():
+        missing = sorted(cited_keys(read(tp)) - bib_keys(bib_of(folder)))
         for k in missing:
-            problems.append(f"{rel(folder / TEXT)}: cites @{k}, which isn't in {BIB}"
+            problems.append(f"{rel(tp)}: cites @{k}, which isn't in {BIB}"
                             + ("" if (folder / BIB).is_file() else " (add a references.bib)"))
     d = folder / "status"
     if d.is_dir():
@@ -248,8 +309,8 @@ def git(*args):
 
 
 def written(folder):
-    """AI-written, human-written or mixed, from the Written-by trailers of merged edits to manuscript.md."""
-    kinds = [k.lower() for k in WRITTEN.findall(git("log", "--format=%B", "--", rel(folder / TEXT)))]
+    """AI-written, human-written or mixed, from the Written-by trailers of merged edits to the text."""
+    kinds = [k.lower() for k in WRITTEN.findall(git("log", "--format=%B", "--", *(rel(folder / n) for n in TEXTS)))]
     init = INITIAL.search(readme(folder))
     if init:
         kinds.append({"AI-written": "ai", "human-written": "human"}.get(init.group(1), "mixed"))
@@ -304,8 +365,10 @@ def status(folder):
 
 
 def cited_keys(text):
-    """Citation keys a manuscript cites as [@key] or @key, outside code."""
+    """Citation keys a manuscript cites as [@key] or @key, outside code, the YAML header and Quarto
+    cross-references such as @fig-1."""
     keys, fence = set(), False
+    text = re.sub(r"\A---\n.*?\n---[ \t]*\n", "", text, flags=re.S)
     for line in text.splitlines():
         if line.lstrip().startswith(("```", "~~~")):
             fence = not fence
@@ -313,7 +376,9 @@ def cited_keys(text):
         if fence:
             continue
         for k in CITE.findall(re.sub(r"`[^`]*`", "", line)):
-            keys.add(k.rstrip(":.#$%&-+?<>~/"))
+            k = k.rstrip(":.#$%&-+?<>~/")
+            if not CROSSREF.match(k):
+                keys.add(k)
     return keys
 
 
@@ -331,8 +396,12 @@ def bib_of(folder, at=None):
 def text_of(folder, at=None):
     """The manuscript's text, now or as it stood at a commit."""
     if at is None:
-        return read(folder / TEXT) if (folder / TEXT).is_file() else ""
-    return git("show", f"{at}:{rel(folder / TEXT)}")
+        p = text_path(folder)
+        text, name = (read(p), p.name) if p.is_file() else ("", TEXT)
+    else:
+        name = text_name_at(folder, at) or TEXT
+        text = git("show", f"{at}:{rel(folder / name)}")
+    return quarto_md(text) if name.endswith(".qmd") else text
 
 
 def safe(md_text, keep_images=True):
@@ -527,7 +596,7 @@ def changes_html(folder, n, old, new, old_at, new_at):
     since = f"v{n - 1}" if n > 1 else "nothing (first version)"
     compare = (f'<a href="https://github.com/{repo}/compare/{old_at[:12]}...{new_at[:12]}">compare on GitHub</a> · '
                if old_at else "")
-    hist = f"https://github.com/{repo}/commits/main/manuscripts/{folder.name}/{TEXT}"
+    hist = f"https://github.com/{repo}/commits/main/manuscripts/{folder.name}/{text_path(folder).name}"
     return ("<!DOCTYPE html><meta charset=\"utf-8\"><title>" + html.escape(title_of(folder)) + f" v{n}: what changed</title>"
             "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" + PAGE_CSS +
             "<style>.del{background:rgba(220,38,38,.12);margin:.15rem 0;padding:.1rem .4rem}"
@@ -594,7 +663,7 @@ def attachment_links(review, text):
 
 def history_url(folder):
     """GitHub's list of every commit that changed the manuscript's text."""
-    return f"https://github.com/{repo_name()}/commits/main/manuscripts/{folder.name}/{TEXT}"
+    return f"https://github.com/{repo_name()}/commits/main/manuscripts/{folder.name}/{text_path(folder).name}"
 
 
 def review_form(name):
@@ -620,7 +689,7 @@ def change_buttons(folder, st):
     repo, where = repo_name(), f"manuscripts/{folder.name}"
     import urllib.parse
     q = urllib.parse.quote
-    out = [f'<a href="https://github.com/{repo}/edit/main/{where}/{TEXT}">Suggest an edit</a>']
+    out = [f'<a href="https://github.com/{repo}/edit/main/{where}/{text_path(folder).name}">Suggest an edit</a>']
     n = len(st["versions"]) + 1
     note = f"What v{n} holds, in a sentence or two, and what changed since the version before.\n"
     out.append(f'<a href="https://github.com/{repo}/new/main/{where}/versions?filename=v{n}.md&amp;value={q(note)}">'
@@ -643,7 +712,7 @@ def links_html(folder, st, version=None):
     home = "../../../" if version else "../../"
     stem = f"v{version}" if version else "manuscript"
     name = folder.name + (f"-v{version}" if version else "")
-    hist = f"https://github.com/{repo}/commits/main/manuscripts/{folder.name}/{TEXT}"
+    hist = f"https://github.com/{repo}/commits/main/manuscripts/{folder.name}/{text_path(folder).name}"
     if version:
         shown = f"Version {version}, frozen when released"
     else:

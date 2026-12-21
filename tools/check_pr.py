@@ -113,11 +113,12 @@ def manuscript_problems(base, ch, labels, author="", body=None, warnings=None):
                 continue
             if sub == "README.md" and st == "A" and path == new:
                 new_ms.add(parts[1])
-            if sub == "manuscript.md":
+            if sub in build_manuscript.TEXTS:
                 text_changed = True
                 if st != "D" and path == new and (ROOT / path).is_file():
+                    code = build_manuscript.code_lines((ROOT / path).read_text(encoding="utf-8", errors="replace"))
                     for line in added_lines(base, path):
-                        if build_manuscript.sentences_on_line(line) > 1:
+                        if line not in code and build_manuscript.sentences_on_line(line) > 1:
                             (warnings if parts[1] in starting else probs).append(
                                 (path, "one sentence per line, so edits stay small and traceable: "
                                        f"split \"{line.strip()[:80]}\""))
