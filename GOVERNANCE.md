@@ -12,7 +12,7 @@ A vote is a pull request review: **Approve** on the latest commit is a yes (a ne
 ## The rules
 
 1. **Everything else merges once the checks pass.** Your own work, other people's folders, questions, reviews, notes, the website's pages and any edit to a manuscript's text.
-2. **One yes.** Your very first change to the repository, and starting a new manuscript, each need a yes from one contributor other than you, or 72 hours with no objection.
+2. **One yes.** Your very first change to the repository, and starting a new manuscript, each need a yes from one contributor other than you, or 7 days with no objection.
 3. **The corresponding author decides releases.** Releasing a version (`versions/vN.md`), recording a preprint or publication (`status/`), and changing the corresponding author line all need the corresponding author: they open the pull request or approve it. If a manuscript names no corresponding author, these need one yes instead.
 4. **Rule changes take a vote.** Changes to `.github/` (workflows, templates, settings notes), `tools/` (the checks, the vote counter and the other actions), `relay/`, this file, `README.md`, `AGENTS.md`, the licences, `datasets/README.md`, and taking a name off either dataset list, `datasets/restricted.txt` or `datasets/no-ai.txt` (adding one merges once the checks pass). Contributors vote for 7 days, and the change passes with at least 5 votes and more yes than no. A passed vote adds the `infra` label, so the checks allow the files.
 5. **Anyone can undo.** Comment `/revert` on any merged pull request. A branch that undoes it appears, with a link that opens the undo as a pull request, and it goes through these same rules.
@@ -28,6 +28,21 @@ Authorship is optional; research is its own reward. No vote, review or rule here
 - A pull request that takes a name off a dataset list is still checked against it, so nothing can slip in while the name comes off.
 - The no-AI guard: an AI-written pull request may not add code that names a dataset on `datasets/no-ai.txt`, whatever the labels.
 - Anyone's own data terms and licences (`LICENSES.md`).
+
+## What the checks do
+
+Every pull request runs the same checks, taken from `main` so a pull request can't change the rules it is judged by:
+
+- **Rule files:** `.github/`, `tools/`, `relay/`, `README.md`, `GOVERNANCE.md`, `AGENTS.md`, the licences and `datasets/README.md` need the `infra` label, which a passed rules vote adds. Your own work goes in `projects/<your-github-name>/`.
+- **Data:** data files, per-person tables and binaries are refused everywhere (pictures only in `docs/assets/` and a manuscript's `figures/`), and so is a line that names a dataset on the restricted list next to a number. No label or vote turns this off.
+- **No-AI datasets:** a pull request written by AI (it says "Written by: AI" or "mixed", or its commits are marked as made with an AI tool) may not add code that names a dataset on `datasets/no-ai.txt`, whose terms forbid AI tools.
+- **Secrets:** keys, tokens and credential files are refused.
+- **Pre-registrations:** a `PREREGISTRATION.md` goes in before the work in its folder and is locked on merge; changes go in a dated amendment.
+- **Manuscripts:** [`manuscripts/P-NNNN-<name>/`](manuscripts/README.md) belongs to its question. `manuscript.md` takes one sentence per line and every `[@key]` it cites is in its `references.bib`; reviews, notes and versions are only added; a new manuscript names its corresponding author.
+- **Votes:** the Contributor vote status shows what a pull request still needs.
+- **Generated files:** `PRIORITIES.md`, `status/` and `docs/` data are written by the Actions.
+
+The checks don't certify that anything here is correct, original or reviewed.
 
 ## The owner account
 

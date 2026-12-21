@@ -4,7 +4,7 @@ name: Maintain
 # take ideas and reviews from the GitHub issue forms, number new
 # questions, lock merged pre-registrations, open an issue per question and
 # count its votes, open a discussion per question and manuscript, then rebuild
-# the README priorities list and website data.
+# the questions list and website data.
 on:
   push:
     branches: [main]

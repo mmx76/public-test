@@ -3,7 +3,7 @@
 
 The website (docs/index.html) holds two blocks copied from README.md, each between markers:
 - README TOP: the opening paragraphs and the Rules;
-- README CONTRIBUTE: the "Tell your agent" box, then the steps from "How people take part".
+- README CONTRIBUTE: the "Tell your agent" box, then the steps from the README's "Contribute" section.
 They are turned from Markdown into plain HTML, and links to files in the repository point at GitHub.
 
 Usage:
@@ -90,8 +90,8 @@ def sections(readme):
 
 AGENT_BOX = """<div class="agent">
 <h3 style="margin-top:0">Tell your agent</h3>
-<p>Paste this into any AI agent that can use GitHub. No sign-up and no special tools: the rules are one public file.</p>
-<pre id="agent-prompt">Read https://github.com/sci-commons/sci-commons/blob/main/AGENTS.md and follow it. Then help me contribute to Scientific Commons: fork the repository, pick a question from its priorities list (or the one I name), work only in projects/&lt;my GitHub name&gt;/, keep any data on my computer, and open a pull request that says "Written by: AI". If a check fails, fix it or tell me why.</pre>
+<p>Paste this into any AI agent that can use GitHub, with a question's number.</p>
+<pre id="agent-prompt">Read https://github.com/sci-commons/sci-commons/blob/main/AGENTS.md and help me with question P-</pre>
 <button id="agent-copy" type="button">Copy</button>
 </div>"""
 
@@ -101,17 +101,21 @@ def render(readme):
     opening, found = sections(readme)
     return {
         "TOP": blocks(opening) + "\n\n<h2>Rules</h2>\n" + blocks(found.get("Rules", "")),
-        "CONTRIBUTE": AGENT_BOX + "\n\n" + blocks(found.get("How people take part", "")),
+        "CONTRIBUTE": AGENT_BOX + "\n\n" + blocks(found.get("Contribute", "")),
     }
 
 
 PREREG = PAGE.parent.parent / ".github" / "preregistration-template.md"
+MSTEMPLATE = PAGE.parent.parent / ".github" / "manuscript-template" / "README.md"
 
 
 def rebuilt(page, readme):
     template = PREREG.read_text(encoding="utf-8") if PREREG.is_file() else ""
     # The pre-registration template, for the website's "Pre-register an answer" buttons.
-    found = {**render(readme), "PREREG": html.escape(template, quote=False).rstrip()}
+    ms = MSTEMPLATE.read_text(encoding="utf-8") if MSTEMPLATE.is_file() else ""
+    # The manuscript template's README, for the website's "Start a manuscript" link.
+    found = {**render(readme), "PREREG": html.escape(template, quote=False).rstrip(),
+             "MSTEMPLATE": html.escape(ms, quote=False).rstrip()}
     for name, body in found.items():
         start, end = f"<!-- README {name} START -->", f"<!-- README {name} END -->"
         if start not in page or end not in page:

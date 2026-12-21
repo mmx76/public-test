@@ -175,12 +175,6 @@ def versions(folder):
     return sorted(found)
 
 
-def contributors(folder):
-    """How many people have had a change to this manuscript merged (distinct commit authors)."""
-    rows = git("log", "--format=%an%x09%ae", "--", rel(folder)).splitlines()
-    return len({r.split("\t")[-1].lower() for r in rows if r.strip() and "[bot]" not in r})
-
-
 def corresponding_author(folder):
     """(name, account) of the corresponding author from README.md, or ("", "")."""
     m = CORRESPONDING.search(readme(folder))
@@ -282,7 +276,7 @@ def status(folder):
     vs = versions(folder)
     newest = f"v{vs[-1][0]}" if vs else ""
     out = {"category": "Pending human review", "question": folder.name[:6], "versions": [f"v{n}" for n, _ in vs],
-           "written": written(folder), "contributors": contributors(folder),
+           "written": written(folder),
            "corresponding": corresponding_author(folder)[0], "discussion": discussion(folder),
            "discussions": discussions(folder),
            "reviewers": [], "date": "", "venue": "", "link": "", "badges": []}
@@ -545,9 +539,11 @@ def repo_name():
 def attachment_links(review, text):
     """A review's own files (the DOCX or PDF it came with) linked on GitHub, since the website copies only the
     manuscript's own pages: relative links to them are pointed there, and any not linked yet are listed."""
-    # Reviews filed before attachments were only linked hold the file's whole text: show its comments only.
+    # Reviews filed earlier may hold the file's whole text or its comments, copied in: the page shows neither,
+    # since copied text and comments read badly. The file itself is linked.
     text = re.sub(r"\n## Text of the attached (DOCX|PDF)[^\n]*\n.*?(?=\n## Comments in the |\Z)", "", text, flags=re.S)
-    text = re.sub(r"\n## Comments in the (DOCX|PDF)\n", r"\n**Comments in the attached \1:**\n", text)
+    text = re.sub(r"\n(## Comments in the (DOCX|PDF)|\*\*Comments in the attached (DOCX|PDF):\*\*)\n.*?(?=\n## |\Z)", "",
+                  text, flags=re.S)
     text = re.sub(r"!?\[[^\]\n]*\]\(\(attached (DOCX|PDF), copied below\)\)", r"[Attached \1](ATTACHMENT)", text)
     folder = review.parent
     files = sorted(f for f in folder.glob(review.stem + ".*") if f.suffix.lower() in (".docx", ".pdf"))
@@ -557,10 +553,9 @@ def attachment_links(review, text):
     for f in files:
         text = text.replace(f"]({f.name})", f"]({base}{f.name})").replace("](ATTACHMENT)", f"]({base}{f.name})", 1)
     missing = [f for f in files if base + f.name not in text]
-    if missing:  # the link goes first, before the file's comments
+    if missing:
         links = " · ".join(f"[Attached {f.suffix[1:].upper()}]({base}{f.name})" for f in missing)
-        at = text.find("\n**Comments in the attached ")
-        text = text + "\n\n" + links if at < 0 else text[:at] + "\n" + links + "\n" + text[at:]
+        text = text.rstrip() + "\n\n" + links
     return text.replace("](ATTACHMENT)", ")")
 
 
@@ -643,7 +638,7 @@ def links_html(folder, st, version=None):
     vs = [f'<a href="{up}">living draft</a>'] + [f'<a href="{up}{v}/">{v}</a>' for v in st["versions"]]
     about = ("Suggest an edit opens the text in GitHub's editor: keep one sentence per line, press Propose changes, "
              "and fill in the Written by line. Edits merge once the checks pass; a person's very first change to the "
-             "repository waits for a yes from another contributor, or 72 hours with no objection. Anyone can undo a "
+             "repository waits for a yes from another contributor, or 7 days with no objection. Anyone can undo a "
              "merged change by commenting /revert on its pull request. Cite as [@key] with the entry in "
              "references.bib. The corresponding author, who started the manuscript, releases versions and records "
              "preprints and publications; they answer only for those, not drafts. Reviews are suggestions: "
@@ -717,12 +712,10 @@ def publish(folders, outdir, readme_path=None):
         path = pathlib.Path(readme_path)
         text = path.read_text(encoding="utf-8")
         block = readme_list(entries, base)
+        # Only a README that keeps the list's markers gets the list; the website lists the manuscripts either way.
         if text.count(LIST_START) == 1 and text.count(LIST_END) == 1:
             a, rest = text.split(LIST_START, 1)
-            text = a + block + rest.split(LIST_END, 1)[1]
-        else:
-            text = text.rstrip("\n") + "\n\n" + block + "\n"
-        path.write_text(text, encoding="utf-8")
+            path.write_text(a + block + rest.split(LIST_END, 1)[1], encoding="utf-8")
     return entries
 
 
