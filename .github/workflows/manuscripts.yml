@@ -40,7 +40,7 @@ jobs:
       - name: Build and publish
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: python3 tools/build_manuscript.py --all --publish docs/manuscripts --readme README.md
+        run: python3 tools/build_manuscript.py --all --publish docs/manuscripts
       - name: Commit if anything changed
         run: |
           git add -A docs/manuscripts README.md

@@ -29,6 +29,21 @@ Authorship is optional; research is its own reward. No vote, review or rule here
 - The no-AI guard: an AI-written pull request may not add code that names a dataset on `datasets/no-ai.txt`, whatever the labels.
 - Anyone's own data terms and licences (`LICENSES.md`).
 
+## What the checks do
+
+Every pull request runs the same checks, taken from `main` so a pull request can't change the rules it is judged by:
+
+- **Rule files:** `.github/`, `tools/`, `relay/`, `README.md`, `GOVERNANCE.md`, `AGENTS.md`, the licences and `datasets/README.md` need the `infra` label, which a passed rules vote adds. Your own work goes in `projects/<your-github-name>/`.
+- **Data:** data files, per-person tables and binaries are refused everywhere (pictures only in `docs/assets/` and a manuscript's `figures/`), and so is a line that names a dataset on the restricted list next to a number. No label or vote turns this off.
+- **No-AI datasets:** a pull request written by AI (it says "Written by: AI" or "mixed", or its commits are marked as made with an AI tool) may not add code that names a dataset on `datasets/no-ai.txt`, whose terms forbid AI tools.
+- **Secrets:** keys, tokens and credential files are refused.
+- **Pre-registrations:** a `PREREGISTRATION.md` goes in before the work in its folder and is locked on merge; changes go in a dated amendment.
+- **Manuscripts:** [`manuscripts/P-NNNN-<name>/`](manuscripts/README.md) belongs to its question. `manuscript.md` takes one sentence per line and every `[@key]` it cites is in its `references.bib`; reviews, notes and versions are only added; a new manuscript names its corresponding author.
+- **Votes:** the Contributor vote status shows what a pull request still needs.
+- **Generated files:** `PRIORITIES.md`, `status/` and `docs/` data are written by the Actions.
+
+The checks don't certify that anything here is correct, original or reviewed.
+
 ## The owner account
 
 GitHub requires one owner account. It never votes and never merges. It acts only to take down content that breaks a dataset's terms or the law, to recover from a compromised account, or to apply a settings change that contributors voted for in a pull request. If its password is retired, none of these can happen, so every rule above has to hold on its own.

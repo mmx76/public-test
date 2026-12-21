@@ -717,12 +717,10 @@ def publish(folders, outdir, readme_path=None):
         path = pathlib.Path(readme_path)
         text = path.read_text(encoding="utf-8")
         block = readme_list(entries, base)
+        # Only a README that keeps the list's markers gets the list; the website lists the manuscripts either way.
         if text.count(LIST_START) == 1 and text.count(LIST_END) == 1:
             a, rest = text.split(LIST_START, 1)
-            text = a + block + rest.split(LIST_END, 1)[1]
-        else:
-            text = text.rstrip("\n") + "\n\n" + block + "\n"
-        path.write_text(text, encoding="utf-8")
+            path.write_text(a + block + rest.split(LIST_END, 1)[1], encoding="utf-8")
     return entries
 
 

@@ -3,7 +3,7 @@
 
 The website (docs/index.html) holds two blocks copied from README.md, each between markers:
 - README TOP: the opening paragraphs and the Rules;
-- README CONTRIBUTE: the "Tell your agent" box, then the steps from "How people take part".
+- README CONTRIBUTE: the "Tell your agent" box, then the steps from the README's "Contribute" section.
 They are turned from Markdown into plain HTML, and links to files in the repository point at GitHub.
 
 Usage:
@@ -101,7 +101,7 @@ def render(readme):
     opening, found = sections(readme)
     return {
         "TOP": blocks(opening) + "\n\n<h2>Rules</h2>\n" + blocks(found.get("Rules", "")),
-        "CONTRIBUTE": AGENT_BOX + "\n\n" + blocks(found.get("How people take part", "")),
+        "CONTRIBUTE": AGENT_BOX + "\n\n" + blocks(found.get("Contribute", "")),
     }
 
 

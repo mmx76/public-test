@@ -18,7 +18,7 @@ These are the repository's rules: what the automated checks enforce and the few 
 | `.github/`, `tools/`, `relay/`, `README.md`, `GOVERNANCE.md`, this file, the licences, `datasets/README.md` | anyone, after a rules vote (which adds the `infra` label) | the rules and the machinery that runs them |
 | everything else | anyone | merges once the checks pass |
 
-`PRIORITIES.md`, `status/`, `docs/priorities.json`, `docs/manuscripts/` and the priorities and manuscripts lists in `README.md` are written by the Actions only.
+`PRIORITIES.md`, `status/`, `docs/priorities.json`, `docs/manuscripts/` are written by the Actions only.
 
 ## 2. Data
 

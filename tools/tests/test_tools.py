@@ -418,7 +418,8 @@ class ToolTests(unittest.TestCase):
         for rel, text in self.MS.items():
             self.r.write(rel, text)
         self.r.write("docs/config.json", '{"repo": "o/r"}')
-        self.r.write("README.md", "Intro.\n")
+        # Only a README that keeps the list's markers gets the list.
+        self.r.write("README.md", "Intro.\n\n<!-- MANUSCRIPTS LIST START -->\n<!-- MANUSCRIPTS LIST END -->\n")
         self.r.commit("start\n\nWritten-by: ai", agent=False)
         self.r.write(f"{self.M}/versions/v1.md", "First release.\n")
         self.r.commit("v1", agent=False)

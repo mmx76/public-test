@@ -138,7 +138,7 @@ def update_readme(board):
     path = ROOT / "README.md"
     text = path.read_text(encoding="utf-8")
     if text.count(PRIORITIES_START) != 1 or text.count(PRIORITIES_END) != 1:
-        sys.exit("README.md must contain exactly one priorities-list marker pair")
+        return  # the README no longer carries the list; the website does
     before, rest = text.split(PRIORITIES_START, 1)
     _, after = rest.split(PRIORITIES_END, 1)
     path.write_text(f"{before}{PRIORITIES_START}\n{board.rstrip()}\n{PRIORITIES_END}{after}", encoding="utf-8")
@@ -153,11 +153,12 @@ def main():
         print(f"{len(site['items'])} questions parse")
         return
     old_readme = readme.read_text(encoding="utf-8")
-    if old_readme.count(PRIORITIES_START) != 1 or old_readme.count(PRIORITIES_END) != 1:
-        sys.exit("README.md must contain exactly one priorities-list marker pair")
-    start = old_readme.index(PRIORITIES_START)
-    end = old_readme.index(PRIORITIES_END, start)
-    new_readme = f"{old_readme[:start]}{PRIORITIES_START}\n{out.rstrip()}\n{PRIORITIES_END}{old_readme[end + len(PRIORITIES_END):]}"
+    new_readme = old_readme  # a README without the list's markers stays as it is
+    if old_readme.count(PRIORITIES_START) == 1 and old_readme.count(PRIORITIES_END) == 1:
+        start = old_readme.index(PRIORITIES_START)
+        end = old_readme.index(PRIORITIES_END, start)
+        new_readme = (f"{old_readme[:start]}{PRIORITIES_START}\n{out.rstrip()}\n{PRIORITIES_END}"
+                      f"{old_readme[end + len(PRIORITIES_END):]}")
     new_site = json.dumps(site, indent=1, ensure_ascii=False) + "\n"
     if "--check" in sys.argv:
         if readme.read_text(encoding="utf-8") != new_readme:
@@ -166,12 +167,12 @@ def main():
             sys.exit("PRIORITIES.md redirect is out of date: run python3 tools/build_priorities.py")
         if not site_path.exists() or site_path.read_text(encoding="utf-8") != new_site:
             sys.exit("docs/priorities.json is out of date: run python3 tools/build_priorities.py")
-        print("README priorities list is up to date")
+        print("questions list and website data are up to date")
         return
     update_readme(out)
     target.write_text(LEGACY_NOTICE, encoding="utf-8")
     site_path.write_text(new_site, encoding="utf-8")
-    print(f"wrote README priorities list with {len(site['items'])} questions")
+    print(f"wrote the questions list with {len(site['items'])} questions")
 
 
 if __name__ == "__main__":
