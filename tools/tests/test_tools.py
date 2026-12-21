@@ -320,7 +320,7 @@ class ToolTests(unittest.TestCase):
     MS = {**Q, f"{M}/README.md": "# A title\n\nQuestion: P-0001\n"
                                  "Discussion: https://github.com/o/r/discussions/1\n",
           f"{M}/manuscript.md": "# Introduction\n\nSleep matters.\nIt really does, e.g. for memory.\n"}
-    REVIEW = "---\nreviewer: Ada Lovelace <ada@example.org>\ndate: 2026-12-19\nscope: all\n---\nLooks fine.\n"
+    REVIEW = "---\nreviewer: Ada Lovelace <ada@example.org>\nwritten-by: human\ndate: 2026-12-19\nscope: all\n---\nLooks fine.\n"
     STATUS = "---\nby: Ada Lovelace <ada@example.org>\nvenue: A Journal\nversion: v1\n---\n"
 
     def new_ms(self, **kw):
@@ -394,16 +394,16 @@ class ToolTests(unittest.TestCase):
             self.assertEqual(bm.sentences_on_line(line), 2, line)
 
     def test_reviews_notes_and_versions_are_only_added(self):
-        base = {**self.MS, f"{self.M}/reviews/ai/r1.md": "Old review.\n"}
-        self.assertFails(self.pr({f"{self.M}/reviews/ai/r1.md": "Changed.\n"}, base_files=base), "only takes new files")
+        base = {**self.MS, f"{self.M}/reviews/r1.md": "Old review.\n"}
+        self.assertFails(self.pr({f"{self.M}/reviews/r1.md": "Changed.\n"}, base_files=base), "only takes new files")
 
     def test_human_review_name_is_optional(self):
-        self.assertPasses(self.pr({f"{self.M}/reviews/human/r1.md": "Looks fine.\n"}, base_files=self.MS, agent=False))
+        self.assertPasses(self.pr({f"{self.M}/reviews/r1.md": "Looks fine.\n"}, base_files=self.MS, agent=False))
         self.again()
-        self.assertPasses(self.pr({f"{self.M}/reviews/human/r1.md": self.REVIEW.replace(" <ada@example.org>", "")},
+        self.assertPasses(self.pr({f"{self.M}/reviews/r1.md": self.REVIEW.replace(" <ada@example.org>", "")},
                                   base_files=self.MS, agent=False))
         self.again()
-        self.assertPasses(self.pr({f"{self.M}/reviews/human/r1.md": self.REVIEW}, base_files=self.MS, agent=False))
+        self.assertPasses(self.pr({f"{self.M}/reviews/r1.md": self.REVIEW}, base_files=self.MS, agent=False))
 
     def test_a_preprint_names_a_released_version(self):
         status = {f"{self.M}/status/2026-12-20-preprint.md": self.STATUS}
@@ -457,9 +457,9 @@ class ToolTests(unittest.TestCase):
         self.r.commit("edit again\n\nWritten-by: human", agent=False)
         self.assertEqual(publish()["built"], [])  # versions are frozen: never rebuilt
         self.assertTrue((out / "v1/marker").is_file())
-        self.r.write(f"{self.M}/reviews/human/r0.md", self.REVIEW)  # names no version: not the newest
+        self.r.write(f"{self.M}/reviews/r0.md", self.REVIEW)  # names no version: not the newest
         self.assertEqual(publish()["category"], "Pending human review")
-        self.r.write(f"{self.M}/reviews/human/r1.md", self.REVIEW.replace("date:", "version: v2\ndate:"))
+        self.r.write(f"{self.M}/reviews/r1.md", self.REVIEW.replace("date:", "version: v2\ndate:"))
         self.assertEqual(publish()["category"], "Human reviewed")
         self.r.write(f"{self.M}/status/2026-12-20-preprint.md", self.STATUS.replace("A Journal", "bioRxiv"))
         e = publish()
@@ -563,20 +563,20 @@ class ToolTests(unittest.TestCase):
             sys.path.pop(0)
             for m in mods:
                 sys.modules.pop(m, None)
-        self.assertEqual(written, {11: f"{self.M}/reviews/human/2026-12-20-review-11.md",
-                                   15: f"{self.M}/reviews/human/2026-12-20-review-15.md",  # a pasted table is fine
-                                   17: f"{self.M}/reviews/human/2026-12-20-review-17.md",
-                                   18: f"{self.M}/reviews/human/2026-12-20-review-18.md"})
+        self.assertEqual(written, {11: f"{self.M}/reviews/2026-12-20-review-11.md",
+                                   15: f"{self.M}/reviews/2026-12-20-review-15.md",  # a pasted table is fine
+                                   17: f"{self.M}/reviews/2026-12-20-review-17.md",
+                                   18: f"{self.M}/reviews/2026-12-20-review-18.md"})
         text = (self.r.dir / written[11]).read_text()
         for line in ("reviewer: Ada Lovelace <ada@example.org>", "github: @ada", "version: current text", "issue #11"):
             self.assertIn(line, text)
-        self.assertIn("reviewer: Lin\n", (self.r.dir / written[17]).read_text())
+        self.assertIn("reviewer: Lin\nwritten-by: human\n", (self.r.dir / written[17]).read_text())
         self.assertIn("reviewer: anonymous\n", (self.r.dir / written[18]).read_text())
         self.assertEqual(sorted(held.values()), [
             "has a name with < or >, or an email that isn't valid",
             "holds more than one file, or a file other than DOCX or PDF",
             "names a restricted dataset next to a number", "names no known manuscript"])
-        self.assertEqual(len(list((self.r.dir / f"{self.M}/reviews/human").glob("*.md"))), 4)
+        self.assertEqual(len(list((self.r.dir / f"{self.M}/reviews").glob("*.md"))), 4)
 
     def test_review_form_takes_docx_with_comments(self):
         import io, zipfile
@@ -621,13 +621,13 @@ class ToolTests(unittest.TestCase):
         self.assertNotIn("Comments in the attached", md)
         self.assertNotIn("The methods are sound.", md)  # the attachment is linked, never copied in
         self.assertNotIn("Cite the RBC paper here.", md)  # nor are its comments
-        self.assertTrue((self.r.dir / f"{self.M}/reviews/human/2026-12-20-review-21.docx").is_file())
+        self.assertTrue((self.r.dir / f"{self.M}/reviews/2026-12-20-review-21.docx").is_file())
         self.assertEqual(held, {22: "has a DOCX file that holds macros",
                                 23: "has a DOCX file that holds embedded files, which can carry data or programs",
                                 24: "holds more than one file, or a file other than DOCX or PDF"})
 
     def test_build_lists_tagged_reviewers(self):
-        for rel, text in {**self.MS, f"{self.M}/reviews/human/r1.md": self.REVIEW,
+        for rel, text in {**self.MS, f"{self.M}/reviews/r1.md": self.REVIEW,
                           f"{self.M}/todo.md": "Anything people like.\n"}.items():
             self.r.write(rel, text)
         res = self.r.run("build_manuscript.py", self.M)
@@ -639,10 +639,10 @@ class ToolTests(unittest.TestCase):
         self.assertNotIn("(human review, anonymous)", out)
 
     def test_anonymous_reviews_and_responses_show_on_the_page(self):
-        for rel, text in {**self.MS, f"{self.M}/reviews/human/r1.md": self.REVIEW,
-                          f"{self.M}/reviews/human/r2.md": "Unsigned, and fine.\n",
-                          f"{self.M}/notes/ai/reply.md": "---\nresponds-to: r1.md\n---\n\nThanks, fixed.\n",
-                          f"{self.M}/notes/human/other.md": "A change note.\n"}.items():
+        for rel, text in {**self.MS, f"{self.M}/reviews/r1.md": self.REVIEW,
+                          f"{self.M}/reviews/r2.md": "---\nwritten-by: human\n---\n\nUnsigned, and fine.\n",
+                          f"{self.M}/notes/reply.md": "---\nresponds-to: r1.md\n---\n\nThanks, fixed.\n",
+                          f"{self.M}/notes/other.md": "A change note.\n"}.items():
             self.r.write(rel, text)
         res = self.r.run("build_manuscript.py", self.M)
         self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
@@ -651,18 +651,19 @@ class ToolTests(unittest.TestCase):
         self.assertLess(out.index("### r1 "), out.index("#### Response (AI-written)"))
         self.assertLess(out.index("Thanks, fixed."), out.index("### r2 "))
         # Each review shows a preview, a link to the whole review and a Respond link with the header filled in.
-        self.assertIn(f"/blob/main/{self.M}/reviews/human/r2.md)", out)
+        self.assertIn(f"/blob/main/{self.M}/reviews/r2.md)", out)
         self.assertIn("[Read the full review](https://github.com/", out)
         self.assertIn("[Read the full response](", out)
-        self.assertIn(f"/new/main/{self.M}/notes/human?filename=", out)
+        self.assertIn(f"/new/main/{self.M}/notes?filename=", out)
+        self.assertIn("written-by%3A%20human", out)
         self.assertIn("responds-to%3A%20r2.md", out)
         self.assertNotIn("A change note.", out)
         self.assertNotIn("| anonymous", out)
 
-    def test_mixed_files_in_ai_are_labeled_mixed(self):
-        for rel, text in {**self.MS, f"{self.M}/reviews/ai/m.md": "---\nwritten-by: mixed\n---\n\nTogether.\n",
-                          f"{self.M}/reviews/ai/a.md": "By an agent.\n",
-                          f"{self.M}/notes/ai/r.md": "---\nresponds-to: m.md\nwritten-by: mixed\n---\n\nOk.\n"}.items():
+    def test_written_by_line_labels_each_file(self):
+        for rel, text in {**self.MS, f"{self.M}/reviews/m.md": "---\nwritten-by: mixed\n---\n\nTogether.\n",
+                          f"{self.M}/reviews/a.md": "By an agent.\n",
+                          f"{self.M}/notes/r.md": "---\nresponds-to: m.md\nwritten-by: mixed\n---\n\nOk.\n"}.items():
             self.r.write(rel, text)
         res = self.r.run("build_manuscript.py", self.M)
         self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
@@ -710,12 +711,12 @@ class ToolTests(unittest.TestCase):
             sys.modules.pop("build_manuscript", None)
             import build_manuscript as b
             folder = self.r.dir / self.M
-            self.r.write(f"{self.M}/reviews/ai/a.md", "An AI review.\n")
-            self.r.write(f"{self.M}/reviews/human/m.md", "---\nreviewer: Lin\nwritten-by: mixed\n---\n\nWith help.\n")
+            self.r.write(f"{self.M}/reviews/a.md", "An AI review.\n")
+            self.r.write(f"{self.M}/reviews/m.md", "---\nreviewer: Lin\nwritten-by: mixed\n---\n\nWith help.\n")
             self.assertEqual(b.status(folder)["category"], "Pending human review")
-            self.r.write(f"{self.M}/reviews/human/h.md", "---\nreviewer: anonymous\n---\n\nBy hand.\n")
+            self.r.write(f"{self.M}/reviews/h.md", "---\nreviewer: anonymous\nwritten-by: human\n---\n\nBy hand.\n")
             self.assertEqual(b.status(folder)["category"], "Pending human review")  # anonymous: shown, not counted
-            self.r.write(f"{self.M}/reviews/human/s.md", "---\nreviewer: Ada Lovelace\n---\n\nSigned.\n")
+            self.r.write(f"{self.M}/reviews/s.md", "---\nreviewer: Ada Lovelace\nwritten-by: human\n---\n\nSigned.\n")
             st = b.status(folder)
             self.assertEqual(st["category"], "Human reviewed")
             self.assertEqual(st["reviewers"], ["Ada Lovelace"])
@@ -737,7 +738,7 @@ class ToolTests(unittest.TestCase):
         self.assertEqual(b.preview("Short."), "Short.")
 
     def test_page_order(self):
-        for rel, text in {**self.MS, f"{self.M}/reviews/human/r1.md": self.REVIEW}.items():
+        for rel, text in {**self.MS, f"{self.M}/reviews/r1.md": self.REVIEW}.items():
             self.r.write(rel, text)
         res = self.r.run("build_manuscript.py", self.M)
         self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
@@ -882,13 +883,13 @@ class ReviewAttachments(unittest.TestCase):
             folder = pathlib.Path(d)
             (folder / "2026-12-20-review-18.docx").write_bytes(b"x")
             review = folder / "2026-12-20-review-18.md"
-            old_rel, b.rel = b.rel, lambda p: "manuscripts/P-0001-x/reviews/human"
+            old_rel, b.rel = b.rel, lambda p: "manuscripts/P-0001-x/reviews"
             try:
                 linked = b.attachment_links(review, "## Text ([original](2026-12-20-review-18.docx))")
                 listed = b.attachment_links(review, "No link here.")
             finally:
                 b.rel = old_rel
-        self.assertIn("/blob/main/manuscripts/P-0001-x/reviews/human/2026-12-20-review-18.docx)", linked)
+        self.assertIn("/blob/main/manuscripts/P-0001-x/reviews/2026-12-20-review-18.docx)", linked)
         self.assertNotIn("](2026-12-20-review-18.docx)", linked)
         self.assertIn("[Attached DOCX](", listed)
         old = ("See attached\n\n[x.docx]((attached DOCX, copied below))\n\n## Text of the attached DOCX ([original](2026-12-20-review-18.docx))\n\nWhole text.\n"
@@ -896,7 +897,7 @@ class ReviewAttachments(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             folder = pathlib.Path(d)
             (folder / "2026-12-20-review-18.docx").write_bytes(b"x")
-            b.rel = lambda p: "manuscripts/P-0001-x/reviews/human"
+            b.rel = lambda p: "manuscripts/P-0001-x/reviews"
             try:
                 shown = b.attachment_links(folder / "2026-12-20-review-18.md", old)
             finally:
@@ -909,7 +910,7 @@ class ReviewAttachments(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             folder = pathlib.Path(d)
             (folder / "2026-12-20-review-18.docx").write_bytes(b"x")
-            b.rel = lambda p: "manuscripts/P-0001-x/reviews/human"
+            b.rel = lambda p: "manuscripts/P-0001-x/reviews"
             try:
                 shown = b.attachment_links(folder / "2026-12-20-review-18.md", newer)
             finally:

@@ -376,7 +376,7 @@ def check(base, author, labels, body=None):
                 continue
             err(p, f"must wait until {prereg} is merged and locked; a pre-registration goes in first, alone")
 
-    # 4b. Manuscripts: append-only, human/ kept human.
+    # 4b. Manuscripts: append-only.
     for p, m in manuscript_problems(base, ch, labels, author, body, warnings):
         err(p, m)
 

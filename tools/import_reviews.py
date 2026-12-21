@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turn reviews shared through the GitHub issue form into human reviews in manuscripts/<name>/reviews/human/.
+"""Turn reviews shared through the GitHub issue form into human reviews in manuscripts/<name>/reviews/.
 
 Each manuscript's page links to .github/ISSUE_TEMPLATE/review.yml with the
 manuscript filled in; the form labels the issue "review". Each run reads the
@@ -185,11 +185,11 @@ def take(reviews, day=None):
         version = asked if asked in known else (known[-1] if known else "current text")
         scope = one_line(get("scope"), 300) or "the whole manuscript"
         account = f"github: @{login}\n" if re.fullmatch(r"[A-Za-z0-9-]{1,39}", login or "") else ""
-        path = folder / "reviews" / "human" / f"{day}-review-{number}.md"
+        path = folder / "reviews" / f"{day}-review-{number}.md"
         path.parent.mkdir(parents=True, exist_ok=True)
         original = path.with_suffix(f".{kind}") if kind else None
         who = f"{name} <{email}>" if name and email else name or "anonymous"
-        head = (f"---\nreviewer: {who}\n{account}date: {day}\nversion: {version}\n"
+        head = (f"---\nreviewer: {who}\nwritten-by: human\n{account}date: {day}\nversion: {version}\n"
                 f"scope: {scope}\nsource: review form, issue #{number}; name and email as given, if any\n---\n\n")
         # The checks read the attachment's text and comments too; the saved review only links the file, since
         # copied comments read badly.

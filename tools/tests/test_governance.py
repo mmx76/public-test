@@ -112,7 +112,7 @@ def yes(*who):
 class Requirements(unittest.TestCase):
     def test_most_changes_merge_on_the_checks(self):
         for path in ("projects/ada/x/a.py", "projects/bo/y/b.py", "priorities/new-q.md", "docs/pitfalls.md",
-                     "manuscripts/P-0007-x/manuscript.md", "manuscripts/P-0007-x/reviews/human/r.md"):
+                     "manuscripts/P-0007-x/manuscript.md", "manuscripts/P-0007-x/reviews/r.md"):
             self.assertEqual(g.requirements([{"status": "modified", "filename": path}], "ada")[0], [], path)
 
     def test_rule_files_and_the_machinery_need_a_rules_vote(self):

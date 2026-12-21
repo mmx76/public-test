@@ -14,9 +14,9 @@ manuscripts/P-NNNN-<short-name>/
   manuscript.md           the living text, one sentence per line
                           (or manuscript.qmd, in Quarto)
   references.bib          the papers it cites as [@key]
-  reviews/ai/  reviews/human/  verifications/human/
+  reviews/  verifications/
                           reviews and checks of the numbers, one file each
-  notes/ai/  notes/human/ responses, change notes and anything else
+  notes/                  responses, change notes and anything else
   versions/vN.md          released versions; the website keeps every one
   status/YYYY-MM-DD-preprint.md, YYYY-MM-DD-published.md
   figures/  archive/      images, and earlier drafts kept for the record
@@ -31,7 +31,7 @@ manuscripts/P-NNNN-<short-name>/
 - **Disagreements** over wording go to the manuscript's discussion board. If an edit by someone else merged first, fix the conflict in GitHub's "Resolve conflicts" editor in the browser.
 - **If a manuscript goes quiet**, anyone may carry on in it, or copy the draft into a new manuscript and carry on, crediting the original, as the CC BY licence allows. That's welcome, not rude.
 - **Say who wrote it.** A pull request that changes the text has a line `Written by: AI`, `Written by: human` or `Written by: mixed` in its description (the template has it). It's on trust: nothing checks it. The merge records it, and the website shows each manuscript as AI-written, human-written or mixed. A first draft written entirely by AI is fine.
-- **Only added, never edited:** reviews, verifications, notes, versions, status files and the archive. Text written with AI tools goes under `ai/`, and text people wrote themselves under `human/`; text a person and an AI wrote together goes under `ai/` with a `written-by: mixed` line in its header, and the page shows it as mixed; this is on trust.
+- **Only added, never edited:** reviews, verifications, notes, versions, status files and the archive. Each file's header says who wrote it: `written-by: human`, `ai` or `mixed`, and the page shows that. A file without the line is shown as AI-written. This is on trust.
 - **Reviews are suggestions.** Nobody has to act on one, and a review never blocks an edit, a merge or a version. A name is optional: a human review or verification may start with a header naming the person, and their email if they like, both public; a signed one is listed by name on the manuscript's page, and an unsigned one shows as anonymous:
 
   ```
@@ -44,7 +44,7 @@ manuscripts/P-NNNN-<short-name>/
   ```
 
   The review form on each manuscript's web page files one for you, from text or from a DOCX or PDF with comments, charts and tables.
-- **Respond to a review** with the **Respond** link under it on the manuscript's page: GitHub's editor opens a new note with the header already filled in. Or add a file in `notes/ai/` or `notes/human/` whose header names the review by its file name. The page shows each review and response as a short preview, with a link to the whole text, and the response right under its review:
+- **Respond to a review** with the **Respond** link under it on the manuscript's page: GitHub's editor opens a new note with the header already filled in. Or add a file in `notes/` whose header names the review by its file name. The page shows each review and response as a short preview, with a link to the whole text, and the response right under its review:
 
   ```
   ---

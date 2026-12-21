@@ -10,10 +10,12 @@ and holds:
   manuscript.md           the living text, one sentence per line (or manuscript.qmd, in
                           Quarto: built the same way, its code shown and never run)
   references.bib          the entries it cites as [@key], if it cites anything
-  reviews/ai/, reviews/human/, verifications/human/
+  reviews/, verifications/
                           reviews and checks of the numbers, one file each, never edited
-  notes/ai/, notes/human/ anything else (change notes, responses); a note whose header says
+  notes/                  anything else (change notes, responses); a note whose header says
                           "responds-to: <review file name>" is shown under that review
+  Each file's header says "written-by: human", "ai" or "mixed"; a file without one is
+  read as AI-written.
   versions/vN.md          a released version; the site keeps every one
   status/YYYY-MM-DD-preprint.md, YYYY-MM-DD-published.md
                           a record that a released version
@@ -41,8 +43,8 @@ A human review or verification starts with a header naming the person:
 
 Each manuscript is listed as Published, Preprint, Human reviewed (a person
 reviewed or checked its newest version, or its current text if it has no
-version yet; only signed reviews in human/ count, never an anonymous one or one
-marked "written-by: mixed") or Pending human review, and carries a Preprint or Published badge
+version yet; only signed reviews marked "written-by: human" count, never an anonymous,
+AI-written or mixed one) or Pending human review, and carries a Preprint or Published badge
 for each released version recorded that way.
 
 Usage:
@@ -95,7 +97,8 @@ BIB = "references.bib"
 CITE = re.compile(r"(?:^|(?<=[\s\[;-]))@([A-Za-z0-9_][\w:.#$%&\-+?<>~/]*)")
 BIB_KEY = re.compile(r"^\s*@(?!comment|string|preamble)\w+\s*\{\s*([^,\s]+)\s*,", re.M | re.I)
 READER = "markdown-raw_tex-raw_attribute"
-SUBS = {"reviews": ("ai", "human"), "verifications": ("human",), "notes": ("ai", "human")}
+SUBS = ("reviews", "verifications", "notes")
+KINDS = {"human": "human", "ai": "AI-written", "mixed": "mixed"}
 LIST_START = "<!-- MANUSCRIPTS LIST START -->"  # the same markers as commons.MANUSCRIPTS_START and _END
 LIST_END = "<!-- MANUSCRIPTS LIST END -->"
 
@@ -232,9 +235,16 @@ def versions(folder):
     return sorted(found)
 
 
-def files(folder, sub, side):
-    d = folder / sub / side
-    return sorted(d.glob("*.md")) if d.is_dir() else []
+def files(folder, sub):
+    """A folder's files, oldest name first (files in older ai/ and human/ subfolders count too)."""
+    d = folder / sub
+    return sorted(d.rglob("*.md"), key=lambda p: p.name) if d.is_dir() else []
+
+
+def kind_of(p):
+    """human, ai or mixed, from the file's "written-by:" header line; without one a file is read as AI-written."""
+    k = header(read(p))[0].get("written-by", "").strip().lower()
+    return k if k in KINDS else "ai"
 
 
 def discussions(folder):
@@ -271,12 +281,6 @@ def check(folder, numbered=None):
     nums = [n for n, _ in versions(folder)]
     if nums != list(range(1, len(nums) + 1)):
         problems.append(f"{rel(folder)}/versions: versions are v1.md, v2.md, ... with no gaps")
-    for sub, sides in SUBS.items():
-        d = folder / sub
-        if d.is_dir():
-            for p in d.iterdir():
-                if p.name not in sides:
-                    problems.append(f"{rel(p)}: {sub}/ holds only {' and '.join(s + '/' for s in sides)}")
     if (folder / "manuscript.md").is_file() and (folder / "manuscript.qmd").is_file():
         problems.append(f"{rel(folder)}: a manuscript has one text file, manuscript.md or manuscript.qmd, not both")
     for p in sorted(folder.iterdir()) if folder.is_dir() else []:
@@ -335,9 +339,9 @@ def status(folder):
     when = git("log", "--format=%cI", "--", rel(folder)).split()  # newest first; needs the full history
     out.update(started=when[-1] if when else "", updated=when[0] if when else "")
     for sub in ("reviews", "verifications"):
-        for p in files(folder, sub, "human"):
+        for p in files(folder, sub):
             head = header(read(p))[0]
-            if head.get("written-by", "human").strip().lower() in ("ai", "mixed"):
+            if kind_of(p) != "human":
                 continue  # only human work counts toward Human reviewed
             who = person(head)
             if not who or who.lower() == "anonymous":
@@ -508,18 +512,13 @@ def build(folder):
         text += ["## References", "", "::: {#refs}", ":::", ""]
     text += [f"[Recent changes to this text]({history_url(folder)}): every edit, who made it and when.", ""]
     credits, reviews = [], ["## Reviews and verifications", ""]
-    answers = {}  # review file stem -> [(kind, note)]: notes whose header says "responds-to: <review>"
-    for side in ("ai", "human"):
-        for p in files(folder, "notes", side):
-            target = header(read(p))[0].get("responds-to", "").strip()
-            if target:
-                answers.setdefault(pathlib.PurePosixPath(target).stem, []).append((side, p))
-    def ai_kind(p, what):  # a file in ai/ is AI-written unless its header says "written-by: mixed"
-        mixed = header(read(p))[0].get("written-by", "").strip().lower() == "mixed"
-        return f"{'mixed' if mixed else 'AI-written'} {what}"
-    entries = [(ai_kind(p, "review"), p) for p in files(folder, "reviews", "ai")]
-    entries += [("human review", p) for p in files(folder, "reviews", "human")]
-    entries += [("human verification", p) for p in files(folder, "verifications", "human")]
+    answers = {}  # review file stem -> [note]: notes whose header says "responds-to: <review>"
+    for p in files(folder, "notes"):
+        target = header(read(p))[0].get("responds-to", "").strip()
+        if target:
+            answers.setdefault(pathlib.PurePosixPath(target).stem, []).append(p)
+    entries = [(f"{KINDS[kind_of(p)]} review", p) for p in files(folder, "reviews")]
+    entries += [(f"{KINDS[kind_of(p)]} verification", p) for p in files(folder, "verifications")]
     if not entries:
         reviews += ["None yet.", ""]
     for kind, p in entries:
@@ -536,8 +535,8 @@ def build(folder):
                     preview(re.sub(r"\[Attached (?:DOCX|PDF)\]\([^)\n]*\)", "", body)) or "(see the attached file)", "",
                     " · ".join([f"[Read the full review]({full})"] + files_line
                                + [f"[Respond]({respond_link(folder, p)})"]), ""]
-        for side, note in answers.get(p.stem, []):
-            reviews += [f"#### Response ({ai_kind(note, '').strip() if side == 'ai' else 'human'})", "",
+        for note in answers.get(p.stem, []):
+            reviews += [f"#### Response ({KINDS[kind_of(note)]})", "",
                         preview(header(read(note))[1]), "",
                         f"[Read the full response](https://github.com/{repo_name()}/blob/main/{rel(note)})", ""]
     signed = ["## Signed human reviews and checks", "",
@@ -632,10 +631,10 @@ def preview(text, limit=280):
 def respond_link(folder, review):
     """GitHub's editor on a new response note, its header already naming the review it answers."""
     import urllib.parse
-    body = f"---\nresponds-to: {review.name}\n---\n\n"
+    body = f"---\nresponds-to: {review.name}\nwritten-by: human\n---\n\n"
     q = urllib.parse.urlencode({"filename": f"{dt.datetime.now(dt.timezone.utc).date().isoformat()}-response-to-{review.stem}.md", "value": body},
                                quote_via=urllib.parse.quote)
-    return f"https://github.com/{repo_name()}/new/main/{rel(folder)}/notes/human?{q}"
+    return f"https://github.com/{repo_name()}/new/main/{rel(folder)}/notes?{q}"
 
 
 def attachment_links(review, text):
