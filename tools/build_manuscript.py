@@ -40,7 +40,8 @@ A human review or verification starts with a header naming the person:
 
 Each manuscript is listed as Published, Preprint, Human reviewed (a person
 reviewed or checked its newest version, or its current text if it has no
-version yet) or Pending human review, and carries a Preprint or Published badge
+version yet; only signed reviews in human/ count, never an anonymous one or one
+marked "written-by: mixed") or Pending human review, and carries a Preprint or Published badge
 for each released version recorded that way.
 
 Usage:
@@ -275,9 +276,11 @@ def status(folder):
     for sub in ("reviews", "verifications"):
         for p in files(folder, sub, "human"):
             head = header(read(p))[0]
+            if head.get("written-by", "human").strip().lower() in ("ai", "mixed"):
+                continue  # only human work counts toward Human reviewed
             who = person(head)
-            if not who:
-                continue
+            if not who or who.lower() == "anonymous":
+                continue  # only signed reviews count; anonymous ones are shown but move nothing
             name = name_of(who)
             if name not in out["reviewers"]:
                 out["reviewers"].append(name)
@@ -442,7 +445,10 @@ def build(folder):
             target = header(read(p))[0].get("responds-to", "").strip()
             if target:
                 answers.setdefault(pathlib.PurePosixPath(target).stem, []).append((side, p))
-    entries = [("AI-written review", p) for p in files(folder, "reviews", "ai")]
+    def ai_kind(p, what):  # a file in ai/ is AI-written unless its header says "written-by: mixed"
+        mixed = header(read(p))[0].get("written-by", "").strip().lower() == "mixed"
+        return f"{'mixed' if mixed else 'AI-written'} {what}"
+    entries = [(ai_kind(p, "review"), p) for p in files(folder, "reviews", "ai")]
     entries += [("human review", p) for p in files(folder, "reviews", "human")]
     entries += [("human verification", p) for p in files(folder, "verifications", "human")]
     if not entries:
@@ -462,7 +468,7 @@ def build(folder):
                     " · ".join([f"[Read the full review]({full})"] + files_line
                                + [f"[Respond]({respond_link(folder, p)})"]), ""]
         for side, note in answers.get(p.stem, []):
-            reviews += [f"#### Response ({'AI-written' if side == 'ai' else 'human'})", "",
+            reviews += [f"#### Response ({ai_kind(note, '').strip() if side == 'ai' else 'human'})", "",
                         preview(header(read(note))[1]), "",
                         f"[Read the full response](https://github.com/{repo_name()}/blob/main/{rel(note)})", ""]
     signed = ["## Signed human reviews and checks", "",

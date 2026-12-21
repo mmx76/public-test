@@ -29,7 +29,7 @@ manuscripts/P-NNNN-<short-name>/
 - **Disagreements** over wording go to the manuscript's discussion board. If an edit by someone else merged first, fix the conflict in GitHub's "Resolve conflicts" editor in the browser.
 - **If a manuscript goes quiet**, anyone may carry on in it, or copy the draft into a new manuscript and carry on, crediting the original, as the CC BY licence allows. That's welcome, not rude.
 - **Say who wrote it.** A pull request that changes the text has a line `Written by: AI`, `Written by: human` or `Written by: mixed` in its description (the template has it). It's on trust: nothing checks it. The merge records it, and the website shows each manuscript as AI-written, human-written or mixed. A first draft written entirely by AI is fine.
-- **Only added, never edited:** reviews, verifications, notes, versions, status files and the archive. Text written with AI tools goes under `ai/`, and text people wrote themselves under `human/`; this is on trust.
+- **Only added, never edited:** reviews, verifications, notes, versions, status files and the archive. Text written with AI tools goes under `ai/`, and text people wrote themselves under `human/`; text a person and an AI wrote together goes under `ai/` with a `written-by: mixed` line in its header, and the page shows it as mixed; this is on trust.
 - **Reviews are suggestions.** Nobody has to act on one, and a review never blocks an edit, a merge or a version. A name is optional: a human review or verification may start with a header naming the person, and their email if they like, both public; a signed one is listed by name on the manuscript's page, and an unsigned one shows as anonymous:
 
   ```
@@ -69,4 +69,4 @@ When someone wants to submit a version, who the authors are is decided in the ma
 4. **Thanks for the rest:** acknowledge by name everyone who contributed but isn't an author.
 5. **Only people:** an agent is never an author.
 
-The website opens each manuscript on its living draft and lists it as Published, Preprint, Human reviewed (a person reviewed its newest version) or Pending human review, with links to every version, every edit and its discussion. `tools/build_manuscript.py` builds the pages; nothing in a manuscript is executed.
+The website opens each manuscript on its living draft and lists it as Published, Preprint, Human reviewed (a person reviewed its newest version; only signed human reviews count, never anonymous, AI-written or mixed ones) or Pending human review, with links to every version, every edit and its discussion. `tools/build_manuscript.py` builds the pages; nothing in a manuscript is executed.

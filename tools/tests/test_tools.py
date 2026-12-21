@@ -659,6 +659,39 @@ class ToolTests(unittest.TestCase):
         self.assertNotIn("A change note.", out)
         self.assertNotIn("| anonymous", out)
 
+    def test_mixed_files_in_ai_are_labeled_mixed(self):
+        for rel, text in {**self.MS, f"{self.M}/reviews/ai/m.md": "---\nwritten-by: mixed\n---\n\nTogether.\n",
+                          f"{self.M}/reviews/ai/a.md": "By an agent.\n",
+                          f"{self.M}/notes/ai/r.md": "---\nresponds-to: m.md\nwritten-by: mixed\n---\n\nOk.\n"}.items():
+            self.r.write(rel, text)
+        res = self.r.run("build_manuscript.py", self.M)
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        out = (self.r.dir / f"{self.M}/_build/living.md").read_text()
+        self.assertIn("### m (mixed review)", out)
+        self.assertIn("### a (AI-written review)", out)
+        self.assertIn("#### Response (mixed)", out)
+
+    def test_only_human_reviews_count_toward_human_reviewed(self):
+        for rel, text in self.MS.items():
+            self.r.write(rel, text)
+        sys.path.insert(0, str(self.r.dir / "tools"))
+        try:
+            sys.modules.pop("build_manuscript", None)
+            import build_manuscript as b
+            folder = self.r.dir / self.M
+            self.r.write(f"{self.M}/reviews/ai/a.md", "An AI review.\n")
+            self.r.write(f"{self.M}/reviews/human/m.md", "---\nreviewer: Lin\nwritten-by: mixed\n---\n\nWith help.\n")
+            self.assertEqual(b.status(folder)["category"], "Pending human review")
+            self.r.write(f"{self.M}/reviews/human/h.md", "---\nreviewer: anonymous\n---\n\nBy hand.\n")
+            self.assertEqual(b.status(folder)["category"], "Pending human review")  # anonymous: shown, not counted
+            self.r.write(f"{self.M}/reviews/human/s.md", "---\nreviewer: Ada Lovelace\n---\n\nSigned.\n")
+            st = b.status(folder)
+            self.assertEqual(st["category"], "Human reviewed")
+            self.assertEqual(st["reviewers"], ["Ada Lovelace"])
+        finally:
+            sys.path.pop(0)
+            sys.modules.pop("build_manuscript", None)
+
     def test_review_preview_is_short_plain_text(self):
         sys.path.insert(0, str(TOOLS))
         try:
