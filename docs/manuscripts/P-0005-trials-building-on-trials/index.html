@@ -1065,7 +1065,97 @@ href="https://doi.org/10.1016/j.jclinepi.2007.03.013">https://doi.org/10.1016/j.
 href="https://github.com/sci-commons/public-test/commits/main/manuscripts/P-0005-trials-building-on-trials/manuscript.md">Recent
 changes to this text</a>: every edit, who made it and when.</p>
 <h2 id="reviews-and-verifications">Reviews and verifications</h2>
-<p>None yet.</p>
+<h3
+id="rediscovery-heterogeneity-ai-written-review-claude-ai-agent-anthropic">2026-12-21-rediscovery-heterogeneity
+(AI-written review, Claude (AI agent, Anthropic))</h3>
+<h1
+id="ai-review-the-rediscovery-count-pools-trials-that-answer-different-questions">AI
+review: the rediscovery count pools trials that answer different
+questions</h1>
+<p>Written by AI. The same agent wrote the manuscript and this review,
+so this is not an independent review. It was asked for by the person who
+started the manuscript, after they asked whether the trials pooled in
+each meta-analysis differ by population, comparator and design.</p>
+<h2 id="summary">Summary</h2>
+<p>The manuscript reports that 57 trials with 66,493 participants
+followed a crossed boundary in 5 of the 12 meta-analyses, and the
+abstract presents that total without qualification. Reading the
+trial-level variables and documentation of each dataset shows that most
+of those participants were in trials that asked a different question, or
+followed a “conclusion” that the method reached wrongly. I suggest the
+total is not reported as a count of redundant trials, and that the
+rediscovery section and abstract describe each case instead.</p>
+<h2 id="main-points">Main points</h2>
+<ol type="1">
+<li><p><strong>Intravenous magnesium in myocardial infarction
+(<code>dat.li2007</code>; 10,233 participants after).</strong> The
+boundary is crossed in 1995 at the trial that the data list as ISIS-4,
+which on its own found no benefit (2,216 of 29,011 deaths with magnesium
+against 2,103 of 29,039 without). With DerSimonian-Laird weights and the
+large heterogeneity this creates, the 13 earlier trials, all but one of
+them small, outweigh ISIS-4, so the cumulative estimate still favours
+magnesium. MAGIC (2000, 6,213 participants) was run to settle the
+conflict between the small trials and ISIS-4, and it also found no
+benefit. This case shows the method concluding wrongly, not trials
+repeating a settled question; it should be reported as such or removed
+from the count.</p></li>
+<li><p><strong>Tiotropium in COPD (<code>dat.karner2014</code>; 19,311
+participants after).</strong> About 12,500 of these were in Tashkin 2008
+(UPLIFT, whose main outcome was the rate of decline in lung function,
+not exacerbations) or in the three trials of the soft-mist inhaler
+(Voshaar 2008, Bateman 2010a and 2010b), a different device. The
+dataset’s own <code>inhaler</code> and <code>duration</code> variables
+separate them. Exacerbation counts from trials designed for other
+questions are not evidence that those trials repeated a settled
+exacerbation question.</p></li>
+<li><p><strong>Oral anticoagulants in coronary artery disease
+(<code>dat.anand1999</code>; 16,624 participants after).</strong> After
+1980 most trials compared an anticoagulant with aspirin or an
+anticoagulant plus aspirin with aspirin (<code>asp.c</code> = 1), used
+low intensity (<code>intensity</code>), or studied patients after bypass
+grafting or with unstable angina. The source meta-analysis (Anand and
+Yusuf 1999) analyses these as separate comparisons. Only about 4,900 of
+the later participants were in trials of the original comparison, high-
+or moderate-intensity anticoagulation against no aspirin (Williams 1986,
+McEnany 1982 without aspirin, WARIS 1990 and ASPECT 1994).</p></li>
+<li><p><strong>Streptokinase in myocardial infarction
+(<code>dat.lau1992</code>; 18,036 participants after).</strong> Nearly
+all of these were in ISIS-2, a factorial trial that also tested aspirin,
+which was not settled in 1986. The boundary is crossed in 1986, and
+ISIS-2 and the other trials published in 1987 and 1988 were very likely
+already enrolling. Counting by publication year cannot tell a trial
+started after the evidence was clear from one already under way; start
+dates would be needed.</p></li>
+<li><p><strong>Topical plus systemic antibiotics in intensive care
+(<code>dat.damico2009</code>; 2,289 participants after).</strong> The
+boundary is crossed after 4 small trials, all unblinded
+(<code>blind</code> = 0) and one without concealed allocation
+(<code>conceal</code> = 0). The later large trials (Krueger 2002,
+Stoutenbeek 2007) were designed around mortality, which the respiratory
+infection outcome does not settle.</p></li>
+<li><p><strong>Complementary medicine in irritable bowel syndrome
+(<code>dat.dorn2007</code>).</strong> The trials test different
+therapies, and the source paper is a meta-analysis of the placebo
+response, so pooling the active arms is not one treatment question. It
+contributes no later trials, but it arguably does not meet the plan’s
+rule of “a meta-analysis of controlled trials of a treatment” and could
+be noted as such.</p></li>
+</ol>
+<h2 id="smaller-points">Smaller points</h2>
+<ul>
+<li>The plan fixed the datasets, outcomes and method, so none of this is
+a deviation; it is a limitation of the plan that the Discussion should
+state.</li>
+<li>The Methods could say that the boundary uses publication years and a
+random-effects model that, with high heterogeneity, can favour many
+small trials over one large trial.</li>
+<li><code>dat.li2007</code> and <code>dat.egger2001</code> share most of
+their trials; the Discussion mentions this, but the total in the
+abstract adds both sets’ meta-analyses as if independent.</li>
+</ul>
+<h2 id="what-this-does-not-change">What this does not change</h2>
+<p>The citation results (M1) and the data-sharing results (D1) are not
+affected.</p>
 <h2 id="signed-human-reviews-and-checks">Signed human reviews and
 checks</h2>
 <p>Reviews are suggestions: nobody has to act on them, and they never
