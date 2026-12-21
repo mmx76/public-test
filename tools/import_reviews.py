@@ -32,7 +32,7 @@ from html import unescape
 import build_manuscript
 import issue_forms
 import check_pr
-from commons import ROOT, datasets, restricted_names, today
+from commons import ROOT, restricted_names, today
 
 MAX_PER_RUN = 25
 MAX_CHARS = 40000
@@ -133,7 +133,7 @@ def pdf_text(raw):
 
 def take(reviews, day=None):
     """reviews: (issue number, GitHub login, form fields). Returns ({number: file written}, {number: reason held})."""
-    names = restricted_names(datasets())
+    names = restricted_names()
     day = day or today().isoformat()
     written, held = {}, {}
     for number, login, form in reviews:

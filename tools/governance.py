@@ -12,7 +12,7 @@ The rules are in GOVERNANCE.md. In short:
   releases: adding versions/ or status/ files, or changing the corresponding
   author line, needs them as the author or an approval from them;
 - rule changes (.github/, tools/, relay/, GOVERNANCE.md, AGENTS.md, README.md,
-  the licences, datasets/README.md, and dataset notes that open data up) are
+  the licences, datasets/README.md, and taking a name off datasets/restricted.txt) are
   voted on by contributors for 7 days and pass with at least 5 votes and more
   yes than no.
 The repository owner and bots never vote. A vote is a pull request review:
@@ -42,12 +42,11 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from commons import dataset_header
+from commons import RESTRICTED, restricted_list
 
 API = "https://api.github.com"
 CONTEXT = "Contributor vote"
 MARKER = "<!-- contributor-vote -->"
-AI_RANK = {"allowed": 0, "check the terms": 1, "barred": 2}
 REQUIRED_CHECKS = ("Folders, questions, pre-registrations, data and secrets", "Tool tests")
 YES_WAIT = dt.timedelta(hours=72)  # a first change or a new manuscript merges after this with no objection
 RULES_WAIT = dt.timedelta(days=7)  # a rules vote stays open this long
@@ -80,16 +79,17 @@ def corresponding(readme_text):
     return m.group("account") if m else ""
 
 
-def requirements(files, author, added_dataset_access=None, newcomer=False, new_manuscripts=(),
+def requirements(files, author, restricted_removed=(), newcomer=False, new_manuscripts=(),
                  base_readmes=None, head_readmes=None):
     """What a pull request needs before it merges, from its changed files.
 
-    files: [{"status", "filename"}]; newcomer: the author has nothing merged yet; new_manuscripts: manuscript
+    files: [{"status", "filename"}]; restricted_removed: names this pull request takes off
+    datasets/restricted.txt; newcomer: the author has nothing merged yet; new_manuscripts: manuscript
     folders this pull request starts; base_readmes / head_readmes: {manuscript: README.md text} before and
     after. Returns (requirements, why): a sorted list of ("rules", ""), ("yes", "") and ("author", <account>);
     an empty list means it merges once the checks pass.
     """
-    added_dataset_access, base_readmes, head_readmes = added_dataset_access or {}, base_readmes or {}, head_readmes or {}
+    base_readmes, head_readmes = base_readmes or {}, head_readmes or {}
     reqs, why = set(), []
     if newcomer:
         reqs.add(("yes", "")); why.append(f"this is {author}'s first change here")
@@ -101,9 +101,12 @@ def requirements(files, author, added_dataset_access=None, newcomer=False, new_m
         m = MANUSCRIPT.match(path)
         if is_rule_file(path):
             reqs.add(("rules", "")); why.append(f"{path} is part of the rules or the machinery that runs them")
+        elif path == RESTRICTED:
+            if restricted_removed:
+                reqs.add(("rules", "")); why.append(f"it takes {', '.join(sorted(restricted_removed))} off the "
+                                                    "restricted list, which opens up what may be shared")
         elif path.startswith("datasets/"):
-            if not (status == "added" and path.endswith(".md") and added_dataset_access.get(path) == "restricted"):
-                reqs.add(("rules", "")); why.append(f"{path} sets what data may be shared")
+            reqs.add(("rules", "")); why.append(f"{path} sets what data may be shared")
         elif m and m.group(1) not in new_manuscripts:
             name, sub = m.groups()
             if status == "added" and sub.startswith(("versions/", "status/")):
@@ -269,26 +272,10 @@ def decide(api, number, now, dry=False, people_cache=None, out=print):
     owner = api.repo.split("/")[0]
     labels = {l["name"] for l in pr.get("labels", [])}
     files = api.pages(f"/repos/{{repo}}/pulls/{number}/files")
-    access = {}  # a new dataset note needs no vote only if it is restricted and no looser than the one before
-    for status, path in [(f["status"], f["filename"]) for f in files]:
-        if status == "added" and path.startswith("datasets/") and path.endswith(".md"):
-            try:
-                raw = api.get(f"/repos/{{repo}}/contents/{urllib.parse.quote(path)}?ref={sha}")
-                new = dataset_header(base64.b64decode(raw["content"]).decode("utf-8", "replace"))
-                folder = path.rsplit("/", 1)[0]
-                try:
-                    listing = api.get(f"/repos/{{repo}}/contents/{urllib.parse.quote(folder)}?ref={pr['base']['sha']}")
-                    older = sorted(x["path"] for x in listing if x["path"].endswith(".md") and x["path"] < path)
-                except urllib.error.HTTPError:
-                    older = []
-                old = {}
-                if older:
-                    raw = api.get(f"/repos/{{repo}}/contents/{urllib.parse.quote(older[-1])}?ref={pr['base']['sha']}")
-                    old = dataset_header(base64.b64decode(raw["content"]).decode("utf-8", "replace"))
-                looser = AI_RANK.get(new.get("ai_tools"), 0) < AI_RANK.get(old.get("ai_tools"), 0)
-                access[path] = "loosens" if looser else new.get("access", "")
-            except urllib.error.HTTPError:
-                pass
+    removed = set()
+    if any(f["filename"] == RESTRICTED for f in files):
+        removed = (restricted_list(text_at(api, RESTRICTED, pr["base"]["sha"]) or "")
+                   - restricted_list(text_at(api, RESTRICTED, sha) or ""))
     if people_cache is None or "commits" not in people_cache:
         commits = api.pages("/repos/{repo}/commits?sha=" + (pr["base"]["ref"] or "main"))
         if people_cache is not None:
@@ -306,7 +293,7 @@ def decide(api, number, now, dry=False, people_cache=None, out=print):
             continue
         base_readmes[name] = before
         head_readmes[name] = text_at(api, f"manuscripts/{name}/README.md", sha) or ""
-    reqs, why = requirements(files, author, access, newcomer, new_manuscripts, base_readmes, head_readmes)
+    reqs, why = requirements(files, author, removed, newcomer, new_manuscripts, base_readmes, head_readmes)
     reviews = api.pages(f"/repos/{{repo}}/pulls/{number}/reviews")
     comments = api.pages(f"/repos/{{repo}}/issues/{number}/comments")
     approvals, objections = votes(reviews, author, owner, sha)

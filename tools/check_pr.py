@@ -26,8 +26,8 @@ import subprocess
 import sys
 
 from governance import is_rule_file
-from commons import (ACCESS, AI_TOOLS, BOT_FILES, DATASET_NOTE, MANUSCRIPTS_END, MANUSCRIPTS_START, ROOT, datasets,
-                     dataset_header, one_line_problem, readme_priorities, readme_section, restricted_names, today)
+from commons import (BOT_FILES, MANUSCRIPTS_END, MANUSCRIPTS_START, RESTRICTED, ROOT, one_line_problem,
+                     readme_priorities, readme_section, restricted_list, restricted_names)
 
 MAX_BYTES = 5_000_000
 MAX_ROWS = 500
@@ -148,17 +148,6 @@ def manuscript_problems(base, ch, labels, author="", body=None):
     return probs
 
 
-def base_datasets(base):
-    """{slug: header} from each dataset's newest note on the base branch."""
-    from commons import dataset_header, latest_notes
-    out = {}
-    paths = git("ls-tree", "-r", "--name-only", base, "--", "datasets/").split()
-    for slug, f in latest_notes(paths).items():
-        r = subprocess.run(["git", "show", f"{base}:{f}"], cwd=ROOT, capture_output=True, text=True)
-        out[slug] = dataset_header(r.stdout)
-    return out
-
-
 def base_lock(base):
     r = subprocess.run(["git", "show", f"{base}:status/prereg-lock.json"], cwd=ROOT,
                        capture_output=True, text=True)
@@ -180,7 +169,7 @@ def picture_allowed(path):
     return parts[:2] == ("docs", "assets") or (len(parts) >= 4 and parts[0] == "manuscripts" and parts[2] == "figures")
 
 
-def data_problems(path, sets=None):
+def data_problems(path):
     """Data never goes in this repository: no data files, per-person tables or binaries."""
     full = ROOT / path
     if not full.is_file():
@@ -288,38 +277,22 @@ def check(base, author, labels, body=None):
                 if prob:
                     err(new, f"a question {prob}")
 
-    # 3. Folders: everyone works only in projects/<author>/ (and priorities/, above).
-    sets = base_datasets(base)  # data rules read the base branch, so a PR can't approve its own data
-    base_notes = git("ls-tree", "-r", "--name-only", base, "--", "datasets/").split()
-    # datasets/ is append-only: a dated note is added, never edited or deleted, by anyone.
+    # 3. Datasets: datasets/ holds only README.md and restricted.txt, the list the number check reads.
+    #    A name may be added freely; removing one opens results up, so it takes a rules vote (infra).
+    shown = subprocess.run(["git", "show", f"{base}:{RESTRICTED}"], cwd=ROOT, capture_output=True, text=True)
+    base_list = shown.stdout if shown.returncode == 0 else ""
     for st, old, new in ch:
-        if not (old.startswith("datasets/") or new.startswith("datasets/")):
-            continue
-        if new == "datasets/README.md":
-            if "infra" not in labels:
-                err(new, "datasets/README.md changes only after a contributor vote on the rules")
-            continue
-        if st != "A":
-            err(old, "dataset notes are never edited or deleted; add a new dated note instead "
-                     "(datasets/<name>/<YYYY-MM-DD>.md)")
-            continue
-        m = DATASET_NOTE.match(new)
-        if not m:
-            err(new, "a dataset note goes in datasets/<name>/<YYYY-MM-DD>.md, with a lower-case name")
-            continue
-        slug, day = m.groups()
-        if day > today().isoformat():
-            err(new, "is dated in the future")
-        older = [p for p in base_notes if p.startswith(f"datasets/{slug}/")]
-        if any(pathlib.PurePosixPath(p).stem >= day for p in older):
-            err(new, f"must be dated after the newest note already in datasets/{slug}/")
-        if sum(1 for _, _, n in ch if n.startswith(f"datasets/{slug}/")) > 1:
-            err(new, "add one note per dataset per pull request")
-        head = dataset_header((ROOT / new).read_text(encoding="utf-8", errors="replace")) if (ROOT / new).is_file() else {}
-        if head.get("access") not in ACCESS:
-            err(new, f"needs a header with access: one of {', '.join(ACCESS)} (see datasets/README.md)")
-        if head.get("ai_tools") not in AI_TOOLS:
-            err(new, f"needs a header with ai_tools: one of {', '.join(AI_TOOLS)} (see datasets/README.md)")
+        for path in {old, new}:
+            if path.startswith("datasets/") and path not in ("datasets/README.md", RESTRICTED):
+                err(path, "datasets/ holds only README.md and restricted.txt; the repository never holds data "
+                          "or per-dataset notes")
+        if RESTRICTED in (old, new):
+            current = ROOT / RESTRICTED
+            text = current.read_text(encoding="utf-8", errors="replace") if current.is_file() else ""
+            gone = restricted_list(base_list) - restricted_list(text)
+            if gone and "infra" not in labels:
+                err(RESTRICTED, f"removing {', '.join(sorted(gone))} from the restricted list is a rule change, "
+                                "which merges after a rules vote (see GOVERNANCE.md)")
     if "infra" not in labels:
         for p in touched:
             if p.startswith("datasets/"):
@@ -361,9 +334,11 @@ def check(base, author, labels, body=None):
         err(p, m)
 
     # 5. Data, restricted numbers and 6. secrets.
-    names = restricted_names({**datasets(), **sets})
+    # Names on main's list and any this pull request adds: a pull request can't drop a name to slip a number in.
+    names = restricted_names(restricted_list(base_list) | restricted_list(
+        (ROOT / RESTRICTED).read_text(encoding="utf-8", errors="replace") if (ROOT / RESTRICTED).is_file() else ""))
     for p in added_or_changed:  # no label or vote overrides these
-        for prob in data_problems(p, sets) + restricted_problems(p, names):
+        for prob in data_problems(p) + restricted_problems(p, names):
             err(p, prob)
         for prob in secret_problems(p):
             err(p, prob)

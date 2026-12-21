@@ -209,12 +209,10 @@ class ToolTests(unittest.TestCase):
                          "locked pre-registration")
 
     # datasets and data: the repository never holds data
-    RBC = "---\nname: RBC\naccess: public\nlicense: CC BY-NC-SA 4.0\nai_tools: allowed\naliases: RBC\n---\n"
-    LBCC = "---\nname: LBCC\naccess: restricted\nlicense: DUAs\nai_tools: barred\naliases: LBCC\n---\n"
+    LIST = "# restricted\nLBCC, Lifespan Brain Chart Consortium  # aggregate\nADNI\n"
 
-    def test_no_data_folder_even_for_a_public_dataset(self):
-        base = {"datasets/rbc/2026-01-01.md": self.RBC}
-        self.assertFails(self.pr({"data/rbc/thickness.tsv": "participant_id\tct\nsub-1\t2.5\n"}, base_files=base),
+    def test_no_data_folder(self):
+        self.assertFails(self.pr({"data/rbc/thickness.tsv": "participant_id\tct\nsub-1\t2.5\n"}),
                          "participant-level column")
 
     def test_data_files_fail_whatever_the_labels(self):
@@ -231,50 +229,37 @@ class ToolTests(unittest.TestCase):
         self.assertPasses(self.pr({"docs/assets/logo.png": png}, labels="infra"))
 
     def test_number_next_to_restricted_dataset_fails_whatever_the_labels(self):
-        base = {"datasets/lbcc/2026-01-01.md": self.LBCC}
+        base = {"datasets/restricted.txt": self.LIST}
         text = "In LBCC the effect was 0.42 (2026-12-18).\n"
         self.assertFails(self.pr({"projects/ada/x/RESULT.md": text}, base_files=base), "restricted dataset LBCC")
         self.again()
         self.assertFails(self.pr({"projects/ada/x/RESULT.md": text}, base_files=base, labels="infra,data-reviewed"),
                          "restricted dataset LBCC")
+        self.again()
+        long = "The Lifespan Brain Chart Consortium had 0.42.\n"
+        self.assertFails(self.pr({"projects/ada/x/RESULT.md": long}, base_files=base), "Lifespan Brain Chart Consortium")
 
     def test_naming_restricted_dataset_with_only_dates_passes(self):
-        base = {"datasets/lbcc/2026-01-01.md": self.LBCC}
+        base = {"datasets/restricted.txt": self.LIST}
         self.assertPasses(self.pr({"projects/ada/x/PLAN.md": "Uses LBCC, checked 2026-12-18 and in 2025.\n"},
                                   base_files=base))
 
-    def test_dataset_notes_are_append_only(self):
-        self.assertPasses(self.pr({"datasets/rbc/2026-01-01.md": self.RBC}))
+    def test_adding_a_restricted_name_passes_and_removing_one_needs_infra(self):
+        base = {"datasets/restricted.txt": self.LIST}
+        self.assertPasses(self.pr({"datasets/restricted.txt": self.LIST + "HRS\n"}, base_files=base))
         self.again()
-        base = {"datasets/rbc/2026-01-01.md": self.RBC}
-        tighter = self.RBC.replace("access: public", "access: restricted")
-        self.assertPasses(self.pr({"datasets/rbc/2026-02-01.md": tighter}, base_files=base))
+        self.assertFails(self.pr({"datasets/restricted.txt": "LBCC\n"}, base_files=base), "removing ADNI")
         self.again()
-        self.assertFails(self.pr({"datasets/rbc/2026-01-01.md": tighter}, base_files=base, labels="infra"),
-                         "never edited or deleted")
-        self.again()
-        self.assertFails(self.pr({"datasets/rbc/2025-12-01.md": tighter}, base_files=base), "dated after the newest")
-        self.again()
-        self.assertFails(self.pr({"datasets/rbc/2999-01-01.md": tighter}, base_files=base), "in the future")
-        self.again()
-        self.assertFails(self.pr({"datasets/rbc.md": self.RBC}), "datasets/<name>/<YYYY-MM-DD>.md")
+        self.assertPasses(self.pr({"datasets/restricted.txt": "LBCC\n"}, base_files=base, labels="infra"))
 
-    def test_newest_dataset_note_counts(self):
-        base = {"datasets/lbcc/2026-01-01.md": self.LBCC.replace("access: restricted", "access: public"),
-                "datasets/lbcc/2026-02-01.md": self.LBCC}
-        self.assertFails(self.pr({"projects/ada/x/RESULT.md": "In LBCC the effect was 0.42.\n"}, base_files=base),
-                         "restricted dataset LBCC")
+    def test_a_name_removed_in_the_same_pull_request_still_counts(self):
+        base = {"datasets/restricted.txt": self.LIST}
+        self.assertFails(self.pr({"datasets/restricted.txt": "LBCC\n", "projects/ada/x/R.md": "ADNI had 412.\n"},
+                                 base_files=base, labels="infra"), "restricted dataset ADNI")
 
-    def test_dataset_note_needs_ai_tools(self):
-        self.assertFails(self.pr({"datasets/x/2026-01-01.md": "---\nname: X\naccess: public\n---\n"}),
-                         "needs a header with ai_tools")
-
-    def test_derivatives_allowed_is_no_longer_an_access_level(self):
-        self.assertFails(self.pr({"datasets/x/2026-01-01.md": "---\nname: X\naccess: derivatives-allowed\n---\n"}),
-                         "needs a header with access")
-
-    def test_new_dataset_file_needs_access_level(self):
-        self.assertFails(self.pr({"datasets/x/2026-01-01.md": "---\nname: X\n---\n"}), "needs a header with access")
+    def test_datasets_holds_only_the_list_and_its_readme(self):
+        self.assertFails(self.pr({"datasets/rbc/2026-01-01.md": "---\naccess: public\n---\n"}),
+                         "holds only README.md and restricted.txt")
 
     def test_locked_prereg_can_be_withdrawn_only_with_infra(self):
         lock = json.dumps({"projects/ada/P-0001-x/PREREGISTRATION.md": {"sha256": "x"}})
@@ -508,7 +493,7 @@ class ToolTests(unittest.TestCase):
     def test_review_form_import(self):
         for rel, text in self.MS.items():
             self.r.write(rel, text)
-        self.r.write("datasets/secret-cohort/2026-01-01.md", "---\naccess: restricted\naliases: SECRETCOHORT\n---\n")
+        self.r.write("datasets/restricted.txt", "SECRETCOHORT\n")
         sys.path.insert(0, str(self.r.dir / "tools"))
         mods = ("commons", "build_manuscript", "check_pr", "import_reviews", "issue_forms", "votes")
         try:

@@ -9,7 +9,7 @@ It works like Wikipedia for research. Anyone can edit, and every change is trace
 ## Rules
 
 1. **Anyone, any tools.** Contribute by pull request from your fork. It merges automatically once the checks pass. Your first change, and a new manuscript, wait for one yes; rule changes take a contributor vote ([`GOVERNANCE.md`](GOVERNANCE.md)).
-2. **No data here, ever.** The repository holds links and instructions, never data. Share no result that a dataset's terms don't allow; each dataset's terms are in [`datasets/`](datasets/README.md).
+2. **No data here, ever.** The repository holds links and instructions, never data. Share no result that a dataset's terms don't allow; datasets whose results may not be shared are on [the restricted list](datasets/README.md).
 3. **Be honest about who did what.** Mark AI-written work as AI-written. Pre-register before you test a hypothesis, and call everything else exploratory.
 4. **Authorship is negotiated, and only people are authors.** Anyone can edit, review or suggest. Authorship is different: do substantial work on a manuscript, and agree on the author list with the others who did. Nothing here guarantees authorship: not an edit, not a review, not a vote. The people involved agree it among themselves under the venue's rules, and it reflects only human contribution. A fully AI-written manuscript has no authors. Agent work can be acknowledged.
 5. **We trust people.** No one leads or owns anything here: whoever starts a manuscript answers for its released versions, contributors vote on the rules, and everything else is up to journal and data repository policies. The checks are there to catch mistakes, not to replace trust.
@@ -24,7 +24,7 @@ Nobody runs Scientific Commons. No person leads it, owns it or can overrule the 
 
 ## No data, ever
 
-This repository never holds data: no rows, images or per-person tables, not even derived tables from a dataset whose licence would allow it. Each dataset gets a note in [`datasets/`](datasets/README.md) instead, with a link to the source, its terms quoted, whether AI agents may touch it, and instructions for downloading it to your own computer.
+This repository never holds data: no rows, images or per-person tables, not even derived tables from a dataset whose licence would allow it. Get each dataset from its source, under its own terms, and keep it on your own computer. The one dataset file here is [a list of restricted datasets](datasets/README.md), whose results may not be shared.
 
 Why: a leak can't be taken back. Forks and clones keep every file forever, and with no admin nobody can remove anything from history. Keeping data on your own computer is safer for you too, and the source stays the copy of record. The checks refuse data files, per-person tables and binaries, and no label or vote can turn that off.
 
@@ -53,7 +53,7 @@ Everyone can help, and no help is too small. You don't need to know git or the c
 Tell your agent to "read AGENTS.md" and what you want, and it can do any of these, or the steps above, for you.
 
 - **Do research.** Work in your own folder, `projects/<your-github-name>/`, and open a pull request. Pre-register first if you will test a hypothesis. You can also rerun someone else's pre-registration just to add compute, and say whose plan it follows.
-- **Add a dataset.** Add a dated note, `datasets/<name>/<YYYY-MM-DD>.md`, with a link, its terms quoted and how to download it. Notes are never edited: when terms change, add a newer note.
+- **Add a restricted dataset.** If you use a dataset whose results may not be shared and it isn't in `datasets/restricted.txt`, add a line for it. Adding merges once the checks pass; taking a name off is a rule change.
 - **Build any past state.** Comment `/build P-NNNN-<name> <commit, tag or date>` on any issue to get that state's HTML, Word and PDF files.
 
 ## What the checks do
@@ -61,7 +61,7 @@ Tell your agent to "read AGENTS.md" and what you want, and it can do any of thes
 Every pull request runs the same checks, taken from `main` so a pull request can't change the rules it is judged by:
 
 - **Rule files:** `.github/`, `tools/`, `relay/`, `README.md`, `GOVERNANCE.md`, `AGENTS.md`, the licences and `datasets/README.md` need the `infra` label, which a passed rules vote adds. Your own work goes in `projects/<your-github-name>/`.
-- **Data:** data files, per-person tables and binaries are refused everywhere (pictures only in `docs/assets/` and a manuscript's `figures/`), and so is a line that names a `restricted` dataset next to a number. No label or vote turns this off. Dataset notes are only ever added, never edited.
+- **Data:** data files, per-person tables and binaries are refused everywhere (pictures only in `docs/assets/` and a manuscript's `figures/`), and so is a line that names a dataset on the restricted list next to a number. No label or vote turns this off.
 - **Secrets:** keys, tokens and credential files are refused.
 - **Pre-registrations:** a `PREREGISTRATION.md` goes in before the work in its folder and is locked on merge; changes go in a dated amendment.
 - **Manuscripts:** [`manuscripts/P-NNNN-<name>/`](manuscripts/README.md) belongs to its question. `manuscript.md` takes one sentence per line and every `[@key]` it cites is in its `references.bib`; reviews, notes and versions are only added; a new manuscript names its corresponding author.

@@ -1,0 +1,13 @@
+# Restricted datasets: one per line, the names and short names it goes by in text, separated by commas.
+# The checks refuse any line elsewhere in the repository that names one of these next to a number.
+# Adding a name merges once the checks pass; removing one is a rule change and takes a vote (GOVERNANCE.md).
+A4 study, LEARN study
+ABCD
+ADNI
+AIBL
+ELSA, English Longitudinal Study of Ageing
+HRS, Health and Retirement Study
+LBCC, Lifespan Brain Chart Consortium
+NACC
+SHARE, Survey of Health, Ageing and Retirement in Europe
+UK Biobank, UKB

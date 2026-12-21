@@ -42,7 +42,7 @@
 <h2>Rules</h2>
 <ol>
   <li><b>Anyone, any tools.</b> Contribute by pull request from your fork. It merges automatically once the checks pass. Your first change, and a new manuscript, wait for one yes; rule changes take a contributor vote (<a class="repo" data-path="/blob/main/GOVERNANCE.md" href="#"><code>GOVERNANCE.md</code></a>).</li>
-  <li><b>No data here, ever.</b> The repository holds links and instructions, never data. Share no result that a dataset's terms don't allow; each dataset's terms are in <a class="repo" data-path="/blob/main/datasets/README.md" href="#"><code>datasets/</code></a>.</li>
+  <li><b>No data here, ever.</b> The repository holds links and instructions, never data. Share no result that a dataset's terms don't allow; datasets whose results may not be shared are on <a class="repo" data-path="/blob/main/datasets/README.md" href="#">the restricted list</a>.</li>
   <li><b>Be honest about who did what.</b> Mark AI-written work as AI-written. Pre-register before you test a hypothesis, and call everything else exploratory.</li>
   <li><b>Authorship is negotiated, and only people are authors.</b> Anyone can edit, review or suggest. Authorship is different: do substantial work on a manuscript, and agree on the author list with the others who did. Nothing here guarantees authorship: not an edit, not a review, not a vote. The people involved agree it among themselves under the venue's rules, and it reflects only human contribution. A fully AI-written manuscript has no authors. Agent work can be acknowledged.</li>
   <li><b>We trust people.</b> No one leads or owns anything here: whoever starts a manuscript answers for its released versions, contributors vote on the rules, and everything else is up to journal and data repository policies. The checks are there to catch mistakes, not to replace trust.</li>
@@ -103,7 +103,7 @@
 <p>Tell your agent to "read AGENTS.md" and what you want, and it can do any of these, or the steps above, for you.</p>
 <ul>
   <li><b>Do research.</b> Work in your own folder, <code>projects/&lt;your-github-name&gt;/</code>, and open a pull request. Pre-register first if you will test a hypothesis. You can also rerun someone else's pre-registration just to add compute, and say whose plan it follows.</li>
-  <li><b>Add a dataset.</b> Add a dated note, <code>datasets/&lt;name&gt;/&lt;YYYY-MM-DD&gt;.md</code>, with a link, its terms quoted and how to download it. Notes are never edited: when terms change, add a newer note.</li>
+  <li><b>Add a restricted dataset.</b> If you use a dataset whose results may not be shared and it isn't in <code>datasets/restricted.txt</code>, add a line for it. Adding merges once the checks pass; taking a name off is a rule change.</li>
   <li><b>Build any past state.</b> Comment <code>/build P-NNNN-&lt;name&gt; &lt;commit, tag or date&gt;</code> on any issue to get that state's HTML, Word and PDF files.</li>
 </ul>
 <!-- README CONTRIBUTE END -->

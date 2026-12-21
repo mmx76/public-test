@@ -49,53 +49,24 @@ AI_TRAILER = re.compile(
     r"sweep|codegen)\b|.*generated with \[?(claude|codex|copilot|cursor|aider))",
     re.I | re.M)
 
-DATASETS = ROOT / "datasets"
-ACCESS = ("public", "restricted")
-AI_TOOLS = ("allowed", "barred", "check the terms")
+RESTRICTED = "datasets/restricted.txt"
 
 
-def dataset_header(text):
-    """{key: value} from a datasets/<name>.md header, or {} if it has none."""
-    m = re.match(r"---\n(.*?)\n---", text, re.S)
-    if not m:
-        return {}
-    out = {}
-    for line in m.group(1).splitlines():
-        k, _, v = line.partition(":")
-        if k.strip():
-            out[k.strip()] = v.strip()
-    return out
-
-
-# Each dataset is a folder of dated notes, datasets/<slug>/<YYYY-MM-DD>.md. The newest note counts;
-# older ones stay as history, and a change is always a new note.
-DATASET_NOTE = re.compile(r"^datasets/([a-z0-9][a-z0-9-]*)/(\d{4}-\d{2}-\d{2})\.md$")
-
-
-def latest_notes(paths):
-    """{slug: path of its newest note} from a list of repository paths."""
-    out = {}
-    for p in sorted(paths):
-        m = DATASET_NOTE.match(p)
-        if m:
-            out[m.group(1)] = p
-    return out
-
-
-def datasets(root=None):
-    """{slug: header} from the newest note of every dataset."""
-    root = pathlib.Path(root or ROOT)
-    paths = [p.relative_to(root).as_posix() for p in (root / "datasets").glob("*/*.md")] if (root / "datasets").is_dir() else []
-    return {slug: dataset_header((root / p).read_text(encoding="utf-8", errors="replace"))
-            for slug, p in latest_notes(paths).items()}
-
-
-def restricted_names(sets):
-    """Names and aliases of restricted datasets, longest first."""
+def restricted_list(text):
+    """Names and short names from datasets/restricted.txt, one dataset per line, comma-separated."""
     names = set()
-    for h in sets.values():
-        if h.get("access") == "restricted":
-            names |= {a.strip() for a in h.get("aliases", "").split(",") if len(a.strip()) >= 3}
+    for line in (text or "").splitlines():
+        line = line.split("#", 1)[0]
+        names |= {n.strip() for n in line.split(",") if len(n.strip()) >= 3}
+    return names
+
+
+def restricted_names(text=None):
+    """Restricted dataset names, longest first (from the working tree when no text is given)."""
+    if text is None:
+        p = ROOT / RESTRICTED
+        text = p.read_text(encoding="utf-8", errors="replace") if p.is_file() else ""
+    names = restricted_list(text) if isinstance(text, str) else set(text)
     return sorted(names, key=len, reverse=True)
 
 
