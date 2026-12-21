@@ -33,6 +33,29 @@
     "manuscript.pdf"
    ],
    "built": []
+  },
+  {
+   "name": "P-0005-trials-building-on-trials",
+   "title": "Do new randomized trials build on earlier trials of the same treatment?",
+   "category": "Pending human review",
+   "question": "P-0005",
+   "versions": [],
+   "written": "AI-written",
+   "discussion": "",
+   "discussions": [],
+   "reviewers": [],
+   "date": "",
+   "venue": "",
+   "link": "",
+   "badges": [],
+   "started": "2026-12-21T13:53:00Z",
+   "updated": "2026-12-21T13:53:00Z",
+   "files": [
+    "index.html",
+    "manuscript.docx",
+    "manuscript.pdf"
+   ],
+   "built": []
   }
  ]
 }
