@@ -94,8 +94,22 @@ class ToolTests(unittest.TestCase):
         self.assertIn("[README](README.md#priorities)", (self.r.dir / "PRIORITIES.md").read_text())
         self.assertLess(text.index("Two?"), text.index("One?"))
         self.assertIn("## Closed", text)
-        self.assertIn("ada ([P-0001-thing](projects/ada/P-0001-thing))", text)
+        self.assertIn("ada ([P-0001-thing](projects/ada/P-0001-thing): pre-registration planned)", text)
         self.assertEqual(self.r.json("docs/priorities.json")["items"][0]["id"], "P-0002")
+
+    def test_preregistration_status(self):
+        self.r.write("priorities/P-0001.md", "One?\n")
+        for f in ("plan", "draft", "done"):
+            self.r.write(f"projects/ada/P-0001-{f}/PREREGISTRATION.md", "x")
+        self.r.write("projects/ada/P-0001-notes/README.md", "no plan here")
+        self.r.write("manuscripts/P-0001-a/manuscript.md", "Uses projects/ada/P-0001-draft.\n")
+        self.r.write("manuscripts/P-0001-b/README.md", "From projects/ada/P-0001-done\n")
+        self.r.write("manuscripts/P-0001-b/versions/v1.md", "First.\n")
+        self.assertEqual(self.r.run("build_priorities.py").returncode, 0)
+        pre = self.r.json("docs/priorities.json")["items"][0]["preregistrations"]
+        self.assertEqual([(x["folder"], x["status"]) for x in pre],
+                         [("P-0001-plan", "Planned"), ("P-0001-draft", "In progress"), ("P-0001-done", "Reported")])
+        self.assertIn("pre-registration planned", (self.r.dir / "README.md").read_text())
 
     # idea box
     def test_import_ideas_light_check(self):
@@ -109,9 +123,9 @@ class ToolTests(unittest.TestCase):
                      (5, "Write me at x@example.org about cortical thickness"),
                      (6, "Is this scan normal? https://github.com/user-attachments/files/1/x.csv")]
             new, held = import_ideas.take(ideas)
-            self.assertEqual(new, {1: "P-0001.md"})
-            self.assertEqual(held, {2: "more than 1 link", 3: "fewer than four words", 4: "already on the list",
-                                    5: "holds an email address or phone number", 6: "holds an attached file"})
+            self.assertEqual(new, {1: "P-0001.md", 2: "P-0002.md", 3: "P-0003.md"})  # no spam check
+            self.assertEqual(held, {4: "already on the list", 5: "holds an email address or phone number",
+                                    6: "holds an attached file"})
             q = (self.r.dir / "priorities/P-0001.md").read_text()
             self.assertEqual(q, "Does sleep change cortical thickness?\n")
         finally:
@@ -176,7 +190,7 @@ class ToolTests(unittest.TestCase):
         self.r.write("projects/ada/P-0001-y/PREREGISTRATION.md", "b")
         self.r.run("build_priorities.py")
         text = (self.r.dir / "README.md").read_text()
-        self.assertIn("ada ([P-0001-x](projects/ada/P-0001-x), [P-0001-y](projects/ada/P-0001-y))", text)
+        self.assertIn("ada ([P-0001-x](projects/ada/P-0001-x): pre-registration planned, [P-0001-y](projects/ada/P-0001-y): pre-registration planned)", text)
 
     def test_analysis_before_locked_prereg_fails(self):
         self.assertFails(self.pr({"projects/ada/P-0001-x/PREREGISTRATION.md": "plan\n",
@@ -195,12 +209,10 @@ class ToolTests(unittest.TestCase):
                          "locked pre-registration")
 
     # datasets and data: the repository never holds data
-    RBC = "---\nname: RBC\naccess: public\nlicense: CC BY-NC-SA 4.0\nai_tools: allowed\naliases: RBC\n---\n"
-    LBCC = "---\nname: LBCC\naccess: restricted\nlicense: DUAs\nai_tools: barred\naliases: LBCC\n---\n"
+    LIST = "# restricted\nLBCC, Lifespan Brain Chart Consortium  # aggregate\nADNI\n"
 
-    def test_no_data_folder_even_for_a_public_dataset(self):
-        base = {"datasets/rbc/2026-01-01.md": self.RBC}
-        self.assertFails(self.pr({"data/rbc/thickness.tsv": "participant_id\tct\nsub-1\t2.5\n"}, base_files=base),
+    def test_no_data_folder(self):
+        self.assertFails(self.pr({"data/rbc/thickness.tsv": "participant_id\tct\nsub-1\t2.5\n"}),
                          "participant-level column")
 
     def test_data_files_fail_whatever_the_labels(self):
@@ -217,50 +229,70 @@ class ToolTests(unittest.TestCase):
         self.assertPasses(self.pr({"docs/assets/logo.png": png}, labels="infra"))
 
     def test_number_next_to_restricted_dataset_fails_whatever_the_labels(self):
-        base = {"datasets/lbcc/2026-01-01.md": self.LBCC}
+        base = {"datasets/restricted.txt": self.LIST}
         text = "In LBCC the effect was 0.42 (2026-12-18).\n"
         self.assertFails(self.pr({"projects/ada/x/RESULT.md": text}, base_files=base), "restricted dataset LBCC")
         self.again()
         self.assertFails(self.pr({"projects/ada/x/RESULT.md": text}, base_files=base, labels="infra,data-reviewed"),
                          "restricted dataset LBCC")
+        self.again()
+        long = "The Lifespan Brain Chart Consortium had 0.42.\n"
+        self.assertFails(self.pr({"projects/ada/x/RESULT.md": long}, base_files=base), "Lifespan Brain Chart Consortium")
 
     def test_naming_restricted_dataset_with_only_dates_passes(self):
-        base = {"datasets/lbcc/2026-01-01.md": self.LBCC}
+        base = {"datasets/restricted.txt": self.LIST}
         self.assertPasses(self.pr({"projects/ada/x/PLAN.md": "Uses LBCC, checked 2026-12-18 and in 2025.\n"},
                                   base_files=base))
 
-    def test_dataset_notes_are_append_only(self):
-        self.assertPasses(self.pr({"datasets/rbc/2026-01-01.md": self.RBC}))
+    def test_adding_a_restricted_name_passes_and_removing_one_needs_infra(self):
+        base = {"datasets/restricted.txt": self.LIST}
+        self.assertPasses(self.pr({"datasets/restricted.txt": self.LIST + "HRS\n"}, base_files=base))
         self.again()
-        base = {"datasets/rbc/2026-01-01.md": self.RBC}
-        tighter = self.RBC.replace("access: public", "access: restricted")
-        self.assertPasses(self.pr({"datasets/rbc/2026-02-01.md": tighter}, base_files=base))
+        self.assertFails(self.pr({"datasets/restricted.txt": "LBCC\n"}, base_files=base), "removing ADNI")
         self.again()
-        self.assertFails(self.pr({"datasets/rbc/2026-01-01.md": tighter}, base_files=base, labels="infra"),
-                         "never edited or deleted")
-        self.again()
-        self.assertFails(self.pr({"datasets/rbc/2025-12-01.md": tighter}, base_files=base), "dated after the newest")
-        self.again()
-        self.assertFails(self.pr({"datasets/rbc/2999-01-01.md": tighter}, base_files=base), "in the future")
-        self.again()
-        self.assertFails(self.pr({"datasets/rbc.md": self.RBC}), "datasets/<name>/<YYYY-MM-DD>.md")
+        self.assertPasses(self.pr({"datasets/restricted.txt": "LBCC\n"}, base_files=base, labels="infra"))
 
-    def test_newest_dataset_note_counts(self):
-        base = {"datasets/lbcc/2026-01-01.md": self.LBCC.replace("access: restricted", "access: public"),
-                "datasets/lbcc/2026-02-01.md": self.LBCC}
-        self.assertFails(self.pr({"projects/ada/x/RESULT.md": "In LBCC the effect was 0.42.\n"}, base_files=base),
-                         "restricted dataset LBCC")
+    def test_a_name_removed_in_the_same_pull_request_still_counts(self):
+        base = {"datasets/restricted.txt": self.LIST}
+        self.assertFails(self.pr({"datasets/restricted.txt": "LBCC\n", "projects/ada/x/R.md": "ADNI had 412.\n"},
+                                 base_files=base, labels="infra"), "restricted dataset ADNI")
 
-    def test_dataset_note_needs_ai_tools(self):
-        self.assertFails(self.pr({"datasets/x/2026-01-01.md": "---\nname: X\naccess: public\n---\n"}),
-                         "needs a header with ai_tools")
+    def test_datasets_holds_only_the_list_and_its_readme(self):
+        self.assertFails(self.pr({"datasets/rbc/2026-01-01.md": "---\naccess: public\n---\n"}),
+                         "holds only README.md, restricted.txt and no-ai.txt")
 
-    def test_derivatives_allowed_is_no_longer_an_access_level(self):
-        self.assertFails(self.pr({"datasets/x/2026-01-01.md": "---\nname: X\naccess: derivatives-allowed\n---\n"}),
-                         "needs a header with access")
+    # no-AI datasets: code naming them can't be AI-written
+    NO_AI = "# no AI\nHRS, Health and Retirement Study\nSHARE\n"
 
-    def test_new_dataset_file_needs_access_level(self):
-        self.assertFails(self.pr({"datasets/x/2026-01-01.md": "---\nname: X\n---\n"}), "needs a header with access")
+    def test_ai_written_code_naming_a_no_ai_dataset_fails(self):
+        base = {"datasets/no-ai.txt": self.NO_AI}
+        code = {"projects/ada/P-0002-x/clean.py": "import pandas as pd\nhrs = pd.read_stata('HRS core.dta')\n"}
+        self.assertFails(self.pr(code, base_files=base), "forbid using AI tools")
+        self.again()
+        self.assertFails(self.pr(code, base_files=base, agent=False, body="Written by: mixed"), "forbid using AI tools")
+        self.again()
+        self.assertFails(self.pr({"projects/ada/P-0002-x/a.R": "d <- read_dta('Health and Retirement Study')\n"},
+                                 base_files=base, labels="infra"), "Health and Retirement Study")
+
+    def test_human_code_and_ai_plans_naming_a_no_ai_dataset_pass(self):
+        base = {"datasets/no-ai.txt": self.NO_AI}
+        code = {"projects/ada/P-0002-x/clean.py": "hrs = read('HRS core.dta')\n"}
+        self.assertPasses(self.pr(code, base_files=base, agent=False, body="Written by: human"))
+        self.again()
+        self.assertPasses(self.pr({"projects/ada/P-0002-x/PREREGISTRATION.md": "We will use HRS.\n"},
+                                  base_files=base))
+        self.again()
+        self.assertPasses(self.pr({"projects/ada/x/share.py": "share = 0.5\n"}, base_files=base))
+
+    def test_adding_a_no_ai_name_passes_and_removing_one_needs_infra(self):
+        base = {"datasets/no-ai.txt": self.NO_AI}
+        self.assertPasses(self.pr({"datasets/no-ai.txt": self.NO_AI + "ELSA\n"}, base_files=base))
+        self.again()
+        self.assertFails(self.pr({"datasets/no-ai.txt": "HRS\n"}, base_files=base), "is a rule change")
+        self.again()
+        self.assertFails(self.pr({"datasets/no-ai.txt": None}, base_files=base), "never removed or renamed")
+        self.again()
+        self.assertPasses(self.pr({"datasets/no-ai.txt": "HRS\n"}, base_files=base, labels="infra"))
 
     def test_locked_prereg_can_be_withdrawn_only_with_infra(self):
         lock = json.dumps({"projects/ada/P-0001-x/PREREGISTRATION.md": {"sha256": "x"}})
@@ -274,7 +306,8 @@ class ToolTests(unittest.TestCase):
     # manuscripts
     Q = {"priorities/P-0001.md": "Does sleep matter?\n"}
     M = "manuscripts/P-0001-sleep"
-    MS = {**Q, f"{M}/README.md": "# A title\n\nQuestion: P-0001\nDiscussion: https://github.com/o/r/discussions/1\n",
+    MS = {**Q, f"{M}/README.md": "# A title\n\nQuestion: P-0001\nCorresponding author: Ada Lovelace <ada@example.org> (@ada)\n"
+                                 "Discussion: https://github.com/o/r/discussions/1\n",
           f"{M}/manuscript.md": "# Introduction\n\nSleep matters.\nIt really does, e.g. for memory.\n"}
     REVIEW = "---\nreviewer: Ada Lovelace <ada@example.org>\ndate: 2026-12-19\nscope: all\n---\nLooks fine.\n"
     STATUS = "---\nby: Ada Lovelace <ada@example.org>\nvenue: A Journal\nversion: v1\n---\n"
@@ -294,13 +327,22 @@ class ToolTests(unittest.TestCase):
         self.assertPasses(self.new_ms(body="First draft."))
 
     def test_new_manuscript_discussion_line_is_optional_but_must_be_a_link(self):
-        files = {f"{self.M}/README.md": "# A title\n\nQuestion: P-0001\nDiscussion: none\n"}
+        files = {f"{self.M}/README.md": "# A title\n\nQuestion: P-0001\nCorresponding author: Ada Lovelace <ada@example.org> (@ada)\nDiscussion: none\n"}
         self.assertFails(self.pr(files, base_files=self.Q), "Discussion line")
         self.again()
-        self.assertPasses(self.pr({f"{self.M}/README.md": "# A title\n\nQuestion: P-0001\n"}, base_files=self.Q))
+        self.assertPasses(self.pr({f"{self.M}/README.md": "# A title\n\nQuestion: P-0001\nCorresponding author: Ada Lovelace <ada@example.org> (@ada)\n"}, base_files=self.Q))
+        self.again()
+        two = "# A title\n\nQuestion: P-0001\nCorresponding author: Ada Lovelace <ada@example.org> (@ada)\nDiscussion: https://github.com/o/r/discussions/1\nDiscussion: https://github.com/o/r/discussions/2\n"
+        self.assertPasses(self.pr({f"{self.M}/README.md": two}, base_files=self.Q))
+        self.again()
+        self.assertFails(self.pr({f"{self.M}/README.md": "# A title\n\nQuestion: P-0001\n"}, base_files=self.Q),
+                         "names its corresponding author")
+        self.again()
+        self.assertFails(self.pr({f"{self.M}/README.md": "# A title\n\nQuestion: P-0001\nCorresponding author: Ada Lovelace <ada@example.org> (@ada)\n"}, base_files=self.Q,
+                                 author="lin", agent=False), "(@lin)")
 
     def test_manuscript_folder_starts_with_an_existing_question(self):
-        readme = "# T\n\nQuestion: {q}\nDiscussion: https://github.com/o/r/discussions/1\n"
+        readme = "# T\n\nQuestion: {q}\nCorresponding author: Ada Lovelace <ada@example.org> (@ada)\nDiscussion: https://github.com/o/r/discussions/1\n"
         self.assertFails(self.pr({"manuscripts/sleep/README.md": readme.format(q="P-0001")}, base_files=self.Q),
                          "named P-NNNN")
         self.again()
@@ -309,6 +351,14 @@ class ToolTests(unittest.TestCase):
         self.again()
         self.assertPasses(self.pr({"manuscripts/P-0001-sleep-lab/README.md": readme.format(q="P-0001")},
                                   base_files=self.Q))
+
+    def test_every_cited_key_is_in_references_bib(self):
+        cited = {k: v for k, v in self.MS.items() if k not in self.Q}
+        cited[f"{self.M}/manuscript.md"] = "# Introduction\n\nSleep matters [@smith2020].\n"
+        self.assertFails(self.pr(cited, base_files=self.Q, msg="m" + AI), "cites @smith2020")
+        self.again()
+        cited[f"{self.M}/references.bib"] = "@article{smith2020,\n  title={Sleep},\n  year={2020}\n}\n"
+        self.assertPasses(self.pr(cited, base_files=self.Q, msg="m" + AI))
 
     def test_anyone_edits_sections_one_sentence_per_line(self):
         edit = {f"{self.M}/manuscript.md": "# Introduction\n\nSleep matters a lot.\nIt really does, e.g. for memory.\n"}
@@ -342,19 +392,9 @@ class ToolTests(unittest.TestCase):
         self.again()
         self.assertPasses(self.pr({f"{self.M}/reviews/human/r1.md": self.REVIEW}, base_files=self.MS, agent=False))
 
-    def test_people_sign_on_only_as_themselves(self):
-        self.assertPasses(self.pr({f"{self.M}/people/lin.md": "Lin <lin@example.org>\n"}, base_files=self.MS,
-                                  author="lin", agent=False))
-        self.again()
-        self.assertFails(self.pr({f"{self.M}/people/ada.md": "Ada\n"}, base_files=self.MS, author="lin"),
-                         "your own file only")
-
-    def test_only_people_signed_on_record_a_preprint(self):
+    def test_a_preprint_names_a_released_version(self):
         status = {f"{self.M}/status/2026-12-20-preprint.md": self.STATUS}
-        released = {**self.MS, f"{self.M}/versions/v1.md": "First version.\n"}
-        self.assertFails(self.pr(status, base_files=released, author="lin", agent=False), "sign on first")
-        self.again()
-        signed = {**released, f"{self.M}/people/lin.md": "Lin\n"}
+        signed = {**self.MS, f"{self.M}/versions/v1.md": "First version.\n"}
         self.assertPasses(self.pr(status, base_files=signed, author="lin", agent=False))
         self.again()
         self.assertFails(self.pr({f"{self.M}/status/2026-12-20-preprint.md": self.STATUS.replace("v1", "v2")},
@@ -486,7 +526,7 @@ class ToolTests(unittest.TestCase):
     def test_review_form_import(self):
         for rel, text in self.MS.items():
             self.r.write(rel, text)
-        self.r.write("datasets/secret-cohort/2026-01-01.md", "---\naccess: restricted\naliases: SECRETCOHORT\n---\n")
+        self.r.write("datasets/restricted.txt", "SECRETCOHORT\n")
         sys.path.insert(0, str(self.r.dir / "tools"))
         mods = ("commons", "build_manuscript", "check_pr", "import_reviews", "issue_forms", "votes")
         try:
@@ -508,16 +548,16 @@ class ToolTests(unittest.TestCase):
             sys.path.pop(0)
             for m in mods:
                 sys.modules.pop(m, None)
-        self.assertEqual(written, {11: f"{self.M}/reviews/human/2026-12-20-review-11.md"})
+        self.assertEqual(written, {11: f"{self.M}/reviews/human/2026-12-20-review-11.md",
+                                   15: f"{self.M}/reviews/human/2026-12-20-review-15.md"})  # a pasted table is fine
         text = (self.r.dir / written[11]).read_text()
         for line in ("reviewer: Ada Lovelace <ada@example.org>", "github: @ada", "version: current text", "issue #11"):
             self.assertIn(line, text)
         self.assertEqual(sorted(held.values()), [
             "holds more than one file, or a file other than DOCX or PDF",
-            "looks like a data table; reviews are text, and data never comes in this way",
             "names a restricted dataset next to a number", "names no known manuscript",
             "needs a name and a valid email", "needs a name and a valid email"])
-        self.assertEqual(len(list((self.r.dir / f"{self.M}/reviews/human").glob("*.md"))), 1)
+        self.assertEqual(len(list((self.r.dir / f"{self.M}/reviews/human").glob("*.md"))), 2)
 
     def test_review_form_takes_docx_with_comments(self):
         import io, zipfile
@@ -540,7 +580,8 @@ class ToolTests(unittest.TestCase):
                 sys.modules.pop(m, None)
             import import_reviews
             files = {"1/review.docx": docx(), "2/review.docx": docx({"word/vbaProject.bin": "x"}),
-                     "3/review.docx": docx({"word/embeddings/sheet.xlsx": "x"}), "4/notes.xlsx": b"x"}
+                     "3/review.docx": docx({"word/embeddings/sheet.xlsx": "x"}), "4/notes.xlsx": b"x",
+                     "5/review.docx": docx({"word/charts/chart1.xml": "<c:chartSpace/>"})}
             import_reviews.fetch_attachment = lambda url: files[url.split("files/")[1]]
             base = {"manuscript": "P-0001-sleep", "name": "Ada Lovelace", "email": "ada@example.org"}
             link = "https://github.com/user-attachments/files/{}"
@@ -549,12 +590,13 @@ class ToolTests(unittest.TestCase):
                 (22, "ada", {**base, "review": link.format("2/review.docx")}),
                 (23, "ada", {**base, "review": link.format("3/review.docx")}),
                 (24, "ada", {**base, "review": link.format("4/notes.xlsx")}),
+                (25, "ada", {**base, "review": link.format("5/review.docx")}),  # charts are fine
             ], day="2026-12-20")
         finally:
             sys.path.pop(0)
             for m in mods:
                 sys.modules.pop(m, None)
-        self.assertEqual(list(written), [21])
+        self.assertEqual(list(written), [21, 25])
         md = (self.r.dir / written[21]).read_text()
         self.assertIn("My review: [Attached DOCX](2026-12-20-review-21.docx)", md)
         self.assertLess(md.index("[Attached DOCX]"), md.index("Comments in the attached DOCX"))
@@ -562,7 +604,7 @@ class ToolTests(unittest.TestCase):
         self.assertIn("- Ada: Cite the RBC paper here.", md)  # the file's comments are kept
         self.assertTrue((self.r.dir / f"{self.M}/reviews/human/2026-12-20-review-21.docx").is_file())
         self.assertEqual(held, {22: "has a DOCX file that holds macros",
-                                23: "has a DOCX file that holds embedded objects or charts, which can carry data",
+                                23: "has a DOCX file that holds embedded files, which can carry data or programs",
                                 24: "holds more than one file, or a file other than DOCX or PDF"})
 
     def test_build_lists_tagged_reviewers(self):
@@ -609,14 +651,18 @@ class ToolTests(unittest.TestCase):
         self.assertPasses(self.pr({"priorities/P-0001.md": None}, msg="spam" + AI, labels="infra",
                                   base_files=base))
 
-    def test_outside_own_folder_needs_infra(self):
-        self.assertFails(self.pr({"tools/new.py": "x = 1\n"}, msg="t" + AI), "outside projects/ada/")
+    def test_rule_files_need_infra(self):
+        for path in ("tools/new.py", ".github/workflows/x.yml", "GOVERNANCE.md", "relay/idea-box/x.js"):
+            self.assertFails(self.pr({path: "x = 1\n"}, msg="t" + AI), "rules vote")
+            self.again()
 
     def test_agent_tooling_with_infra_passes(self):
         self.assertPasses(self.pr({"tools/new.py": "x = 1\n"}, msg="t" + AI, labels="infra"))
 
-    def test_someone_elses_folder_fails(self):
-        self.assertFails(self.pr({"projects/bob/notes.md": "x\n"}), "outside projects/ada/")
+    def test_other_shared_files_merge_on_the_checks(self):
+        self.assertPasses(self.pr({"projects/bob/notes.md": "x\n"}))
+        self.again()
+        self.assertPasses(self.pr({"docs/pitfalls.md": "x\n"}))
 
     def test_bot_file_fails(self):
         self.assertFails(self.pr({"PRIORITIES.md": "x\n"}), "written by the GitHub Actions")
@@ -688,14 +734,7 @@ if __name__ == "__main__":
 
 
 class Authorship(unittest.TestCase):
-    """Nothing promises authorship, and the join link opens the right sign-on file."""
-
-    def test_join_link(self):
-        import build_manuscript as b
-        link = b.join_html(pathlib.Path("manuscripts/P-0001-example"))
-        self.assertIn("/new/main/manuscripts/P-0001-example/people", link)
-        self.assertIn("Join this manuscript", link)
-        self.assertIn("guarantees no authorship", link)
+    """Nothing promises authorship."""
 
     def test_no_promise_of_authorship(self):
         for rel in ("README.md", "AGENTS.md", "GOVERNANCE.md", "manuscripts/README.md", "docs/index.html",
@@ -793,7 +832,7 @@ class ChangeButtons(unittest.TestCase):
         self.assertIn("Release this draft as v3", html_)
         box = b.how_box(pathlib.Path("manuscripts/P-0001-x"), st)
         self.assertIn("How this manuscript works", box)
-        for word in ("Join this manuscript", "Suggest an edit", "Release this draft as v3", "doesn&#x27;t make you an author"):
+        for word in ("Suggest an edit", "Release this draft as v3", "not drafts or other releases"):
             self.assertIn(word, box)
         self.assertIn("Mark v2 preprint", html_)
         self.assertIn("version%3A%20v2", html_)
@@ -805,3 +844,18 @@ class EmailShown(unittest.TestCase):
         import build_manuscript as b
         self.assertEqual(b.shown("Ada Lovelace <ada@example.org>"), "Ada Lovelace (ada at example.org)")
         self.assertEqual(b.shown("Ada Lovelace"), "Ada Lovelace")
+
+
+class References(unittest.TestCase):
+    def test_cited_keys(self):
+        import build_manuscript as b
+        text = ("As shown [@smith2020; @lee-2021, p. 3].\n@jones1999 says so.\nMail ada@example.org.\n"
+                "Inline `@notakey` and [-@kim2018].\n```\n@code\n```\n")
+        self.assertEqual(b.cited_keys(text), {"smith2020", "lee-2021", "jones1999", "kim2018"})
+        self.assertEqual(b.bib_keys("@article{smith2020,\n title={x}}\n@comment{note,}\n@Book{lee-2021 ,\n}"),
+                         {"smith2020", "lee-2021"})
+
+    def test_history_link(self):
+        import build_manuscript as b
+        self.assertTrue(b.history_url(pathlib.Path("manuscripts/P-0001-x")).endswith(
+            "/commits/main/manuscripts/P-0001-x/manuscript.md"))

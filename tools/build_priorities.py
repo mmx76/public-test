@@ -41,6 +41,34 @@ def work_folders():
     return out
 
 
+STAGES = ("Planned", "In progress", "Reported")
+
+
+def preregistrations():
+    """{"projects/ada/P-0001-x": {"status", "manuscripts"}} for every project folder with a PREREGISTRATION.md.
+
+    Planned: no manuscript names the folder yet. In progress: a manuscript's manuscript.md or README.md names
+    its path. Reported: a manuscript that names it has released a version.
+    """
+    texts = {}
+    base = ROOT / "manuscripts"
+    if base.is_dir():
+        for m in sorted(d for d in base.iterdir() if d.is_dir()):
+            texts[m.name] = (" ".join(p.read_text(encoding="utf-8", errors="replace")
+                                      for p in (m / "manuscript.md", m / "README.md") if p.is_file()),
+                             any((m / "versions").glob("v*.md")) if (m / "versions").is_dir() else False)
+    locks = load_json(STATUS / "prereg-lock.json", {})
+    out = {}
+    for pre in sorted((ROOT / "projects").glob("*/*/PREREGISTRATION.md")):
+        folder = pre.parent.relative_to(ROOT).as_posix()
+        citing = [name for name, (text, _) in texts.items() if re.search(re.escape(folder) + r"(?![\w-])", text)]
+        released = any(texts[name][1] for name in citing)
+        out[folder] = {"status": "Reported" if released else "In progress" if citing else "Planned",
+                       "manuscripts": citing,
+                       "locked": str((locks.get(f"{folder}/PREREGISTRATION.md") or {}).get("locked_at", ""))}
+    return out
+
+
 def accounts(folders):
     """[{"user", "folders"}] for every account with a project folder on a question."""
     by_user = {}
@@ -49,10 +77,12 @@ def accounts(folders):
     return [{"user": u, "folders": by_user[u]} for u in sorted(by_user, key=str.lower)]
 
 
-def status_cell(accts):
-    parts = []
+def status_cell(accts, pre=None):
+    pre, parts = pre or {}, []
     for a in accts:
-        text = f"{a['user']} (" + ", ".join(f"[{f.split('/')[-1]}]({f})" for f in a["folders"]) + ")"
+        text = f"{a['user']} (" + ", ".join(f"[{f.split('/')[-1]}]({f})"
+                                           + (f": pre-registration {pre[f]['status'].lower()}" if f in pre else "")
+                                           for f in a["folders"]) + ")"
         parts.append(text)
     return "<br>".join(parts)
 
@@ -66,6 +96,7 @@ def build(day):
     talk = load_json(STATUS / "discussions.json", {})
     repo, votes = data.get("repo", ""), data.get("items", {})
     work = work_folders()
+    pre = preregistrations()
     rows = []
     for pid, path in numbered().items():
         v = votes.get(pid, {})
@@ -75,6 +106,10 @@ def build(day):
             "closed": bool(v.get("closed")),
             "issue": f"https://github.com/{repo}/issues/{v['issue']}" if repo and v.get("issue") else "",
             "discussion": talk.get(pid, "") if str(talk.get(pid, "")).startswith("https://github.com/") else "",
+            "preregistrations": sorted(
+                ({"path": f, "user": f.split("/")[1], "folder": f.split("/")[-1], **pre[f]}
+                 for f in work.get(pid, []) if f in pre),
+                key=lambda x: (STAGES.index(x["status"]), x["path"])),
         })
     rows.sort(key=lambda r: (r["closed"], -r["votes"], r["id"]))
     lines = ["## Priorities", "",
@@ -92,7 +127,7 @@ def build(day):
         n += 1
         r["rank"] = n
         vote = f"[{r['votes']}]({r['issue']})" if r["issue"] else str(r["votes"])
-        lines.append(f"| {n} | {r['id']} | {q} | {vote} | {status_cell(r['accounts'])} |")
+        lines.append(f"| {n} | {r['id']} | {q} | {vote} | {status_cell(r['accounts'], pre)} |")
     if closed:
         lines += ["", "## Closed", ""] + closed
     lines += ["", HOW.replace("## How it works", "### How the priorities list works").rstrip()]

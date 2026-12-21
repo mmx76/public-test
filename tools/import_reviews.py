@@ -11,10 +11,10 @@ comment linking the file. A review may come as one attached DOCX or PDF file
 which links it and keeps the file's comments. The file's own text is read only
 for the checks, never copied in, since most attachments are a marked-up copy of
 the manuscript.
-A file over 10 MB, a DOCX with macros, embedded objects or charts, a PDF with
-embedded files or scripts, a PDF whose text can't be read, or any other kind
-of attachment is refused. So is a review that names a restricted dataset next
-to a number, looks like a data table, holds what looks like a secret, names no
+A file over 10 MB, a DOCX with macros or embedded files, a PDF with embedded
+files or scripts, a PDF whose text can't be read, or any other kind of
+attachment is refused; charts and pasted tables are fine. So is a review that
+names a restricted dataset next to a number, holds what looks like a secret, names no
 known manuscript, gives no name or an invalid email: its issue is closed with the reason. Without GITHUB_TOKEN this does
 nothing.
 """
@@ -32,7 +32,7 @@ from html import unescape
 import build_manuscript
 import issue_forms
 import check_pr
-from commons import ROOT, datasets, restricted_names, today
+from commons import ROOT, restricted_names, today
 
 MAX_PER_RUN = 25
 MAX_CHARS = 40000
@@ -85,8 +85,8 @@ def docx_text(raw):
         return "", "", "isn't a readable DOCX file"
     if any(n.lower().endswith("vbaproject.bin") for n in names):
         return "", "", "holds macros"
-    if any(n.startswith(("word/embeddings/", "word/charts/")) for n in names):
-        return "", "", "holds embedded objects or charts, which can carry data"
+    if any(n.startswith("word/embeddings/") for n in names):
+        return "", "", "holds embedded files, which can carry data or programs"
     if "word/document.xml" not in names or sum(i.file_size for i in z.infolist()) > 5 * MAX_FILE:
         return "", "", "isn't a readable DOCX file"
 
@@ -133,7 +133,7 @@ def pdf_text(raw):
 
 def take(reviews, day=None):
     """reviews: (issue number, GitHub login, form fields). Returns ({number: file written}, {number: reason held})."""
-    names = restricted_names(datasets())
+    names = restricted_names()
     day = day or today().isoformat()
     written, held = {}, {}
     for number, login, form in reviews:
@@ -176,8 +176,6 @@ def take(reviews, day=None):
             reason = f"is longer than {MAX_CHARS} characters"
         elif len(re.findall(r"https?://", text)) > MAX_LINKS:
             reason = f"has more than {MAX_LINKS} links"
-        elif looks_like_table(text) or looks_like_table(extracted):
-            reason = "looks like a data table; reviews are text, and data never comes in this way"
         if reason:
             held[number] = reason
             continue
@@ -220,10 +218,11 @@ def main():
     for n, rel in written.items():
         issue_forms.close(n, f"Thanks! Your review is filed as [`{rel}`](https://github.com/{repo}/blob/main/{rel}) "
                              "and listed on the manuscript's page. Reviews are suggestions, and listing guarantees no authorship: "
-                             "the people involved negotiate it.")
+                             "the corresponding author decides co-authorship based on contributions.")
         print(f"review #{n} filed as {rel}")
     for n, reason in held.items():
-        issue_forms.close(n, f"This review wasn't filed: it {reason}. Please fix that and share it again.")
+        issue_forms.close(n, f"Thanks for the review! I couldn't file it yet because it {reason}. You're welcome to "
+                             "fix that and share it again.")
         print(f"review #{n} held: {reason}")
 
 

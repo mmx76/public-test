@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pull request checks: folders, one-line questions, pre-registration lock, data and secrets.
+"""Pull request checks: folders, one-line questions, pre-registration lock, data, no-AI datasets and secrets.
 
 Everyone works in projects/<their-github-name>/; questions in priorities/ are
 append-only, one line each; a pre-registration, where a project
@@ -10,10 +10,11 @@ Reads from the environment (the checks Action sets these from the pull request):
   PR_AUTHOR       GitHub login of the pull request's author
   PR_BODY         the pull request's description (a manuscript change may say
                   "Written by: AI", "Written by: human" or "Written by: mixed")
-  PR_LABELS       comma-separated labels; a passed contributor vote adds infra:
-                    infra        lets a pull request change files outside projects/<author>/
-                                 (shared tooling), maintain questions (fix or remove spam) and
-                                 withdraw (delete, never edit) a locked pre-registration
+  PR_LABELS       comma-separated labels; a passed rules vote adds infra:
+                    infra        lets a pull request change the rule files (.github/, tools/, relay/,
+                                 README.md, GOVERNANCE.md, AGENTS.md, the licences, datasets/README.md),
+                                 maintain questions (fix or remove spam) and withdraw (delete, never
+                                 edit) a locked pre-registration
 Exits 1 with one ::error line per problem.
 """
 import argparse
@@ -24,8 +25,9 @@ import re
 import subprocess
 import sys
 
-from commons import (ACCESS, AI_TOOLS, BOT_FILES, DATASET_NOTE, MANUSCRIPTS_END, MANUSCRIPTS_START, ROOT, datasets,
-                     dataset_header, one_line_problem, readme_priorities, readme_section, restricted_names, today)
+from governance import is_rule_file
+from commons import (AI_TRAILER, BOT_FILES, DATASET_LISTS, MANUSCRIPTS_END, MANUSCRIPTS_START, NO_AI, RESTRICTED,
+                     ROOT, one_line_problem, readme_priorities, readme_section, restricted_list, restricted_names)
 
 MAX_BYTES = 5_000_000
 MAX_ROWS = 500
@@ -92,7 +94,7 @@ APPEND_ONLY = ("reviews", "verifications", "notes", "versions", "status", "archi
 
 def manuscript_problems(base, ch, labels, author="", body=None):
     """Living manuscripts: manuscript.md is edited by anyone, one sentence per line; reviews, notes, versions,
-    status, the archive and sign-ons are only added; people/ holds each account's own sign-on."""
+    status and the archive are only added."""
     import build_manuscript
     probs, folders, text_changed, new_ms = [], set(), False, set()
     for st, old, new in ch:
@@ -117,22 +119,24 @@ def manuscript_problems(base, ch, labels, author="", body=None):
                             break
             if sub in APPEND_ONLY and st != "A" and "infra" not in labels:
                 probs.append((path, f"{sub}/ only takes new files: add one instead of changing or removing one"))
-            if st != "A" or "infra" in labels or path != new:
-                continue
-            if sub == "people" and author and pathlib.PurePosixPath(path).name.lower() != f"{author.lower()}.md":
-                probs.append((path, f"sign on with your own file only: people/{author}.md"))
-            if sub == "status" and author and not on_base(base, f"manuscripts/{parts[1]}/people/{author}.md"):
-                probs.append((path, f"only people signed on (people/<account>.md merged) record a preprint or "
-                                    "publication; sign on first"))
     for name in sorted(new_ms):
         readme = (ROOT / "manuscripts" / name / "README.md")
         text = readme.read_text(encoding="utf-8", errors="replace") if readme.is_file() else ""
-        m = build_manuscript.DISCUSSION.search(text)  # optional: an Action opens one if there's none
-        if m and not build_manuscript.DISCUSSION_URL.match(m.group(1)):
+        # Discussion lines are optional (an Action opens one if there's none), and there may be several.
+        for link in build_manuscript.DISCUSSION.findall(text):
+            if not build_manuscript.DISCUSSION_URL.match(link):
+                probs.append((f"manuscripts/{name}/README.md",
+                              "a Discussion line is a link to one of this repository's discussions: "
+                              "'Discussion: https://github.com/<owner>/<repo>/discussions/<number>', or leave it out "
+                              "and one is opened for you"))
+        who = build_manuscript.CORRESPONDING.search(text)
+        if not who:
             probs.append((f"manuscripts/{name}/README.md",
-                          "a Discussion line is a link to one of this repository's discussions: "
-                          "'Discussion: https://github.com/<owner>/<repo>/discussions/<number>', or leave it out "
-                          "and one is opened for you"))
+                          "a new manuscript names its corresponding author, who decides its authors and answers for "
+                          f"preprints and publications (not drafts): 'Corresponding author: Your Name <you@example.org> (@{author or 'account'})'"))
+        elif author and who.group("account").lower() != author.lower():
+            probs.append((f"manuscripts/{name}/README.md",
+                          f"the corresponding author is whoever starts the manuscript, so the line ends in (@{author})"))
     versions = [new for st, _, new in ch if st == "A" and re.match(r"^manuscripts/[^/]+/versions/", new)]
     if versions and any(not re.match(r"^manuscripts/[^/]+/versions/", p) for st, o, n in ch for p in (o, n)):
         probs.append((versions[0], "a version is released in a pull request of its own, with only its versions/ file"))
@@ -142,17 +146,6 @@ def manuscript_problems(base, ch, labels, author="", body=None):
         if f.is_dir():
             probs += [(f.relative_to(ROOT).as_posix(), m) for m in build_manuscript.check(f, numbered)]
     return probs
-
-
-def base_datasets(base):
-    """{slug: header} from each dataset's newest note on the base branch."""
-    from commons import dataset_header, latest_notes
-    out = {}
-    paths = git("ls-tree", "-r", "--name-only", base, "--", "datasets/").split()
-    for slug, f in latest_notes(paths).items():
-        r = subprocess.run(["git", "show", f"{base}:{f}"], cwd=ROOT, capture_output=True, text=True)
-        out[slug] = dataset_header(r.stdout)
-    return out
 
 
 def base_lock(base):
@@ -176,7 +169,7 @@ def picture_allowed(path):
     return parts[:2] == ("docs", "assets") or (len(parts) >= 4 and parts[0] == "manuscripts" and parts[2] == "figures")
 
 
-def data_problems(path, sets=None):
+def data_problems(path):
     """Data never goes in this repository: no data files, per-person tables or binaries."""
     full = ROOT / path
     if not full.is_file():
@@ -206,6 +199,30 @@ def data_problems(path, sets=None):
         if len(lines) - 1 > MAX_ROWS:
             probs.append(f"has {len(lines) - 1} rows; tables over {MAX_ROWS} rows look like per-person data")
     return probs
+
+
+CODE = (".py", ".r", ".rmd", ".qmd", ".ipynb", ".jl", ".sh", ".sql", ".do", ".sas", ".sps", ".m", ".js", ".ts")
+AI_WRITTEN = re.compile(r"^\s*Written by:\s*(AI|mixed)\b", re.I | re.M)
+
+
+def ai_written(base, body):
+    """True when the pull request says AI or mixed, or a commit in it carries an AI tool's trailer."""
+    if AI_WRITTEN.search(body or ""):
+        return True
+    return bool(AI_TRAILER.search(git("log", "--format=%B", f"{base}..HEAD")))
+
+
+def no_ai_problems(base, path, names):
+    """Code lines an AI-written pull request adds that name a dataset whose terms forbid AI tools."""
+    if not names or not path.lower().endswith(CODE) or path.startswith(("datasets/", "tools/tests/")):
+        return []
+    rx = re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, names)) + r")(?![A-Za-z-])")
+    for line in added_lines(base, path):
+        m = rx.search(line)
+        if m:
+            return [f"names {m.group(1)}, whose terms forbid using AI tools with the data, in code an AI wrote; "
+                    "this dataset's analysis is written by people (see datasets/no-ai.txt)"]
+    return []
 
 
 def restricted_problems(path, names):
@@ -284,48 +301,37 @@ def check(base, author, labels, body=None):
                 if prob:
                     err(new, f"a question {prob}")
 
-    # 3. Folders: everyone works only in projects/<author>/ (and priorities/, above).
-    own = f"projects/{author}/"
-    sets = base_datasets(base)  # data rules read the base branch, so a PR can't approve its own data
-    base_notes = git("ls-tree", "-r", "--name-only", base, "--", "datasets/").split()
-    # datasets/ is append-only: a dated note is added, never edited or deleted, by anyone.
+    # 3. Datasets: datasets/ holds only README.md and the two name lists (restricted.txt, no-ai.txt).
+    #    A name may be added freely; removing one loosens a guard, so it takes a rules vote (infra).
+    def at_base(path):
+        shown = subprocess.run(["git", "show", f"{base}:{path}"], cwd=ROOT, capture_output=True, text=True)
+        return shown.stdout if shown.returncode == 0 else ""
+
+    def now(path):
+        return (ROOT / path).read_text(encoding="utf-8", errors="replace") if (ROOT / path).is_file() else ""
+
+    base_lists = {p: at_base(p) for p in DATASET_LISTS}
     for st, old, new in ch:
-        if not (old.startswith("datasets/") or new.startswith("datasets/")):
-            continue
-        if new == "datasets/README.md":
-            if "infra" not in labels:
-                err(new, "datasets/README.md changes only after a contributor vote on the rules")
-            continue
-        if st != "A":
-            err(old, "dataset notes are never edited or deleted; add a new dated note instead "
-                     "(datasets/<name>/<YYYY-MM-DD>.md)")
-            continue
-        m = DATASET_NOTE.match(new)
-        if not m:
-            err(new, "a dataset note goes in datasets/<name>/<YYYY-MM-DD>.md, with a lower-case name")
-            continue
-        slug, day = m.groups()
-        if day > today().isoformat():
-            err(new, "is dated in the future")
-        older = [p for p in base_notes if p.startswith(f"datasets/{slug}/")]
-        if any(pathlib.PurePosixPath(p).stem >= day for p in older):
-            err(new, f"must be dated after the newest note already in datasets/{slug}/")
-        if sum(1 for _, _, n in ch if n.startswith(f"datasets/{slug}/")) > 1:
-            err(new, "add one note per dataset per pull request")
-        head = dataset_header((ROOT / new).read_text(encoding="utf-8", errors="replace")) if (ROOT / new).is_file() else {}
-        if head.get("access") not in ACCESS:
-            err(new, f"needs a header with access: one of {', '.join(ACCESS)} (see datasets/README.md)")
-        if head.get("ai_tools") not in AI_TOOLS:
-            err(new, f"needs a header with ai_tools: one of {', '.join(AI_TOOLS)} (see datasets/README.md)")
+        if st != "D" and new.startswith("datasets/") and new not in ("datasets/README.md",) + DATASET_LISTS:
+            err(new, "datasets/ holds only README.md, restricted.txt and no-ai.txt; the repository never holds "
+                     "data or per-dataset notes")
+        for lst in DATASET_LISTS:
+            if st in "DR" and old == lst:
+                err(old, "this dataset list is never removed or renamed")
+    for lst in DATASET_LISTS:
+        if lst in touched:
+            gone = restricted_list(base_lists[lst]) - restricted_list(now(lst))
+            if gone and "infra" not in labels:
+                err(lst, f"removing {', '.join(sorted(gone))} from {lst} is a rule change, "
+                         "which merges after a rules vote (see GOVERNANCE.md)")
+    base_list = base_lists[RESTRICTED]
     if "infra" not in labels:
         for p in touched:
             if p.startswith("datasets/"):
                 continue
-            if p.startswith("manuscripts/") and len(pathlib.PurePosixPath(p).parts) >= 3:
-                continue
-            if not (p.startswith(own) or p.startswith("priorities/")):
-                err(p, f"is outside {own}; pull requests change only files there, or add a question "
-                       "(shared tooling needs a passed contributor vote)")
+            if is_rule_file(p):
+                err(p, "is one of the rules or the machinery that runs them, which change after a rules vote "
+                       "(see GOVERNANCE.md); the vote adds the infra label and these checks then pass")
 
     # 4. Pre-registrations (optional, but binding once used): merged before the work
     #    it plans, then locked. A folder with no PREREGISTRATION.md is exploratory.
@@ -360,10 +366,17 @@ def check(base, author, labels, body=None):
         err(p, m)
 
     # 5. Data, restricted numbers and 6. secrets.
-    names = restricted_names({**datasets(), **sets})
+    # Names on main's list and any this pull request adds: a pull request can't drop a name to slip a number in.
+    names = restricted_names(restricted_list(base_list) | restricted_list(
+        (ROOT / RESTRICTED).read_text(encoding="utf-8", errors="replace") if (ROOT / RESTRICTED).is_file() else ""))
+    no_ai = restricted_names(restricted_list(base_lists[NO_AI]) | restricted_list(now(NO_AI)))
+    by_ai = ai_written(base, body)
     for p in added_or_changed:  # no label or vote overrides these
-        for prob in data_problems(p, sets) + restricted_problems(p, names):
+        for prob in data_problems(p) + restricted_problems(p, names):
             err(p, prob)
+        if by_ai:
+            for prob in no_ai_problems(base, p, no_ai):
+                err(p, prob)
         for prob in secret_problems(p):
             err(p, prob)
     return errors, warnings

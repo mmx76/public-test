@@ -105,8 +105,14 @@ def render(readme):
     }
 
 
+PREREG = PAGE.parent.parent / ".github" / "preregistration-template.md"
+
+
 def rebuilt(page, readme):
-    for name, body in render(readme).items():
+    template = PREREG.read_text(encoding="utf-8") if PREREG.is_file() else ""
+    # The pre-registration template, for the website's "Pre-register an answer" buttons.
+    found = {**render(readme), "PREREG": html.escape(template, quote=False).rstrip()}
+    for name, body in found.items():
         start, end = f"<!-- README {name} START -->", f"<!-- README {name} END -->"
         if start not in page or end not in page:
             sys.exit(f"docs/index.html needs the markers {start} and {end}")

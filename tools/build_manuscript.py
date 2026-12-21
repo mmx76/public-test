@@ -5,26 +5,27 @@ A manuscript belongs to a question, not to a person. It lives in
 manuscripts/P-NNNN-<short-name>/ (several manuscripts may answer one question)
 and holds:
 
-  README.md               "# <title>", "Question: P-NNNN" and "Discussion: <link>"
-                          (the question's GitHub Discussion, opened first so people can sign on)
+  README.md               "# <title>", "Question: P-NNNN", "Corresponding author: Name <email> (@account)"
+                          and, optionally, one or more "Discussion: <link>" lines
   manuscript.md           the living text, one sentence per line
-  people/<account>.md     one file per person who signed on, added by that account
+  references.bib          the entries it cites as [@key], if it cites anything
   reviews/ai/, reviews/human/, verifications/human/
                           reviews and checks of the numbers, one file each, never edited
   notes/ai/, notes/human/ anything else (responses, change notes)
   versions/vN.md          a released version; the site keeps every one
   status/YYYY-MM-DD-preprint.md, YYYY-MM-DD-published.md
-                          a signed-on person recording that a released version
+                          the corresponding author recording that a released version
                           was posted as a preprint or published
   figures/                images the text shows
   archive/                earlier drafts kept for the record, never edited
 
-Nobody leads a manuscript. Anyone edits manuscript.md by pull request and git
-records every edit; each pull request that changes it says whether
-its text is AI-written, human-written or mixed ("Written by: AI | human |
-mixed"), and the merge records it as a "Written-by:" trailer. Small edits merge
-after the checks; big changes and versions need votes from the people signed on
-(see GOVERNANCE.md and tools/governance.py).
+Whoever starts a manuscript is its corresponding author: they decide when to
+release a version and who its co-authors are, and answer only for versions they
+post as preprints or publish. Anyone edits
+manuscript.md by pull request and git records every edit; each pull request that
+changes it says whether its text is AI-written, human-written or mixed ("Written
+by: AI | human | mixed"), and the merge records it as a "Written-by:" trailer.
+Edits merge after the checks (see GOVERNANCE.md and tools/governance.py).
 
 A human review or verification starts with a header naming the person:
 
@@ -78,10 +79,15 @@ ACCOUNT = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})\.md$")
 QUESTION = re.compile(r"^Question: (P-\d{4})\s*$", re.M)
 DISCUSSION = re.compile(r"^Discussion: (\S+)\s*$", re.M)
 DISCUSSION_URL = re.compile(r"^https://github\.com/[\w.-]+/[\w.-]+/discussions/\d+$")
+CORRESPONDING = re.compile(r"^Corresponding author:\s*(?P<name>[^<>\n]+?)\s*<(?P<email>[^<>@\s]+@[^<>@\s]+)>\s*"
+                           r"\(@(?P<account>[A-Za-z0-9][A-Za-z0-9-]{0,38})\)\s*$", re.M)
 WRITTEN = re.compile(r"^Written-by: (ai|human|mixed)\s*$", re.M | re.I)
 INITIAL = re.compile(r"^Initial text: (AI-written|human-written|mixed)", re.M)
 CATEGORIES = ("Published", "Preprint", "Human reviewed", "Pending human review")
 TEXT = "manuscript.md"
+BIB = "references.bib"
+CITE = re.compile(r"(?:^|(?<=[\s\[;-]))@([A-Za-z0-9_][\w:.#$%&\-+?<>~/]*)")
+BIB_KEY = re.compile(r"^\s*@(?!comment|string|preamble)\w+\s*\{\s*([^,\s]+)\s*,", re.M | re.I)
 READER = "markdown-raw_tex-raw_attribute"
 SUBS = {"reviews": ("ai", "human"), "verifications": ("human",), "notes": ("ai", "human")}
 LIST_START = "<!-- MANUSCRIPTS LIST START -->"  # the same markers as commons.MANUSCRIPTS_START and _END
@@ -169,9 +175,16 @@ def versions(folder):
     return sorted(found)
 
 
-def people(folder):
-    d = folder / "people"
-    return sorted(p.stem for p in d.glob("*.md") if ACCOUNT.match(p.name)) if d.is_dir() else []
+def contributors(folder):
+    """How many people have had a change to this manuscript merged (distinct commit authors)."""
+    rows = git("log", "--format=%an%x09%ae", "--", rel(folder)).splitlines()
+    return len({r.split("\t")[-1].lower() for r in rows if r.strip() and "[bot]" not in r})
+
+
+def corresponding_author(folder):
+    """(name, account) of the corresponding author from README.md, or ("", "")."""
+    m = CORRESPONDING.search(readme(folder))
+    return (m.group("name"), m.group("account")) if m else ("", "")
 
 
 def files(folder, sub, side):
@@ -179,16 +192,21 @@ def files(folder, sub, side):
     return sorted(d.glob("*.md")) if d.is_dir() else []
 
 
-def discussion(folder):
-    """The README's Discussion link, or else the one the Maintain action opened (status/discussions.json)."""
-    m = DISCUSSION.search(readme(folder))
-    if m and DISCUSSION_URL.match(m.group(1)):
-        return m.group(1)
+def discussions(folder):
+    """Every Discussion link in the README (there may be several), else the one the Maintain action opened."""
+    links = [u for u in DISCUSSION.findall(readme(folder)) if DISCUSSION_URL.match(u)]
+    if links:
+        return links
     try:
         url = json.loads((ROOT / "status" / "discussions.json").read_text(encoding="utf-8")).get(folder.name, "")
     except (OSError, ValueError, AttributeError):
-        return ""
-    return url if DISCUSSION_URL.match(url or "") else ""
+        return []
+    return [url] if DISCUSSION_URL.match(url or "") else []
+
+
+def discussion(folder):
+    found = discussions(folder)
+    return found[0] if found else ""
 
 
 def check(folder, numbered=None):
@@ -208,9 +226,6 @@ def check(folder, numbered=None):
     nums = [n for n, _ in versions(folder)]
     if nums != list(range(1, len(nums) + 1)):
         problems.append(f"{rel(folder)}/versions: versions are v1.md, v2.md, ... with no gaps")
-    for p in (folder / "people").glob("*") if (folder / "people").is_dir() else []:
-        if not ACCOUNT.match(p.name):
-            problems.append(f"{rel(p)}: people/ holds one <github-account>.md per person who signed on")
     for sub, sides in SUBS.items():
         d = folder / sub
         if d.is_dir():
@@ -222,6 +237,11 @@ def check(folder, numbered=None):
             if not PERSON.match(person(header(read(p))[0])):
                 problems.append(f"{rel(p)}: a human {sub[:-1]} starts with a header naming the person and "
                                 "their email: 'reviewer: Name <email>'")
+    if (folder / TEXT).is_file():
+        missing = sorted(cited_keys(read(folder / TEXT)) - bib_keys(bib_of(folder)))
+        for k in missing:
+            problems.append(f"{rel(folder / TEXT)}: cites @{k}, which isn't in {BIB}"
+                            + ("" if (folder / BIB).is_file() else " (add a references.bib)"))
     d = folder / "status"
     if d.is_dir():
         for p in d.iterdir():
@@ -262,8 +282,12 @@ def status(folder):
     vs = versions(folder)
     newest = f"v{vs[-1][0]}" if vs else ""
     out = {"category": "Pending human review", "question": folder.name[:6], "versions": [f"v{n}" for n, _ in vs],
-           "written": written(folder), "people": people(folder), "discussion": discussion(folder),
+           "written": written(folder), "contributors": contributors(folder),
+           "corresponding": corresponding_author(folder)[0], "discussion": discussion(folder),
+           "discussions": discussions(folder),
            "reviewers": [], "date": "", "venue": "", "link": "", "badges": []}
+    when = git("log", "--format=%cI", "--", rel(folder)).split()  # newest first; needs the full history
+    out.update(started=when[-1] if when else "", updated=when[0] if when else "")
     for sub in ("reviews", "verifications"):
         for p in files(folder, sub, "human"):
             head = header(read(p))[0]
@@ -290,6 +314,31 @@ def status(folder):
         best = max(out["badges"], key=lambda b: (b["kind"] == "Published", b["date"]))
         out.update(category=best["kind"], date=best["date"], venue=best["venue"], link=best["link"])
     return out
+
+
+def cited_keys(text):
+    """Citation keys a manuscript cites as [@key] or @key, outside code."""
+    keys, fence = set(), False
+    for line in text.splitlines():
+        if line.lstrip().startswith(("```", "~~~")):
+            fence = not fence
+            continue
+        if fence:
+            continue
+        for k in CITE.findall(re.sub(r"`[^`]*`", "", line)):
+            keys.add(k.rstrip(":.#$%&-+?<>~/"))
+    return keys
+
+
+def bib_keys(text):
+    return set(BIB_KEY.findall(text or ""))
+
+
+def bib_of(folder, at=None):
+    """The manuscript's references.bib, now or at a commit ("" if it has none)."""
+    if at is None:
+        return read(folder / BIB) if (folder / BIB).is_file() else ""
+    return git("show", f"{at}:{rel(folder / BIB)}")
 
 
 def text_of(folder, at=None):
@@ -358,17 +407,22 @@ PAGE_CSS = """<style>
 """
 
 
-def render(md, out, stem, title, top_html, html_name=None):
-    """HTML, DOCX and PDF from a Markdown file, if pandoc is installed."""
+def render(md, out, stem, title, top_html, html_name=None, bib=""):
+    """HTML, DOCX and PDF from a Markdown file, if pandoc is installed; bib is references.bib's text."""
     if not shutil.which("pandoc"):
         return
+    refs = out / f"{stem}-references.bib"
+    cite = []
+    if bib.strip():
+        refs.write_text(bib, encoding="utf-8")
+        cite = ["--citeproc", "--bibliography", str(refs)]
     top = out / f"{stem}-links.html"
     top.write_text(top_html, encoding="utf-8")
     head = out / f"{stem}-style.html"
     head.write_text(PAGE_CSS, encoding="utf-8")
     bare = out / f"{stem}-noimages.md"
     bare.write_text(safe(md.read_text(encoding="utf-8"), keep_images=False), encoding="utf-8")
-    meta = ["--metadata", f"title={title}", "-f", READER]
+    meta = ["--metadata", f"title={title}", "-f", READER, *cite]
     subprocess.run(["pandoc", "--sandbox", str(md), "--standalone", "--mathjax", *meta, "--include-before-body",
                     str(top), "--include-in-header", str(head), "-o", str(out / (html_name or f"{stem}.html"))], check=True)
     subprocess.run(["pandoc", str(bare), *meta, "-o", str(out / f"{stem}.docx")], check=True)
@@ -381,14 +435,20 @@ def render(md, out, stem, title, top_html, html_name=None):
     top.unlink()
     head.unlink()
     bare.unlink()
+    if cite:
+        refs.unlink()
 
 
 def build(folder):
     """The living draft: manuscript.md, then reviews, verifications and the people they credit."""
     title = title_of(folder)
     st = status(folder)
+    bib = bib_of(folder)
     lines = [f"> Living draft ({st['written']}), rebuilt on every merge. Anyone can edit it by pull request; "
              "every edit is in the git history.", "", text_of(folder).strip() or "No text yet.", ""]
+    if bib.strip():
+        lines += ["## References", "", "::: {#refs}", ":::", ""]
+    lines += [f"[Recent changes to this text]({history_url(folder)}): every edit, who made it and when.", ""]
     credits = []
     lines += ["## Reviews and verifications", ""]
     entries = [("AI-written review", p) for p in files(folder, "reviews", "ai")]
@@ -404,9 +464,8 @@ def build(folder):
         lines += [f"### {p.stem} ({kind}{', ' + shown(who) if who else ''})", "", attachment_links(p, text).strip(), ""]
     lines += ["## Signed human reviews and checks", "",
               "Reviews are suggestions: nobody has to act on them, and they never block a change. Each person below "
-              "signed a review or a check of the numbers with their name. Being listed guarantees nothing: the people "
-              "involved negotiate authorship among themselves, under the venue's rules, and it reflects only human "
-              "contribution.", ""]
+              "signed a review or a check of the numbers with their name. Being listed guarantees nothing: the "
+              "corresponding author decides co-authorship based on contributions, and only people are authors.", ""]
     if st["written"] == "AI-written":
         lines[2:2] = ["**This manuscript is AI-written, so it has no authors.** An AI is not a person. Joining it makes "
                       "no one an author; people become authors only through substantial work of their own.", ""]
@@ -419,7 +478,7 @@ def build(folder):
     out.mkdir(exist_ok=True)
     md = out / "living.md"
     md.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    render(md, out, "manuscript", title, links_html(folder, st), html_name="index.html")
+    render(md, out, "manuscript", title, links_html(folder, st), html_name="index.html", bib=bib)
     print(f"built {rel(md)}")
 
 
@@ -435,8 +494,11 @@ def build_version(folder, n, path, outdir):
     note = header(read(path))[1].strip()
     text = text_of(folder, at)
     md = vdir / f"v{n}.md"
-    md.write_text(f"> Version {n}, released {when} and frozen. {note}\n\n{text.strip() or 'No text.'}\n", encoding="utf-8")
-    render(md, vdir, f"v{n}", f"{title} (version {n})", links_html(folder, st, version=n), html_name="index.html")
+    bib = bib_of(folder, at)
+    refs = "\n\n## References\n\n::: {#refs}\n:::\n" if bib.strip() else ""
+    md.write_text(f"> Version {n}, released {when} and frozen. {note}\n\n{text.strip() or 'No text.'}\n{refs}", encoding="utf-8")
+    render(md, vdir, f"v{n}", f"{title} (version {n})", links_html(folder, st, version=n), html_name="index.html",
+           bib=bib)
     md.unlink()
     prev_at = version_commit(folder / "versions" / f"v{n - 1}.md") if n > 1 else None
     old = text_of(folder, prev_at) if prev_at else ""
@@ -502,25 +564,25 @@ def attachment_links(review, text):
     return text.replace("](ATTACHMENT)", ")")
 
 
+def history_url(folder):
+    """GitHub's list of every commit that changed the manuscript's text."""
+    return f"https://github.com/{repo_name()}/commits/main/manuscripts/{folder.name}/{TEXT}"
+
+
 def review_form(name):
     """The address of the GitHub review form for one manuscript, with its name filled in."""
     return f"https://github.com/{repo_name()}/issues/new?template=review.yml&manuscript={name}"
 
 
-JOIN_NOTE = ("I joined this manuscript. Joining guarantees nothing: authorship is negotiated among the people "
-             "involved, under the venue's rules, and reflects only human contribution. A fully AI-written manuscript "
-             "has no authors.")
-
-
-HOW = (("Join", "Sign on to get a vote on this manuscript. It doesn't make you an author."),
-       ("Edit", "Anyone can suggest edits. Big changes need a yes from people signed on."),
-       ("Release", "Freezing a version takes 7 days of voting by people signed on, and passes if more say yes "
-                   "than no and nobody has put it on hold."))
+HOW = (("Edit", "Anyone can suggest an edit. It merges once the checks pass, and anyone can undo a merged change "
+                "with /revert."),
+       ("Release", "The corresponding author releases a version when they're ready. They answer only for "
+                   "versions they post as preprints or publish, not drafts or other releases."))
 
 
 def how_box(folder, st):
     """The "How this manuscript works" box: each line beside the button that does it."""
-    buttons = [join_html(folder, short=True)] + change_buttons(folder, st)[:2]
+    buttons = change_buttons(folder, st)[:2]
     rows = "".join(f'<div class="step">{b}<span><b>{k}:</b> {html.escape(t)}</span></div>\n'
                    for b, (k, t) in zip(buttons, HOW))
     return f'<div class="how"><p class="how-title">How this manuscript works</p>\n{rows}</div>\n'
@@ -547,21 +609,6 @@ def change_buttons(folder, st):
     return out
 
 
-def join_html(folder, short=False):
-    """A Join this manuscript link: GitHub's new-file screen for people/<account>.md, filled in."""
-    base = f"https://github.com/{repo_name()}/new/main/manuscripts/{folder.name}/people"
-    value = "name: Your Name\n\n" + JOIN_NOTE + "\n"
-    script = ("var a=prompt('Your GitHub account name (the file is named after it):');"
-              "if(a){a=a.trim().replace(/^@/,'');if(/^[A-Za-z0-9-]+$/.test(a)){"
-              f"window.open('{base}?filename='+a+'.md&value='+encodeURIComponent({json.dumps(value)}));}}}}"
-              "return false;")
-    if short:
-        return f'<a href="{html.escape(base)}" onclick="{html.escape(script)}">Join this manuscript</a>'
-    return (f'<a href="{html.escape(base)}" onclick="{html.escape(script)}"><b>Join this manuscript</b></a> '
-            "(gives you a vote on big changes and versions; it guarantees no authorship, which is negotiated among "
-            "the people involved and reflects only human contribution).")
-
-
 def links_html(folder, st, version=None):
     """The panel at the top of each page: what it is, downloads, review and join, versions and history."""
     repo = repo_name()
@@ -583,36 +630,34 @@ def links_html(folder, st, version=None):
     actions = [f'<a href="{stem}.docx" download="{name}.docx">DOCX</a>',
                f'<a href="{stem}.pdf">PDF</a>',
                f'<a href="{html.escape(review_form(folder.name))}">Add a review</a>']
-    if version:
-        actions.append(join_html(folder, short=True))
-    else:
+    if not version:
         actions += change_buttons(folder, st)[2:]  # Mark preprint or published, once a version is out
     meta = [f'<a href="{html.escape(hist)}">every edit</a>']
-    if st["discussion"]:
-        meta.append(f'<a href="{html.escape(st["discussion"])}">discussion</a>')
+    for i, link in enumerate(st.get("discussions") or ([st["discussion"]] if st["discussion"] else [])):
+        meta.append(f'<a href="{html.escape(link)}">discussion{" " + str(i + 1) if i else ""}</a>')
+    if st.get("corresponding"):
+        meta.append(f"corresponding author: {html.escape(st['corresponding'])}")
     if version:
         meta.append(f'<a href="changes.html">what changed since '
                     f"{'v' + str(version - 1) if version > 1 else 'the start'}</a>")
     vs = [f'<a href="{up}">living draft</a>'] + [f'<a href="{up}{v}/">{v}</a>' for v in st["versions"]]
     about = ("Suggest an edit opens the text in GitHub's editor: keep one sentence per line, press Propose changes, "
-             "and fill in the Written by line. A big change, to the abstract, summary or conclusions, needs two "
-             "approvals from other people signed on, more yes than no, and 72 hours. Releasing a version needs at "
-             "least one yes from someone else signed on, more yes than no among those who vote, seven days and no "
-             "hold. A sign-on counts while that person has had an edit to the manuscript merged in the last six "
-             "months; joining counts as one. Mark preprint or published records where a released version went. "
-             "Reviews are suggestions: nobody has to act on one. A review is filed with your name, GitHub account "
-             "and email, all public, as text or a DOCX or PDF with comments. Joining adds "
-             f"<code>people/&lt;your-account&gt;.md</code> and gives you a vote on big changes and versions. "
-             "Nothing guarantees authorship: the people involved negotiate it under the venue's rules, it reflects "
-             "only human contribution, and a fully AI-written manuscript has no authors. Disagree with a passage? "
-             "Say so on the discussion board; a change to the conclusions goes to a vote. To build any past state, "
-             f"comment <code>/build {folder.name} &lt;commit, tag or date&gt;</code> on any issue.")
+             "and fill in the Written by line. Edits merge once the checks pass; a person's very first change to the "
+             "repository waits for a yes from another contributor, or 72 hours with no objection. Anyone can undo a "
+             "merged change by commenting /revert on its pull request. Cite as [@key] with the entry in "
+             "references.bib. The corresponding author, who started the manuscript, releases versions and records "
+             "preprints and publications; they answer only for those, not drafts. Reviews are suggestions: "
+             "nobody has to act on one. A review is filed with your name, GitHub account and email, all public, as "
+             "text or a DOCX or PDF with comments. Authorship is optional: the corresponding author decides "
+             "co-authorship based on contributions, only people are authors, and a fully AI-written manuscript has no "
+             "authors. Disagree with a passage? Say so on the discussion board. To build any past state, comment "
+             f"<code>/build {folder.name} &lt;commit, tag or date&gt;</code> on any issue.")
     return (f'<nav class="ms">\n<p class="crumb"><a href="{home}">Scientific Commons</a> · Question {st["question"]}</p>\n'
             f'<p class="tags">{"".join(x if x.startswith("<a ") else f"<span>{x}</span>" for x in tags)}</p>\n'
             + ("" if version else how_box(folder, st)) +
             f'<p class="actions">{" ".join(actions)}</p>\n'
             f'<p class="meta">Versions: {" · ".join(vs)} · {" · ".join(meta)}</p>\n'
-            f'<details><summary>How reviews, joining and authorship work</summary><p>{about}</p></details>\n'
+            f'<details><summary>How editing, reviews and authorship work</summary><p>{about}</p></details>\n'
             '</nav>\n')
 
 

@@ -4,7 +4,7 @@
 
 The website's question box lets anyone suggest a research question without a GitHub account. But only a GitHub account can open an issue, and the website is a set of plain files on GitHub Pages that can't hold a password or token safely: anyone could read it.
 
-So the box sends each question to this relay, a few lines of code (`worker.js`) that run on Cloudflare's servers, not on GitHub. The relay holds a GitHub token as a secret. When a question arrives, it checks it lightly and opens an issue labelled `idea` with that token. The Maintain action then runs its own spam check, adds the question to the list with no name, and closes the issue.
+So the box sends each question to this relay, a few lines of code (`worker.js`) that run on Cloudflare's servers, not on GitHub. The relay holds a GitHub token as a secret. When a question arrives, it checks that there is one and that it fits in 300 characters, then opens an issue labelled `idea` with that token. The Maintain action then adds the question to the list with no name, and closes the issue.
 
 The relay passes on only the question: not the sender's IP address, browser or anything else. Cloudflare's own request logs are off (`[observability]` in `wrangler.toml`).
 
@@ -104,7 +104,7 @@ In `docs/config.json`, set `"idea_relay_url"` to the relay's address, in a pull 
 
 ## What the relay refuses
 
-Fewer than four words, more than 300 characters, more than one link, and anything a bot puts in a hidden field on the form. Anyone determined can still send questions through it, so the Maintain action's spam check, and closing spam issues, are the real filter.
+An empty question, one over 300 characters, and anything a bot puts in a hidden field on the form. There's no spam check: we trust people, and anyone can remove a junk question through a rules vote.
 
 ## Tests
 

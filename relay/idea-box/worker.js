@@ -1,9 +1,10 @@
 // Question box relay: lets anyone ask a question on the website without a GitHub account.
 //
-// The website posts {question, website} here. This Worker checks it lightly and
-// opens an issue labelled "idea" with a bot account's token, in the same format
-// as .github/ISSUE_TEMPLATE/idea.yml. The Maintain action then runs the full
-// light check, adds the question to the list with no name and closes the issue.
+// The website posts {question, website} here. This Worker checks only that there
+// is a question of at most 300 characters, and opens an issue labelled "idea"
+// with a bot account's token, in the same format as .github/ISSUE_TEMPLATE/idea.yml.
+// The Maintain action then adds the question to the list with no name and closes
+// the issue.
 //
 // Nothing about the sender is stored or forwarded: not their IP address, browser
 // or anything else. The issue holds only the question. Cloudflare's own logs are
@@ -18,9 +19,8 @@ const MAX_CHARS = 300;
 
 export function check(question) {
   const q = String(question || "").replace(/\s+/g, " ").trim();
-  if (q.split(" ").length < 4) return [null, "Please write at least four words."];
+  if (!q) return [null, "Please write your question first."];
   if (q.length > MAX_CHARS) return [null, `Please keep it to ${MAX_CHARS} characters.`];
-  if ((q.match(/https?:\/\//g) || []).length > 1) return [null, "Please include at most one link."];
   return [q, ""];
 }
 
@@ -65,6 +65,6 @@ export default {
       body: JSON.stringify({ title: "Question", body: issueBody(q), labels: ["idea"] }),
     });
     if (!r.ok) return reply(502, "The question box is having trouble; please try again later.", origin);
-    return reply(200, "Thanks! Your question joins the list within an hour if it passes the spam check.", origin);
+    return reply(200, "Thanks! Your question joins the list within the hour.", origin);
   },
 };

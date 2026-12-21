@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import worker, { check, issueBody } from "./worker.js";
 
-assert.deepEqual(check("buy now"), [null, "Please write at least four words."]);
-assert.equal(check("see http://a and http://b now")[0], null);
+assert.deepEqual(check("   "), [null, "Please write your question first."]);
+assert.equal(check("x".repeat(301))[0], null);
+assert.equal(check("see http://a and http://b now")[0], "see http://a and http://b now");
 assert.equal(check("Does sleep   change cortical thickness?")[0], "Does sleep change cortical thickness?");
 assert.match(issueBody("Q here?"), /^### Question\n\nQ here\?\n/);
 
@@ -21,7 +22,7 @@ sent = null;
 assert.equal((await worker.fetch(post({ question: "x y z w", website: "spam" }), env)).status, 200);
 assert.equal(sent, null);
 assert.equal((await worker.fetch(post({ question: "Does sleep change things?" }, "https://evil.example"), env)).status, 403);
-assert.equal((await worker.fetch(post({ question: "too short" }), env)).status, 400);
+assert.equal((await worker.fetch(post({ question: "" }), env)).status, 400);
 // The browser's preflight before every post: an empty 204 that allows the website.
 const pre = await worker.fetch(new Request("https://relay/", { method: "OPTIONS", headers: { Origin: "https://o.github.io" } }), env);
 assert.equal(pre.status, 204);
