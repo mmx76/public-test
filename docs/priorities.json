@@ -86,8 +86,10 @@
      "path": "projects/mmx76/P-0005-trials-building-on-trials",
      "user": "mmx76",
      "folder": "P-0005-trials-building-on-trials",
-     "status": "Planned",
-     "manuscripts": [],
+     "status": "In progress",
+     "manuscripts": [
+      "P-0005-trials-building-on-trials"
+     ],
      "locked": "2026-12-20T17:21:30+00:00"
     }
    ],
