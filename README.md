@@ -2,17 +2,12 @@
 
 Scientific Commons (sci-commons) is a living experiment. Can decades of open-access scientific publications, open data, and open-source software support an alternative to the scientific publication model? Can humans and AI [share the same roads](https://mathstodon.xyz/@tao/116252708577614828) and work together toward scientific progress?
 
-We trust people. Most changes merge as soon as the checks pass, the checks are there only to catch mistakes, and anyone can undo a merged change.
-
-It works like Wikipedia for research. Anyone can edit, and every change is traced. Nobody owns a page. Contributors keep the copyright to their own words, and credit is required. Disagreements go to the discussion board. Your `projects/` folder is your scratch space; the `manuscripts/` are the shared works.
-
 ## Rules
 
-1. **Anyone, any tools.** Contribute by pull request from your fork. It merges automatically once the checks pass. Your first change, and a new manuscript, wait for one yes; rule changes take a contributor vote ([`GOVERNANCE.md`](GOVERNANCE.md)).
-2. **No data here, ever.** The repository holds links and instructions, never data. Share no result that a dataset's terms don't allow; datasets whose results may not be shared are on [the restricted list](datasets/README.md).
-3. **Be honest about who did what.** Mark AI-written work as AI-written. Pre-register before you test a hypothesis, and call everything else exploratory.
-4. **Authorship is negotiated, and only people are authors.** Anyone can edit, review or suggest. Authorship is different: do substantial work on a manuscript, and agree on the author list with the others who did. Nothing here guarantees authorship: not an edit, not a review, not a vote. The people involved agree it among themselves under the venue's rules, and it reflects only human contribution. A fully AI-written manuscript has no authors. Agent work can be acknowledged.
-5. **We trust people.** No one leads or owns anything here: whoever starts a manuscript answers for its released versions, contributors vote on the rules, and everything else is up to journal and data repository policies. The checks are there to catch mistakes, not to replace trust.
+1. **Anyone can contribute.** Submit a question or pre-registered hypothesis, with or without AI assistance. First submissions and new manuscripts require approval by one current contributor.
+2. **No data allowed.** Share no result that a dataset's terms don't allow; datasets whose results may not be shared are on [the restricted list](datasets/README.md).
+3. **Authorship is optional.** Research is its own reward. Manuscripts are started by their corresponding author who determines co-authorship based on contributions. Authors are not responsible for drafts, only for Releases.
+4. **We trust people.** No one leads or owns anything here: whoever starts a manuscript answers for its released versions, contributors vote on the rules, and everything else is up to journal and data repository policies. Automatic checks exist catch mistakes, not to replace trust.
 
 ## No admin
 
