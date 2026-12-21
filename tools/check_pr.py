@@ -282,10 +282,11 @@ def check(base, author, labels, body=None):
     shown = subprocess.run(["git", "show", f"{base}:{RESTRICTED}"], cwd=ROOT, capture_output=True, text=True)
     base_list = shown.stdout if shown.returncode == 0 else ""
     for st, old, new in ch:
-        for path in {old, new}:
-            if path.startswith("datasets/") and path not in ("datasets/README.md", RESTRICTED):
-                err(path, "datasets/ holds only README.md and restricted.txt; the repository never holds data "
-                          "or per-dataset notes")
+        if st != "D" and new.startswith("datasets/") and new not in ("datasets/README.md", RESTRICTED):
+            err(new, "datasets/ holds only README.md and restricted.txt; the repository never holds data "
+                     "or per-dataset notes")
+        if st in "DR" and old == RESTRICTED:
+            err(old, "the restricted list is never removed or renamed")
         if RESTRICTED in (old, new):
             current = ROOT / RESTRICTED
             text = current.read_text(encoding="utf-8", errors="replace") if current.is_file() else ""
