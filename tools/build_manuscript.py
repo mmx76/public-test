@@ -5,7 +5,7 @@ A manuscript belongs to a question, not to a person. It lives in
 manuscripts/P-NNNN-<short-name>/ (several manuscripts may answer one question)
 and holds:
 
-  README.md               "# <title>", "Question: P-NNNN", "Corresponding author: Name <email> (@account)"
+  README.md               "# <title>", "Question: P-NNNN"
                           and, optionally, one or more "Discussion: <link>" lines
   manuscript.md           the living text, one sentence per line
   references.bib          the entries it cites as [@key], if it cites anything
@@ -14,14 +14,15 @@ and holds:
   notes/ai/, notes/human/ anything else (responses, change notes)
   versions/vN.md          a released version; the site keeps every one
   status/YYYY-MM-DD-preprint.md, YYYY-MM-DD-published.md
-                          the corresponding author recording that a released version
+                          a record that a released version
                           was posted as a preprint or published
   figures/                images the text shows
   archive/                earlier drafts kept for the record, never edited
 
-Whoever starts a manuscript is its corresponding author: they decide when to
-release a version and who its co-authors are, and answer only for versions they
-post as preprints or publish. Anyone edits
+A manuscript has no owner and its living draft has no authors: authorship is
+settled in its discussion, only when someone shapes a version into something to
+submit. A version is released once another contributor says yes.
+Anyone edits
 manuscript.md by pull request and git records every edit; each pull request that
 changes it says whether its text is AI-written, human-written or mixed ("Written
 by: AI | human | mixed"), and the merge records it as a "Written-by:" trailer.
@@ -79,8 +80,6 @@ ACCOUNT = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})\.md$")
 QUESTION = re.compile(r"^Question: (P-\d{4})\s*$", re.M)
 DISCUSSION = re.compile(r"^Discussion: (\S+)\s*$", re.M)
 DISCUSSION_URL = re.compile(r"^https://github\.com/[\w.-]+/[\w.-]+/discussions/\d+$")
-CORRESPONDING = re.compile(r"^Corresponding author:\s*(?P<name>[^<>\n]+?)\s*<(?P<email>[^<>@\s]+@[^<>@\s]+)>\s*"
-                           r"\(@(?P<account>[A-Za-z0-9][A-Za-z0-9-]{0,38})\)\s*$", re.M)
 WRITTEN = re.compile(r"^Written-by: (ai|human|mixed)\s*$", re.M | re.I)
 INITIAL = re.compile(r"^Initial text: (AI-written|human-written|mixed)", re.M)
 CATEGORIES = ("Published", "Preprint", "Human reviewed", "Pending human review")
@@ -173,12 +172,6 @@ def versions(folder):
     d = folder / "versions"
     found = [(int(VERSION.match(p.name).group(1)), p) for p in d.glob("*.md") if VERSION.match(p.name)] if d.is_dir() else []
     return sorted(found)
-
-
-def corresponding_author(folder):
-    """(name, account) of the corresponding author from README.md, or ("", "")."""
-    m = CORRESPONDING.search(readme(folder))
-    return (m.group("name"), m.group("account")) if m else ("", "")
 
 
 def files(folder, sub, side):
@@ -277,7 +270,7 @@ def status(folder):
     newest = f"v{vs[-1][0]}" if vs else ""
     out = {"category": "Pending human review", "question": folder.name[:6], "versions": [f"v{n}" for n, _ in vs],
            "written": written(folder),
-           "corresponding": corresponding_author(folder)[0], "discussion": discussion(folder),
+           "discussion": discussion(folder),
            "discussions": discussions(folder),
            "reviewers": [], "date": "", "venue": "", "link": "", "badges": []}
     when = git("log", "--format=%cI", "--", rel(folder)).split()  # newest first; needs the full history
@@ -458,11 +451,7 @@ def build(folder):
         lines += [f"### {p.stem} ({kind}{', ' + shown(who) if who else ''})", "", attachment_links(p, text).strip(), ""]
     lines += ["## Signed human reviews and checks", "",
               "Reviews are suggestions: nobody has to act on them, and they never block a change. Each person below "
-              "signed a review or a check of the numbers with their name. Being listed guarantees nothing: the "
-              "corresponding author decides co-authorship based on contributions, and only people are authors.", ""]
-    if st["written"] == "AI-written":
-        lines[2:2] = ["**This manuscript is AI-written, so it has no authors.** An AI is not a person. Joining it makes "
-                      "no one an author; people become authors only through substantial work of their own.", ""]
+              "signed a review or a check of the numbers with their name.", ""]
     if credits:
         lines += ["| Person | Contribution | Date | Scope |", "|---|---|---|---|"]
         lines += [f"| {w} | {k} | {d} | {s} |" for w, k, d, s in credits]
@@ -571,8 +560,7 @@ def review_form(name):
 
 HOW = (("Edit", "Anyone can suggest an edit. It merges once the checks pass, and anyone can undo a merged change "
                 "with /revert."),
-       ("Release", "The corresponding author releases a version when they're ready. They answer only for "
-                   "versions they post as preprints or publish, not drafts or other releases."))
+       ("Release", "Anyone can propose a version; it's released once another contributor says yes."))
 
 
 def how_box(folder, st):
@@ -630,8 +618,6 @@ def links_html(folder, st, version=None):
     meta = [f'<a href="{html.escape(hist)}">every edit</a>']
     for i, link in enumerate(st.get("discussions") or ([st["discussion"]] if st["discussion"] else [])):
         meta.append(f'<a href="{html.escape(link)}">discussion{" " + str(i + 1) if i else ""}</a>')
-    if st.get("corresponding"):
-        meta.append(f"corresponding author: {html.escape(st['corresponding'])}")
     if version:
         meta.append(f'<a href="changes.html">what changed since '
                     f"{'v' + str(version - 1) if version > 1 else 'the start'}</a>")
@@ -640,19 +626,17 @@ def links_html(folder, st, version=None):
              "and fill in the Written by line. Edits merge once the checks pass; a person's very first change to the "
              "repository waits for a yes from another contributor, or 7 days with no objection. Anyone can undo a "
              "merged change by commenting /revert on its pull request. Cite as [@key] with the entry in "
-             "references.bib. The corresponding author, who started the manuscript, releases versions and records "
-             "preprints and publications; they answer only for those, not drafts. Reviews are suggestions: "
+             "references.bib. Nobody owns a manuscript: a version is released once another "
+             "contributor says yes. Reviews are suggestions: "
              "nobody has to act on one. A review is filed with your name, GitHub account and email, all public, as "
-             "text or a DOCX or PDF with comments. Authorship is optional: the corresponding author decides "
-             "co-authorship based on contributions, only people are authors, and a fully AI-written manuscript has no "
-             "authors. Disagree with a passage? Say so on the discussion board. To build any past state, comment "
+             "text or a DOCX or PDF with comments. Disagree with a passage? Say so on the discussion board. To build any past state, comment "
              f"<code>/build {folder.name} &lt;commit, tag or date&gt;</code> on any issue.")
     return (f'<nav class="ms">\n<p class="crumb"><a href="{home}">Scientific Commons</a> · Question {st["question"]}</p>\n'
             f'<p class="tags">{"".join(x if x.startswith("<a ") else f"<span>{x}</span>" for x in tags)}</p>\n'
             + ("" if version else how_box(folder, st)) +
             f'<p class="actions">{" ".join(actions)}</p>\n'
             f'<p class="meta">Versions: {" · ".join(vs)} · {" · ".join(meta)}</p>\n'
-            f'<details><summary>How editing, reviews and authorship work</summary><p>{about}</p></details>\n'
+            f'<details><summary>How editing and reviews work</summary><p>{about}</p></details>\n'
             '</nav>\n')
 
 

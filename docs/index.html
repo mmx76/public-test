@@ -39,9 +39,9 @@
 <ol>
   <li><b>Anyone can contribute.</b> Submit a question or pre-registered hypothesis, with or without AI assistance. Anyone can run an analysis for a pre-registered hypothesis, their own or someone else's.</li>
   <li><b>No data allowed.</b> Share no result that a dataset's terms don't allow; datasets whose results may not be shared are on <a class="repo" data-path="/blob/main/datasets/README.md" href="#">the restricted list</a>.</li>
-  <li><b>Authorship is optional.</b> Research is its own reward. Whoever starts a manuscript is its corresponding author and decides co-authorship based on contributions. Authors answer only for versions they post as preprints or publish, not drafts or other releases.</li>
-  <li><b>We trust people.</b> No one leads or owns anything here: whoever starts a manuscript decides its authors and releases, contributors vote on the rules, and everything else is up to journal and data repository policies. Automatic checks exist catch mistakes, not to replace trust.</li>
-  <li><b>Some changes need a second person.</b> Your first change and starting a new manuscript need a yes from another contributor, or 7 days with no objection. Changing the rules takes a vote: at least 5 contributors over 7 days, with more yes than no (<a class="repo" data-path="/blob/main/GOVERNANCE.md" href="#"><code>GOVERNANCE.md</code></a>).</li>
+  <li><b>Authorship is optional.</b> Research is its own reward. Like Wikipedia, living drafts have no owner and no authors: people answer for their own reviews and checks, which are listed by name. Human review and verification shape a draft, over time, into something that can be submitted. Authorship is a journal's concept: if someone wants to submit a version, who the authors are is decided in the manuscript's discussion.</li>
+  <li><b>We trust people.</b> No one leads or owns anything here, manuscripts included: contributors vote on the rules, and everything else is up to journal and data repository policies. Automatic checks exist catch mistakes, not to replace trust.</li>
+  <li><b>Some changes need a second person.</b> Your first change needs a yes from another contributor, or 7 days with no objection. Releasing a version needs a yes from another contributor. Changing the rules takes a vote: at least 5 contributors over 7 days, with more yes than no (<a class="repo" data-path="/blob/main/GOVERNANCE.md" href="#"><code>GOVERNANCE.md</code></a>).</li>
 </ol>
 <!-- README TOP END -->
 
@@ -95,16 +95,15 @@ How each hypothesis is tested, and what result would count as support or as no s
 <div id="preregs"><p class="meta">Loading…</p></div>
 
 <h2>Manuscripts</h2>
-<p>Each manuscript is one living file, edited by anyone through pull requests, and a question can have several. Each opens on its living draft, rebuilt on every merge, with every released version frozen beside it, and DOCX and PDF. Reviews are suggestions that nobody has to follow. Authorship is optional: whoever starts a manuscript decides its co-authors, only people are authors, and a fully AI-written manuscript has no authors.</p>
-<p><a id="start-ms" href="https://github.com/sci-commons/sci-commons/new/main/manuscripts">Start a manuscript</a> <span class="meta">opens GitHub's editor: fill in the question's number where it says P-XXXX, and your name. You become its corresponding author.</span></p>
+<p>Each manuscript is one living file, edited by anyone through pull requests, and a question can have several. Each opens on its living draft, rebuilt on every merge, with every released version frozen beside it, and DOCX and PDF. Reviews are suggestions that nobody has to follow. Living drafts have no owner and no authors.</p>
+<p><a id="start-ms" href="https://github.com/sci-commons/sci-commons/new/main/manuscripts">Start a manuscript</a> <span class="meta">opens GitHub's editor: fill in the question's number where it says P-XXXX. Nobody owns a manuscript.</span></p>
 <textarea id="ms-template" hidden><!-- README MSTEMPLATE START -->
 # A short title for the manuscript
 
 Question: P-XXXX
-Corresponding author: Your Name &lt;you@example.org&gt; (@your-github-account)
 
-&lt;!-- The corresponding author is whoever starts the manuscript. Your name and email are public. You decide
-co-authorship, and you answer only for versions you post as preprints or publish, not for drafts. --&gt;
+&lt;!-- Nobody owns a manuscript and the draft has no authors: anyone edits it, and a version is released once
+another contributor says yes. --&gt;
 
 What this manuscript sets out to answer, in a sentence or two.
 
@@ -345,7 +344,6 @@ function https(u) { return typeof u === "string" && u.startsWith("https://") ? u
           if (https(m.discussion)) bits.push(link(m.discussion, "discussion"));
           for (const v of m.versions || []) bits.push(link("manuscripts/" + encodeURIComponent(m.name) + "/" + v + "/", v));
           const facts = [m.category, m.written, has(m) ? m.versions.length + " version(s)" : "no version yet"];
-          if (m.corresponding) facts.push("corresponding author " + m.corresponding);
           if (m.reviewers.length) facts.push("reviewed by " + m.reviewers.join(", "));
           if (m.updated) facts.push("updated " + m.updated.slice(0, 10));
           meta.append(facts.filter(Boolean).join(" · "));

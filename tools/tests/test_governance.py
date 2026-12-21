@@ -12,7 +12,7 @@ import governance as g  # noqa: E402
 NOW = dt.datetime(2027, 6, 1, 12, tzinfo=dt.timezone.utc)
 SHA = "a" * 40
 BASE = "b" * 40
-README = "# A title\n\nQuestion: P-0007\nCorresponding author: Ada Lovelace <ada@example.org> (@ada)\n"
+README = "# A title\n\nQuestion: P-0007\n"
 
 
 def iso(t):
@@ -120,9 +120,8 @@ class Requirements(unittest.TestCase):
                      "tools/build_manuscript.py", "relay/idea-box/worker.js", "datasets/README.md", "datasets/x/a.md"):
             self.assertEqual(g.requirements([{"status": "modified", "filename": path}], "ada")[0], [("rules", "")], path)
 
-    def test_corresponding_author_line(self):
-        self.assertEqual(g.corresponding(README), "ada")
-        self.assertEqual(g.corresponding("Corresponding author: Ada <ada@example.org>\n"), "")
+    def test_manuscripts_have_no_owner(self):
+        self.assertFalse(hasattr(g, "corresponding"))
 
 
 class Decisions(unittest.TestCase):
@@ -149,34 +148,24 @@ class Decisions(unittest.TestCase):
         res = run(FakeApi([("added", "projects/zed/a.py")], author="zed", opened_hours=10, reviews=yes("stranger")))
         self.assertFalse(res["passed"])
 
-    def test_starting_a_manuscript_needs_one_yes(self):
+    def test_starting_a_manuscript_needs_nothing_more_than_the_checks(self):
         files = [("added", "manuscripts/P-0009-new/README.md"), ("added", "manuscripts/P-0009-new/manuscript.md")]
-        self.assertFalse(run(FakeApi(files, author="bo", opened_hours=10))["passed"])
-        self.assertTrue(run(FakeApi(files, author="bo", opened_hours=10, reviews=yes("cy")))["passed"])
-        self.assertTrue(run(FakeApi(files, author="bo", opened_hours=170))["passed"])
+        self.assertTrue(run(FakeApi(files, author="bo", opened_hours=10))["passed"])
+        self.assertFalse(run(FakeApi(files, author="zed", opened_hours=10))["passed"])  # a first-timer still waits
 
-    def test_corresponding_author_releases_on_their_own_say(self):
+    def test_a_release_needs_a_yes_from_someone_else_and_never_times_out(self):
         files = [("added", "manuscripts/P-0007-x/versions/v1.md")]
-        self.assertTrue(run(FakeApi(files, author="ada"))["passed"])
-        res = run(FakeApi(files, author="bo", reviews=yes("cy", "di")))
+        res = run(FakeApi(files, author="ada", opened_hours=1000))
         self.assertFalse(res["passed"])
-        self.assertIn("@ada", res["reason"])
-        self.assertTrue(run(FakeApi(files, author="bo", reviews=yes("ada")))["passed"])
+        self.assertIn("nobody releases alone", res["reason"])
+        self.assertTrue(run(FakeApi(files, author="ada", reviews=yes("cy")))["passed"])
+        self.assertTrue(run(FakeApi([("added", "manuscripts/P-0007-x/status/2026-12-21-preprint.md")],
+                                    author="bo", reviews=yes("ada")))["passed"])
 
-    def test_only_the_corresponding_author_hands_the_role_on(self):
+    def test_anyone_can_change_a_manuscript_readme(self):
         files = [("modified", "manuscripts/P-0007-x/README.md")]
-        moved = {"manuscripts/P-0007-x/README.md": README.replace("Ada Lovelace <ada@example.org> (@ada)",
-                                                                  "Bo <bo@example.org> (@bo)")}
-        self.assertFalse(run(FakeApi(files, author="bo", head=moved))["passed"])
-        self.assertTrue(run(FakeApi(files, author="ada", head=moved))["passed"])
         retitled = {"manuscripts/P-0007-x/README.md": README.replace("A title", "Another title")}
         self.assertTrue(run(FakeApi(files, author="bo", head=retitled))["passed"])
-
-    def test_release_without_a_corresponding_author_needs_one_yes(self):
-        base = {"manuscripts/P-0007-x/README.md": "# Old\n\nQuestion: P-0007\n"}
-        files = [("added", "manuscripts/P-0007-x/versions/v1.md")]
-        self.assertFalse(run(FakeApi(files, author="bo", base=base, opened_hours=10))["passed"])
-        self.assertTrue(run(FakeApi(files, author="bo", base=base, opened_hours=10, reviews=yes("cy")))["passed"])
 
     def test_rule_change_needs_five_votes_more_yes_and_seven_days(self):
         files = [("modified", "GOVERNANCE.md")]

@@ -18,7 +18,7 @@ It gives contributors something small to edit, review and release.
 
 Fix a word in this paragraph to see a small edit merge after the checks.
 Comment /revert on a merged edit to see the undo it offers.
-Press Release this draft to see that a release waits for the corresponding author.
+Press Release this draft to see that a release waits for a yes from another contributor.
 
 ## Conclusions
 

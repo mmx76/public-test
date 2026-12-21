@@ -216,8 +216,7 @@ def main():
     repo = os.environ.get("GITHUB_REPOSITORY", "")
     for n, rel in written.items():
         issue_forms.close(n, f"Thanks! Your review is filed as [`{rel}`](https://github.com/{repo}/blob/main/{rel}) "
-                             "and listed on the manuscript's page. Reviews are suggestions, and listing guarantees no authorship: "
-                             "the corresponding author decides co-authorship based on contributions.")
+                             "and listed on the manuscript's page. Reviews are suggestions: nobody has to act on them.")
         print(f"review #{n} filed as {rel}")
     for n, reason in held.items():
         issue_forms.close(n, f"Thanks for the review! I couldn't file it yet because it {reason}. You're welcome to "

@@ -92,11 +92,15 @@ def added_lines(base, path):
 APPEND_ONLY = ("reviews", "verifications", "notes", "versions", "status", "archive", "people")
 
 
-def manuscript_problems(base, ch, labels, author="", body=None):
+def manuscript_problems(base, ch, labels, author="", body=None, warnings=None):
     """Living manuscripts: manuscript.md is edited by anyone, one sentence per line; reviews, notes, versions,
-    status and the archive are only added."""
+    status and the archive are only added. A brand-new manuscript is easy to post: its line breaks and citation
+    keys only draw warnings, to tidy later."""
     import build_manuscript
+    warnings = [] if warnings is None else warnings
     probs, folders, text_changed, new_ms = [], set(), False, set()
+    starting = {pathlib.PurePosixPath(new).parts[1] for st, _, new in ch
+                if st == "A" and re.match(r"^manuscripts/[^/]+/README\.md$", new)}
     for st, old, new in ch:
         for path in {old, new}:
             parts = pathlib.PurePosixPath(path).parts
@@ -114,8 +118,9 @@ def manuscript_problems(base, ch, labels, author="", body=None):
                 if st != "D" and path == new and (ROOT / path).is_file():
                     for line in added_lines(base, path):
                         if build_manuscript.sentences_on_line(line) > 1:
-                            probs.append((path, "one sentence per line, so edits stay small and traceable: "
-                                                f"split \"{line.strip()[:80]}\""))
+                            (warnings if parts[1] in starting else probs).append(
+                                (path, "one sentence per line, so edits stay small and traceable: "
+                                       f"split \"{line.strip()[:80]}\""))
                             break
             if sub in APPEND_ONLY and st != "A" and "infra" not in labels:
                 probs.append((path, f"{sub}/ only takes new files: add one instead of changing or removing one"))
@@ -129,14 +134,6 @@ def manuscript_problems(base, ch, labels, author="", body=None):
                               "a Discussion line is a link to one of this repository's discussions: "
                               "'Discussion: https://github.com/<owner>/<repo>/discussions/<number>', or leave it out "
                               "and one is opened for you"))
-        who = build_manuscript.CORRESPONDING.search(text)
-        if not who:
-            probs.append((f"manuscripts/{name}/README.md",
-                          "a new manuscript names its corresponding author, who decides its authors and answers for "
-                          f"preprints and publications (not drafts): 'Corresponding author: Your Name <you@example.org> (@{author or 'account'})'"))
-        elif author and who.group("account").lower() != author.lower():
-            probs.append((f"manuscripts/{name}/README.md",
-                          f"the corresponding author is whoever starts the manuscript, so the line ends in (@{author})"))
     versions = [new for st, _, new in ch if st == "A" and re.match(r"^manuscripts/[^/]+/versions/", new)]
     if versions and any(not re.match(r"^manuscripts/[^/]+/versions/", p) for st, o, n in ch for p in (o, n)):
         probs.append((versions[0], "a version is released in a pull request of its own, with only its versions/ file"))
@@ -144,7 +141,9 @@ def manuscript_problems(base, ch, labels, author="", body=None):
     numbered |= build_manuscript.numbered_questions()
     for f in sorted(folders):
         if f.is_dir():
-            probs += [(f.relative_to(ROOT).as_posix(), m) for m in build_manuscript.check(f, numbered)]
+            for m in build_manuscript.check(f, numbered):
+                soft = f.name in starting and ": cites @" in m
+                (warnings if soft else probs).append((f.relative_to(ROOT).as_posix(), m))
     return probs
 
 
@@ -225,14 +224,12 @@ def no_ai_problems(base, path, names):
     return []
 
 
-BLANKS = (("YOUR-GITHUB-NAME", "your GitHub account name"), ("P-XXXX", "the question's number, like P-0005"),
-          ("@your-github-account", "@ and your GitHub account name"), ("you@example.org", "your email"),
-          ("Your Name <", "your name"))
+BLANKS = (("YOUR-GITHUB-NAME", "your GitHub account name"), ("P-XXXX", "the question's number, like P-0005"))
 
 
 def blank_problems(path, added):
     """Template blanks left unfilled in a new pre-registration or manuscript (its path, or its README's top lines)."""
-    probs = [f"still has {blank} in its path: put {what} there" for blank, what in BLANKS[:2] if blank in path]
+    probs = [f"still has {blank} in its path: put {what} there" for blank, what in BLANKS if blank in path]
     parts = pathlib.PurePosixPath(path).parts
     if added and (path.endswith("/PREREGISTRATION.md") and parts[0] == "projects"
                   or len(parts) == 3 and parts[0] == "manuscripts" and parts[2] == "README.md"):
@@ -379,7 +376,7 @@ def check(base, author, labels, body=None):
             err(p, f"must wait until {prereg} is merged and locked; a pre-registration goes in first, alone")
 
     # 4b. Manuscripts: append-only, human/ kept human.
-    for p, m in manuscript_problems(base, ch, labels, author, body):
+    for p, m in manuscript_problems(base, ch, labels, author, body, warnings):
         err(p, m)
 
     # 5. Data, restricted numbers and 6. secrets.

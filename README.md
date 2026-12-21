@@ -6,9 +6,9 @@ Scientific Commons (sci-commons) is a living experiment. Can decades of open-acc
 
 1. **Anyone can contribute.** Submit a question or pre-registered hypothesis, with or without AI assistance. Anyone can run an analysis for a pre-registered hypothesis, their own or someone else's.
 2. **No data allowed.** Share no result that a dataset's terms don't allow; datasets whose results may not be shared are on [the restricted list](datasets/README.md).
-3. **Authorship is optional.** Research is its own reward. Whoever starts a manuscript is its corresponding author and decides co-authorship based on contributions. Authors answer only for versions they post as preprints or publish, not drafts or other releases.
-4. **We trust people.** No one leads or owns anything here: whoever starts a manuscript decides its authors and releases, contributors vote on the rules, and everything else is up to journal and data repository policies. Automatic checks exist catch mistakes, not to replace trust.
-5. **Some changes need a second person.** Your first change and starting a new manuscript need a yes from another contributor, or 7 days with no objection. Changing the rules takes a vote: at least 5 contributors over 7 days, with more yes than no ([`GOVERNANCE.md`](GOVERNANCE.md)).
+3. **Authorship is optional.** Research is its own reward. Like Wikipedia, living drafts have no owner and no authors: people answer for their own reviews and checks, which are listed by name. Human review and verification shape a draft, over time, into something that can be submitted. Authorship is a journal's concept: if someone wants to submit a version, who the authors are is decided in the manuscript's discussion.
+4. **We trust people.** No one leads or owns anything here, manuscripts included: contributors vote on the rules, and everything else is up to journal and data repository policies. Automatic checks exist catch mistakes, not to replace trust.
+5. **Some changes need a second person.** Your first change needs a yes from another contributor, or 7 days with no objection. Releasing a version needs a yes from another contributor. Changing the rules takes a vote: at least 5 contributors over 7 days, with more yes than no ([`GOVERNANCE.md`](GOVERNANCE.md)).
 
 ## Questions
 
@@ -20,7 +20,7 @@ Explore anything. Pre-register when you want to test a hypothesis, and label the
 
 ## Manuscripts
 
-Each manuscript is one living file, `manuscripts/P-NNNN-<name>/manuscript.md`, edited by anyone through pull requests, and a question can have several. The website opens each on its living draft, rebuilt on every merge, with every released version frozen beside it, and DOCX and PDF. Reviews are suggestions that nobody has to follow. [The manuscripts guide](manuscripts/README.md) covers editing, citing, reviews, versions and deciding authors.
+Each manuscript is one living file, `manuscripts/P-NNNN-<name>/manuscript.md`, edited by anyone through pull requests, and a question can have several. Posting one is easy, even a rough AI draft; people then review, verify and edit it and release versions. Living drafts have no authors; if someone wants to submit a version, authorship is decided in its discussion. The website opens each on its living draft, rebuilt on every merge, with every released version frozen beside it, and DOCX and PDF. Reviews are suggestions that nobody has to follow. [The manuscripts guide](manuscripts/README.md) covers editing, citing, reviews, versions and deciding authors.
 
 ## Contribute
 
