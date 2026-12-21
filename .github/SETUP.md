@@ -64,8 +64,8 @@ GitHub can reset the owner's password through the account's email, so the lock h
 | Maintain | idea or review issues, every hour, after merges | files new questions and reviews, opens a discussion per question and manuscript, lists pull requests waiting for a vote, rebuilds lists, and starts Manuscripts when a review arrives |
 | Manuscripts | merges to manuscripts, when Maintain files a review, every 3 hours | rebuilds each living draft with its buttons, freezes each new version once |
 | Build request | a `/build <folder> <date, tag or commit>` comment | builds that past state as a download, three per person per hour |
-| Manuscript watch | a merged change to a manuscript's text, a `/revert` comment on one | mentions everyone signed on; for someone signed on, pushes an `undo-N` branch and replies with a link that opens it as a pull request |
+| Revert | a `/revert` comment on a merged pull request | pushes an `undo-N` branch and replies with a link that opens the undo as a pull request |
 
-The buttons on each manuscript's page (Join this manuscript, Suggest an edit, Propose a version, Mark preprint or published) only open GitHub's own screens, filled in; they need no setup.
+The buttons on each manuscript's page (Suggest an edit, Release this draft, Mark preprint or published) only open GitHub's own screens, filled in; they need no setup.
 
 Reviews are suggestions. A review needs the reviewer's name and email, both public, and a review never blocks a merge, an edit or a version.

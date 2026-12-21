@@ -123,9 +123,9 @@ class ToolTests(unittest.TestCase):
                      (5, "Write me at x@example.org about cortical thickness"),
                      (6, "Is this scan normal? https://github.com/user-attachments/files/1/x.csv")]
             new, held = import_ideas.take(ideas)
-            self.assertEqual(new, {1: "P-0001.md"})
-            self.assertEqual(held, {2: "more than 1 link", 3: "fewer than four words", 4: "already on the list",
-                                    5: "holds an email address or phone number", 6: "holds an attached file"})
+            self.assertEqual(new, {1: "P-0001.md", 2: "P-0002.md", 3: "P-0003.md"})  # no spam check
+            self.assertEqual(held, {4: "already on the list", 5: "holds an email address or phone number",
+                                    6: "holds an attached file"})
             q = (self.r.dir / "priorities/P-0001.md").read_text()
             self.assertEqual(q, "Does sleep change cortical thickness?\n")
         finally:
@@ -288,7 +288,8 @@ class ToolTests(unittest.TestCase):
     # manuscripts
     Q = {"priorities/P-0001.md": "Does sleep matter?\n"}
     M = "manuscripts/P-0001-sleep"
-    MS = {**Q, f"{M}/README.md": "# A title\n\nQuestion: P-0001\nDiscussion: https://github.com/o/r/discussions/1\n",
+    MS = {**Q, f"{M}/README.md": "# A title\n\nQuestion: P-0001\nCorresponding author: Ada Lovelace <ada@example.org> (@ada)\n"
+                                 "Discussion: https://github.com/o/r/discussions/1\n",
           f"{M}/manuscript.md": "# Introduction\n\nSleep matters.\nIt really does, e.g. for memory.\n"}
     REVIEW = "---\nreviewer: Ada Lovelace <ada@example.org>\ndate: 2026-12-19\nscope: all\n---\nLooks fine.\n"
     STATUS = "---\nby: Ada Lovelace <ada@example.org>\nvenue: A Journal\nversion: v1\n---\n"
@@ -308,13 +309,22 @@ class ToolTests(unittest.TestCase):
         self.assertPasses(self.new_ms(body="First draft."))
 
     def test_new_manuscript_discussion_line_is_optional_but_must_be_a_link(self):
-        files = {f"{self.M}/README.md": "# A title\n\nQuestion: P-0001\nDiscussion: none\n"}
+        files = {f"{self.M}/README.md": "# A title\n\nQuestion: P-0001\nCorresponding author: Ada Lovelace <ada@example.org> (@ada)\nDiscussion: none\n"}
         self.assertFails(self.pr(files, base_files=self.Q), "Discussion line")
         self.again()
-        self.assertPasses(self.pr({f"{self.M}/README.md": "# A title\n\nQuestion: P-0001\n"}, base_files=self.Q))
+        self.assertPasses(self.pr({f"{self.M}/README.md": "# A title\n\nQuestion: P-0001\nCorresponding author: Ada Lovelace <ada@example.org> (@ada)\n"}, base_files=self.Q))
+        self.again()
+        two = "# A title\n\nQuestion: P-0001\nCorresponding author: Ada Lovelace <ada@example.org> (@ada)\nDiscussion: https://github.com/o/r/discussions/1\nDiscussion: https://github.com/o/r/discussions/2\n"
+        self.assertPasses(self.pr({f"{self.M}/README.md": two}, base_files=self.Q))
+        self.again()
+        self.assertFails(self.pr({f"{self.M}/README.md": "# A title\n\nQuestion: P-0001\n"}, base_files=self.Q),
+                         "names its corresponding author")
+        self.again()
+        self.assertFails(self.pr({f"{self.M}/README.md": "# A title\n\nQuestion: P-0001\nCorresponding author: Ada Lovelace <ada@example.org> (@ada)\n"}, base_files=self.Q,
+                                 author="lin", agent=False), "(@lin)")
 
     def test_manuscript_folder_starts_with_an_existing_question(self):
-        readme = "# T\n\nQuestion: {q}\nDiscussion: https://github.com/o/r/discussions/1\n"
+        readme = "# T\n\nQuestion: {q}\nCorresponding author: Ada Lovelace <ada@example.org> (@ada)\nDiscussion: https://github.com/o/r/discussions/1\n"
         self.assertFails(self.pr({"manuscripts/sleep/README.md": readme.format(q="P-0001")}, base_files=self.Q),
                          "named P-NNNN")
         self.again()
@@ -364,19 +374,9 @@ class ToolTests(unittest.TestCase):
         self.again()
         self.assertPasses(self.pr({f"{self.M}/reviews/human/r1.md": self.REVIEW}, base_files=self.MS, agent=False))
 
-    def test_people_sign_on_only_as_themselves(self):
-        self.assertPasses(self.pr({f"{self.M}/people/lin.md": "Lin <lin@example.org>\n"}, base_files=self.MS,
-                                  author="lin", agent=False))
-        self.again()
-        self.assertFails(self.pr({f"{self.M}/people/ada.md": "Ada\n"}, base_files=self.MS, author="lin"),
-                         "your own file only")
-
-    def test_only_people_signed_on_record_a_preprint(self):
+    def test_a_preprint_names_a_released_version(self):
         status = {f"{self.M}/status/2026-12-20-preprint.md": self.STATUS}
-        released = {**self.MS, f"{self.M}/versions/v1.md": "First version.\n"}
-        self.assertFails(self.pr(status, base_files=released, author="lin", agent=False), "sign on first")
-        self.again()
-        signed = {**released, f"{self.M}/people/lin.md": "Lin\n"}
+        signed = {**self.MS, f"{self.M}/versions/v1.md": "First version.\n"}
         self.assertPasses(self.pr(status, base_files=signed, author="lin", agent=False))
         self.again()
         self.assertFails(self.pr({f"{self.M}/status/2026-12-20-preprint.md": self.STATUS.replace("v1", "v2")},
@@ -530,16 +530,16 @@ class ToolTests(unittest.TestCase):
             sys.path.pop(0)
             for m in mods:
                 sys.modules.pop(m, None)
-        self.assertEqual(written, {11: f"{self.M}/reviews/human/2026-12-20-review-11.md"})
+        self.assertEqual(written, {11: f"{self.M}/reviews/human/2026-12-20-review-11.md",
+                                   15: f"{self.M}/reviews/human/2026-12-20-review-15.md"})  # a pasted table is fine
         text = (self.r.dir / written[11]).read_text()
         for line in ("reviewer: Ada Lovelace <ada@example.org>", "github: @ada", "version: current text", "issue #11"):
             self.assertIn(line, text)
         self.assertEqual(sorted(held.values()), [
             "holds more than one file, or a file other than DOCX or PDF",
-            "looks like a data table; reviews are text, and data never comes in this way",
             "names a restricted dataset next to a number", "names no known manuscript",
             "needs a name and a valid email", "needs a name and a valid email"])
-        self.assertEqual(len(list((self.r.dir / f"{self.M}/reviews/human").glob("*.md"))), 1)
+        self.assertEqual(len(list((self.r.dir / f"{self.M}/reviews/human").glob("*.md"))), 2)
 
     def test_review_form_takes_docx_with_comments(self):
         import io, zipfile
@@ -562,7 +562,8 @@ class ToolTests(unittest.TestCase):
                 sys.modules.pop(m, None)
             import import_reviews
             files = {"1/review.docx": docx(), "2/review.docx": docx({"word/vbaProject.bin": "x"}),
-                     "3/review.docx": docx({"word/embeddings/sheet.xlsx": "x"}), "4/notes.xlsx": b"x"}
+                     "3/review.docx": docx({"word/embeddings/sheet.xlsx": "x"}), "4/notes.xlsx": b"x",
+                     "5/review.docx": docx({"word/charts/chart1.xml": "<c:chartSpace/>"})}
             import_reviews.fetch_attachment = lambda url: files[url.split("files/")[1]]
             base = {"manuscript": "P-0001-sleep", "name": "Ada Lovelace", "email": "ada@example.org"}
             link = "https://github.com/user-attachments/files/{}"
@@ -571,12 +572,13 @@ class ToolTests(unittest.TestCase):
                 (22, "ada", {**base, "review": link.format("2/review.docx")}),
                 (23, "ada", {**base, "review": link.format("3/review.docx")}),
                 (24, "ada", {**base, "review": link.format("4/notes.xlsx")}),
+                (25, "ada", {**base, "review": link.format("5/review.docx")}),  # charts are fine
             ], day="2026-12-20")
         finally:
             sys.path.pop(0)
             for m in mods:
                 sys.modules.pop(m, None)
-        self.assertEqual(list(written), [21])
+        self.assertEqual(list(written), [21, 25])
         md = (self.r.dir / written[21]).read_text()
         self.assertIn("My review: [Attached DOCX](2026-12-20-review-21.docx)", md)
         self.assertLess(md.index("[Attached DOCX]"), md.index("Comments in the attached DOCX"))
@@ -584,7 +586,7 @@ class ToolTests(unittest.TestCase):
         self.assertIn("- Ada: Cite the RBC paper here.", md)  # the file's comments are kept
         self.assertTrue((self.r.dir / f"{self.M}/reviews/human/2026-12-20-review-21.docx").is_file())
         self.assertEqual(held, {22: "has a DOCX file that holds macros",
-                                23: "has a DOCX file that holds embedded objects or charts, which can carry data",
+                                23: "has a DOCX file that holds embedded files, which can carry data or programs",
                                 24: "holds more than one file, or a file other than DOCX or PDF"})
 
     def test_build_lists_tagged_reviewers(self):
@@ -631,14 +633,18 @@ class ToolTests(unittest.TestCase):
         self.assertPasses(self.pr({"priorities/P-0001.md": None}, msg="spam" + AI, labels="infra",
                                   base_files=base))
 
-    def test_outside_own_folder_needs_infra(self):
-        self.assertFails(self.pr({"tools/new.py": "x = 1\n"}, msg="t" + AI), "outside projects/ada/")
+    def test_rule_files_need_infra(self):
+        for path in ("tools/new.py", ".github/workflows/x.yml", "GOVERNANCE.md", "relay/idea-box/x.js"):
+            self.assertFails(self.pr({path: "x = 1\n"}, msg="t" + AI), "rules vote")
+            self.again()
 
     def test_agent_tooling_with_infra_passes(self):
         self.assertPasses(self.pr({"tools/new.py": "x = 1\n"}, msg="t" + AI, labels="infra"))
 
-    def test_someone_elses_folder_fails(self):
-        self.assertFails(self.pr({"projects/bob/notes.md": "x\n"}), "outside projects/ada/")
+    def test_other_shared_files_merge_on_the_checks(self):
+        self.assertPasses(self.pr({"projects/bob/notes.md": "x\n"}))
+        self.again()
+        self.assertPasses(self.pr({"docs/pitfalls.md": "x\n"}))
 
     def test_bot_file_fails(self):
         self.assertFails(self.pr({"PRIORITIES.md": "x\n"}), "written by the GitHub Actions")
@@ -710,14 +716,7 @@ if __name__ == "__main__":
 
 
 class Authorship(unittest.TestCase):
-    """Nothing promises authorship, and the join link opens the right sign-on file."""
-
-    def test_join_link(self):
-        import build_manuscript as b
-        link = b.join_html(pathlib.Path("manuscripts/P-0001-example"))
-        self.assertIn("/new/main/manuscripts/P-0001-example/people", link)
-        self.assertIn("Join this manuscript", link)
-        self.assertIn("guarantees no authorship", link)
+    """Nothing promises authorship."""
 
     def test_no_promise_of_authorship(self):
         for rel in ("README.md", "AGENTS.md", "GOVERNANCE.md", "manuscripts/README.md", "docs/index.html",
@@ -815,7 +814,7 @@ class ChangeButtons(unittest.TestCase):
         self.assertIn("Release this draft as v3", html_)
         box = b.how_box(pathlib.Path("manuscripts/P-0001-x"), st)
         self.assertIn("How this manuscript works", box)
-        for word in ("Join this manuscript", "Suggest an edit", "Release this draft as v3", "doesn&#x27;t make you an author"):
+        for word in ("Suggest an edit", "Release this draft as v3", "answer for released versions, not for drafts"):
             self.assertIn(word, box)
         self.assertIn("Mark v2 preprint", html_)
         self.assertIn("version%3A%20v2", html_)

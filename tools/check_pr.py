@@ -10,10 +10,11 @@ Reads from the environment (the checks Action sets these from the pull request):
   PR_AUTHOR       GitHub login of the pull request's author
   PR_BODY         the pull request's description (a manuscript change may say
                   "Written by: AI", "Written by: human" or "Written by: mixed")
-  PR_LABELS       comma-separated labels; a passed contributor vote adds infra:
-                    infra        lets a pull request change files outside projects/<author>/
-                                 (shared tooling), maintain questions (fix or remove spam) and
-                                 withdraw (delete, never edit) a locked pre-registration
+  PR_LABELS       comma-separated labels; a passed rules vote adds infra:
+                    infra        lets a pull request change the rule files (.github/, tools/, relay/,
+                                 README.md, GOVERNANCE.md, AGENTS.md, the licences, datasets/README.md),
+                                 maintain questions (fix or remove spam) and withdraw (delete, never
+                                 edit) a locked pre-registration
 Exits 1 with one ::error line per problem.
 """
 import argparse
@@ -24,6 +25,7 @@ import re
 import subprocess
 import sys
 
+from governance import is_rule_file
 from commons import (ACCESS, AI_TOOLS, BOT_FILES, DATASET_NOTE, MANUSCRIPTS_END, MANUSCRIPTS_START, ROOT, datasets,
                      dataset_header, one_line_problem, readme_priorities, readme_section, restricted_names, today)
 
@@ -92,7 +94,7 @@ APPEND_ONLY = ("reviews", "verifications", "notes", "versions", "status", "archi
 
 def manuscript_problems(base, ch, labels, author="", body=None):
     """Living manuscripts: manuscript.md is edited by anyone, one sentence per line; reviews, notes, versions,
-    status, the archive and sign-ons are only added; people/ holds each account's own sign-on."""
+    status and the archive are only added."""
     import build_manuscript
     probs, folders, text_changed, new_ms = [], set(), False, set()
     for st, old, new in ch:
@@ -117,22 +119,24 @@ def manuscript_problems(base, ch, labels, author="", body=None):
                             break
             if sub in APPEND_ONLY and st != "A" and "infra" not in labels:
                 probs.append((path, f"{sub}/ only takes new files: add one instead of changing or removing one"))
-            if st != "A" or "infra" in labels or path != new:
-                continue
-            if sub == "people" and author and pathlib.PurePosixPath(path).name.lower() != f"{author.lower()}.md":
-                probs.append((path, f"sign on with your own file only: people/{author}.md"))
-            if sub == "status" and author and not on_base(base, f"manuscripts/{parts[1]}/people/{author}.md"):
-                probs.append((path, f"only people signed on (people/<account>.md merged) record a preprint or "
-                                    "publication; sign on first"))
     for name in sorted(new_ms):
         readme = (ROOT / "manuscripts" / name / "README.md")
         text = readme.read_text(encoding="utf-8", errors="replace") if readme.is_file() else ""
-        m = build_manuscript.DISCUSSION.search(text)  # optional: an Action opens one if there's none
-        if m and not build_manuscript.DISCUSSION_URL.match(m.group(1)):
+        # Discussion lines are optional (an Action opens one if there's none), and there may be several.
+        for link in build_manuscript.DISCUSSION.findall(text):
+            if not build_manuscript.DISCUSSION_URL.match(link):
+                probs.append((f"manuscripts/{name}/README.md",
+                              "a Discussion line is a link to one of this repository's discussions: "
+                              "'Discussion: https://github.com/<owner>/<repo>/discussions/<number>', or leave it out "
+                              "and one is opened for you"))
+        who = build_manuscript.CORRESPONDING.search(text)
+        if not who:
             probs.append((f"manuscripts/{name}/README.md",
-                          "a Discussion line is a link to one of this repository's discussions: "
-                          "'Discussion: https://github.com/<owner>/<repo>/discussions/<number>', or leave it out "
-                          "and one is opened for you"))
+                          "a new manuscript names its corresponding author, who answers for its released versions "
+                          f"(not its drafts): 'Corresponding author: Your Name <you@example.org> (@{author or 'account'})'"))
+        elif author and who.group("account").lower() != author.lower():
+            probs.append((f"manuscripts/{name}/README.md",
+                          f"the corresponding author is whoever starts the manuscript, so the line ends in (@{author})"))
     versions = [new for st, _, new in ch if st == "A" and re.match(r"^manuscripts/[^/]+/versions/", new)]
     if versions and any(not re.match(r"^manuscripts/[^/]+/versions/", p) for st, o, n in ch for p in (o, n)):
         probs.append((versions[0], "a version is released in a pull request of its own, with only its versions/ file"))
@@ -285,7 +289,6 @@ def check(base, author, labels, body=None):
                     err(new, f"a question {prob}")
 
     # 3. Folders: everyone works only in projects/<author>/ (and priorities/, above).
-    own = f"projects/{author}/"
     sets = base_datasets(base)  # data rules read the base branch, so a PR can't approve its own data
     base_notes = git("ls-tree", "-r", "--name-only", base, "--", "datasets/").split()
     # datasets/ is append-only: a dated note is added, never edited or deleted, by anyone.
@@ -321,11 +324,9 @@ def check(base, author, labels, body=None):
         for p in touched:
             if p.startswith("datasets/"):
                 continue
-            if p.startswith("manuscripts/") and len(pathlib.PurePosixPath(p).parts) >= 3:
-                continue
-            if not (p.startswith(own) or p.startswith("priorities/")):
-                err(p, f"is outside {own}; pull requests change only files there, or add a question "
-                       "(shared tooling needs a passed contributor vote)")
+            if is_rule_file(p):
+                err(p, "is one of the rules or the machinery that runs them, which change after a rules vote "
+                       "(see GOVERNANCE.md); the vote adds the infra label and these checks then pass")
 
     # 4. Pre-registrations (optional, but binding once used): merged before the work
     #    it plans, then locked. A folder with no PREREGISTRATION.md is exploratory.

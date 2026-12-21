@@ -2,31 +2,28 @@
 """Contributor votes: decide whether a pull request may merge, and merge it.
 
 The rules are in GOVERNANCE.md. In short:
-- ordinary pull requests (your own projects/<you>/ folder, a new question, new
-  manuscript files) merge once the checks pass;
-- guarded ones (shared tooling, .github/, the website, anything else
-  outside your own folder) need approvals from eligible contributors and 72
-  hours with the latest commit unchanged;
-- rule changes (GOVERNANCE.md, AGENTS.md, README.md, the licences, datasets/,
-  the checks and this vote counter) need a majority of active contributors and
-  7 days;
-- anyone who has contributed can comment /hold with a reason to stop a merge until
-  a vote clears it, and /unhold to lift their own hold. A hold lapses after 14 days
-  unless a second person backs it (for a manuscript, someone signed on).
-
-An eligible contributor has a GitHub account at least 180 days old and a
-commit on main at least 14 days old. The repository owner and bots never vote.
-Approvals are pull request reviews marked "Approve" on the latest commit.
-Objections are "Request changes" reviews and /hold comments from eligible
-contributors; a vote clears them when approvals are at least twice the
-objections and meet the bar for the level.
+- a contributor is any account with at least one change merged into main;
+- most pull requests merge as soon as the checks pass, and anyone can undo a
+  merged change with /revert;
+- one yes: an account's first change to the repository, and starting a new
+  manuscript, each need an approval from one contributor other than the author,
+  or 72 hours with no objection;
+- a manuscript's corresponding author (named in its README.md) decides its
+  releases: adding versions/ or status/ files, or changing the corresponding
+  author line, needs them as the author or an approval from them;
+- rule changes (.github/, tools/, relay/, GOVERNANCE.md, AGENTS.md, README.md,
+  the licences, datasets/README.md, and dataset notes that open data up) are
+  voted on by contributors for 7 days and pass with at least 5 votes and more
+  yes than no.
+The repository owner and bots never vote. A vote is a pull request review:
+"Approve" on the latest commit is a yes, and "Request changes" is a no.
 
 This tool never checks out or runs a pull request's code. It reads the GitHub
-API, sets a "Contributor vote" commit status, keeps one comment up to date on
-the pull request, grants the `infra` label once a vote passes (so the checks
-allow shared files), and merges when the vote has passed and the checks are
-green. Nothing a vote does can turn off the data guard: the checks refuse data
-files whatever the labels.
+API, sets a "Contributor vote" commit status, keeps one friendly comment up to
+date on the pull request, grants the `infra` label once a rules vote passes (so
+the checks allow rule files), and merges when the vote has passed and the
+checks are green. Nothing a vote does can turn off the data guard: the checks
+refuse data files whatever the labels.
 
 Usage (GitHub Actions sets GH_TOKEN and GITHUB_REPOSITORY):
   python3 tools/governance.py --pr 12      one pull request
@@ -52,17 +49,15 @@ CONTEXT = "Contributor vote"
 MARKER = "<!-- contributor-vote -->"
 AI_RANK = {"allowed": 0, "check the terms": 1, "barred": 2}
 REQUIRED_CHECKS = ("Folders, questions, pre-registrations, data and secrets", "Tool tests")
-ACCOUNT_DAYS = 180
-FIRST_COMMIT_DAYS = 14
-ACTIVE_DAYS = 180
-SIGN_ON_DAYS = 182  # a sign-on stops counting after six months with no merged edit to that manuscript
-WAIT = {"ordinary": dt.timedelta(0), "guarded": dt.timedelta(hours=72), "rules": dt.timedelta(days=7)}
-RULE_FILES = {"README.md", "AGENTS.md", "GOVERNANCE.md", "LICENSE", "LICENSES.md",
-              "tools/governance.py", "tools/check_pr.py", "tools/commons.py",
-              ".github/workflows/automerge.yml", ".github/workflows/checks.yml"}
-HOLD = re.compile(r"^\s*/(hold|unhold)\b[ \t:,-]*(.*)$", re.I | re.M)
-HOLD_DAYS = 14  # a hold lapses after this unless a second person backs it
+YES_WAIT = dt.timedelta(hours=72)  # a first change or a new manuscript merges after this with no objection
+RULES_WAIT = dt.timedelta(days=7)  # a rules vote stays open this long
+RULES_VOTES = 5                    # and needs at least this many votes, with more yes than no
+RULE_FILES = {"README.md", "AGENTS.md", "GOVERNANCE.md", "LICENSE", "LICENSES.md", "datasets/README.md"}
+RULE_DIRS = (".github/", "tools/", "relay/")
 WRITTEN = re.compile(r"^\s*Written by:\s*(AI|human|mixed)\b", re.I | re.M)
+MANUSCRIPT = re.compile(r"^manuscripts/([^/]+)/(.*)$")
+CORRESPONDING = re.compile(r"^Corresponding author:\s*(?P<name>[^<>\n]+?)\s*<(?P<email>[^<>@\s]+@[^<>@\s]+)>\s*"
+                           r"\(@(?P<account>[A-Za-z0-9][A-Za-z0-9-]{0,38})\)\s*$", re.M)
 
 
 def parse_time(s):
@@ -75,136 +70,57 @@ def is_bot(login, kind=""):
 
 # ---------- pure decisions (tested without GitHub) ----------
 
-MANUSCRIPT = re.compile(r"^manuscripts/([^/]+)/(.*)$")
-CONCLUDING = re.compile(r"abstract|conclusion|summary", re.I)
+def is_rule_file(path):
+    return path in RULE_FILES or path.startswith(RULE_DIRS)
 
 
-def concluding_lines(text):
-    """Line numbers (1-based) that sit under an abstract, summary or conclusions heading."""
-    out, inside = set(), False
-    for i, line in enumerate(text.splitlines(), 1):
-        if line.startswith("#"):
-            inside = bool(CONCLUDING.search(line))
-        elif inside:
-            out.add(i)
-    return out
+def corresponding(readme_text):
+    """The corresponding author's account from a manuscript's README.md, or ""."""
+    m = CORRESPONDING.search(readme_text or "")
+    return m.group("account") if m else ""
 
 
-def removed_lines(patch):
-    """Old-file line numbers a unified diff removes or replaces."""
-    out, old = set(), 0
-    for line in (patch or "").splitlines():
-        m = re.match(r"^@@ -(\d+)", line)
-        if m:
-            old = int(m.group(1))
-        elif line.startswith("-"):
-            out.add(old)
-            old += 1
-        elif not line.startswith("+"):
-            old += 1
-    return out
-
-
-BIG_DELETION = 10  # removing more lines than this (net of lines put back) is a big change
-
-
-def hunks(patch):
-    """Each hunk of a unified diff as (old line numbers removed, number of lines added)."""
-    out, old = [], 0
-    for line in (patch or "").splitlines():
-        m = re.match(r"^@@ -(\d+)", line)
-        if m:
-            old = int(m.group(1))
-            out.append([set(), 0])
-        elif not out:
-            continue
-        elif line.startswith("-"):
-            out[-1][0].add(old)
-            old += 1
-        elif line.startswith("+"):
-            out[-1][1] += 1
-        elif not line.startswith("\\"):
-            old += 1
-    return [(r, a) for r, a in out]
-
-
-def paragraphs(text):
-    """Runs of two or more consecutive non-blank, non-heading lines, as sets of 1-based line numbers."""
-    out, cur = [], set()
-    for i, line in enumerate(text.splitlines() + [""], 1):
-        if line.strip() and not line.startswith("#"):
-            cur.add(i)
-        else:
-            if len(cur) >= 2:
-                out.append(cur)
-            cur = set()
-    return out
-
-
-def big_deletion(patch, base_text):
-    """Why an edit removes too much to be a small change, or "" if it doesn't."""
-    hs = hunks(patch)
-    net = sum(len(r) for r, _ in hs) - sum(a for _, a in hs)
-    if net > BIG_DELETION:
-        return f"removes {net} lines"
-    for para in paragraphs(base_text or ""):
-        for removed, added in hs:
-            if para <= removed and added < len(para):
-                return f"removes the paragraph at line {min(para)}"
-    return ""
-
-
-def requirements(files, author, added_dataset_access=None, base_texts=None):
+def requirements(files, author, added_dataset_access=None, newcomer=False, new_manuscripts=(),
+                 base_readmes=None, head_readmes=None):
     """What a pull request needs before it merges, from its changed files.
 
-    files: [{"status", "filename", "additions", "deletions", "patch"}]; base_texts: {path: text on the
-    base branch} for changed manuscripts. Returns (requirements, why): requirements is a sorted list of
-    ("guarded" | "rules", "") and ("big" | "version", <manuscript>); an empty list means an ordinary
-    pull request.
+    files: [{"status", "filename"}]; newcomer: the author has nothing merged yet; new_manuscripts: manuscript
+    folders this pull request starts; base_readmes / head_readmes: {manuscript: README.md text} before and
+    after. Returns (requirements, why): a sorted list of ("rules", ""), ("yes", "") and ("author", <account>);
+    an empty list means it merges once the checks pass.
     """
-    added_dataset_access, base_texts = added_dataset_access or {}, base_texts or {}
+    added_dataset_access, base_readmes, head_readmes = added_dataset_access or {}, base_readmes or {}, head_readmes or {}
     reqs, why = set(), []
+    if newcomer:
+        reqs.add(("yes", "")); why.append(f"this is {author}'s first change here")
+    for name in sorted(new_manuscripts):
+        reqs.add(("yes", "")); why.append(f"it starts a new manuscript, {name}")
+    releases = set()
     for f in files:
         status, path = f.get("status", "modified"), f["filename"]
         m = MANUSCRIPT.match(path)
-        if path in RULE_FILES:
-            reqs.add(("rules", "")); why.append(f"{path} holds the rules")
+        if is_rule_file(path):
+            reqs.add(("rules", "")); why.append(f"{path} is part of the rules or the machinery that runs them")
         elif path.startswith("datasets/"):
             if not (status == "added" and path.endswith(".md") and added_dataset_access.get(path) == "restricted"):
                 reqs.add(("rules", "")); why.append(f"{path} sets what data may be shared")
-        elif m:
+        elif m and m.group(1) not in new_manuscripts:
             name, sub = m.groups()
-            if sub.startswith("versions/") and status == "added":
-                reqs.add(("version", name)); why.append(f"{path} releases a version")
-            elif sub == "manuscript.md" and status != "added":
-                big = []
-                if status in ("removed", "renamed"):
-                    big.append(f"{path} is {status}")
-                if removed_lines(f.get("patch")) & concluding_lines(base_texts.get(path, "")):
-                    big.append(f"{name}'s abstract, summary or conclusions change")
-                cut = big_deletion(f.get("patch"), base_texts.get(path, ""))
-                if cut:
-                    big.append(f"{path} {cut}")
-                if big:
-                    reqs.add(("big", name)); why += big
-        elif path.startswith(f"projects/{author}/") or path.startswith("priorities/"):
-            continue
-        else:
-            reqs.add(("guarded", "")); why.append(f"{path} is shared")
+            if status == "added" and sub.startswith(("versions/", "status/")):
+                releases.add(name); why.append(f"{path} releases or records a version")
+            elif sub == "README.md" and corresponding(base_readmes.get(name)) != corresponding(head_readmes.get(name)):
+                releases.add(name); why.append(f"it changes {name}'s corresponding author")
+    for name in sorted(releases):
+        who = corresponding(base_readmes.get(name))
+        if not who:
+            reqs.add(("yes", "")); why.append(f"{name} names no corresponding author yet")
+        elif who.lower() != author.lower():
+            reqs.add(("author", who))
     return sorted(reqs), why
 
 
-def level_of(files, author, added_dataset_access=None):
-    """The strictest repository-wide level (ordinary, guarded or rules), for summaries."""
-    files = [f if isinstance(f, dict) else {"status": f[0], "filename": f[1]} for f in files]
-    reqs, why = requirements(files, author, added_dataset_access)
-    kinds = {k for k, _ in reqs}
-    level = "rules" if "rules" in kinds else "guarded" if kinds & {"guarded"} else "ordinary"
-    return level, why
-
-
-def votes(reviews, comments, head_sha, author, eligible, contributors, owner, now=None, backers=None):
-    """Approvals, objections and holds from reviews and comments, one voice per account."""
+def votes(reviews, author, owner, head_sha):
+    """(approvals, objections): each account's latest review, approvals counting only on the latest commit."""
     latest = {}
     for r in sorted(reviews, key=lambda r: r.get("submitted_at") or ""):
         login = (r.get("user") or {}).get("login", "")
@@ -212,134 +128,67 @@ def votes(reviews, comments, head_sha, author, eligible, contributors, owner, no
             latest[login] = r
     approvals, objections = set(), set()
     for login, r in latest.items():
-        if login == author or login == owner or login not in eligible:
+        if login.lower() in (author.lower(), owner.lower()) or is_bot(login, (r.get("user") or {}).get("type", "")):
             continue
         if r["state"] == "APPROVED" and r.get("commit_id") == head_sha:
             approvals.add(login)
         elif r["state"] == "CHANGES_REQUESTED":
             objections.add(login)
-    # A hold needs a reason on the same line, and lapses HOLD_DAYS after that person's first /hold on the
-    # pull request, unless a second person who may back it (for a manuscript, someone signed on) holds too.
-    holds, first = {}, {}
-    for c in sorted(comments, key=lambda c: c.get("created_at") or ""):
-        login = (c.get("user") or {}).get("login", "")
-        if is_bot(login, (c.get("user") or {}).get("type", "")):
-            continue
-        found = HOLD.findall(c.get("body") or "")
-        if not found:
-            continue
-        word, reason = found[-1]
-        if word.lower() == "unhold":
-            holds[login] = False
-        elif reason.strip():
-            holds[login] = True
-            first.setdefault(login, parse_time(c["created_at"]) if c.get("created_at") else None)
-    open_holds = {l for l, on in holds.items() if on and (l in contributors or l == author)}
-    backing = open_holds & (contributors if backers is None else set(backers))
-    if now is not None and len(backing) < 2:
-        open_holds = {l for l in open_holds
-                      if first.get(l) is None or now - first[l] <= dt.timedelta(days=HOLD_DAYS)}
-    active_holds = open_holds
-    objections |= {l for l in active_holds if l in eligible and l != owner}
-    approvals -= objections
-    return approvals, objections, active_holds
+    return approvals, objections
 
 
-def active_sign_ons(signed, recent_commits):
-    """The signed-on accounts that have had an edit to the manuscript merged recently."""
-    authors = {((c.get("author") or {}).get("login") or "").lower() for c in recent_commits}
-    return {s for s in signed if s.lower() in authors}
+def hours(left):
+    return int(left.total_seconds() // 3600) + 1
 
 
-def tally(reqs, approvals, objections, holds, eligible, active, signed_on, author, first_seen, now, hold_label=False):
-    """Whether every requirement is met, with a one-line reason."""
-    reqs = list(reqs)
-    if holds and not reqs:
-        reqs = [("guarded", "")]
-    if hold_label:
-        return {"level": "held", "passed": False, "reason": "the hold label is on", "approvals": [], "objections": []}
+def tally(reqs, approvals, objections, contributors, author, owner, first_seen, now):
+    """Whether every requirement is met, with a plain one-line reason."""
+    voters = {c for c in contributors if c.lower() not in (author.lower(), owner.lower())}
     if not reqs:
-        return {"level": "ordinary", "passed": True, "reason": "ordinary pull request: merges when the checks pass",
-                "approvals": [], "objections": []}
+        return {"level": "checks", "passed": True, "reason": "it merges as soon as the checks pass",
+                "approvals": sorted(approvals), "objections": sorted(objections)}
     reasons, levels = [], []
     for kind, name in reqs:
-        if kind == "guarded":
-            voters, label = eligible - {author}, "contributors"
+        yes, no = approvals & voters, objections & voters
+        if kind == "yes":
+            levels.append("one yes")
+            left = first_seen + YES_WAIT - now
+            if yes:
+                continue
+            if no:
+                reasons.append(f"it needs a yes from another contributor now that {', '.join(sorted(no))} asked "
+                               "for changes")
+            elif left > dt.timedelta(0):
+                reasons.append(f"it needs a yes from another contributor, or {hours(left)} more hour(s) with "
+                               "no objection")
+        elif kind == "author":
+            levels.append(f"corresponding author @{name}")
+            if name.lower() not in {a.lower() for a in approvals}:
+                reasons.append(f"releases are up to the corresponding author, @{name}: it merges once they approve it")
         elif kind == "rules":
-            voters, label = active - {author}, "active contributors"
-        else:
-            voters, label = (signed_on.get(name, set()) & eligible) - {author}, f"people signed on to {name}"
-        if kind == "first":
-            what = f"first edit ({name})"
-            levels.append(what)
-            if holds:
-                reasons.append(f"{what}: waits while there is an open /hold")
-            if voters:
-                a, o = len(approvals & voters), len(objections & voters)
-                if a < 1:
-                    reasons.append(f"{what}: needs a yes from someone signed on to {name}")
-                elif o and a <= o:
-                    reasons.append(f"{what}: {o} objection(s) need more approvals than objections")
-            else:
-                left = first_seen + WAIT["guarded"] - now
-                if left > dt.timedelta(0):
-                    reasons.append(f"{what}: nobody else signed on is active, so it merges after "
-                                   f"{int(left.total_seconds() // 3600) + 1} more hour(s) with no hold")
-            continue
-        if kind in ("guarded", "big"):
-            need, wait = min(2, max(1, len(voters))), WAIT["guarded"]
-        elif kind == "version":
-            need, wait = 1, WAIT["rules"]  # counted among those who vote, so idle sign-ups can't stall it
-        else:
-            need, wait = max(1, len(voters) // 2 + 1), WAIT["rules"]
-        a = len(approvals & voters)
-        o = len(objections & (voters if kind in ("big", "version") else eligible))
-        what = kind if not name else f"{kind} ({name})"
-        levels.append(what)
-        if not voters:
-            reasons.append(f"{what}: no eligible {label} can vote yet")
-            continue
-        if a < need:
-            reasons.append(f"{what}: {a} of {need} approvals from {label}")
-        if kind in ("big", "version"):
-            if o and a <= o:
-                reasons.append(f"{what}: {o} objection(s) need more approvals than objections")
-        elif a < 2 * o:
-            reasons.append(f"{what}: {o} objection(s) need at least {2 * o} approvals")
-        if kind == "version" and holds:
-            reasons.append(f"{what}: a version needs no open /hold")
-        left = first_seen + wait - now
-        if left > dt.timedelta(0):
-            reasons.append(f"{what}: {int(left.total_seconds() // 3600) + 1} more hour(s) of waiting")
+            levels.append("rules vote")
+            left = first_seen + RULES_WAIT - now
+            tally_line = f"{len(yes)} yes and {len(no)} no so far"
+            if len(yes) + len(no) < RULES_VOTES:
+                reasons.append(f"a rule change needs at least {RULES_VOTES} votes from contributors ({tally_line})")
+            elif len(yes) <= len(no):
+                reasons.append(f"a rule change needs more yes than no ({tally_line})")
+            if left > dt.timedelta(0):
+                reasons.append(f"the vote stays open {hours(left)} more hour(s)")
     passed = not reasons
-    reason = ("vote passed for " + ", ".join(levels)) if passed else "; ".join(reasons)
+    reason = ("the vote passed (" + ", ".join(levels) + ")") if passed else "; ".join(reasons)
     return {"level": ", ".join(levels), "passed": passed, "reason": reason,
             "approvals": sorted(approvals), "objections": sorted(objections)}
 
 
-def people(commits, accounts, now, owner):
-    """contributors, eligible, active from main's commits and account creation dates."""
-    first, last = {}, {}
+def contributors_of(commits):
+    """Accounts with at least one commit on main, bots left out."""
+    out = set()
     for c in commits:
         login = (c.get("author") or {}).get("login")
-        kind = (c.get("author") or {}).get("type", "")
-        if not login or is_bot(login, kind):
-            continue
-        when = parse_time(c["commit"]["committer"]["date"])
-        first[login] = min(first.get(login, when), when)
-        last[login] = max(last.get(login, when), when)
-    contributors = set(first)
-    eligible = set()
-    for login in contributors:
-        if login == owner:
-            continue
-        created = accounts.get(login)
-        if created is None:
-            continue
-        if now - created >= dt.timedelta(days=ACCOUNT_DAYS) and now - first[login] >= dt.timedelta(days=FIRST_COMMIT_DAYS):
-            eligible.add(login)
-    active = {l for l in eligible if now - last[l] <= dt.timedelta(days=ACTIVE_DAYS)}
-    return contributors, eligible, active
+        if login and not is_bot(login, (c.get("author") or {}).get("type", "")):
+            out.add(login)
+    return out
 
 
 def checks_green(check_runs):
@@ -392,13 +241,24 @@ class Api:
 
 
 def comment_text(result, why, repo):
-    lines = [MARKER, f"**Contributor vote:** {result['reason']}.", ""]
+    if result["passed"]:
+        lines = [MARKER, f"Thanks for this! The vote is settled: {result['reason']}, so it merges once the checks pass."]
+    else:
+        lines = [MARKER, f"Thanks for this! It's waiting because {result['reason']}."]
     if why:
-        lines.append("Why this level: " + "; ".join(sorted(set(why))[:5]) + ".")
-    lines += ["", f"Rules: [GOVERNANCE.md](https://github.com/{repo}/blob/main/GOVERNANCE.md). Approve with a review on the latest commit; "
-              "comment `/hold` with a reason to stop a merge (it lapses after 14 days unless a second person holds too) "
-              "and `/unhold` to lift your own hold. This comment updates itself."]
+        lines += ["", "Why: " + "; ".join(sorted(set(why))[:5]) + "."]
+    lines += ["", f"How votes work is in [GOVERNANCE.md](https://github.com/{repo}/blob/main/GOVERNANCE.md): a review that "
+              "approves the latest commit is a yes, and one that requests changes is a no. Anyone can comment "
+              "`/revert` on a merged pull request to undo it. This note updates itself."]
     return "\n".join(lines)
+
+
+def text_at(api, path, ref):
+    try:
+        raw = api.get(f"/repos/{{repo}}/contents/{urllib.parse.quote(path)}?ref={ref}")
+        return base64.b64decode(raw["content"]).decode("utf-8", "replace")
+    except (urllib.error.HTTPError, KeyError, TypeError):
+        return None
 
 
 def decide(api, number, now, dry=False, people_cache=None, out=print):
@@ -429,67 +289,33 @@ def decide(api, number, now, dry=False, people_cache=None, out=print):
                 access[path] = "loosens" if looser else new.get("access", "")
             except urllib.error.HTTPError:
                 pass
-    base_texts = {}
-    for f in files:
-        if f["filename"].endswith("/manuscript.md") and f["status"] == "modified":
-            try:
-                raw = api.get(f"/repos/{{repo}}/contents/{urllib.parse.quote(f['filename'])}?ref={pr['base']['sha']}")
-                base_texts[f["filename"]] = base64.b64decode(raw["content"]).decode("utf-8", "replace")
-            except (urllib.error.HTTPError, KeyError):
-                pass
-    reqs, why = requirements(files, author, access, base_texts)
-    # Someone's first edit to a manuscript's text waits for a yes from someone signed on, or 72 hours with
-    # no hold when nobody else signed on is active (a big change already needs more).
-    big = {name for kind, name in reqs if kind == "big"}
-    for f in files:
-        m = MANUSCRIPT.match(f["filename"])
-        if m and m.group(2) == "manuscript.md" and f["status"] == "modified" and m.group(1) not in big:
-            before = api.pages(f"/repos/{{repo}}/commits?sha={pr['base']['ref'] or 'main'}"
-                               f"&path=manuscripts/{m.group(1)}/manuscript.md&author={author}")
-            if not any(((c.get("author") or {}).get("login") or "").lower() == author.lower() for c in before):
-                reqs = sorted(set(reqs) | {("first", m.group(1))})
-                why.append(f"this is {author}'s first edit to {m.group(1)}")
-    signed_on = {}
-    since = (now - dt.timedelta(days=SIGN_ON_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    for kind, name in reqs:
-        if name and name not in signed_on:
-            try:
-                listing = api.get(f"/repos/{{repo}}/contents/manuscripts/{name}/people?ref={pr['base']['ref']}")
-                signed = {x["name"][:-3] for x in listing if x["name"].endswith(".md")}
-            except urllib.error.HTTPError:
-                signed = set()
-            # A sign-on counts while its account has had an edit to this manuscript merged in the last
-            # SIGN_ON_DAYS (joining is one), so a crowd of idle sign-ups can't hold a manuscript up.
-            recent = api.pages(f"/repos/{{repo}}/commits?sha={pr['base']['ref'] or 'main'}"
-                               f"&path=manuscripts/{name}&since={since}")
-            signed_on[name] = active_sign_ons(signed, recent)
     if people_cache is None or "commits" not in people_cache:
         commits = api.pages("/repos/{repo}/commits?sha=" + (pr["base"]["ref"] or "main"))
-        logins = {(c.get("author") or {}).get("login") for c in commits} - {None}
-        logins = {l for l in logins if not is_bot(l)}
-        accounts = {}
-        for login in sorted(logins):
-            try:
-                accounts[login] = parse_time(api.get(f"/users/{login}")["created_at"])
-            except urllib.error.HTTPError:
-                pass
         if people_cache is not None:
-            people_cache.update(commits=commits, accounts=accounts)
+            people_cache["commits"] = commits
     else:
-        commits, accounts = people_cache["commits"], people_cache["accounts"]
-    contributors, eligible, active = people(commits, accounts, now, owner)
+        commits = people_cache["commits"]
+    contributors = contributors_of(commits)
+    newcomer = author.lower() not in {c.lower() for c in contributors} and author.lower() != owner.lower()
+    names = sorted({m.group(1) for m in (MANUSCRIPT.match(f["filename"]) for f in files) if m})
+    base_readmes, head_readmes, new_manuscripts = {}, {}, set()
+    for name in names:
+        before = text_at(api, f"manuscripts/{name}/README.md", pr["base"]["sha"])
+        if before is None:
+            new_manuscripts.add(name)
+            continue
+        base_readmes[name] = before
+        head_readmes[name] = text_at(api, f"manuscripts/{name}/README.md", sha) or ""
+    reqs, why = requirements(files, author, access, newcomer, new_manuscripts, base_readmes, head_readmes)
     reviews = api.pages(f"/repos/{{repo}}/pulls/{number}/reviews")
     comments = api.pages(f"/repos/{{repo}}/issues/{number}/comments")
-    backers = set().union(*signed_on.values()) if signed_on else None
-    approvals, objections, holds = votes(reviews, comments, sha, author, eligible, contributors, owner,
-                                         now=now, backers=backers)
+    approvals, objections = votes(reviews, author, owner, sha)
     suites = api.get(f"/repos/{{repo}}/commits/{sha}/check-suites").get("check_suites", [])
     seen = [parse_time(s["created_at"]) for s in suites if s.get("created_at")]
     first_seen = max(min(seen) if seen else now, parse_time(pr["created_at"]))
-    result = tally(reqs, approvals, objections, holds, eligible, active, signed_on, author,
-                   first_seen, now, hold_label="hold" in labels)
+    result = tally(reqs, approvals, objections, contributors, author, owner, first_seen, now)
     if pr.get("draft"):
-        result.update(passed=False, reason="draft pull request")
+        result.update(passed=False, reason="it's still a draft")
     runs = api.get(f"/repos/{{repo}}/commits/{sha}/check-runs?per_page=100").get("check_runs", [])
     green = checks_green(runs)
     out(f"#{number} @{author}: {result['reason']}; checks {'green' if green else 'not green yet'}")
@@ -501,7 +327,7 @@ def decide(api, number, now, dry=False, people_cache=None, out=print):
                   "description": result["reason"][:139]})
         text = comment_text(result, why, api.repo)
         mine = [c for c in comments if MARKER in (c.get("body") or "")]
-        if reqs or holds or mine:
+        if reqs or mine:
             if mine:
                 if mine[-1]["body"] != text:
                     api.call("PATCH", mine[-1]["url"], {"body": text})
@@ -509,7 +335,7 @@ def decide(api, number, now, dry=False, people_cache=None, out=print):
                 api.call("POST", f"/repos/{{repo}}/issues/{number}/comments", {"body": text})
         if not result["passed"]:
             return result
-        if any(k in ("guarded", "rules") for k, _ in reqs) and "infra" not in labels:
+        if any(k == "rules" for k, _ in reqs) and "infra" not in labels:
             # The vote grants the infra label; the checks rerun with it and the next pass merges.
             api.call("POST", f"/repos/{{repo}}/issues/{number}/labels", {"labels": ["infra"]})
             wf = api.get(f"/repos/{{repo}}/actions/workflows/checks.yml/runs?head_sha={sha}&per_page=1")
@@ -526,11 +352,6 @@ def decide(api, number, now, dry=False, people_cache=None, out=print):
             body["commit_message"] = f"Written-by: {written.group(1).lower()}"
         api.call("PUT", f"/repos/{{repo}}/pulls/{number}/merge", body)
         out(f"#{number}: merged")
-        try:  # tell people signed on to each manuscript whose text changed (merges by the token start no workflow)
-            import manuscript_watch
-            manuscript_watch.notify(api, number)
-        except (urllib.error.HTTPError, KeyError) as e:
-            out(f"#{number}: could not tell people signed on ({e})")
         for wf, inputs in (("maintain.yml", {}), ("manuscripts.yml", {})):
             try:
                 api.call("POST", f"/repos/{{repo}}/actions/workflows/{wf}/dispatches", {"ref": "main", "inputs": inputs})

@@ -36,15 +36,16 @@
 <h1>Scientific Commons</h1>
 <!-- README TOP START -->
 <p>Scientific Commons (sci-commons) is a living experiment. Can decades of open-access scientific publications, open data, and open-source software support an alternative to the scientific publication model? Can humans and AI <a href="https://mathstodon.xyz/@tao/116252708577614828">share the same roads</a> and work together toward scientific progress?</p>
+<p>We trust people. Most changes merge as soon as the checks pass, the checks are there only to catch mistakes, and anyone can undo a merged change.</p>
 <p>It works like Wikipedia for research. Anyone can edit, and every change is traced. Nobody owns a page. Contributors keep the copyright to their own words, and credit is required. Disagreements go to the discussion board. Your <code>projects/</code> folder is your scratch space; the <code>manuscripts/</code> are the shared works.</p>
 
 <h2>Rules</h2>
 <ol>
-  <li><b>Anyone, any tools.</b> Contribute by pull request from your fork. It merges automatically once the checks pass; shared tooling and rule changes also need a contributor vote (<a class="repo" data-path="/blob/main/GOVERNANCE.md" href="#"><code>GOVERNANCE.md</code></a>).</li>
+  <li><b>Anyone, any tools.</b> Contribute by pull request from your fork. It merges automatically once the checks pass. Your first change, and a new manuscript, wait for one yes; rule changes take a contributor vote (<a class="repo" data-path="/blob/main/GOVERNANCE.md" href="#"><code>GOVERNANCE.md</code></a>).</li>
   <li><b>No data here, ever.</b> The repository holds links and instructions, never data. Share no result that a dataset's terms don't allow; each dataset's terms are in <a class="repo" data-path="/blob/main/datasets/README.md" href="#"><code>datasets/</code></a>.</li>
   <li><b>Be honest about who did what.</b> Mark AI-written work as AI-written. Pre-register before you test a hypothesis, and call everything else exploratory.</li>
-  <li><b>Authorship is negotiated, and only people are authors.</b> Anyone can edit, review or suggest. Authorship is different: join a manuscript, do substantial work on it, and agree on the author list with the others who did. Nothing here guarantees authorship: not joining a manuscript, not a review, not a vote. The people involved agree it among themselves under the venue's rules, and it reflects only human contribution. A fully AI-written manuscript has no authors. Agent work can be acknowledged.</li>
-  <li><b>We trust people.</b> No one leads or owns anything here: contributors decide by vote, and everything else is up to journal and data repository policies. The checks are there to catch mistakes, not to replace trust.</li>
+  <li><b>Authorship is negotiated, and only people are authors.</b> Anyone can edit, review or suggest. Authorship is different: do substantial work on a manuscript, and agree on the author list with the others who did. Nothing here guarantees authorship: not an edit, not a review, not a vote. The people involved agree it among themselves under the venue's rules, and it reflects only human contribution. A fully AI-written manuscript has no authors. Agent work can be acknowledged.</li>
+  <li><b>We trust people.</b> No one leads or owns anything here: whoever starts a manuscript answers for its released versions, contributors vote on the rules, and everything else is up to journal and data repository policies. The checks are there to catch mistakes, not to replace trust.</li>
 </ol>
 <!-- README TOP END -->
 
@@ -89,12 +90,14 @@
 <p><b>With a free GitHub account, all in your browser</b></p>
 <ul>
   <li><b>Vote on questions.</b> Press the 👍 button beside a question on the website, then 👍 on the GitHub page that opens. Votes order the list.</li>
-  <li><b>Review a manuscript.</b> Use the review link on its web page. Write a few lines, or attach a Word or PDF file with your comments. Your name and email go on it, and both are public. Reviews are suggestions: nobody has to act on them. A signed review is listed on the manuscript, and the people involved decide whether it plays a part in authorship.</li>
-  <li><b>Join a manuscript.</b> Sign on to get a vote on that manuscript; it doesn't make you an author. Press <b>Join this manuscript</b> on its page, and say what you'd like to do in its discussion. Every question and manuscript has one. Joining gives you a vote on big changes and versions, and guarantees nothing: authorship is negotiated.</li>
-  <li><b>Suggest an edit.</b> Anyone can suggest edits; big changes need a yes from people signed on. Press <b>Suggest an edit</b> on a manuscript's page. GitHub opens the text in its editor: keep one sentence per line, press <b>Propose changes</b>, and fill in the Written by line (AI, human or mixed; it's on trust). Your first edit to a manuscript waits for a yes from someone signed on (or 72 hours with no hold if nobody else is active); after that, edits merge on their own, except that changing the abstract, summary or conclusions, or taking out a paragraph or more than 10 lines, needs two approvals from other people signed on and 72 hours. People signed on hear about each merged change and can undo one with <code>/revert</code>. If two edits clash, GitHub's <b>Resolve conflicts</b> editor fixes it, and disagreements go to the discussion.</li>
-  <li><b>Vote on changes.</b> The website lists pull requests <b>waiting for your vote</b>. Open one, press <b>Review changes</b>, then <b>Approve</b>, or comment <code>/hold</code> with a reason to stop it until a vote clears it. A hold lapses after 14 days unless someone else backs it. Your approval counts once your account is 180 days old and a contribution of yours merged at least 14 days ago.</li>
-  <li><b>Release a version.</b> Press <b>Release this draft</b> on a manuscript's page. Freezing a version takes 7 days of voting by people signed on, and passes if more say yes than no and nobody has put it on hold. Each version stays frozen on the website, with what changed since the one before.</li>
-  <li><b>Mark a preprint or publication.</b> Once a version is out, press <b>Mark preprint</b> or <b>Mark published</b> on the page and fill in where it went.</li>
+  <li><b>Review a manuscript.</b> Use the review link on its web page. Write a few lines, or attach a Word or PDF file with your comments, charts and tables included. Your name and email go on it, and both are public. Reviews are suggestions: nobody has to act on them. A signed review is listed on the manuscript, and the people involved decide whether it plays a part in authorship.</li>
+  <li><b>Talk it over.</b> Every question and manuscript has a discussion, and a manuscript can link more than one. Say what you'd like to do there. To hear about changes, press <b>Watch</b> on the repository's GitHub page.</li>
+  <li><b>Suggest an edit.</b> Anyone can edit a manuscript. Press <b>Suggest an edit</b> on its page. GitHub opens the text in its editor: keep one sentence per line, press <b>Propose changes</b>, and fill in the Written by line (AI, human or mixed; it's on trust). It merges once the checks pass; your very first change to the repository waits for a yes from another contributor, or 72 hours with no objection. If two edits clash, GitHub's <b>Resolve conflicts</b> editor fixes it, and disagreements go to the discussion.</li>
+  <li><b>Undo a change.</b> Comment <code>/revert</code> on any merged pull request, and a link to open the undo appears.</li>
+  <li><b>Vote.</b> The website lists pull requests <b>waiting for your vote</b>. Open one, press <b>Review changes</b>, then <b>Approve</b> for yes or <b>Request changes</b> for no. Your vote counts once you've had a change merged.</li>
+  <li><b>Start a manuscript.</b> Copy the template in <code>.github/manuscript-template/</code> into <code>manuscripts/P-NNNN-&lt;name&gt;/</code> and put your name, email and GitHub account on the Corresponding author line. You answer for its released versions, not its drafts. A new manuscript waits for one yes, or 72 hours with no objection.</li>
+  <li><b>Release a version.</b> The corresponding author presses <b>Release this draft</b> on the manuscript's page; it merges once the checks pass. Each version stays frozen on the website, with what changed since the one before.</li>
+  <li><b>Mark a preprint or publication.</b> Once a version is out, the corresponding author presses <b>Mark preprint</b> or <b>Mark published</b> on the page and fills in where it went.</li>
 </ul>
 <p><b>With an AI agent, or if you know git</b></p>
 <p>Tell your agent to "read AGENTS.md" and what you want, and it can do any of these, or the steps above, for you.</p>
@@ -107,7 +110,7 @@
 
 <div id="votes-box" hidden>
 <h3>Waiting for your vote</h3>
-<p class="meta">Open one, press <b>Review changes</b>, then <b>Approve</b>, or comment <code>/hold</code> to stop it. Your approval counts once your GitHub account is 180 days old and a contribution of yours merged at least 14 days ago. This list refreshes every hour.</p>
+<p class="meta">Open one, press <b>Review changes</b>, then <b>Approve</b> for yes or <b>Request changes</b> for no. Your vote counts once you've had a change merged. This list refreshes every hour.</p>
 <ul class="ms" id="votes"></ul>
 </div>
 
@@ -282,7 +285,7 @@ function https(u) { return typeof u === "string" && u.startsWith("https://") ? u
     const rank = m => data.categories.indexOf(m.category);
     const all = data.manuscripts;
     const [bar, st] = controls([
-      ["sort", "Sort by", [["status", "Status"], ["newest", "Newest"], ["updated", "Recently updated"], ["people", "Most signed on"]]],
+      ["sort", "Sort by", [["status", "Status"], ["newest", "Newest"], ["updated", "Recently updated"], ["people", "Most contributors"]]],
       ["status", "Show", [["", "All"], ...data.categories.map(c => [c, c])]],
       ["released", "Versions", [["", "Any"], ["yes", "Has a released version"], ["no", "No version yet"]]],
       ["question", "Question", questionOptions([...new Set(all.map(m => m.question || ""))].filter(Boolean))],
@@ -293,7 +296,7 @@ function https(u) { return typeof u === "string" && u.startsWith("https://") ? u
       const byStatus = (a, b) => rank(a) - rank(b) || newer(a.started, b.started);
       const compare = { status: byStatus, newest: (a, b) => newer(a.started, b.started) || byStatus(a, b),
                         updated: (a, b) => newer(a.updated, b.updated) || byStatus(a, b),
-                        people: (a, b) => (b.people || []).length - (a.people || []).length || byStatus(a, b) }[st.sort] || byStatus;
+                        people: (a, b) => (b.contributors || 0) - (a.contributors || 0) || byStatus(a, b) }[st.sort] || byStatus;
       const has = m => (m.versions || []).length > 0;
       const shown = all.filter(m => (!st.status || m.category === st.status) && (!st.question || m.question === st.question)
                                    && (!st.released || (st.released === "yes") === has(m)));
@@ -315,7 +318,8 @@ function https(u) { return typeof u === "string" && u.startsWith("https://") ? u
           if (https(m.discussion)) bits.push(link(m.discussion, "discussion"));
           for (const v of m.versions || []) bits.push(link("manuscripts/" + encodeURIComponent(m.name) + "/" + v + "/", v));
           const facts = [m.category, m.written, has(m) ? m.versions.length + " version(s)" : "no version yet"];
-          if ((m.people || []).length) facts.push(m.people.length + " signed on");
+          if (m.contributors) facts.push(m.contributors + (m.contributors === 1 ? " contributor" : " contributors"));
+          if (m.corresponding) facts.push("corresponding author " + m.corresponding);
           if (m.reviewers.length) facts.push("reviewed by " + m.reviewers.join(", "));
           if (m.updated) facts.push("updated " + m.updated.slice(0, 10));
           meta.append(facts.filter(Boolean).join(" · "));

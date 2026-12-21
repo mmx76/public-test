@@ -17,9 +17,8 @@ It gives contributors something small to edit, review and release.
 ## What to try
 
 Fix a word in this paragraph to see a small edit merge after the checks.
-Rewrite the abstract to see a big edit wait for approvals from people signed on.
-Add your own file in the people folder to sign on.
-Add a file in the versions folder to see a release vote.
+Comment /revert on a merged edit to see the undo it offers.
+Press Release this draft to see that a release waits for the corresponding author.
 
 ## Conclusions
 

@@ -2,14 +2,13 @@
 """Turn ideas shared through the GitHub issue form into one-line questions in priorities/.
 
 The website's "share an idea" link opens .github/ISSUE_TEMPLATE/idea.yml, which
-labels the issue "idea". Each run reads the open idea issues. One that passes a
-light check becomes priorities/P-NNNN.md, holding the question verbatim on one
-line with no name, and its issue is closed with a comment naming the new
-question. The light check sets aside answers with fewer than four words, more
-than one link, an email address, phone number or attached file, text that is
-mostly symbols, capitals or one repeated character, or a question already on
-the list; their issues are closed with the reason, and anyone can add a
-held question by hand. Without GITHUB_TOKEN this does nothing.
+labels the issue "idea". Each run reads the open idea issues. Each becomes
+priorities/P-NNNN.md, holding the question verbatim on one line with no name,
+and its issue is closed with a friendly comment naming the new question. There
+is no spam check; only a question that holds an email address, phone number or
+attached file (kept out to protect people's privacy and the data guard), or one
+already on the list, is set aside, and its issue is closed with the reason.
+Without GITHUB_TOKEN this does nothing.
 """
 import re
 
@@ -18,7 +17,6 @@ import assign_ids
 import issue_forms
 
 MAX_PER_RUN = 25
-MAX_LINKS = 1
 CONTACT = re.compile(r"[^\s@]+@[^\s@]+\.\w+|\+?\d[\d ().-]{8,}\d")
 
 
@@ -28,17 +26,10 @@ def norm(text):
 
 def held_reason(q, known):
     """Why the light check holds an answer back, or '' if it passes."""
-    letters = [c for c in q if c.isalpha()]
-    if len(q.split()) < 4:
-        return "fewer than four words"
-    if len(re.findall(r"https?://", q)) > MAX_LINKS:
-        return f"more than {MAX_LINKS} link"
+    if not q:
+        return "is empty"
     if CONTACT.search(q):
         return "holds an email address or phone number"
-    if len(letters) < len(q) / 2 or re.search(r"(.)\1{5,}", q):
-        return "mostly symbols or one repeated character"
-    if len(letters) > 20 and sum(c.isupper() for c in letters) > 0.6 * len(letters):
-        return "mostly capitals"
     if norm(q) in known:
         return "already on the list"
     return ""
@@ -81,8 +72,8 @@ def main():
                              "own issue, which opens within a few hours.")
         print(f"idea #{n} became {name}")
     for n, reason in held.items():
-        issue_forms.close(n, f"This question was set aside by the light check: it {reason}. Please share it again "
-                             "as one question in your own words, or add it yourself by pull request.")
+        issue_forms.close(n, f"Thanks for asking! I couldn't add this one because it {reason}. You're welcome to "
+                             "share it again without that, or add it yourself by pull request.")
         print(f"idea #{n} held: {reason}")
 
 
