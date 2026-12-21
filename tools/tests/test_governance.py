@@ -68,7 +68,7 @@ class FakeApi:
         if "/contents/" in path:
             name, ref = path.split("/contents/")[1].split("?ref=")
             name = name.replace("%2F", "/")
-            if name.startswith("manuscripts/") or name == "datasets/restricted.txt":
+            if name.startswith("manuscripts/") or name in ("datasets/restricted.txt", "datasets/no-ai.txt"):
                 text = (self.base if ref == BASE else self.head).get(name)
                 if text is None:
                     raise urllib.error.HTTPError(path, 404, "Not Found", {}, None)
@@ -213,6 +213,14 @@ class Decisions(unittest.TestCase):
         base = {"datasets/restricted.txt": "ADNI\nABCD\n"}
         self.assertTrue(run(FakeApi(files, base=base, head={"datasets/restricted.txt": "ADNI\nABCD\nHRS\n"}))["passed"])
         res = run(FakeApi(files, base=base, head={"datasets/restricted.txt": "ADNI\n"}))
+        self.assertFalse(res["passed"])
+        self.assertIn("rule change", res["reason"])
+
+    def test_removing_a_no_ai_name_is_a_rule_change(self):
+        files = [("modified", "datasets/no-ai.txt")]
+        base = {"datasets/no-ai.txt": "HRS\nSHARE\n"}
+        self.assertTrue(run(FakeApi(files, base=base, head={"datasets/no-ai.txt": "HRS\nSHARE\nELSA\n"}))["passed"])
+        res = run(FakeApi(files, base=base, head={"datasets/no-ai.txt": "HRS\n"}))
         self.assertFalse(res["passed"])
         self.assertIn("rule change", res["reason"])
 

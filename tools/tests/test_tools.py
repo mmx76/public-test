@@ -259,7 +259,40 @@ class ToolTests(unittest.TestCase):
 
     def test_datasets_holds_only_the_list_and_its_readme(self):
         self.assertFails(self.pr({"datasets/rbc/2026-01-01.md": "---\naccess: public\n---\n"}),
-                         "holds only README.md and restricted.txt")
+                         "holds only README.md, restricted.txt and no-ai.txt")
+
+    # no-AI datasets: code naming them can't be AI-written
+    NO_AI = "# no AI\nHRS, Health and Retirement Study\nSHARE\n"
+
+    def test_ai_written_code_naming_a_no_ai_dataset_fails(self):
+        base = {"datasets/no-ai.txt": self.NO_AI}
+        code = {"projects/ada/P-0002-x/clean.py": "import pandas as pd\nhrs = pd.read_stata('HRS core.dta')\n"}
+        self.assertFails(self.pr(code, base_files=base), "forbid using AI tools")
+        self.again()
+        self.assertFails(self.pr(code, base_files=base, agent=False, body="Written by: mixed"), "forbid using AI tools")
+        self.again()
+        self.assertFails(self.pr({"projects/ada/P-0002-x/a.R": "d <- read_dta('Health and Retirement Study')\n"},
+                                 base_files=base, labels="infra"), "Health and Retirement Study")
+
+    def test_human_code_and_ai_plans_naming_a_no_ai_dataset_pass(self):
+        base = {"datasets/no-ai.txt": self.NO_AI}
+        code = {"projects/ada/P-0002-x/clean.py": "hrs = read('HRS core.dta')\n"}
+        self.assertPasses(self.pr(code, base_files=base, agent=False, body="Written by: human"))
+        self.again()
+        self.assertPasses(self.pr({"projects/ada/P-0002-x/PREREGISTRATION.md": "We will use HRS.\n"},
+                                  base_files=base))
+        self.again()
+        self.assertPasses(self.pr({"projects/ada/x/share.py": "share = 0.5\n"}, base_files=base))
+
+    def test_adding_a_no_ai_name_passes_and_removing_one_needs_infra(self):
+        base = {"datasets/no-ai.txt": self.NO_AI}
+        self.assertPasses(self.pr({"datasets/no-ai.txt": self.NO_AI + "ELSA\n"}, base_files=base))
+        self.again()
+        self.assertFails(self.pr({"datasets/no-ai.txt": "HRS\n"}, base_files=base), "is a rule change")
+        self.again()
+        self.assertFails(self.pr({"datasets/no-ai.txt": None}, base_files=base), "never removed or renamed")
+        self.again()
+        self.assertPasses(self.pr({"datasets/no-ai.txt": "HRS\n"}, base_files=base, labels="infra"))
 
     def test_locked_prereg_can_be_withdrawn_only_with_infra(self):
         lock = json.dumps({"projects/ada/P-0001-x/PREREGISTRATION.md": {"sha256": "x"}})

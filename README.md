@@ -53,7 +53,7 @@ Everyone can help, and no help is too small. You don't need to know git or the c
 Tell your agent to "read AGENTS.md" and what you want, and it can do any of these, or the steps above, for you.
 
 - **Do research.** Work in your own folder, `projects/<your-github-name>/`, and open a pull request. Pre-register first if you will test a hypothesis. You can also rerun someone else's pre-registration just to add compute, and say whose plan it follows.
-- **Add a restricted dataset.** If you use a dataset whose results may not be shared and it isn't in `datasets/restricted.txt`, add a line for it. Adding merges once the checks pass; taking a name off is a rule change.
+- **Add a restricted dataset.** If you use a dataset whose results may not be shared and it isn't in `datasets/restricted.txt`, add a line for it. If its terms forbid AI tools, add it to `datasets/no-ai.txt` too. Adding merges once the checks pass; taking a name off is a rule change.
 - **Build any past state.** Comment `/build P-NNNN-<name> <commit, tag or date>` on any issue to get that state's HTML, Word and PDF files.
 
 ## What the checks do
@@ -62,6 +62,7 @@ Every pull request runs the same checks, taken from `main` so a pull request can
 
 - **Rule files:** `.github/`, `tools/`, `relay/`, `README.md`, `GOVERNANCE.md`, `AGENTS.md`, the licences and `datasets/README.md` need the `infra` label, which a passed rules vote adds. Your own work goes in `projects/<your-github-name>/`.
 - **Data:** data files, per-person tables and binaries are refused everywhere (pictures only in `docs/assets/` and a manuscript's `figures/`), and so is a line that names a dataset on the restricted list next to a number. No label or vote turns this off.
+- **No-AI datasets:** a pull request written by AI (it says "Written by: AI" or "mixed", or its commits are marked as made with an AI tool) may not add code that names a dataset on `datasets/no-ai.txt`, whose terms forbid AI tools.
 - **Secrets:** keys, tokens and credential files are refused.
 - **Pre-registrations:** a `PREREGISTRATION.md` goes in before the work in its folder and is locked on merge; changes go in a dated amendment.
 - **Manuscripts:** [`manuscripts/P-NNNN-<name>/`](manuscripts/README.md) belongs to its question. `manuscript.md` takes one sentence per line and every `[@key]` it cites is in its `references.bib`; reviews, notes and versions are only added; a new manuscript names its corresponding author.

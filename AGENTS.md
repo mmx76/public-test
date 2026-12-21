@@ -13,6 +13,7 @@ These are the repository's rules: what the automated checks enforce and the few 
 | `projects/<your-github-name>/` | you | your work: plans, code, results, manuscripts |
 | `priorities/new-<anything>.md` | anyone, as a new file | one question, one line (AI help is fine); an Action numbers it |
 | `datasets/restricted.txt` | anyone may add a name; removing one takes a rules vote | the restricted datasets, one per line with their names ([`datasets/README.md`](datasets/README.md)) |
+| `datasets/no-ai.txt` | anyone may add a name; removing one takes a rules vote | datasets whose terms forbid AI tools; agents never touch them |
 | `manuscripts/P-NNNN-<name>/` | anyone: `manuscript.md` by edit, everything else as new files; releases by its corresponding author | each manuscript is one living file, and a question can have several ([`manuscripts/README.md`](manuscripts/README.md)) |
 | `.github/`, `tools/`, `relay/`, `README.md`, `GOVERNANCE.md`, this file, the licences, `datasets/README.md` | anyone, after a rules vote (which adds the `infra` label) | the rules and the machinery that runs them |
 | everything else | anyone | merges once the checks pass |
@@ -22,7 +23,8 @@ These are the repository's rules: what the automated checks enforce and the few 
 ## 2. Data
 
 - This repository never holds data. Never commit rows, images, per-person tables or derived tables, whatever the licence. Keep data on the person's own computer, outside the repository (or in `local-data/`, which is ignored). Tables a script made up may go in a folder named `synthetic/` or `simulated/` beside that script.
-- Before using a dataset, read its own terms at the source, including what they say about AI tools. If they forbid AI tools, no agent reads, uploads or runs code on its data; stop and tell the person.
+- Never touch a dataset on `datasets/no-ai.txt`: don't read, upload, download or write code for its data. Their terms forbid AI tools. You may help a person write a plan in words; the analysis code is theirs to write. The checks refuse AI-written code that names one.
+- Before using any other dataset, read its own terms at the source, including what they say about AI tools. If they forbid AI tools, stop, tell the person, and add the dataset to `datasets/no-ai.txt` in a pull request of its own.
 - Never commit a number computed from a dataset whose terms forbid sharing results. The checks refuse any line that names a dataset in `datasets/restricted.txt` next to a number.
 - If a dataset you use has such terms and isn't in `datasets/restricted.txt`, add a line for it in a pull request of its own.
 - Never commit keys, tokens, passwords or licence files.

@@ -50,6 +50,8 @@ AI_TRAILER = re.compile(
     re.I | re.M)
 
 RESTRICTED = "datasets/restricted.txt"
+NO_AI = "datasets/no-ai.txt"  # same format; datasets whose terms forbid AI tools
+DATASET_LISTS = (RESTRICTED, NO_AI)
 
 
 def restricted_list(text):

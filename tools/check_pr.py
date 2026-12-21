@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pull request checks: folders, one-line questions, pre-registration lock, data and secrets.
+"""Pull request checks: folders, one-line questions, pre-registration lock, data, no-AI datasets and secrets.
 
 Everyone works in projects/<their-github-name>/; questions in priorities/ are
 append-only, one line each; a pre-registration, where a project
@@ -26,8 +26,8 @@ import subprocess
 import sys
 
 from governance import is_rule_file
-from commons import (BOT_FILES, MANUSCRIPTS_END, MANUSCRIPTS_START, RESTRICTED, ROOT, one_line_problem,
-                     readme_priorities, readme_section, restricted_list, restricted_names)
+from commons import (AI_TRAILER, BOT_FILES, DATASET_LISTS, MANUSCRIPTS_END, MANUSCRIPTS_START, NO_AI, RESTRICTED,
+                     ROOT, one_line_problem, readme_priorities, readme_section, restricted_list, restricted_names)
 
 MAX_BYTES = 5_000_000
 MAX_ROWS = 500
@@ -201,6 +201,30 @@ def data_problems(path):
     return probs
 
 
+CODE = (".py", ".r", ".rmd", ".qmd", ".ipynb", ".jl", ".sh", ".sql", ".do", ".sas", ".sps", ".m", ".js", ".ts")
+AI_WRITTEN = re.compile(r"^\s*Written by:\s*(AI|mixed)\b", re.I | re.M)
+
+
+def ai_written(base, body):
+    """True when the pull request says AI or mixed, or a commit in it carries an AI tool's trailer."""
+    if AI_WRITTEN.search(body or ""):
+        return True
+    return bool(AI_TRAILER.search(git("log", "--format=%B", f"{base}..HEAD")))
+
+
+def no_ai_problems(base, path, names):
+    """Code lines an AI-written pull request adds that name a dataset whose terms forbid AI tools."""
+    if not names or not path.lower().endswith(CODE) or path.startswith(("datasets/", "tools/tests/")):
+        return []
+    rx = re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, names)) + r")(?![A-Za-z-])")
+    for line in added_lines(base, path):
+        m = rx.search(line)
+        if m:
+            return [f"names {m.group(1)}, whose terms forbid using AI tools with the data, in code an AI wrote; "
+                    "this dataset's analysis is written by people (see datasets/no-ai.txt)"]
+    return []
+
+
 def restricted_problems(path, names):
     """Lines that name a restricted dataset and also hold a number (dates and years aside)."""
     if not names or path.startswith(("datasets/", "tools/tests/")):
@@ -277,23 +301,30 @@ def check(base, author, labels, body=None):
                 if prob:
                     err(new, f"a question {prob}")
 
-    # 3. Datasets: datasets/ holds only README.md and restricted.txt, the list the number check reads.
-    #    A name may be added freely; removing one opens results up, so it takes a rules vote (infra).
-    shown = subprocess.run(["git", "show", f"{base}:{RESTRICTED}"], cwd=ROOT, capture_output=True, text=True)
-    base_list = shown.stdout if shown.returncode == 0 else ""
+    # 3. Datasets: datasets/ holds only README.md and the two name lists (restricted.txt, no-ai.txt).
+    #    A name may be added freely; removing one loosens a guard, so it takes a rules vote (infra).
+    def at_base(path):
+        shown = subprocess.run(["git", "show", f"{base}:{path}"], cwd=ROOT, capture_output=True, text=True)
+        return shown.stdout if shown.returncode == 0 else ""
+
+    def now(path):
+        return (ROOT / path).read_text(encoding="utf-8", errors="replace") if (ROOT / path).is_file() else ""
+
+    base_lists = {p: at_base(p) for p in DATASET_LISTS}
     for st, old, new in ch:
-        if st != "D" and new.startswith("datasets/") and new not in ("datasets/README.md", RESTRICTED):
-            err(new, "datasets/ holds only README.md and restricted.txt; the repository never holds data "
-                     "or per-dataset notes")
-        if st in "DR" and old == RESTRICTED:
-            err(old, "the restricted list is never removed or renamed")
-        if RESTRICTED in (old, new):
-            current = ROOT / RESTRICTED
-            text = current.read_text(encoding="utf-8", errors="replace") if current.is_file() else ""
-            gone = restricted_list(base_list) - restricted_list(text)
+        if st != "D" and new.startswith("datasets/") and new not in ("datasets/README.md",) + DATASET_LISTS:
+            err(new, "datasets/ holds only README.md, restricted.txt and no-ai.txt; the repository never holds "
+                     "data or per-dataset notes")
+        for lst in DATASET_LISTS:
+            if st in "DR" and old == lst:
+                err(old, "this dataset list is never removed or renamed")
+    for lst in DATASET_LISTS:
+        if lst in touched:
+            gone = restricted_list(base_lists[lst]) - restricted_list(now(lst))
             if gone and "infra" not in labels:
-                err(RESTRICTED, f"removing {', '.join(sorted(gone))} from the restricted list is a rule change, "
-                                "which merges after a rules vote (see GOVERNANCE.md)")
+                err(lst, f"removing {', '.join(sorted(gone))} from {lst} is a rule change, "
+                         "which merges after a rules vote (see GOVERNANCE.md)")
+    base_list = base_lists[RESTRICTED]
     if "infra" not in labels:
         for p in touched:
             if p.startswith("datasets/"):
@@ -338,9 +369,14 @@ def check(base, author, labels, body=None):
     # Names on main's list and any this pull request adds: a pull request can't drop a name to slip a number in.
     names = restricted_names(restricted_list(base_list) | restricted_list(
         (ROOT / RESTRICTED).read_text(encoding="utf-8", errors="replace") if (ROOT / RESTRICTED).is_file() else ""))
+    no_ai = restricted_names(restricted_list(base_lists[NO_AI]) | restricted_list(now(NO_AI)))
+    by_ai = ai_written(base, body)
     for p in added_or_changed:  # no label or vote overrides these
         for prob in data_problems(p) + restricted_problems(p, names):
             err(p, prob)
+        if by_ai:
+            for prob in no_ai_problems(base, p, no_ai):
+                err(p, prob)
         for prob in secret_problems(p):
             err(p, prob)
     return errors, warnings

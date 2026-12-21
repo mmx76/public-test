@@ -12,7 +12,7 @@ The rules are in GOVERNANCE.md. In short:
   releases: adding versions/ or status/ files, or changing the corresponding
   author line, needs them as the author or an approval from them;
 - rule changes (.github/, tools/, relay/, GOVERNANCE.md, AGENTS.md, README.md,
-  the licences, datasets/README.md, and taking a name off datasets/restricted.txt) are
+  the licences, datasets/README.md, and taking a name off datasets/restricted.txt or datasets/no-ai.txt) are
   voted on by contributors for 7 days and pass with at least 5 votes and more
   yes than no.
 The repository owner and bots never vote. A vote is a pull request review:
@@ -42,7 +42,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from commons import RESTRICTED, restricted_list
+from commons import DATASET_LISTS, RESTRICTED, restricted_list
 
 API = "https://api.github.com"
 CONTEXT = "Contributor vote"
@@ -84,7 +84,7 @@ def requirements(files, author, restricted_removed=(), newcomer=False, new_manus
     """What a pull request needs before it merges, from its changed files.
 
     files: [{"status", "filename"}]; restricted_removed: names this pull request takes off
-    datasets/restricted.txt; newcomer: the author has nothing merged yet; new_manuscripts: manuscript
+    datasets/restricted.txt or datasets/no-ai.txt; newcomer: the author has nothing merged yet; new_manuscripts: manuscript
     folders this pull request starts; base_readmes / head_readmes: {manuscript: README.md text} before and
     after. Returns (requirements, why): a sorted list of ("rules", ""), ("yes", "") and ("author", <account>);
     an empty list means it merges once the checks pass.
@@ -101,10 +101,10 @@ def requirements(files, author, restricted_removed=(), newcomer=False, new_manus
         m = MANUSCRIPT.match(path)
         if is_rule_file(path):
             reqs.add(("rules", "")); why.append(f"{path} is part of the rules or the machinery that runs them")
-        elif path == RESTRICTED:
+        elif path in DATASET_LISTS:
             if restricted_removed:
-                reqs.add(("rules", "")); why.append(f"it takes {', '.join(sorted(restricted_removed))} off the "
-                                                    "restricted list, which opens up what may be shared")
+                reqs.add(("rules", "")); why.append(f"it takes {', '.join(sorted(restricted_removed))} off a "
+                                                    "dataset list, which loosens a guard")
         elif path.startswith("datasets/"):
             reqs.add(("rules", "")); why.append(f"{path} sets what data may be shared")
         elif m and m.group(1) not in new_manuscripts:
@@ -273,9 +273,10 @@ def decide(api, number, now, dry=False, people_cache=None, out=print):
     labels = {l["name"] for l in pr.get("labels", [])}
     files = api.pages(f"/repos/{{repo}}/pulls/{number}/files")
     removed = set()
-    if any(f["filename"] == RESTRICTED for f in files):
-        removed = (restricted_list(text_at(api, RESTRICTED, pr["base"]["sha"]) or "")
-                   - restricted_list(text_at(api, RESTRICTED, sha) or ""))
+    for lst in DATASET_LISTS:
+        if any(f["filename"] == lst for f in files):
+            removed |= (restricted_list(text_at(api, lst, pr["base"]["sha"]) or "")
+                        - restricted_list(text_at(api, lst, sha) or ""))
     if people_cache is None or "commits" not in people_cache:
         commits = api.pages("/repos/{repo}/commits?sha=" + (pr["base"]["ref"] or "main"))
         if people_cache is not None:
