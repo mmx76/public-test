@@ -91,7 +91,7 @@ def sections(readme):
 AGENT_BOX = """<div class="agent">
 <h3 style="margin-top:0">Tell your agent</h3>
 <p>Paste this into any AI agent that can use GitHub.</p>
-<pre id="agent-prompt">Read https://github.com/sci-commons/sci-commons/blob/main/AGENTS.md and help me contribute to Scientific Commons. Start by asking me which question or pre-registration to work on.</pre>
+<pre id="agent-prompt">Read https://github.com/sci-commons/sci-commons/blob/main/AGENTS.md and help me contribute to Scientific Commons. Tell me what to work on.</pre>
 <button id="agent-copy" type="button">Copy</button>
 </div>"""
 
