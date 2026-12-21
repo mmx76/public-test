@@ -13,7 +13,9 @@ Here, we used 20 brain measures from n=3,831 participants aged 5-22 in 9 sites o
 Protecting case-control status gave an FPR of 4.6% (target 5%) when cases were balanced across sites and 14.7% under strong imbalance.
 Contrary to our expectations, harmonizing on controls only and applying the fit to cases, as in ComBat-Predict, was worse, with an FPR of 19.0%.
 Protecting a continuous outcome whose site means differed gave an FPR of up to 30.5%, and a simple formula based on how much of the outcome's variance site explains predicted these rates closely.
-We recommend that studies keep site in the downstream model after harmonization, which restored the FPR to 4.2-5.6% for every approach.
+In n=1,276 participants from the Autism Brain Imaging Data Exchange (ABIDE I and II), randomly drawn case status with strong imbalance across sites reproduced the inflation (13.1% protected and 17.1% controls-only).
+With the real autism diagnosis shuffled within sites, ABIDE's imbalance was too mild to cause much inflation, with an FPR of 5.5% protected and 6.2% controls-only.
+We recommend that studies keep site in the downstream model after harmonization, which restored the FPR to 4.2-5.6% in RBC and to at most 5.7% in ABIDE for every approach.
 
 ## Introduction
 
@@ -31,11 +33,12 @@ An alternative is to estimate site effects in controls only and then apply them 
 Because the case labels never enter the estimation of site effects, this approach may seem to avoid the problem.
 To our knowledge, no study has measured the false positives from protecting the outcome in brain measures with real site effects, compared them with controls-only harmonization, or examined continuous outcomes.
 
-Here, we evaluated protected ComBat, controls-only ComBat and ComBat without the outcome in RBC data, with outcomes drawn at random so that any association is a false positive.
+Here, we evaluated protected ComBat, controls-only ComBat and ComBat without the outcome in RBC data, and then in ABIDE I and II, with outcomes drawn at random or shuffled within sites so that any association is a false positive.
 We found that protecting case-control status inflated false positives as imbalance across sites grew.
 Contrary to our expectations, controls-only harmonization was worse.
 Protecting a continuous outcome with site differences inflated false positives more steeply, while protecting RBC's p-factor, which differs only modestly across sites, raised the FPR only slightly.
 A closed-form approximation explained most of this inflation.
+We then repeated the case-control experiments on ABIDE I and II brain measures, where randomly drawn case status reproduced the inflation, while the real autism diagnosis was too evenly spread across sites to cause much.
 Altogether, these results show that keeping site in the downstream model is needed whenever the outcome differs across sites.
 
 ## Methods
@@ -46,6 +49,15 @@ We used the participant tables, T1 quality control tables and FreeSurfer brain m
 We kept one scan per participant, from the earliest session passing quality control, for participants aged 5-22 with recorded biological sex, in sites with at least 50 such participants.
 This gave n=3,831 participants in 9 sites, ranging from n=54 to n=1,428 per site, of whom 3,553 had a p-factor score.
 The 20 features were the left and right volumes of the thalamus, caudate, putamen, pallidum, hippocampus, amygdala and nucleus accumbens, left and right mean cortical thickness and surface area, total cortical gray matter volume and estimated total intracranial volume.
+
+We then added ABIDE I and II, which pool autism and typically developing participants across many sites [@dimartino2014; @dimartino2017].
+We used the FreeSurfer 5.1 outputs of ABIDE I and the FreeSurfer 6 outputs that fMRIPrep produced for ABIDE II, together with each release's phenotype tables.
+Participants were aged 6-30, with autism or typical development, and ABIDE I participants rated as failing anatomical quality control by either rater were excluded.
+Within each site, a participant with any feature more than 5 scaled median absolute deviations from the site median was excluded, without regard to diagnosis.
+Each ABIDE I sample and each ABIDE II collection was treated as its own site, so release and FreeSurfer version are nested within site and absorbed by the site effects.
+We left out ABIDE II's longitudinal UCLA and Pittsburgh collections, which re-scanned ABIDE I participants, and kept sites with at least 10 participants in each diagnostic group.
+This gave n=1,276 participants (563 autistic, 713 typically developing) in 24 sites, with 27-62% autistic participants per site.
+The 20 features matched those in RBC, except that white surface area replaced pial surface area, which FreeSurfer 5.1 does not report.
 
 ### Harmonization approaches
 
@@ -82,6 +94,12 @@ The **simulation experiment** generated features from each feature's fitted age 
 Site location and scale effects were drawn from distributions fitted to RBC's site effects and multiplied by 0, 0.5, 1 or 2, at the full and half sample sizes, across 1,000 replicates for each setting.
 A power check added a true effect of 0.2 standard deviations for case status, or 0.1 standard deviations per unit of the continuous outcome.
 
+In ABIDE, three experiments used the same approaches.
+In the **ABIDE shuffle experiment**, diagnosis was shuffled within each site, which keeps ABIDE's real imbalance and removes any association within sites.
+In the **ABIDE imbalance experiment**, case status was drawn at random with d from 0 to 2, as in RBC.
+In the **ABIDE real-diagnosis experiment**, we kept the real diagnosis and subsampled each site to the same imbalance levels (d = 0, 1 and 2), each across 1,000 replicates.
+Because the true effects of autism are unknown, we report its results as rejection rates and as changes in the test statistic relative to no harmonization, not as false positives.
+
 ### Outcomes and pre-registration
 
 The FPR was the proportion of tests with p<0.05, with a 95% interval treating each replicate as one unit.
@@ -90,8 +108,15 @@ An approach was judged to cause false positives when the lower end of its interv
 We hypothesized that protected ComBat keeps false positives under the cutoff when the outcome is balanced and causes false positives at the strongest imbalance, for both case-control status and a continuous outcome.
 We also hypothesized that controls-only ComBat keeps false positives under the cutoff at every imbalance.
 For the p-factor, we predicted no direction.
-The comparison of observed and predicted FPR was exploratory.
 A similar analysis on another dataset had found false positives before the plan was written, so the hypotheses of inflation were not blind predictions.
+We added ABIDE in a dated amendment after the RBC results were known, before any test that used ABIDE diagnosis.
+Its hypotheses replicate the RBC hypotheses with randomly drawn case status, and predict, from the formula above, that ABIDE's real imbalance keeps both protected and controls-only ComBat under the cutoff.
+
+The analyses fall into four groups.
+First, the pre-registered hypotheses were tested in the RBC permutation and simulation experiments, and in the ABIDE shuffle and imbalance experiments under the amendment.
+Second, the plan pre-specified as secondary analyses ComBat without the outcome, adding site to the downstream model, the power check, family-wise false positives and rates by feature, and it pre-specified the unshuffled p-factor associations as exploratory.
+Third, the amendment pre-specified as exploratory the ABIDE real-diagnosis comparisons, with and without subsampling, and the check of the formula against the ABIDE results.
+Fourth, the closed-form formula itself and its check against the RBC results were not pre-registered: we derived them after the RBC results were known.
 
 ## Results
 
@@ -133,16 +158,30 @@ Adding site as a fixed effect in the downstream model after protected or control
 
 ![**False positive rates with and without site in the downstream model.** Permutation experiment, as in Figure 1, adding protected and controls-only ComBat followed by a downstream model that includes site as a fixed effect.](figures/fig3-site-in-model.png)
 
-### A closed-form approximation predicts the inflation (exploratory)
+### A closed-form approximation predicts the inflation
 
 The formula in Methods predicted the observed FPR closely in RBC data (**Figure 4**).
 Across replicates grouped by predicted FPR, observed rates were within 1.6 percentage points of the prediction for protected and controls-only ComBat with case-control status, and within 3.8 percentage points for a protected continuous outcome.
 For the p-factor, the prediction was 6.6% and the observed rate 6.3%.
 The formula also matched simulations with half or full RBC site effects, overpredicted with doubled site effects for protected ComBat, and overpredicted substantially when there were no true site effects.
 
-![**Observed against predicted false positive rates (exploratory).** Each point is one tenth of the replicates for an approach and outcome, grouped by the predicted rate from the closed-form approximation, for the permutation experiment and the simulation experiment by size of site effects. The diagonal marks perfect agreement. Bars are 95% intervals for the observed rate.](figures/fig4-predicted-vs-observed.png)
+![**Observed against predicted false positive rates.** Each point is one tenth of the replicates for an approach and outcome, grouped by the predicted rate from the closed-form approximation, for the permutation experiment and the simulation experiment by size of site effects. The diagonal marks perfect agreement. Bars are 95% intervals for the observed rate.](figures/fig4-predicted-vs-observed.png)
 
-### Observed p-factor associations are barely affected (exploratory)
+### In ABIDE, random labels reproduce the inflation, and the real diagnosis causes little
+
+With randomly drawn case status in ABIDE, protected ComBat gave an FPR of 5.0% (4.5-5.5%) when balanced and 13.1% (12.2-14.0%) at d = 2, and controls-only ComBat gave 17.1% (16.1-18.1%) at d = 2 (**Figure 5**).
+Both crossed the cutoff at the same imbalance as in RBC, controls-only ComBat at d = 1.5 and protected ComBat at d = 2.
+Keeping site in the downstream model held every rate at or below 5.7%.
+With ABIDE's real imbalance, where site explained 3.9% of the variance of diagnosis, protected ComBat gave 5.5% (4.9-6.1%) and controls-only ComBat 6.2% (5.6-6.9%), close to the predicted 5.5% and 5.9% and under the cutoff.
+
+With the real diagnosis and no harmonization, no feature differed between autistic and typically developing participants at p<0.05, while protected and controls-only ComBat each made left white surface area significant (p = 0.049 and p = 0.034).
+When we subsampled the real data to stronger imbalance, the rejection rate without harmonization rose only from 2.1% to 4.3%, while it rose to 11.9% for protected ComBat and 20.3% for controls-only ComBat at d = 2 (**Figure 5**).
+Keeping site in the downstream model gave 4.1-4.4%.
+The change in the test statistic relative to no harmonization grew with imbalance, from a mean absolute change of 0.10 to 0.27 for protected ComBat and from 0.15 to 0.86 for controls-only ComBat.
+
+![**Proportion of tests with p<0.05 in ABIDE I and II.** Left, randomly drawn case status, where every rejection is a false positive. Right, the real diagnosis subsampled within each site to the same imbalance, where rejections are not known to be false. Lines as in Figure 1, across 1,000 replicates per level.](figures/fig5-abide.png)
+
+### Observed p-factor associations are barely affected
 
 Without shuffling, the p-factor was associated with 14 of the 20 features at p<0.05 under every approach.
 Protecting it changed the standardized estimates by a median of 0.002 standard deviations, with the largest change for total cortical gray matter volume (−0.053 without harmonization, −0.077 when protected).
@@ -152,6 +191,7 @@ Protecting it changed the standardized estimates by a median of 0.002 standard d
 We have shown that protecting the outcome in ComBat inflates false positives whenever the outcome is distributed unevenly across sites, for case-control status and, more steeply, for continuous outcomes.
 Harmonizing on controls only and applying the fit to cases, a common remedy, was worse.
 Keeping site in the downstream model restored the target rate for every approach.
+With randomly drawn case status, these findings replicated on ABIDE I and II brain measures at nearly the same rates, while the real autism diagnosis, shuffled within sites, was spread evenly enough across sites to produce only the small inflation that the formula predicted.
 
 The formula in Methods suggests why.
 Both approaches estimate site effects from data in which the outcome and site overlap, and the downstream test treats those estimates as known.
@@ -164,11 +204,14 @@ These findings matter beyond case-control tests.
 ComBat-harmonized data feed into brain-age models, normative models, machine learning and multivariate tests, and in each of these, a protected outcome that differs across sites can produce associations that the analysis cannot distinguish from real effects.
 For new sites, ComBat-Predict remains appropriate when the outcome is unknown at harmonization, as in deployment, because the outcome does not enter estimation of the site effects [@xin2026].
 Our results concern a different use, where the outcome is known and then tested on the harmonized data.
+In ABIDE, with the real diagnosis, this use would have reported a difference in white surface area that the analysis without harmonization did not.
+In subsamples of the real data with strong imbalance, it gave roughly three to five times as many rejections as the analysis without harmonization, although with real labels we cannot tell which rejections are false.
 
 There are several limitations.
 First, we only considered parametric ComBat with linear covariates on 20 global and subcortical measures, and other ComBat extensions, regional or vertex-wise features, and nonlinear downstream models may behave differently.
 Second, imbalance was set by a random direction per site, so we did not test extreme designs such as cases recruited from a single site, where the inflation may be larger.
 Third, the power check was saturated at this sample size, so we could not determine whether controls-only harmonization costs power in smaller studies.
+Fourth, ABIDE II FreeSurfer outputs were available for 668 of 1,007 listed participants, and repeat scans across releases outside the longitudinal collections could not be detected.
 
 We recommend three practical steps.
 When the outcome differs across sites, studies should keep site as a covariate in the downstream model after harmonization.
@@ -181,12 +224,14 @@ Controls-only harmonization should not be used as a remedy for imbalance when th
 One AI agent (Claude) wrote the pre-registration, code, analyses, figures and this text at the direction of a person, who chose the question and the designs.
 No other agent or person reviewed the work.
 The ComBat code was checked against neuroCombat and ComBatFamily, and a second download of the data reproduced the analysis sample exactly, which found and fixed an error in how sessions were chosen before this draft (projects/mmx76/P-0001-protected-covariate-false-positives/CORRECTION-2026-12-21.md).
+The ABIDE amendment was written after the RBC results were known, and a fresh download reproduced the ABIDE sample exactly.
 No person has yet re-derived any number here.
 
 ## Data and code availability
 
 RBC data are openly available from github.com/ReproBrainChart and the fcp-indi bucket under CC BY-NC-SA, and this manuscript's figures and tables derive from them and carry the same terms.
 Code to download the data, build the sample, run every analysis and draw the figures, with summary tables and the decision record, is in projects/mmx76/P-0001-protected-covariate-false-positives.
+ABIDE I and II data are openly available from the fcp-indi bucket under CC BY-NC-SA, and the ABIDE results carry the same terms.
 No participant-level data are shared.
 
 ## References
