@@ -52,7 +52,7 @@ In the 33 combinations with a clear effect, 65% of the small studies were not si
 
 The locked plan's code was run unchanged on 2026-12-22, after the plan merged. The results stayed unread until the plan in `../../P-0011-lasting-evidence/` was locked too.
 
-The data are ten NHANES surveys, from 1999-2000 to 2017-2018: 40 public files (demographics, blood chemistry, body measures and smoking), downloaded once on 2026-12-22 from the addresses in `code/nhanes.py`. The data user agreement allows statistical reporting and analysis only, and forbids identifying anyone. Counts of missing values matched the documentation. No table here has a row for a person.
+The data are ten NHANES surveys, from 1999-2000 to 2017-2018: 40 public files (demographics, blood chemistry, body measures and smoking), downloaded once on 2026-12-22 from the addresses in `code/nhanes.py`. The data user agreement allows statistical reporting and analysis only, and forbids identifying anyone. Counts of missing values matched the documentation, except for body mass index in 2011-2012, where the documentation page gives no count to compare with. No table here has a row for a person.
 
 ## Files
 
