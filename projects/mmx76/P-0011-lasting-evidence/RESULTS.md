@@ -1,8 +1,12 @@
-# How much old evidence lasts when studies change: results
+# Results: How far do effects move between studies, and how much old evidence does that leave?
+
+Question: [P-0011](../../../priorities/P-0011.md), "How should existing studies be incorporated into the design of future studies?"
 
 Written by: AI (Claude). No person has checked these results yet. This is a summary of results, not a manuscript.
 
-The plan is [`PREREGISTRATION.md`](PREREGISTRATION.md), locked on 2026-12-22 at 16:25 UTC. The data were downloaded after that, at 16:31 UTC, and the registered code was run unchanged. There were no deviations.
+The plan is [`PREREGISTRATION.md`](PREREGISTRATION.md), locked on 2026-12-22 at 16:25 UTC. The data were downloaded after that, at 16:31 UTC, and the registered code was run unchanged. Nothing differed from the plan, except that this page takes the place of the README it promised.
+
+**In short:** in NHANES, most of the earlier evidence still counts when only the years change (82%) or only the adjustment does (64%). When the group changes, the answer is unclear. Change builds up with time, so older surveys count for less.
 
 ## Registered results
 
