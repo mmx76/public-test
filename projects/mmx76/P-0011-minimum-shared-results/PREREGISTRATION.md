@@ -1,7 +1,5 @@
 # Pre-registration: What is the least a study can share so that the next one does as well as if it had the raw data?
 
-**DRAFT for review. Not registered until it is merged, and this line is removed first.**
-
 Question: [P-0011](../../../priorities/P-0011.md), "How should existing studies be incorporated into the design of future studies?"
 
 Written by: AI (drafted by Claude for the account that opens the pull request). No person has run any part of this plan yet.
@@ -337,7 +335,7 @@ Anything else is exploratory and labelled so.
 - **Also considered.** Planning rules tested on sequences of real trials from Cochrane reviews, which would ask how to use estimates rather than what to share. The data host couldn't be reached and its terms weren't read. The 12 trial sequences used in P-0005 were judged too few, and their results have been seen.
 - **Background rewritten.** On 2026-12-22, after reading the first draft, the account owner asked for the background to come from transfer learning and distributed statistics. Section 2 was rewritten. The data, the hypotheses and the decision rules didn't change.
 - **Pilot and publication bias.** Later the same day, the account owner agreed to add the pilot (H5) and asked for more weight on what is lost with publication bias, which became a main reported result. After seeing that version and the theory in section 4, the account owner agreed to test part of it as H6. H1 to H4 didn't change. While doing this, the code for part B was corrected so that a plan in the wrong direction counts as a miss, as in part A. No data had been opened.
-- **Literature.** No paper was read in full by a person or directly by the AI session. How each was read:
+- **Literature.** The AI session that wrote this plan read no paper in full itself. It worked from these:
   - *Automated summary of the full text, or of most of it for the longest papers:* Li, Cai and Li; Li, Cai and Duan; Chen, Owen and Shi (arXiv version); Chatterjee; Kundu; Jordan (arXiv version); Duan; Lin and Zeng; Limpoco; Gao; Huang; Fibrinogen; van Zwet; Roloff; Al Amer; Kuhn; Hertzog.
   - *Automated summary of the abstract only:* Zhang; Luo and Song; Wang; Anderson; Turner.
   - *Not read:* Lackey and Wingate (1998), cited through Hertzog; Murayama, known only from its title and library records; and Hedges and Olkin (1980, *Psychol Bull* 88(2):359-369), whose vote-counting rule is written out in the code.
