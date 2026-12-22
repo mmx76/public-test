@@ -156,10 +156,12 @@ def test_publication_bias():
     assert get("significant", "miss_next") > get("all", "miss_next") and get("significant", "size_over_need") < 1
     assert 0 < get("all", "not_shared") < 1
     b = [dict(test=t, exposure="x", question=q, null=n, level=l, shared_by=w, eligible=True, answered=.1 if w == "all" else .3,
-              miss_next=.15 if w == "all" else .45) for t in range(6) for q in ("same", "adjusted") for n in (True, False)
-         for l in ("estimate", "raw") for w in ("all", "significant")]
+              miss_next=.15 if w == "all" else .45, size_over_need=.9 if w == "all" else 2.7, not_shared=.7,
+              none_shared=.2) for t in range(6) for q in ("same", "adjusted") for n in (True, False)
+         for l in ("estimate", "raw", "verdict") for w in ("all", "significant")]
     c = an.publication_bias(b)
-    assert len(c) == 8 and all(np.isclose(x["ratio"], 3) for x in c)
+    assert len(c) == 12 and all(np.isclose(x["ratio"], 3) for x in c)
+    assert np.isclose(an.unheard(b)["same", "real effect", "not_shared"][0], .7)
     assert np.isclose(c[1]["difference_low"], .3) and c[1]["outcome"] == "effects missed next"
 
 
@@ -171,7 +173,13 @@ def test_decide():
     p = [dict(test=t, pilot=.1, eligible=True, miss_with_estimate=.15) for t in range(8)]
     v = an.decide(a, b, p)[0]
     assert v == {"H1": "supported", "H2 older": "supported", "H2 log": "contradicted", "H3": "supported", "H4": "supported",
-                 "H5": "supported"}
+                 "H5": "supported", "H6": "untestable"}
+    small = lambda t, few: [dict(test=t, exposure="x", question="same", null=False, level="estimate", shared_by=w, answered=.5,
+                                 eligible=True, miss_next=m, size_over_need=1.) for w, m in (("all", .1), ("significant", few))]
+    for few, verdict in ((lambda t: .30, "supported"), (lambda t: .15, "contradicted"), (lambda t: .1 + .025 * t, "inconclusive")):
+        assert an.decide(a, b + [r for t in range(8) for r in small(t, few(t))], p)[0]["H6"] == verdict
+    broken = [x | dict(answered=.15) if (x["level"], x["shared_by"]) == ("raw", "all") else x for x in b]
+    assert an.decide(a, broken, p)[0]["H3"] == "described only"
 
 
 def to_ibm(x):

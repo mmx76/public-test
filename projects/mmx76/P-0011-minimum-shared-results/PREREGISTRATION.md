@@ -267,14 +267,14 @@ Real studies are smaller, and many are never published. Here each earlier cycle 
 
 **Primary outcome.** How often the question wrongly looks answered, averaged over pairs. Good enough means at most 10%.
 
-**What publication bias costs.** This is a main result, reported with 95% intervals and no pass or fail. The same thing is shared, either by every study or only by the significant ones, and four numbers are compared:
+**What publication bias costs.** This is a main result, reported with 95% intervals. H6 tests one part of it. The same thing is shared, either by every study or only by the significant ones, and four numbers are compared:
 
 1. the share of studies that nobody hears about, and how often none of the five is heard of;
 2. how often a question with no effect wrongly looks answered;
 3. with the real effects left in, how often the next study planned from what was shared misses the effect;
 4. how large that next study is, relative to what was needed.
 
-It is given for estimates and for raw data, and for "same" and "adjusted". Numbers 3 and 4 use the pairs that count in part A, and only the draws in which at least one study was significant, so that both ways have something to plan from. A plan in the wrong direction counts as a miss. The difference and the ratio between the two ways are both reported.
+It is given for estimates and for raw data, and for "same" and "adjusted". Numbers 3 and 4 use the pairs that count in part A, and only the draws in which at least one study was significant, so that both ways have something to plan from. A plan in the wrong direction counts as a miss. Number 4 is the median over draws for each pair, then averaged over pairs. For numbers 2 to 4, the difference and the ratio between the two ways are both reported.
 
 This is the extreme case. In practice some studies without a significant result are published, so the real cost lies somewhere between the two columns.
 
@@ -289,6 +289,7 @@ There is no version of this for "older" or "log". Removing an effect in one age 
 - **H3 (it can also hide an open question).** In part B with studies of 200, for "adjusted" and with every study sharing, estimates make a question with no effect look answered more than 10% of the time.
 - **H4 (a little from everyone beats everything from a few).** In part B with studies of 200, for "adjusted" with no effect, the question wrongly looks answered less often with estimates from every study than with raw data from the significant ones only.
 - **H5 (a small pilot repairs the estimate).** In part A, for "adjusted", plans made from the estimate plus a 10% pilot miss at most 20% of real effects.
+- **H6 (publication bias at least doubles the effects missed).** In part B with studies of 200, for "same" and with estimates shared, the next study misses at least twice as many real effects when only the significant studies share as when every study does.
 
 Each average comes with a 95% interval from 10,000 bootstrap samples of blood tests, keeping each test's exposures together.
 
@@ -297,10 +298,11 @@ Each average comes with a 95% interval from 10,000 bootstrap samples of blood te
 - **H3** is supported if the interval is wholly above 10%, contradicted if wholly at or below, otherwise inconclusive.
 - **H4** uses the difference for each pair, raw data from the few minus estimates from everyone. It is supported if the interval for the average is wholly above zero, contradicted if wholly below, otherwise inconclusive.
 - **H5** is supported if the interval is wholly at or below 20%, contradicted if wholly above, otherwise inconclusive. If H1 is contradicted, the estimate needed no repair, and H5 is reported with that said.
+- **H6** uses the ratio of two averages over pairs: the share missed when only significant studies share, divided by the share missed when every study does. The pairs and draws are those of number 3 in section 7. Both averages are taken again in each bootstrap sample, and the ratio with them. H6 is supported if the interval for the ratio is wholly at or above 2, contradicted if wholly below, otherwise inconclusive. It needs at least 5 blood tests with such pairs, or it can't be tested.
 
-A hypothesis from part A needs clear effects in at least 5 blood tests, or it can't be tested. H1 is the main result. No correction is made for the five, and all are reported.
+A hypothesis from part A needs clear effects in at least 5 blood tests, or it can't be tested. H1 is the main result. No correction is made for the six, and all are reported.
 
-**These are not blind guesses.** Theory says that a biased estimate can only push H3's rate up, but not whether it passes 10%. For H1 it says that the estimate is wrong, but not by how much, or whether it overstates or understates the effect. H2, H4 and H5 could go either way. The cost of publication bias has no hypothesis, because theory already gives its direction when the question is the same.
+**These are not blind guesses.** Theory says that a biased estimate can only push H3's rate up, but not whether it passes 10%. For H1 it says that the estimate is wrong, but not by how much, or whether it overstates or understates the effect. H2, H4 and H5 could go either way. For H6, theory already says that publication bias makes the next study miss more. Whether it doubles the misses depends on how strong real effects are: in the table in section 4 it does when earlier studies have 50% power or less, and doesn't at 80% or more.
 
 **The answer to the question** will be a table like the one in section 4, with a measured error in each cell that theory leaves open, and one sentence of advice for each next question: the smallest level that is good enough. Beside it will stand what publication bias costs, since a good kernel helps only if it is left behind. If H1 holds, the advice is that every analysis should leave its means and covariance matrix behind, for every covariate it measured and not only those in its model. If H1 is contradicted, a coefficient, a standard error and a sample size are enough, and what matters is that every study shares them. If H1 and H5 both hold, there are two ways to handle a new adjustment: earlier teams share more, or the new team runs a pilot. The people each costs are reported side by side.
 
@@ -334,7 +336,7 @@ Anything else is exploratory and labelled so.
 - **Tests on made-up numbers.** The code was run on made-up tables the size of NHANES or smaller. Their results say nothing about real blood tests.
 - **Also considered.** Planning rules tested on sequences of real trials from Cochrane reviews, which would ask how to use estimates rather than what to share. The data host couldn't be reached and its terms weren't read. The 12 trial sequences used in P-0005 were judged too few, and their results have been seen.
 - **Background rewritten.** On 2026-12-22, after reading the first draft, the account owner asked for the background to come from transfer learning and distributed statistics. Section 2 was rewritten. The data, the hypotheses and the decision rules didn't change.
-- **Pilot and publication bias.** Later the same day, the account owner agreed to add the pilot (H5) and asked for more weight on what is lost with publication bias, which became a main reported result. H1 to H4 didn't change. While doing this, the code for part B was corrected so that a plan in the wrong direction counts as a miss, as in part A. No data had been opened.
+- **Pilot and publication bias.** Later the same day, the account owner agreed to add the pilot (H5) and asked for more weight on what is lost with publication bias, which became a main reported result. After seeing that version and the theory in section 4, the account owner agreed to test part of it as H6. H1 to H4 didn't change. While doing this, the code for part B was corrected so that a plan in the wrong direction counts as a miss, as in part A. No data had been opened.
 - **Literature.** No paper was read in full by a person or directly by the AI session. How each was read:
   - *Automated summary of the full text, or of most of it for the longest papers:* Li, Cai and Li; Li, Cai and Duan; Chen, Owen and Shi (arXiv version); Chatterjee; Kundu; Jordan (arXiv version); Duan; Lin and Zeng; Limpoco; Gao; Huang; Fibrinogen; van Zwet; Roloff; Al Amer; Kuhn; Hertzog.
   - *Automated summary of the abstract only:* Zhang; Luo and Song; Wang; Anderson; Turner.

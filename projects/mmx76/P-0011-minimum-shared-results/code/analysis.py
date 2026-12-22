@@ -199,13 +199,21 @@ def average(rows, column, **where):
     return sh.bootstrap_mean([x[column] for x in r], [x["test"] for x in r])
 
 
+def unheard(b):
+    """The share of studies that weren't significant, and how often none of the five was, by question and by effect."""
+    return {(q, "no effect" if null else "real effect", c): average(b, c, question=q, null=null, level="verdict",
+                                                                    **({} if null else {"eligible": True}))
+            for q in ("same", "adjusted") for null in (True, False) for c in ("not_shared", "none_shared")}
+
+
 def publication_bias(b, size=SIZE):
-    """The same kernel shared by everyone or only by significant studies: false answers (no effect), and effects missed by
-    the next study (real effects). One row each, with means, their difference and ratio, and 95% intervals."""
+    """The same kernel shared by everyone or only by significant studies: false answers (no effect), and with real effects
+    the share missed by the next study and its size relative to need. One row each, with means, their difference and ratio, and 95% intervals."""
     out = []
     for q in ("same", "adjusted"):
         for level in ("estimate", "raw"):
-            for name, column, null in (("false answers", "answered", True), ("effects missed next", "miss_next", False)):
+            for name, column, null in (("false answers", "answered", True), ("effects missed next", "miss_next", False),
+                                       ("size over need", "size_over_need", False)):
                 r = [x for x in b if x["question"] == q and x["level"] == level and x["null"] == null
                      and (null or x["eligible"])]
                 pairs = {}
@@ -227,7 +235,7 @@ def publication_bias(b, size=SIZE):
 
 
 def decide(a, b, pilot):
-    """H1 to H5 from the rows of part A, part B (main size) and the pilots."""
+    """H1 to H6 from the rows of part A, part B (main size) and the pilots."""
     A = {(q, l): average(a, f"miss_{l}", question=q, eligible=True) for q in QUESTIONS for l in ("estimate", "raw")}
     B = {(l, w): average(b, "answered", question="adjusted", null=True, level=l, shared_by=w)
          for l, w in (("estimate", "all"), ("raw", "all"), ("raw", "significant"), ("estimate", "significant"))}
@@ -249,4 +257,9 @@ def decide(a, b, pilot):
     A["pilot"] = average(pilot, "miss_with_estimate", pilot=PILOT, eligible=True)
     s = side(A["pilot"], .2)
     out["H5"] = words.get(s, "untestable" if s == "untestable" else "inconclusive")
+    ratio = [x for x in publication_bias(b) if (x["question"], x["level"], x["outcome"]) == ("same", "estimate", "effects missed next")]
+    out["H6"] = "untestable" if not ratio else "supported" if ratio[0]["ratio_low"] >= 2 else \
+        "contradicted" if ratio[0]["ratio_high"] < 2 else "inconclusive"
+    if B["raw", "all"][0] > .1:                                # section 9: the usual test itself fails on these data
+        out["H3"] = out["H4"] = "described only"
     return out, A, B, d

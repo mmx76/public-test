@@ -54,7 +54,8 @@ if __name__ == "__main__":
         save(out / "publication_bias.tsv", cost)
     verdicts, A, B, d = an.decide(a, b, pilot)
     with open(out / "decisions.md", "w") as f:
-        for title, x in (("Verdicts", verdicts), ("Part A, average missed", A), ("Part B, false 'answered'", B), ("H4 difference", {"raw from the few minus estimates from all": d})):
+        for title, x in (("Verdicts", verdicts), ("Part A, average missed", A), ("Part B, false 'answered'", B), ("H4 difference", {"raw from the few minus estimates from all": d}),
+                         ("Studies nobody hears about", an.unheard(b))):
             print(f"## {title}\n", file=f)
             for k, v in x.items():
                 k = k if isinstance(k, str) else ", ".join(k)
