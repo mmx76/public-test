@@ -1,7 +1,5 @@
 # Pre-registration: How many nonsignificant studies have to be shared to undo publication bias?
 
-> **DRAFT.** Not final and not merged. Nothing here is locked yet.
-
 Question: [P-0011](../../../priorities/P-0011.md), "How should existing studies be incorporated into the design of future studies?"
 
 Written by: AI (drafted by Claude for the account that opens the pull request). No person has run any part of this plan yet.
