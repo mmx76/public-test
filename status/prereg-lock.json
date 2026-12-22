@@ -24,6 +24,11 @@
   "locked_at": "2026-12-20T17:21:30+00:00",
   "sha256": "4ac848fead4748b051c79c7faf103e8d331e47b46a409fb6763a34b94f709ec7"
  },
+ "projects/mmx76/P-0007-verify-reference-interval/AMENDMENT-2026-12-22.md": {
+  "commit": "6a01dde50f8bdb65cb552d9dc9d816609b64fec0",
+  "locked_at": "2026-12-22T16:34:35+00:00",
+  "sha256": "5cb7d57371386810bd4d4b5638b307a716763cc67333fe090679da81fae885a3"
+ },
  "projects/mmx76/P-0007-verify-reference-interval/PREREGISTRATION.md": {
   "commit": "3f97b056c38324bdd35a27d89cc5aaf2935d95de",
   "locked_at": "2026-12-22T00:40:54+00:00",
