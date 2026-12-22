@@ -29,6 +29,11 @@
   "locked_at": "2026-12-22T00:40:54+00:00",
   "sha256": "0fabd98ad6700d71e749fa52c2e9afb8750933ab1504e82c8c6a7ac4abd27985"
  },
+ "projects/mmx76/P-0011-lasting-evidence/PREREGISTRATION.md": {
+  "commit": "e570eb91e7c03a74493af8a5c7e6fcae5f57b33c",
+  "locked_at": "2026-12-22T16:25:22+00:00",
+  "sha256": "30678a6a5eab801aa4e7e93fc6dcbe0bc935ed1e60544bc9eebcc4bddb3d4ad3"
+ },
  "projects/mmx76/P-0011-minimum-shared-results/PREREGISTRATION.md": {
   "commit": "150425799c246ff4ff779a5990d82953e0403e17",
   "locked_at": "2026-12-22T15:11:39+00:00",
