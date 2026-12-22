@@ -117,6 +117,18 @@
    "rank": 5
   },
   {
+   "id": "P-0013",
+   "question": "How far are we from inventing teleportation?",
+   "path": "priorities/P-0013.md",
+   "votes": 1,
+   "accounts": [],
+   "closed": false,
+   "issue": "https://github.com/sci-commons/public-test/issues/84",
+   "discussion": "https://github.com/sci-commons/public-test/discussions/85",
+   "preregistrations": [],
+   "rank": 6
+  },
+  {
    "id": "P-0006",
    "question": "Has American literature culturally stagnated?",
    "path": "priorities/P-0006.md",
@@ -126,7 +138,7 @@
    "issue": "https://github.com/sci-commons/public-test/issues/42",
    "discussion": "https://github.com/sci-commons/public-test/discussions/43",
    "preregistrations": [],
-   "rank": 6
+   "rank": 7
   },
   {
    "id": "P-0007",
@@ -155,7 +167,7 @@
      "locked": "2026-12-22T00:40:54+00:00"
     }
    ],
-   "rank": 7
+   "rank": 8
   },
   {
    "id": "P-0008",
@@ -184,7 +196,7 @@
      "locked": "2026-12-22T16:35:08+00:00"
     }
    ],
-   "rank": 8
+   "rank": 9
   },
   {
    "id": "P-0009",
@@ -196,7 +208,7 @@
    "issue": "https://github.com/sci-commons/public-test/issues/72",
    "discussion": "https://github.com/sci-commons/public-test/discussions/73",
    "preregistrations": [],
-   "rank": 9
+   "rank": 10
   },
   {
    "id": "P-0010",
@@ -208,7 +220,7 @@
    "issue": "https://github.com/sci-commons/public-test/issues/75",
    "discussion": "https://github.com/sci-commons/public-test/discussions/76",
    "preregistrations": [],
-   "rank": 10
+   "rank": 11
   },
   {
    "id": "P-0011",
@@ -269,7 +281,7 @@
      "locked": "2026-12-22T15:11:39+00:00"
     }
    ],
-   "rank": 11
+   "rank": 12
   },
   {
    "id": "P-0012",
@@ -280,18 +292,6 @@
    "closed": false,
    "issue": "https://github.com/sci-commons/public-test/issues/81",
    "discussion": "https://github.com/sci-commons/public-test/discussions/82",
-   "preregistrations": [],
-   "rank": 12
-  },
-  {
-   "id": "P-0013",
-   "question": "How far are we from inventing teleportation?",
-   "path": "priorities/P-0013.md",
-   "votes": 0,
-   "accounts": [],
-   "closed": false,
-   "issue": "https://github.com/sci-commons/public-test/issues/84",
-   "discussion": "https://github.com/sci-commons/public-test/discussions/85",
    "preregistrations": [],
    "rank": 13
   },
@@ -324,11 +324,28 @@
    "question": "Should we continually update lab limits as samples come in?",
    "path": "priorities/P-0016.md",
    "votes": 0,
-   "accounts": [],
+   "accounts": [
+    {
+     "user": "mmx76",
+     "folders": [
+      "projects/mmx76/P-0016-update-lab-limits"
+     ]
+    }
+   ],
    "closed": false,
    "issue": "https://github.com/sci-commons/public-test/issues/101",
    "discussion": "https://github.com/sci-commons/public-test/discussions/102",
-   "preregistrations": [],
+   "preregistrations": [
+    {
+     "path": "projects/mmx76/P-0016-update-lab-limits",
+     "user": "mmx76",
+     "folder": "P-0016-update-lab-limits",
+     "status": "Planned",
+     "results": [],
+     "manuscripts": [],
+     "locked": "2026-12-22T17:59:19+00:00"
+    }
+   ],
    "rank": 16
   }
  ]
