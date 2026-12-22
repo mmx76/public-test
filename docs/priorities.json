@@ -229,6 +229,12 @@
    "votes": 0,
    "accounts": [
     {
+     "user": "mir88cee",
+     "folders": [
+      "projects/mir88cee/P-0011-how-much-sharing"
+     ]
+    },
+    {
      "user": "mmx76",
      "folders": [
       "projects/mmx76/P-0011-how-much-sharing",
@@ -245,8 +251,14 @@
      "path": "projects/mmx76/P-0011-how-much-sharing",
      "user": "mmx76",
      "folder": "P-0011-how-much-sharing",
-     "status": "Planned",
-     "results": [],
+     "status": "Results posted",
+     "results": [
+      {
+       "path": "projects/mir88cee/P-0011-how-much-sharing/RESULTS.md",
+       "user": "mir88cee",
+       "added": "2026-12-22T19:33:46Z"
+      }
+     ],
      "manuscripts": [],
      "locked": "2026-12-22T17:13:30+00:00"
     },
