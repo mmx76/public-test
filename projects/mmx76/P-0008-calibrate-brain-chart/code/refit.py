@@ -1,6 +1,7 @@
 import numpy as np
 from scipy.stats import norm,t as T
 from dist import *
+from fastll import Data
 # offsets: (log mu, log sigma, nu [additive], log tau); npar = 1..4
 LIM=np.array([2.,2.,15.,3.])
 def shift(par,off):
@@ -14,13 +15,13 @@ def ll(y,par,off,fam,prior=None):
     return np.where(np.isfinite(v),v,-1e12)
 def refit(y,par,fam,npar,it=40,prior=None):
     """y: (B,n); par: tuple of chart parameters, scalars or (B,n). Damped Newton with numerical derivatives."""
-    B=y.shape[0]; o=np.zeros((B,4)); f=ll(y,par,o,fam,prior); h=1e-3*np.array([1,1,3,3.]); lam=np.full(B,1e-3)
+    B=y.shape[0]; o=np.zeros((B,4)); dat=Data(y,par,fam); f=dat.ll(o,prior); h=1e-3*np.array([1,1,3,3.]); lam=np.full(B,1e-3)
     if npar==0: return o
     act=np.ones(B,bool)
     for _ in range(it):
         i=np.where(act)[0]
         if not len(i): break
-        yy=y[i]; pp=tuple(p if np.ndim(p)==0 else p[i] for p in par); oo=o[i]; F=lambda d: ll(yy,pp,oo+d,fam,prior); f0=f[i]
+        sub=dat.take(i); oo=o[i]; F=lambda d: sub.ll(oo+d,prior); f0=f[i]
         E=np.eye(4)*h; g=np.zeros((len(i),npar)); H=np.zeros((len(i),npar,npar))
         P=[F(E[a]) for a in range(npar)]; M=[F(-E[a]) for a in range(npar)]
         for a in range(npar):
@@ -29,7 +30,7 @@ def refit(y,par,fam,npar,it=40,prior=None):
                 H[:,a,b]=H[:,b,a]=(F(E[a]+E[b])-P[a]-P[b]+2*f0-M[a]-M[b]+F(-E[a]-E[b]))/(2*h[a]*h[b])
         w,V=np.linalg.eigh(-np.nan_to_num(H)); w=np.maximum(np.abs(w),1e-2)+lam[i][:,None]*np.abs(w).max(1,keepdims=True)
         st=np.einsum("nij,nj,nkj,nk->ni",V,1/w,V,g)
-        st=np.clip(st,-1,1); new=oo.copy(); new[:,:npar]+=st; new=np.clip(new,-LIM,LIM); fn=ll(yy,pp,new,fam,prior)
+        st=np.clip(st,-1,1); new=oo.copy(); new[:,:npar]+=st; new=np.clip(new,-LIM,LIM); fn=sub.ll(new,prior)
         ok=fn>=f0-1e-10; o[i[ok]]=new[ok]; f[i[ok]]=fn[ok]
         lam[i]=np.where(ok,lam[i]*.2,lam[i]*8+1e-3)
         done=(ok&(np.abs(fn-f0)<1e-7)&(np.abs(st).max(1)<1e-4))|(lam[i]>1e8); act[i[done]]=False

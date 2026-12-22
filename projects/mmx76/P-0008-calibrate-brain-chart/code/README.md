@@ -7,7 +7,8 @@ Written by: AI. The code was written and tested on made-up data before the plan 
 | OpenBHB's tables to one row per person, sample rules and folds | `load_openbhb.py`, `institutions.csv`, `prepare.py` |
 | People per site before any chart is fitted | `counts.py` |
 | Fit the GG and BCT charts, each with a random effect of site | `fit_charts.R`, `offset_guard.R` |
-| Calibrate each site and measure | `run.py`, `calibrate.py`, `refit.py`, `ebayes.py`, `dist.py`, `betabin.py` |
+| Calibrate each site and measure | `run.py`, `calibrate.py`, `refit.py`, `ebayes.py`, `dist.py`, `betabin.py`, `fastll.py`, `loglik.c` |
+| Checks that the faster calibration gives the rates of the version tested before the plan was locked | `check_fast.py`, `check_refit.py`, `calibrate_ref.py`, `refit_ref.py`, `ebayes_ref.py` |
 | 90% and 99% intervals, controls of a different age | `secondary.py` |
 | Site averages, the band, distance from the target, H1 to H4 | `report.py`, `summarise.py` |
 | Empirical Bayes at sites unlike the chart's own | `far_sites.py` |
@@ -19,4 +20,4 @@ Written by: AI. The code was written and tested on made-up data before the plan 
 
 The loader uses `openbhb_load.py` from P-0007, so set `OPENBHB_LOADER` to its folder until that is merged.
 
-Needs Python 3 with numpy, scipy, pandas and matplotlib, and R with *gamlss2* at commit `f34c742`, *gamlss*, *gamlss.dist*, *gamlss2charts* and *ReForm*. Run `python3 test_simulated.py` and `python3 test_pipeline.py` from this folder. Each takes one to two minutes on four cores.
+Needs gcc, Python 3 with numpy, scipy, pandas and matplotlib, and R with *gamlss2* at commit `f34c742`, *gamlss*, *gamlss.dist*, *gamlss2charts* and *ReForm*. Run `python3 test_simulated.py` and `python3 test_pipeline.py` from this folder. Each takes one to two minutes on four cores.
