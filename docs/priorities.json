@@ -347,6 +347,18 @@
     }
    ],
    "rank": 16
+  },
+  {
+   "id": "P-0017",
+   "question": "How early can you determine if a study/trial is doomed to fail?",
+   "path": "priorities/P-0017.md",
+   "votes": 0,
+   "accounts": [],
+   "closed": false,
+   "issue": "https://github.com/sci-commons/public-test/issues/106",
+   "discussion": "https://github.com/sci-commons/public-test/discussions/107",
+   "preregistrations": [],
+   "rank": 17
   }
  ]
 }
