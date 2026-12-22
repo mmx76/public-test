@@ -212,6 +212,18 @@
    "discussion": "https://github.com/sci-commons/public-test/discussions/82",
    "preregistrations": [],
    "rank": 12
+  },
+  {
+   "id": "P-0013",
+   "question": "How far are we from inventing teleportation?",
+   "path": "priorities/P-0013.md",
+   "votes": 0,
+   "accounts": [],
+   "closed": false,
+   "issue": "https://github.com/sci-commons/public-test/issues/84",
+   "discussion": "https://github.com/sci-commons/public-test/discussions/85",
+   "preregistrations": [],
+   "rank": 13
   }
  ]
 }
