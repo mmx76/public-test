@@ -117,6 +117,36 @@ class ToolTests(unittest.TestCase):
                           ("P-0001-done", "Reported", [])])
         self.assertIn("pre-registration planned", (self.r.dir / "README.md").read_text())
 
+    @unittest.skipUnless(shutil.which("pandoc"), "needs pandoc")
+    def test_preregistration_pages(self):
+        self.r.write("priorities/P-0001.md", "Do sloths sleep upside down?\n")
+        self.r.write("docs/config.json", '{"repo": "o/r"}')
+        plan = ("# Pre-registration: sloths\n\nQuestion: [P-0001](../../../priorities/P-0001.md)\n\n"
+                "<!-- template note -->\n<script>alert(1)</script>\n\n## Hypotheses\n\nH1: yes, $p < 0.05$.\n")
+        self.r.write("projects/ada/P-0001-x/PREREGISTRATION.md", plan)
+        self.r.write("projects/ada/P-0001-x/AMENDMENT-2026-12-05.md", "Sample size raised.\n")
+        self.r.write("projects/lin/P-0001-y/RESULTS.md", "Pre-registration: projects/ada/P-0001-x\n")
+        self.r.write("status/prereg-lock.json", '{"projects/ada/P-0001-x/PREREGISTRATION.md": {"locked_at": "2026-12-01"}}')
+        self.r.write("docs/preregistrations/ada/P-0001-gone/index.html", "old")
+        self.r.commit("plan")
+        res = self.r.run("build_preregs.py", "--publish", "docs/preregistrations")
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        page = (self.r.dir / "docs/preregistrations/ada/P-0001-x/index.html").read_text()
+        self.assertIn("Do sloths sleep upside down?", page)
+        self.assertIn("locked 2026-12-01", page)
+        self.assertIn("results by lin", page)
+        self.assertIn("Amendment, 2026-12-05", page)
+        self.assertIn("https://github.com/o/r/blob/main/priorities/P-0001.md", page)
+        self.assertIn("<math", page)
+        self.assertNotIn("<script", page)  # raw HTML in a plan is shown as text, never run
+        self.assertNotIn("template note", page)
+        self.assertEqual((self.r.dir / "projects/ada/P-0001-x/PREREGISTRATION.md").read_text(), plan)  # untouched
+        self.assertFalse((self.r.dir / "docs/preregistrations/ada/P-0001-gone").exists())
+
+    def test_preregistration_pages_are_written_only_by_the_actions(self):
+        self.assertFails(self.pr({"docs/preregistrations/ada/P-0001-x/index.html": "<p>hi</p>\n"},
+                                 body="Written by: human"), "written by the GitHub Actions")
+
     def test_several_people_post_results_for_one_plan(self):
         self.r.write("priorities/P-0001.md", "One?\n")
         self.r.write("projects/ada/P-0001-x/PREREGISTRATION.md", "plan")

@@ -83,6 +83,7 @@ jobs:
           git add -A priorities status docs manuscripts PRIORITIES.md README.md
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
           if ! git diff --cached --quiet -- manuscripts; then echo "reviews=1" >> "$GITHUB_OUTPUT"; fi
+          if ! git diff --cached --quiet -- status/prereg-lock.json; then echo "locked=1" >> "$GITHUB_OUTPUT"; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -q -m "Maintain: number questions, lock pre-registrations, rebuild priorities"
@@ -90,8 +91,8 @@ jobs:
           exit 1
       # A push made with the Actions token starts no other workflow, so start the Manuscripts
       # build here when a review was filed, and its page shows the review right away.
-      - name: Rebuild manuscript pages after a new review
-        if: steps.commit.outputs.reviews == '1'
+      - name: Rebuild manuscript and plan pages after a new review or a newly locked plan
+        if: steps.commit.outputs.reviews == '1' || steps.commit.outputs.locked == '1'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/manuscripts.yml/dispatches" -f ref=main

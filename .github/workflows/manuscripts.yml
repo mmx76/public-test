@@ -10,7 +10,8 @@ name: Manuscripts
 on:
   push:
     branches: [main]
-    paths: ["manuscripts/**", "tools/build_manuscript.py"]
+    paths: ["manuscripts/**", "projects/**/PREREGISTRATION.md", "projects/**/AMENDMENT-*.md",
+            "projects/**/RESULTS.md", "tools/build_manuscript.py", "tools/build_preregs.py"]
   schedule:
     - cron: "53 */3 * * *"
   workflow_dispatch:
@@ -44,10 +45,12 @@ jobs:
       - name: Build and publish
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: python3 tools/build_manuscript.py --all --publish docs/manuscripts
+        run: |
+          python3 tools/build_manuscript.py --all --publish docs/manuscripts
+          python3 tools/build_preregs.py --publish docs/preregistrations
       - name: Commit if anything changed
         run: |
-          git add -A docs/manuscripts README.md
+          git add -A docs/manuscripts docs/preregistrations README.md
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
