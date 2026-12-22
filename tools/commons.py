@@ -122,3 +122,31 @@ def save_json(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(new, encoding="utf-8")
     return True
+
+
+# Results: projects/<account>/<folder>/RESULTS.md, in any layout. Beside a PREREGISTRATION.md it reports on
+# that plan. Anywhere else it may name the plan it ran with a "Pre-registration:" line, as a path or a GitHub
+# link (someone running another person's plan); without one it is exploratory results, tied to no plan.
+PLAN_LINE = re.compile(r"^[ \t>*_-]*Pre-registration:[*_]*[ \t]*(\S*)", re.M | re.I)
+PLAN_PATH = re.compile(r"^projects/[\w.-]+/[\w.-]+$")
+
+
+def plan_named(text):
+    """The plan a RESULTS.md names: (None, "") with no Pre-registration line, ("projects/a/b", "") for a line
+    naming one by path or GitHub link, or (None, what was written) when the line names no plan's folder."""
+    m = PLAN_LINE.search(text)
+    if not m:
+        return None, ""
+    raw = m.group(1).strip("<>()[]`'\".,;")
+    path = re.sub(r"^https://github\.com/[\w.-]+/[\w.-]+/(?:blob|tree)/[^/]+/", "", raw)
+    path = re.sub(r"^\./", "", path)
+    path = re.sub(r"/(?:PREREGISTRATION\.md)?$", "", path)
+    return (path, "") if PLAN_PATH.match(path) else (None, raw or "(nothing)")
+
+
+def results_plan(rel_path, text):
+    """The plan folder a RESULTS.md at rel_path reports on, or None (exploratory, or a line that names nothing)."""
+    folder = rel_path.rsplit("/", 1)[0]
+    if (ROOT / folder / "PREREGISTRATION.md").is_file():
+        return folder
+    return plan_named(text)[0]
