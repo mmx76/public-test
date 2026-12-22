@@ -41,14 +41,15 @@ def work_folders():
     return out
 
 
-STAGES = ("Planned", "In progress", "Reported")
+STAGES = ("Planned", "Results posted", "In progress", "Reported")
 
 
 def preregistrations():
     """{"projects/ada/P-0001-x": {"status", "manuscripts"}} for every project folder with a PREREGISTRATION.md.
 
-    Planned: no manuscript names the folder yet. In progress: a manuscript's text or README.md names
-    its path. Reported: a manuscript that names it has released a version.
+    Planned: nothing reported yet. Results posted: the folder has a RESULTS.md (in any layout) and no
+    manuscript names it yet. In progress: a manuscript's text or README.md names its path. Reported: a
+    manuscript that names it has released a version. "results" links RESULTS.md whatever the status.
     """
     texts = {}
     base = ROOT / "manuscripts"
@@ -63,7 +64,10 @@ def preregistrations():
         folder = pre.parent.relative_to(ROOT).as_posix()
         citing = [name for name, (text, _) in texts.items() if re.search(re.escape(folder) + r"(?![\w-])", text)]
         released = any(texts[name][1] for name in citing)
-        out[folder] = {"status": "Reported" if released else "In progress" if citing else "Planned",
+        results = (pre.parent / "RESULTS.md").is_file()
+        out[folder] = {"status": "Reported" if released else "In progress" if citing
+                       else "Results posted" if results else "Planned",
+                       "results": f"{folder}/RESULTS.md" if results else "",
                        "manuscripts": citing,
                        "locked": str((locks.get(f"{folder}/PREREGISTRATION.md") or {}).get("locked_at", ""))}
     return out

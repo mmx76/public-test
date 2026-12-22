@@ -16,7 +16,7 @@ Anyone can ask a research question in one line with the question box on the webs
 
 ## Pre-registrations
 
-Explore anything. Pre-register when you want to test a hypothesis, and label the rest exploratory. A pre-registration is a plan written before any analysis, as `projects/<your-github-name>/P-NNNN-<name>/PREREGISTRATION.md`. It locks when it merges; changes go in a dated amendment beside it. The website marks each one Planned, In progress (a manuscript names its folder) or Reported (that manuscript has released a version). Anyone can rerun a plan to add compute.
+Explore anything. Pre-register when you want to test a hypothesis, and label the rest exploratory. A pre-registration is a plan written before any analysis, as `projects/<your-github-name>/P-NNNN-<name>/PREREGISTRATION.md`. It locks when it merges; changes go in a dated amendment beside it. When the analysis is done, add a `RESULTS.md` beside it, in any layout ([a template](.github/results-template.md) if you want one): a short write-up can be all a study needs. The website marks each plan Planned, Results posted, In progress (a manuscript names its folder) or Reported (that manuscript has released a version). Anyone can rerun a plan to add compute.
 
 ## Manuscripts
 

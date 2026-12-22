@@ -99,17 +99,28 @@ class ToolTests(unittest.TestCase):
 
     def test_preregistration_status(self):
         self.r.write("priorities/P-0001.md", "One?\n")
-        for f in ("plan", "draft", "done"):
+        for f in ("plan", "draft", "done", "found"):
             self.r.write(f"projects/ada/P-0001-{f}/PREREGISTRATION.md", "x")
+        self.r.write("projects/ada/P-0001-found/RESULTS.md", "Written by: human\n\nNo effect, by hand.\n")
+        self.r.write("projects/ada/P-0001-draft/RESULTS.md", "Tables only.\n")
         self.r.write("projects/ada/P-0001-notes/README.md", "no plan here")
         self.r.write("manuscripts/P-0001-a/manuscript.md", "Uses projects/ada/P-0001-draft.\n")
         self.r.write("manuscripts/P-0001-b/README.md", "From projects/ada/P-0001-done\n")
         self.r.write("manuscripts/P-0001-b/versions/v1.md", "First.\n")
         self.assertEqual(self.r.run("build_priorities.py").returncode, 0)
         pre = self.r.json("docs/priorities.json")["items"][0]["preregistrations"]
-        self.assertEqual([(x["folder"], x["status"]) for x in pre],
-                         [("P-0001-plan", "Planned"), ("P-0001-draft", "In progress"), ("P-0001-done", "Reported")])
+        self.assertEqual([(x["folder"], x["status"], x["results"]) for x in pre],
+                         [("P-0001-plan", "Planned", ""),
+                          ("P-0001-found", "Results posted", "projects/ada/P-0001-found/RESULTS.md"),
+                          ("P-0001-draft", "In progress", "projects/ada/P-0001-draft/RESULTS.md"),
+                          ("P-0001-done", "Reported", "")])
         self.assertIn("pre-registration planned", (self.r.dir / "README.md").read_text())
+
+    def test_results_page_in_any_layout_passes(self):
+        base = {"priorities/P-0001.md": "One?\n", "projects/ada/P-0001-x/PREREGISTRATION.md": "plan\n",
+                "status/prereg-lock.json": '{"projects/ada/P-0001-x/PREREGISTRATION.md": {"locked_at": "2026-12-01"}}'}
+        self.assertPasses(self.pr({"projects/ada/P-0001-x/RESULTS.md": "It didn't work. H1 not supported.\n"},
+                                  base_files=base, body="Written by: human"))
 
     # idea box
     def test_import_ideas_light_check(self):
