@@ -152,6 +152,18 @@
     }
    ],
    "rank": 7
+  },
+  {
+   "id": "P-0008",
+   "question": "How many samples does it take to calibrate a brain chart?",
+   "path": "priorities/P-0008.md",
+   "votes": 0,
+   "accounts": [],
+   "closed": false,
+   "issue": "https://github.com/sci-commons/public-test/issues/69",
+   "discussion": "https://github.com/sci-commons/public-test/discussions/70",
+   "preregistrations": [],
+   "rank": 8
   }
  ]
 }
