@@ -165,6 +165,7 @@ Papers were read as automated summaries of the full text, and long ones only in 
 
 **Borrowing with a limit on change is known, without e-values.**
 - Tamano S, Kimura Y (2026). Error-controlled borrowing from external data using Wasserstein ambiguity sets. arXiv 2602.20503. The closest paper. A preset limit on the difference, a bias-corrected test, and a distance past which borrowing stops. One analysis at a fixed time, with the limit chosen in advance.
+- Zou M, Ding P (2026). Bias-aware meta-analysis: beyond fixed-effect and random-effects meta-analyses. arXiv 2610.32183. Limits each study's bias, takes the worst case, and reports the largest bias at which a pooled result stays significant. That is the largest allowance D of section 3 for an ordinary meta-analysis, with bias counted in standard errors. No current study is singled out, and nothing is sequential.
 - Kopp-Schneider A, Calderazzo S, Wiesenfarth M (2020). Power gains by using external information in clinical trials are typically not possible when requiring strict type I error control. *Biom J* 62(2):361-374, doi 10.1002/bimj.201800395. Section 4's "adds nothing" is the e-value counterpart.
 
 **Using earlier data to choose the bet is known.**
@@ -173,7 +174,9 @@ Papers were read as automated summaries of the full text, and long ones only in 
 
 **Others are close to the same application.** A 2026 ERCIM News article (Arias, Ly, Meziu and Reyero Lobo) runs e-values over the Many Labs 2 replications, asking when each could have stopped. It reports preliminary work and describes no method for differences between sites.
 
-**What we did not find:** an allowance for change used to carry e-values through a sequence of studies; the horizon in section 4; the treatment of unshared studies in Result 3; or any measurement of whether real studies change slowly enough for this to help. Not finding them is weaker than knowing they don't exist, and sections 3 and 6 are short enough that an expert may call them obvious.
+**How much real effects vary has been measured, but against sampling noise and not against the effect.** The plan in section 8 lists that work. The closest is an atlas of NHANES associations across survey cycles (medRxiv 2025.06.05.25329055).
+
+**What we did not find:** an allowance for change used to carry e-values through a sequence of studies; the horizon in section 4; the treatment of unshared studies in Result 3; or a measurement of how much evidence real changes leave. Not finding them is weaker than knowing they don't exist, and sections 3 and 6 are short enough that an expert may call them obvious. We didn't search systematically, didn't search in other languages, and didn't follow the citations of the closest papers forward.
 
 ## 8. What form the work should take
 
@@ -185,11 +188,11 @@ Theory settles that the method is valid and what it costs. It can't say how far 
 
 If most effects move by half their size, three quarters of the evidence is gone, and the honest conclusion is that old evidence shouldn't be carried at all. That would be worth publishing too.
 
-**Suggested data: NHANES**, the ten surveys from 1999 to 2018. The later surveys are large enough to show nearly what the truth was. The companion plan on the least a study must share would use the same blood tests and exposures to ask how well shared results *plan* the next study. This one would ask how much of their *evidence* still counts. Whichever runs second has to say what the first one showed. Many Labs 2 is the other candidate, but the group above is already working on it with e-values.
+**Data: NHANES**, the ten surveys from 1999 to 2018. A draft plan is on the branch `plan-evidence-shift` of the same fork, in `projects/mmx76/P-0011-lasting-evidence/`. It uses blood counts, lipids, HbA1c and blood pressure, which the companion plan on the least a study must share doesn't use, so neither gives the other away. Many Labs 2 was the other candidate, but the group above is already working on it with e-values.
 
 ## 9. Still open
 
 - Result 2 is for normal estimates and fixed designs. Result 1 needs neither.
-- Curves for regression coefficients in a weighted survey are only approximately valid. How far off they are needs a simulation before any real use.
+- **The usual curve needs a known standard error.** With one estimated from few clusters, as in a survey, its expected value is infinite. In made-up surveys it averaged 58 where it must average at most 1, though it still reached 20 in only 0.8% of them. A curve built on the t distribution averaged 0.97 and is what the plan uses. It stays approximate when estimates aren't normal.
 - An allowance has to be on one scale. Moving an outcome to a log scale needs a stated link between the two effects, not only a distance.
 - If change is random and not bounded, with a known spread ω, the same argument caps one earlier study at a²/(2ω²), however large it is. An unknown spread has not been worked out.
