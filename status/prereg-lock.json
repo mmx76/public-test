@@ -23,5 +23,10 @@
   "commit": "3ef2983a19dfd45c9ceef5608479e2e6688475b2",
   "locked_at": "2026-12-20T17:21:30+00:00",
   "sha256": "4ac848fead4748b051c79c7faf103e8d331e47b46a409fb6763a34b94f709ec7"
+ },
+ "projects/mmx76/P-0007-verify-reference-interval/PREREGISTRATION.md": {
+  "commit": "3f97b056c38324bdd35a27d89cc5aaf2935d95de",
+  "locked_at": "2026-12-22T00:40:54+00:00",
+  "sha256": "0fabd98ad6700d71e749fa52c2e9afb8750933ab1504e82c8c6a7ac4abd27985"
  }
 }
