@@ -188,6 +188,18 @@
    "discussion": "https://github.com/sci-commons/public-test/discussions/76",
    "preregistrations": [],
    "rank": 10
+  },
+  {
+   "id": "P-0011",
+   "question": "How should existing studies be incorporated into the design of future studies?",
+   "path": "priorities/P-0011.md",
+   "votes": 0,
+   "accounts": [],
+   "closed": false,
+   "issue": "https://github.com/sci-commons/public-test/issues/78",
+   "discussion": "https://github.com/sci-commons/public-test/discussions/79",
+   "preregistrations": [],
+   "rank": 11
   }
  ]
 }
