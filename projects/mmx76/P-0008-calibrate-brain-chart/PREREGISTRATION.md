@@ -12,13 +12,18 @@ A brain chart gives the range of a brain measure expected in healthy people of a
 The remedy is to calibrate the chart with some of the site's own healthy controls. This study asks two things, with equal weight:
 
 1. **How bad is it?** What share of healthy people does an uncalibrated chart flag, site by site, across the major cortical measures from FreeSurfer's recon-all?
-2. **How many local controls fix it?** For each calibration method, what is the smallest number that brings the rate close to its target?
+2. **How many local controls fix it?** For each calibration method, what is the smallest number that keeps the rate from doubling?
 
-The target is 5% in total, counting both tails. **Close** means an average total FPR of at most 7%, two points above the target. The answer for a method is therefore:
+The target is 5% in total, counting both tails. **The limit is double the target:** an average total FPR above 10% counts as a problem. The answer for a method is therefore:
 
-> the smallest number of local controls at which the average total FPR is at most 7%, there and at every larger number tested.
+> the smallest number of local controls at which the average total FPR is at most 10%, there and at every larger number tested.
 
-Only the high side is capped. A rate below 5% flags too few people, not too many, and its cost shows up as a wider interval, which is reported.
+This is the primary outcome. Only the high side is capped. A rate below 5% flags too few people, not too many, and its cost shows up as a wider interval.
+
+**The secondary outcome has no cutoff.** It is the distance of the rate from 5%, in either direction, at each number of controls. A method that is often far too low or far too high does badly here even if its average looks right.
+
+Doubling is a judgment, not a standard. It has a precedent in laboratory medicine: the usual check of a borrowed reference interval accepts it when at most 2 of 20 healthy people, 10%, fall outside, though the article that describes it gives no reason for that cutoff (Ozarda et al. 2019). It is also the main case in the companion plan, [P-0007](../../../priorities/P-0007.md). Limits on a laboratory's bias are stricter. The usual one, a quarter of the spread between people (Koerbin et al. 2014), would put only about 5.7% outside if values are normal. This is one reason for the secondary outcome.
+
 An average hides luck: each site gets only one calibration sample. So the main figure shows the average at each sample size with a band that holds 90% of single calibration samples.
 
 ## 2. What is already known
@@ -27,7 +32,10 @@ An average hides luck: each site gets only one calibration sample. So the main f
 - Chen AA et al. (2026). Calibration of MRI-based reference intervals to new samples. *Imaging Neuroscience* (preprint doi 10.1101/2025.11.25.690453). Introduces ReForm, which recalibrates an interval by conformal prediction, with Box-Cox t (BCT) charts of one measure. Recommends 80 samples for a 95% interval.
 - Sharma N et al. (2026). Transferable conditional brain charts link cortico-subcortical structure to Alzheimer's disease progression. arXiv 2610.21660. Re-estimates one, two or four parameters of a chart from 5 to 100 local people. Location alone gave the best overall fit at 20, and all four matched or beat it from about 50. It does not report FPR.
 - Adamson C et al. (2026). *Human Brain Mapping* 47(3):e70476. Stabilizes OOS offsets in small samples with repeat scans, and notes unstable estimates at 100 or fewer.
+- Ozarda Y, Higgins V, Adeli K (2019). Verification of reference intervals in routine clinical laboratories: practical challenges and recommendations. *Clin Chem Lab Med* 57(1):30-37, doi 10.1515/cclm-2018-0059. Describes the 20-person check in section 1.
+- Koerbin G et al. (2014). Bias assessment of general chemistry analytes using commutable samples. *Clin Biochem Rev* 35(4):203-211. States the usual limits on laboratory bias.
 - Crawford JR, Howell DC (1998). Comparing an individual's test score against norms derived from small samples. *The Clinical Neuropsychologist* 12(4):482-486. Compares one person with a small control group using a t distribution and a factor for the group's size. The prediction adjustment below is the same idea.
+- Holmes AJ et al. (2015). Brain Genomics Superstruct Project initial data release with structural, functional, and behavioral measures. *Scientific Data* 2:150031, doi 10.1038/sdata.2015.31. Describes how the GSP data were collected.
 - Kia SM et al. (2020). Hierarchical Bayesian regression for multi-site normative modeling of neuroimaging data. arXiv 2005.12055. Uses what a chart learned about its sites as the prior for a new site, the idea behind the empirical Bayes refit below. It doesn't report FPR or vary the size of the local sample.
 - Kia SM et al. (2022). Closing the life-cycle of normative modeling using federated hierarchical Bayesian regression. *PLOS ONE*. Bayesian charts that adapt to new sites, another route to carrying uncertainty about a site.
 
@@ -39,7 +47,13 @@ In the GAMLSS-based papers above, and in the *gamlss2charts* package, we found n
 |---|---|---|---|
 | OpenBHB, the public training and validation parts: FreeSurfer measures by Desikan region, participant table, quality-control table, site labels | Not on the restricted list or the no-AI list | CC BY-NC-SA 3.0. Its Hugging Face page says that downloading means agreeing to the strictest data use agreement among its ten source studies. No page read mentions AI tools. The account owner accepts those terms before any download | All real-data analyses |
 
-Before any file is opened, the source studies' own terms are checked, including what they say about AI tools. A study whose terms forbid them is left out, and the change is recorded in an amendment. No data are committed, only code and summary tables, which carry OpenBHB's CC BY-NC-SA terms.
+Before any file is opened, the source studies' own terms are checked, including what they say about AI tools. A study whose terms forbid them is left out, and the change is recorded in an amendment. No data are committed, only code and summary tables by site or group, which carry OpenBHB's CC BY-NC-SA terms.
+
+**Brain Genomics Superstruct Project (GSP).** Its Open Access Data Use Terms (version of 22 April 2014) have been read. They don't mention AI tools. This study follows them in three ways:
+
+- **No linking.** No one tries to identify a GSP participant, and GSP records are not matched to any other data, including the other source studies and any earlier dataset, even to look for duplicates.
+- **Same terms for anything derived.** Any shared table with GSP results in it states the GSP terms beside OpenBHB's license.
+- **Credit.** The manuscript and any other presentation of results carry the acknowledgment sentence the terms require and cite the project's methods paper (Holmes et al. 2015).
 
 OpenBHB holds healthy controls only, one scan each: 5,330 people from 71 sites in 10 studies, with a mean age of 25. The public parts hold 3,984 of them.
 
@@ -49,7 +63,7 @@ OpenBHB holds healthy controls only, one scan each: 5,330 people from 71 sites i
 - OpenBHB's own quality rule (Euler number above -217). No further rule is added.
 - A **site** is OpenBHB's official label, a pair of acquisition site and scanner setting.
 - At a target site, people outside the 1st to 99th percentile of the chart's training ages are left out.
-- Anyone who can be identified as a repeat participant or relative at the same site is kept once, because both break the assumption that people are exchangeable.
+- OpenBHB lists one scan per person. If its own participant table marks two records as the same person or as relatives, one is kept, because both break the assumption that people are exchangeable. Nobody is matched across source studies or to outside data to look for more, so any that remain are a limitation.
 
 ### Measures
 
@@ -147,17 +161,18 @@ If the local z-scores are normal apart from a shift and a change of spread, the 
 
 | Local controls | Plain refit | Adjusted refit | ReForm |
 |---|---|---|---|
+| 5 | 18.5% (1.0 to 51.4) | 5.0% (0.0 to 24.9) | 33.3% (7.6 to 65.7) |
 | 10 | 11.0% (1.4 to 28.7) | 5.0% (0.2 to 17.3) | 18.2% (3.7 to 39.4) |
 | 20 | 7.8% (1.8 to 17.6) | 5.0% (0.8 to 12.8) | 9.5% (1.8 to 21.6) |
 | 30 | 6.8% (2.1 to 13.9) | 5.0% (1.3 to 11.0) | 6.5% (1.2 to 14.9) |
 | 40 | 6.3% (2.3 to 12.1) | 5.0% (1.6 to 10.1) | 4.9% (0.9 to 11.3) |
 | 50 | 6.1% (2.5 to 11.1) | 5.0% (1.9 to 9.5) | 3.9% (0.7 to 9.1) |
 | 80 | 5.6% (2.9 to 9.3) | 5.0% (2.4 to 8.4) | 4.9% (1.7 to 9.4) |
-| **At most 7% from** | **28** | **any number** | **28** |
+| **At most 10% from** | **12** | **any number** | **19** |
 
 ReForm's average dips and recovers (2.5% at 78 controls, 5.0% at 79) because its correction moves in whole ranks.
 
-**The adjustment under GG and BCT.** In simulated sites, with the same spread as the chart or 15% more, the adjusted refit averaged 4.8% to 5.2% with GG and 2.9% to 4.8% with BCT, for 5 to 35 controls. It is cautious with BCT in the smallest samples. The plain refit fell to 7% or less at 30 controls with GG and 25 with BCT.
+**The adjustment under GG and BCT.** In simulated sites, with the same spread as the chart or 15% more, the adjusted refit averaged 4.8% to 5.2% with GG and 2.9% to 4.8% with BCT, for 5 to 35 controls. It is cautious with BCT in the smallest samples. The plain refit fell to 10% or less at 12 controls with both.
 
 **The empirical Bayes refit.** Its average is also 5% when the prior is right. What it should change is luck. These are simulated averages at 10 and 30 controls, with the range that holds 90% of single calibration samples in brackets. Site offsets have a standard deviation of 0.6 of the spread between people in location, and 11% in spread:
 
@@ -176,6 +191,19 @@ So it is a trade. A typical site gets a much steadier result from few controls. 
 **ReForm's rate is fixed by arithmetic here.** When calibration and test people are a random split of the same site, the distribution of ReForm's rate depends only on n and the number tested, whatever the site or measure, unless values are tied. So its FPR results in part 2 check the code and are not evidence about brains. What the data can show for ReForm is how wide its intervals are and what happens when the calibration controls differ from the people tested (section 8).
 The refits have no such guarantee. Their results depend on whether the chart's shape fits the site, which is the empirical question.
 
+**Distance from 5%.** An average of 5% can hide rates that are far off on both sides. The secondary outcome is the average distance of a single calibration sample's rate from 5%, in percentage points. For the same simulated sites, "like the chart's own":
+
+| Controls | Location only | Plain refit | Adjusted refit | Empirical Bayes | ReForm |
+|---|---|---|---|---|---|
+| 5 | 3.7, 3.2 | 15.0, 13.4 | 6.1, 5.1 | 2.2, 1.9 | 28.4 |
+| 10 | 2.7, 2.3 | 7.5, 6.7 | 4.3, 3.8 | 2.0, 1.7 | 13.5 |
+| 20 | 2.3, 1.9 | 3.9, 3.6 | 2.9, 2.7 | 1.7, 1.5 | 5.6 |
+| 30 | 2.3, 1.9 | 2.9, 2.7 | 2.4, 2.2 | 1.6, 1.4 | 3.3 |
+| 50 | 2.1, 1.8 | 2.1, 2.0 | 1.9, 1.8 | 1.4, 1.2 | 2.4 |
+
+The first number in each cell is for GG and the second for BCT. ReForm's is from theory and is the same for both. With no calibration the distance is 5.0 to 5.4 points for GG and 3.8 to 4.1 for BCT.
+So with few controls the adjusted refit is right on average but not reliably close, and changing location alone gets closer. That order depends on how much spread really differs between sites, which these simulations assume.
+
 ## 7. Outcomes and analysis
 
 ### Part 1: the uncalibrated chart
@@ -183,17 +211,17 @@ The refits have no such guarantee. Their results depend on whether the chart's s
 For each site with at least 20 controls, the total FPR is the share of its people outside the unadjusted interval, averaged over the 204 measures. Reported:
 
 - the mean, median, interquartile range, 90th percentile and worst site;
-- the number of sites above 7%;
+- the number of sites above 10%;
 - the same for each type of measure, for the global measures and for each region.
 
 ### Part 2: how many local controls
 
-For each site with at least 70 controls, and for n = 5, 10, 15, ... 50:
+For each site with at least 70 controls, and for n = 5, 8, 10, 12, 15, 20, 25, 30, 40 and 50:
 
 1. Draw n calibration controls at random 1,000 times. The rest of the site is the test set, of size m. All methods share the same draws.
 2. For each draw, compute the share of the test set outside the interval. The site's total FPR at n is the mean over the draws.
 
-This is averaged over the 204 measures within each site, and then over sites with equal weight. The same sites are used at every n, so the curve doesn't move because sites drop out. **The answer for a method is the smallest n at which this average is at most 7%, there and at every larger n tested.** If it isn't reached by 50, the answer is "more than 50". Sizes of 60, 80, 100 and 120 are reported for the sites that allow them.
+This is averaged over the 204 measures within each site, and then over sites with equal weight. The same sites are used at every n, so the curve doesn't move because sites drop out. **The answer for a method is the smallest n at which this average is at most 10%, there and at every larger n tested.** If it isn't reached by 50, the answer is "more than 50". Sizes of 60, 80, 100 and 120 are reported for the sites that allow them.
 
 **The band.** The rate for one draw is measured on few people, so its spread mixes real differences between calibration samples with luck in who is tested. The counts X over the 1,000 draws are fitted with a beta-binomial model, which separates the two:
 
@@ -205,46 +233,56 @@ $$
 
 The fitted distributions of p are pooled over measures and sites, with equal weight per site, and the band runs from the 5th to the 95th percentile of the pool. It therefore covers both kinds of luck: which controls a site draws, and which site it is. It uses only sites with at least 60 people left to test, because it came out too narrow with fewer in simulation (section 10). The average rate needs no such correction.
 
+**Distance from the target (secondary outcome).** With the same fitted distributions, the distance for one site and measure at n controls is
+
+$$
+D = E\left| p - 0.05 \right|
+$$
+
+It is averaged over measures and then over sites, like the rate, and drawn as a curve over n with its confidence interval for every method. It has no cutoff. It uses the same sites as the band, with at least 60 people left to test, so fewer sites count at larger n and the number is shown beside each point.
+In simulation it was right to within 0.1 points for the adjusted refit. It came out 0.1 to 0.6 points too high for location only and up to 0.5 too high for empirical Bayes, because a site's own small sample adds error that these two don't absorb. Comparisons that hang on a gap that small are not interpreted.
+
 Confidence intervals for both parts are 95% percentile intervals from 10,000 bootstrap samples of the groups in section 4. Regions and sites within a group are kept together.
 
 ### Hypotheses and decision rules
 
-- **H1 (uncalibrated charts are not close).** The mean total FPR across sites is above 7%. Supported if the lower confidence limit is above 7%.
-- **H2 (the adjusted refit is close with few controls).** With 10 local controls, the average rate of the adjusted refit is at most 7%. Supported if the upper confidence limit is at most 7%.
-- **H3 (the plain refit is not).** With 10 local controls, the average rate of the plain refit is above 7%. Supported if the lower confidence limit is above 7%.
-- **H4 (location alone never gets close).** Re-estimating only the site's location leaves the average rate above 7% at every n from 5 to 50. Supported if the lower confidence limit is above 7% at every n.
-
-- **H5 (empirical Bayes means less luck).** With 10 local controls, the top of the band is lower for the empirical Bayes refit than for the adjusted refit, and its average rate is at most 7%. Supported if the upper confidence limit of the difference (empirical Bayes minus adjusted) is below zero and the upper limit of its average is at most 7%.
+- **H1 (uncalibrated charts are a problem).** The mean total FPR across sites is above 10%, double the target. Supported if the lower confidence limit is above 10%.
+- **H2 (the adjusted refit works with very few controls).** With 5 local controls, the average rate of the adjusted refit is at most 10%. Supported if the upper confidence limit is at most 10%.
+- **H3 (the plain refit does not).** With 5 local controls, the average rate of the plain refit is above 10%. Supported if the lower confidence limit is above 10%.
+- **H4 (location alone never reaches the target).** Re-estimating only the site's location leaves the average rate above 5% at every n tested up to 50. Supported if the lower confidence limit is above 5% at every n.
+- **H5 (empirical Bayes lands closer).** With 10 local controls, the empirical Bayes refit is closer to 5% than the adjusted refit, and its average rate is at most 10%. Supported if the upper confidence limit of the difference in distance (empirical Bayes minus adjusted) is below zero and the upper limit of its average rate is at most 10%.
 
 A hypothesis is supported only if its rule holds for both GG and BCT. If the opposite limit crosses the threshold in both, it is contradicted. Anything else is inconclusive. No correction is made across the five, and all are reported.
 
-H4 could well fail. More controls can't correct a wrong spread, so location alone settles at a rate set by the sites. It settles above 7% only if spread at the sites is about 8% larger than the chart's or more. At 15% larger it settles at about 9%, and a site with a smaller spread than the chart falls below 5%.
+**What each one can tell us.** H1 is open: in simulated sites like those in section 6, uncalibrated charts averaged 8% to 10%. H2 and H3 use 5 controls because the two refits differ most there: theory gives 5% and 18.5%. At 10 controls the plain refit averages about 11%, too near the limit to test.
+H4 is set against the 5% target, not the 10% limit. More controls can't correct a wrong spread, so location alone settles at a rate set by the sites. That rate passes 10% only if spread at the sites is about 19% larger than the chart's, which isn't expected on average. In simulated sites like the chart's own it settled at 5.5% to 5.7%, so this test could be inconclusive. It is not judged on distance, because the error just described would favor it.
+H5 uses distance because it needs no cutoff and counts misses on both sides. In simulation the gap is about 2 points, and the known error works against the hypothesis, not for it.
 
 ## 8. Secondary analyses
 
 1. **One to four parameters.** Refits of location only; location and scale; plus skewness; plus tail weight (BCT only). These use the plain cutoff, since the adjustment is derived for two parameters.
 2. **Empirical Bayes in more detail.** The same refit with the plain cutoff of 1.96; and its rate at each site against how far that site's offsets, estimated from all its controls, lie from the average site. This is where it should do worse than the adjusted refit.
-3. **Per tail.** Each tail against its own 2.5% target, with 3.5% as close.
-4. **Width.** The mean width of each calibrated interval divided by the width of the unadjusted one, and how far each bound moves. Among methods that are close to the target at the same n, the narrower is preferred. With normal data and 50 controls, ReForm's interval should be about 12% wider than the adjusted refit's.
-5. **Site by site.** The number of sites within 7% at each n, for each method.
-6. **90% and 99% intervals,** with the margin in the same proportion to the target, as in the table below. Few sites can support the 99% interval, so it will rest partly on data simulated from the fitted charts.
+3. **Per tail.** Each tail against its own 2.5% target, with 5% as the limit.
+4. **Width.** The mean width of each calibrated interval divided by the width of the unadjusted one, and how far each bound moves. Among methods within the limit at the same n, the narrower is preferred. With normal data and 50 controls, ReForm's interval should be about 12% wider than the adjusted refit's.
+5. **Site by site.** The number of sites at or below 10% at each n, for each method.
+6. **90% and 99% intervals,** with the limit again at double the target, as in the table below, and the distance from the target (10% or 1%) as the secondary outcome. Few sites can support the 99% interval, so it will rest partly on data simulated from the fitted charts.
 7. **Controls who differ from the people tested.** At sites with at least 80 people, 30 controls are drawn from the younger half and tested on the older half, and the reverse. Random halves of the same size are the comparison. This is where ReForm's guarantee can fail.
 8. **Agreement with theory.** The observed average and band at each n against section 6, by family.
 
 The number of local controls predicted by theory for each interval, by the main rule:
 
-| Interval | Target | Close | ReForm's minimum | Plain refit | Adjusted or empirical Bayes refit | ReForm |
+| Interval | Target | Limit | ReForm's minimum | Plain refit | Adjusted or empirical Bayes refit | ReForm |
 |---|---|---|---|---|---|---|
-| 90% | 10% | 14% | 19 | 18 | any number | 14 |
-| 99% | 1% | 1.4% | 199 | 60 | any number | 142 |
+| 90% | 10% | 20% | 19 | 8 | any number | 9 |
+| 99% | 1% | 2% | 199 | 27 | any number | 99 |
 
-ReForm can be close to the target below its minimum, where the guarantee no longer holds.
+ReForm can stay within the limit below its minimum, where the guarantee no longer holds.
 
 Anything else is exploratory and labelled so.
 
 ## 9. Code, checks and deviations
 
-The analysis code is written and tested on simulated data before any OpenBHB rate is computed. The refits are repeated millions of times, so they use a fast version written for this study. It must match *gamlss2charts* to within 0.01 in z-score on 200 calibration samples, and the ReForm step must match the *ReForm* package. No package offers the empirical Bayes refit, so it is checked in two ways: with a very wide prior it must give the maximum likelihood offsets, and on simulated sites drawn from its prior it must average 5%.
+The analysis code is written and tested on simulated data before any OpenBHB rate is computed. It can be read on the public branch `code-P-0008` of the account's fork before this file is merged. The refits are repeated millions of times, so they use a fast version written for this study. It must match *gamlss2charts* to within 0.01 in z-score on 200 calibration samples, and the ReForm step must match the *ReForm* package. No package offers the empirical Bayes refit, so it is checked in two ways: with a very wide prior it must give the maximum likelihood offsets, and on simulated sites drawn from its prior it must average 5%.
 
 **The offset bug.** *gamlss2* started adding offsets inside its `predict()` function in commit `b1fa169` (7 October 2026). With that version or a later one, *gamlss2charts* 0.1.1 counts them twice. Agreement with the package is therefore not enough, so three things guard against it:
 
@@ -256,7 +294,7 @@ On made-up data with the pinned version, both recovered the shift and flagged 4.
 
 Any change to this plan goes in a dated `AMENDMENT-YYYY-MM-DD.md` beside this file before the affected analysis is run. If *gamlss2* can't be installed, the replacement is named in an amendment before any chart is fitted.
 
-**What will be shared.** In this folder, after this file is merged and locked: the code, the tests on simulated data, a README with the data source, download date and terms, and summary tables by site and method. No participant-level table is committed.
+**What will be shared.** In this folder, after this file is merged and locked: the code, the tests on simulated data, a README with the data source, download date and terms, and summary tables by site and method, with the OpenBHB and GSP terms stated beside them. No participant-level table is committed.
 
 ## 10. Work done before registration
 
@@ -264,8 +302,8 @@ Any change to this plan goes in a dated `AMENDMENT-YYYY-MM-DD.md` beside this fi
 - **Some people may be in both.** The restricted collection includes at least ABIDE, IXI, Narratives and the Brain Genomics Superstruct Project, all of them sources of OpenBHB. This study is not independent of the earlier one.
 - **ABIDE has been used by this account.** The analysis for [P-0001](../../../priorities/P-0001.md) read FreeSurfer measures of ABIDE I and II. It computed no share outside a reference interval.
 - **A companion plan uses the same data.** [P-0007](../../../priorities/P-0007.md), "How many samples does it take to verify a reference interval?", by the same account, uses OpenBHB to ask how many people it takes to notice that an interval doesn't transfer. This plan asks how many it takes to fix it. Both estimate the uncalibrated rate at some of the same sites, with different charts, so their results overlap.
-- **Read:** OpenBHB's project, IEEE DataPort and Hugging Face pages, a paper that lists its FreeSurfer measures, and the works in section 2 (some as abstracts or summaries only).
+- **Read:** OpenBHB's project, IEEE DataPort and Hugging Face pages, a paper that lists its FreeSurfer measures, the works in section 2 (some as abstracts or summaries only), and the GSP data use terms.
 - **Counted:** healthy controls per site in the participant tables of ABIDE I, ABIDE II (16 of its 19 collections) and CoRR (34 of its 35), to estimate the number of usable sites. No brain measure was read.
-- **Computed from theory or simulated data:** the predictions in section 6 and two checks of section 7. The table for the empirical Bayes refit used 2,500 simulated sites per row. The band was checked in simulated sites of 70, 110 and 200 people, 30 of each, with 400 draws. With 60 or more people left to test, its limits were within 1.5 points of the truth on average. With 20 left, they were off by up to 3.1 points. The rule was checked in 60 simulated studies of 10 sites: with a margin of two points the plain refit's answer came out at 30 in at least 9 of 10 studies, while a margin of one point gave anything from 45 to 65.
+- **Computed from theory or simulated data:** the predictions in section 6 and two checks of section 7. The table for the empirical Bayes refit used 2,500 simulated sites per row. The band was checked in simulated sites of 70, 110 and 200 people, 30 of each, with 400 draws. With 60 or more people left to test, its limits were within 1.5 points of the truth on average. With 20 left, they were off by up to 3.1 points. The distance table used 3,000 simulated sites per row, and the distance estimate was checked in 80 simulated sites each of 70, 110 and 200 people. The rule was checked in 60 simulated studies of 10 sites: the plain refit's answer came out at 12 or 15 in at least 9 of 10 studies.
 - **The empirical Bayes refit was added late.** The first version of this plan was put on a public branch without it. The account owner then suggested it, and it was added with H5 before this file was merged and before any OpenBHB file was downloaded.
-- **An earlier draft of this plan,** not published, judged methods by the chance that one calibration sample leaves the rate above 10%. The account owner replaced it with the average rate before any data were downloaded.
+- **The limit changed before registration.** A first draft, not published, judged methods by the chance that one calibration sample leaves the rate above 10%. The account owner replaced that with the average rate and a limit of 7%, and that version was put on the public branch. On 22 December 2026 the account owner changed the limit to double the target, 10%, because a two-point margin was arbitrary. The same day the account owner made any deviation from 5% the secondary outcome. H1 to H5 were rewritten to match. No OpenBHB file had been opened at any of these points.
