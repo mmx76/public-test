@@ -1,47 +1,57 @@
 # Results: How many samples does it take to verify a reference interval?
 
-Question: [P-0007](../../../priorities/P-0007.md). Plan: [PREREGISTRATION.md](PREREGISTRATION.md), with its [amendment](AMENDMENT-2026-12-22.md). Both were locked on 2026-12-22, before any OpenBHB file was opened.
+Question: [P-0007](../../../priorities/P-0007.md). Plan: [PREREGISTRATION.md](PREREGISTRATION.md), locked on 2026-12-22 before any data file was opened. An [amendment](AMENDMENT-2026-12-22.md) about the brain charts was locked the same day, before any brain data were opened.
 
 Written by: AI (Claude). No person has checked these numbers yet.
 
-**This page has the brain chart half only.** The plan also covers blood tests from NHANES. Those results will be added later.
-
 ## The question
 
-A reference interval is the range where 95% of healthy people should fall, so 5% of them fall outside it. When a clinic borrows an interval made somewhere else, it is told to test about 20 healthy people of its own first. Is that enough to notice a bad interval?
+A reference interval is the range where 95% of healthy people should fall, so 5% of them fall outside it. When a lab or clinic borrows an interval made somewhere else, it is told to test about 20 healthy people of its own first, and sometimes 20 more. Is that enough to notice a bad interval?
 
 ## How we tested it
 
-A brain chart gives a reference interval for a brain measure at each age and sex. We used OpenBHB, which holds brain scans of 3,984 healthy people from ten public studies.
+We borrowed intervals in two settings, counted how many healthy people really fell outside, and worked out how many people the best possible check would need to notice a problem.
 
-At each of the 7 sites with at least 100 people, we built a chart from the other studies and used it on that site's people. We did this for three measures: the gray matter volume of the cortex, its average thickness, and the thickness of one small region, the right entorhinal cortex. That makes 21 tests of a borrowed chart. For each, we counted how many healthy people fell outside the interval, then worked out how many people the best possible check would need to notice the problem.
+- **Blood tests.** NHANES, a US health survey, runs the same blood tests on new people every two years or so. We made intervals for 19 blood tests from one round of the survey, for men and women separately, and used them on the next round. We did this for three steps in time, which makes 114 borrowed intervals. In the middle step, NHANES changed its lab and the make of its machine.
+- **Brain charts.** A brain chart gives an interval for a brain measure at each age and sex. OpenBHB holds brain scans of 3,984 healthy people from ten studies. At each of the 7 sites with at least 100 people, we built charts of three brain measures from the other studies and used them on that site's people. That makes 21 borrowed intervals.
 
-**An example.** At one site (number 55), 26 of 166 healthy people (16%) fell outside the interval for cortex volume. About 8 would be expected. The usual check tests 20 people, and sometimes 20 more. It would pass this interval 54% of the time. The best check of a fixed size needs 46 people to catch it 80% of the time.
+**An example.** LDH is an enzyme measured in blood. The interval for women, made before the lab change, was 88 to 178. After the change, 18% of healthy women fell outside it instead of 5%, nearly all of them above. The usual check would pass this interval 38% of the time. The best check of a fixed size needs 33 people to catch it 80% of the time.
 
 ## What we found
 
-- **Borrowed brain charts were often wrong.** In 9 of 21 tests, at 5 of the 7 sites, at least twice as many healthy people fell outside as should, by more than chance could explain. Only 4 of 21 were clearly close enough. The other 8 could not be settled.
-- **The usual 20 to 40 people are too few to catch this.** In those 9 tests, the best check of a fixed size needed a median of 61 people (from 17 to 135) for an 80% chance of noticing. The usual check would have passed these charts 60% of the time on average.
-- **Checking after each person can save people, but it depends on what you know beforehand.** If you can name the wrong rate in advance, a check that stops as soon as the answer is clear typically needs about 34 people. If you can't, it typically needs about 88.
-- **The errors go one way.** At most of these sites, nearly everyone outside the interval was on the same side, which suggests that the whole site was shifted.
+- **To tell 5% outside from 10%, you need at least 164 people.** That gives an 80% chance of noticing. It is mathematics, and it holds for any check that counts how many of a fixed number of people fall outside. Larger errors take fewer people.
+- **Blood test intervals held up, until the lab changed.** With the same lab, or a newer machine of the same make, none of the 76 borrowed intervals had clearly doubled the share of people outside. After the change of lab and machine, 11 of 38 had.
+- **Brain charts were wrong more often.** At a new site, 9 of 21 had clearly doubled the share of people outside.
+- **The usual check misses many of these.** It would pass the bad blood test intervals 48% of the time on average, and the bad brain charts 60% of the time.
+- **For blood tests, the best check needs about 40 people. For brain charts, it needs about 60.** The usual check stops at 40. These are medians, for an 80% chance of noticing. The range was 22 to 105 people for blood tests and 17 to 135 for brain charts.
+- **Converting the interval fixed most of the bad blood test intervals.** NHANES publishes formulas that turn the old machine's values into the new one's. Eight of the 11 bad intervals had a formula. After using it, 6 were close enough, one was still clearly bad and one couldn't be settled.
 
-## Our prediction
+## Our predictions, one by one
+
+The brackets are 95% intervals. For H1 and H3, we call a prediction supported or contradicted only if the whole interval is on one side of the line. "Bad" means that the share of people outside had clearly doubled, to 10% or more.
 
 | | What we predicted | What we found | The line | Verdict |
 |---|---|---|---|---|
-| **H3** | When a borrowed brain chart puts at least twice as many healthy people outside as it should, the best check of a fixed size needs more people than the usual check ever uses | Median of 61 people (95% interval 46 to 124) | 40 people | **Supported**, but it depends on two choices below |
-
-H1 and H2 are about blood tests and are not reported here yet.
+| **H1** | To catch a bad blood test interval, the best check of a fixed size needs more people than the usual check ever uses | Median of 40 people (29 to 54) | 40 people | Inconclusive |
+| **H2** | Blood test intervals end up further from 5% when the lab and machine change than when they don't | Typically 2.6 percentage points away, against 0.8 (p = 0.001) | p below 0.05 | **Supported** |
+| **H3** | The same as H1, for brain charts | Median of 61 people (46 to 124) | 40 people | **Supported**, but it depends on two choices below |
 
 ## How sure we are
 
-The verdict is supported, but not firmly.
+**Blood tests**
 
-- **The number of sites is small.** The prediction needed at least 5 sites with a chart that was at least twice as wrong, and exactly 5 had one. Two of them come from the same study.
+- **H1 is about as undecided as it could be.** The median is exactly on the line. Leaving out people who take prescription medicines gives 47 (28 to 56), and not weighting the survey gives 70 (40 to 113). Both are inconclusive too.
+- **All 11 bad intervals come from one lab change.** They cover only 6 of the 19 blood tests: ALT, albumin, AST, bicarbonate, LDH and sodium. Another lab change could look different.
+- **H2 was partly expected.** NHANES had already published formulas for the change, so we knew that some tests would move. It also held in both of the versions above.
+
+**Brain charts**
+
+- **The number of sites is small.** H3 needed at least 5 sites with a bad chart, and exactly 5 had one. Two of them come from the same study.
 - **A site in two studies.** Two of the site numbers, 30 and 41, appear in two of the ten studies. The plan didn't say what to do then. Our code, public before the data were opened, treats each as one site and leaves out both studies. If the two studies are counted as separate sites, the median is 62 but its interval is 35 to 118, and the verdict becomes inconclusive.
 - **The type of chart.** With the other chart type in the plan (generalized gamma), the median is 60 and its interval is 30 to 86. That is inconclusive too.
-- **Different software agrees.** Building the charts again with another program gave a median of 67 (43 to 108), which is above 40. It put 18 of the 21 tests in the same group.
-- **We had a hint beforehand.** An earlier study of ours on the same question had used restricted brain scans, and we had seen its results. This was not a blind prediction.
+- **We had a hint beforehand.** An earlier study of ours on the same question had used restricted brain scans, and we had seen its results. H3 was not a blind prediction.
+
+**Both were checked a second way**, with separate code and other software. For the blood tests, all 114 intervals matched and so did both verdicts. For the brain charts, the median was 67 (43 to 108), with the same verdict, and 18 of the 21 landed in the same group.
 
 ## What differed from the plan
 
@@ -51,5 +61,5 @@ At sites 30 and 41, many people were younger than nearly everyone the chart was 
 
 ## More
 
-- [Full results](results/README.md): every site, the other chart type, extra checks, data and acknowledgments.
+- [Full results](results/README.md): the intervals that failed, every brain site, stricter and one-by-one checks, data and acknowledgments.
 - [Tables](results/) and [code](code/README.md).

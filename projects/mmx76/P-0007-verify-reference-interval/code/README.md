@@ -2,10 +2,12 @@
 
 Written by: AI (Claude). It follows the plan in [`../PREREGISTRATION.md`](../PREREGISTRATION.md) and its amendment of 2026-12-22 (random site effects in every brain chart).
 
-No data are kept here. The scripts read from and write to folders you name, outside the repository. The OpenBHB results are in [`../RESULTS.md`](../RESULTS.md); the NHANES results are not reported here yet.
+No data are kept here. The scripts read from and write to folders you name, outside the repository. The results are in [`../RESULTS.md`](../RESULTS.md).
 
 - verify_bounds.py: exact bounds and operating characteristics. Tested.
 - transfers.py, nhanes_data.py, run_nhanes.py: NHANES analysis. Also tested on made-up data.
+- nhanes_extra.py: the plan's secondary tables for NHANES, the sequential test with the rate named, and the planned variations of H1 and H2.
+- check_nhanes.R: the same results by a second route, with the foreign and survey packages and no shared code.
 - openbhb_load.py: loads OpenBHB's tables. Written before they were seen, and run on them unchanged.
 - charts.R: BCT and GG charts with gamlss2, log links, random site effects in location and scale; a new site uses effects of zero (amendment 2026-12-22). No offsets are used.
 - test_charts.R: checks charts.R's hold-out, age window, counting and failure handling with a stand-in for gamlss2.
@@ -16,6 +18,17 @@ No data are kept here. The scripts read from and write to folders you name, outs
 - openbhb_extra.py: the plan's secondary tables, the sequential test with the rate named, and extra checks on H3.
 - check_openbhb.R: the same results by a second route, with the original gamlss package and no shared code (about 5 minutes).
 - test_simulated.py: run it to repeat the checks.
+
+## Run order (NHANES)
+
+```
+python nhanes_data.py                 # downloads 28 public files to NHANES_DIR and prints counts
+python run_nhanes.py out/
+python nhanes_extra.py out/
+Rscript check_nhanes.R <NHANES_DIR> out/nhanes_check_r.tsv
+```
+
+Downloaded and run on 2026-12-22, after the plan was locked. The second route was run later the same day, with R 4.3.3 and survey 4.2-1.
 
 ## Run order (OpenBHB)
 
