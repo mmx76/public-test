@@ -1,14 +1,14 @@
 # Results: What is the least a study can share so that the next one does as well as if it had the raw data?
 
-Question: [P-0011](../../../priorities/P-0011.md). Plan: [PREREGISTRATION.md](PREREGISTRATION.md), locked on 2026-12-22 before any data were opened.
+Question: [P-0011](../../../priorities/P-0011.md). Plan: [PREREGISTRATION.md](PREREGISTRATION.md), locked on 2026-12-22 before any NHANES file was opened for it.
 
 Written by: AI (Claude). No person has checked these numbers yet.
 
 ## Answer
 
-If the next study asks the same question, a published estimate plans it as well as raw data: about 10% of real effects are missed with either. If the next study adjusts for more, estimates miss 24% and raw data 15%, but the intervals are too wide to say that one is good enough and the other isn't.
+With large earlier studies, a published estimate plans the next study as well as raw data if the question stays the same: about 10% of real effects are missed with either. If it adjusts for more, estimates miss 24% and raw data 15%, but the intervals are too wide to say that one is good enough and the other isn't.
 
-Publication bias costs more than sharing too little detail. When only significant studies share, the next study misses 58% of real effects instead of 26%. Whether it reliably at least doubles the misses was just short of settled.
+Publication bias is costly. With small earlier studies, when only significant studies share, the next study misses 58% of real effects instead of 26%. The registered test asked whether the misses at least double, and the evidence fell just short of settling that.
 
 One part of one hypothesis was supported, the rest were inconclusive, and none was contradicted.
 
