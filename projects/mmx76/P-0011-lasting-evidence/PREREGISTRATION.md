@@ -10,15 +10,25 @@ Status of the data: no NHANES data file has been opened for this plan, and no re
 
 ## 1. What the question means here
 
-Studies build on each other, but rarely ask exactly the same thing. The group changes, or the adjustment, or simply the year. Earlier evidence then counts for less. This plan measures how much less, on real associations.
+Studies build on each other, but rarely ask exactly the same thing. The group changes, or the adjustment, or simply the year. **When that happens, how much does the earlier evidence still count?** This plan measures it on real associations, for one kind of change at a time.
 
-It is the real-data part of a methods paper on e-values. An **e-value** measures evidence against a claim, and can be multiplied across studies. Multiplied as is, it only says that *some* study found something. To say something about the current study, a team needs an **allowance**: a limit on how far the effect may have moved since the earlier study. The evidence that survives the worst case within that limit still counts, and the usual error guarantee holds.
+### The measure
 
-The working note behind this plan is on the branch `e-values-methods-note` of the same fork, in `projects/mmx76/e-values-changing-studies/`. It shows that if the effect moves by a share g of its size, and the allowance is exactly that large, the share of the earlier evidence that is left is at most
+This is an applied study. Evidence is counted with **e-values**, an existing tool, and nothing here is offered as new theory. An e-value measures the evidence against a claim, such as "there is no effect". The plan relies on three published rules:
+
+1. **Evidence from successive studies can be multiplied,** even when later studies depend on earlier results (Vovk and Wang 2021; ter Schure and Grünwald 2022). The product only says that *some* study's claim is false, not that the current one's is.
+2. **When a claim allows several possible effects, the evidence against it is the least over all of them** (Ramdas et al. 2023). So a team can say something about the current study if it sets an **allowance**, a limit on how far the effect may have moved. The earlier evidence that survives the worst case within that limit still counts.
+3. **The most evidence that can be expected against a claim is set by how close the claim comes to the truth** (Grünwald, de Heide and Koolen 2023, Theorem 1). Closeness is measured by the Kullback-Leibler divergence.
+
+From these follows the share of the earlier evidence that is still there when the effect has moved by a share g of its size, and the allowance is exactly that large:
 
 $$
 \text{kept}(g) = \max(0,\ 1 - |g|)^2 .
 $$
+
+The argument is short. Take an earlier study with a normal estimate, effect a and standard error s. Against "no effect" it can be expected to give at most a²/(2s²) of evidence, on a log scale. With the allowance, the claim includes every effect up to |g|a, so the distance left is a(1 − |g|), and the most it can give is a²(1 − |g|)²/(2s²). The ratio is the formula.
+
+We did not find this formula in print. It is a derivation the plan needs, not a contribution, and no person has checked it. A longer working note with the details is on the branch `e-values-methods-note` of the same fork, in `projects/mmx76/e-values-changing-studies/`.
 
 | The effect moves by | Evidence kept |
 |---|---|
@@ -28,13 +38,20 @@ $$
 | 50% | 25% |
 | 100% or more | 0% |
 
-So whether old evidence is worth carrying depends on one thing that theory can't supply: how large g is in practice.
+So how much old evidence counts depends on how large g is in practice. That can only come from data.
 
 **Worth carrying** means at least half is kept, on average. That is where the earlier studies would need twice as many people to give the same evidence as if nothing had changed.
 
 ## 2. What is already known
 
-**About this method.** Taking the least evidence over everything a claim allows is a published rule. So are borrowing with a preset limit (Tamano and Kimura 2026, arXiv 2602.20503) and asking how much bias a pooled result can stand (Zou and Ding 2026, arXiv 2610.32183). Both use ordinary tests, not e-values. The note lists what we found and didn't find.
+**The rules used here.**
+
+- Vovk V, Wang R (2021). E-values: calibration, combination and applications. *Ann Stat* 49(3):1736-1754, doi 10.1214/20-AOS2020.
+- Ter Schure J, Grünwald P (2022). ALL-IN meta-analysis. *F1000Research* 11:549, arXiv 2109.12141.
+- Ramdas A, Grünwald P, Vovk V, Shafer G (2023). Game-theoretic statistics and safe anytime-valid inference. *Stat Sci* 38(4), doi 10.1214/23-STS894, arXiv 2210.01948.
+- Grünwald P, de Heide R, Koolen WM (2023). Safe testing. arXiv 1906.07801 (version 5).
+
+**The same idea with ordinary tests.** Borrowing from earlier data with a preset limit on the difference (Tamano and Kimura 2026, arXiv 2602.20503), and asking how much bias a pooled result can stand (Zou and Ding 2026, arXiv 2610.32183).
 
 **About how much effects vary.**
 
@@ -119,11 +136,11 @@ Each needs clear effects in at least 5 outcomes, or it can't be tested. The chan
 
 **These are not blind guesses.** H1 follows the atlas in section 2. H2 and H3 follow the finding that a changed design or analysis matters more than a changed sample, which comes from psychology experiments and may not hold here.
 
-### What would sink the paper
+### What the answers would mean
 
-- **If the interval is wholly below 25% for every change that can be tested,** at least three quarters of the evidence is gone each time. The conclusion is then that old evidence shouldn't be carried in this way, and that is what gets written.
-- **If H4 is contradicted,** the claim that evidence expires after a number of studies is only theory. It leaves the title and the abstract.
-- **If time keeps most evidence but group and adjustment don't,** the method is only good for repeating the same study. An ordinary combined analysis already does that well, and the paper has to say so.
+- **If the interval is wholly below 25% for every change that can be tested,** at least three quarters of the evidence is gone each time. The conclusion is then that earlier evidence shouldn't be carried over to a changed study in this way.
+- **If H4 is contradicted,** these data give no reason to discount a study more for being older. What counts is what changed, not how long ago.
+- **If time keeps most evidence but group and adjustment don't,** earlier evidence can be carried only to a repeat of the same study. An ordinary combined analysis already does that well, and the report has to say so.
 
 ## 7. Secondary analyses and checks
 
@@ -169,8 +186,9 @@ These depend on how clear real effects are, which hasn't been looked at.
 
 - **NHANES.** Read: documentation pages for the blood count, cholesterol, HDL, glycohemoglobin, blood pressure and demographics files of all ten cycles, to check that every variable exists in every cycle, what it is called, and what changed in the laboratory. The pages list the range of values and how many people had one. No data file was opened, and no coefficient was computed.
 - **The atlas in section 2** was read as an automated summary. The I² figures quoted there were seen before the hypotheses were written, and are why H1 points the way it does. Its released tables, which probably include the smoking pairs, were not opened, and will not be before this plan is merged.
-- **The companion plan** was read in full, with its code, from its branch on 2026-12-22, at about the time it merged (15:11 UTC). Its analysis may have been run since, by another AI session, while this plan was being written. No result of it has been seen by the session that wrote this plan. If one becomes public before this plan merges, this section will say so. The file reader and the recoding of covariates are copied from it.
+- **The companion plan** was read in full, with its code, from its branch on 2026-12-22, at about the time it merged (15:11 UTC). Its analysis was run later the same day by another AI session. Its results are being held back until this plan merges, and the session that wrote this plan has not seen them. The file reader and the recoding of covariates are copied from it.
 - **Another plan on NHANES, P-0007,** was run on 2026-12-22 by a separate AI session, on reference intervals for blood chemistry. Its results were not seen by the session that wrote this plan. It uses none of these outcomes.
 - **General knowledge.** Some of these associations are well known, such as lower HDL with higher body mass index. None was looked up, and none was used to choose the pairs.
 - **Changed while testing.** The rule for H4 first gave every pair the same weight. It missed most real drifts in simulations, so precise pairs now count for more. The evidence curve was changed for the reason in section 8.
+- **Reworded as an applied study.** The first draft described this as part of a methods paper. The account owner asked for an applied study that adds no theory. Sections 1 and 2 and the last part of section 6 were rewritten. The data, measurements, hypotheses, decision rules and code didn't change.
 - **Literature.** Every paper was read as an automated summary, some of only part of the text. No person has checked them.
