@@ -359,6 +359,18 @@
    "discussion": "https://github.com/sci-commons/public-test/discussions/107",
    "preregistrations": [],
    "rank": 17
+  },
+  {
+   "id": "P-0018",
+   "question": "For a given budget and fixed outcome, what data should be collected to maximally explain the outcome?",
+   "path": "priorities/P-0018.md",
+   "votes": 0,
+   "accounts": [],
+   "closed": false,
+   "issue": "https://github.com/sci-commons/public-test/issues/109",
+   "discussion": "https://github.com/sci-commons/public-test/discussions/110",
+   "preregistrations": [],
+   "rank": 18
   }
  ]
 }
