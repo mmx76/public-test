@@ -20,7 +20,7 @@ At each of the 7 sites with at least 100 people, we built a chart from the other
 
 ## What we found
 
-- **Borrowed brain charts were often wrong.** In 9 of 21 tests, at 5 of the 7 sites, at least twice as many healthy people fell outside as should. Only 4 of 21 were clearly close enough. The other 8 could not be settled.
+- **Borrowed brain charts were often wrong.** In 9 of 21 tests, at 5 of the 7 sites, at least twice as many healthy people fell outside as should, by more than chance could explain. Only 4 of 21 were clearly close enough. The other 8 could not be settled.
 - **The usual 20 to 40 people are too few to catch this.** In those 9 tests, the best check of a fixed size needed a median of 61 people (from 17 to 135) for an 80% chance of noticing. The usual check would have passed these charts 60% of the time on average.
 - **Checking after each person can save people, but it depends on what you know beforehand.** If you can name the wrong rate in advance, a check that stops as soon as the answer is clear typically needs about 34 people. If you can't, it typically needs about 88.
 - **The errors go one way.** At most of these sites, nearly everyone outside the interval was on the same side, which suggests that the whole site was shifted.
