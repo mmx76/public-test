@@ -224,6 +224,18 @@
    "discussion": "https://github.com/sci-commons/public-test/discussions/85",
    "preregistrations": [],
    "rank": 13
+  },
+  {
+   "id": "P-0014",
+   "question": "Can cities be rebuilt to complete prohibit motorized vehicles?",
+   "path": "priorities/P-0014.md",
+   "votes": 0,
+   "accounts": [],
+   "closed": false,
+   "issue": "https://github.com/sci-commons/public-test/issues/87",
+   "discussion": "https://github.com/sci-commons/public-test/discussions/88",
+   "preregistrations": [],
+   "rank": 14
   }
  ]
 }
