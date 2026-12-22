@@ -98,9 +98,9 @@ if (file.exists(ab_path)) {
   ab$Method <- factor(labels[key[ab$method]], levels = labels)
   ab$Design <- factor(ifelse(ab$design == "random",
                              "Randomly drawn case status:\nfalse positive rate",
-                             "Real diagnosis, subsampled:\nrejection rate (exploratory)"),
+                             "Real diagnosis, subsampled:\nrejection rate"),
                       levels = c("Randomly drawn case status:\nfalse positive rate",
-                                 "Real diagnosis, subsampled:\nrejection rate (exploratory)"))
+                                 "Real diagnosis, subsampled:\nrejection rate"))
   p5 <- ggplot(ab, aes(level, fpr, colour = Method)) + cutoffs +
     geom_line(linewidth = 0.7) + geom_point(size = 1.8) +
     geom_errorbar(aes(ymin = lo, ymax = hi), width = 0.06) +
