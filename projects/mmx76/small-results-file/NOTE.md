@@ -41,7 +41,7 @@ The software that runs the analysis also writes one small file, kept in a public
 
 The idea isn't new. We didn't find one small file used across all fields.
 
-- **Clinical trials:** [Barros and colleagues](https://arxiv.org/abs/2204.09959) argued in 2022 for storing results as data, so that a meta-analysis becomes a database query.
+- **Clinical trials:** [Barros and colleagues](https://arxiv.org/abs/2204.09959) argued in 2022 for storing results as data, so that a meta-analysis becomes a database query. [ClinicalTrials.gov](https://doi.org/10.1056/NEJMsa1012065) already holds trial results in set tables.
 - **Psychology:** [Lakens and DeBruine](https://doi.org/10.1177/2515245920970949) proposed hypothesis tests that a computer can read, and [tidystats](https://cran.r-project.org/package=tidystats) saves the output of R analyses to one file.
 - **Genetics:** the [GWAS Catalog's format](https://www.ebi.ac.uk/gwas/docs/summary-statistics-format/) has set columns for each effect and its standard error.
 - **Brain imaging:** [NIDM-Results](https://doi.org/10.1038/sdata.2016.102) packages a study's results, and the SPM12 software exports it directly.
