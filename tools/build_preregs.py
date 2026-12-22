@@ -99,6 +99,7 @@ def build(folder, info, out, repo, question):
                         "--metadata", f"pagetitle={title}", "--include-before-body", str(top),
                         "--include-in-header", str(head), "-o", str(out / "index.html")],
                        check=True, capture_output=True, text=True)
+        bm.defang(out / "index.html")
     finally:
         for f in (md, top, head):
             f.unlink(missing_ok=True)

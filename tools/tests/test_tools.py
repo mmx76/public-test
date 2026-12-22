@@ -515,6 +515,24 @@ class ToolTests(unittest.TestCase):
         self.assertNotIn("<script", page)  # no MathJax, and no polyfill.io
         self.assertNotIn("polyfill", page)
 
+    @unittest.skipUnless(shutil.which("pandoc"), "needs pandoc")
+    def test_html_in_a_manuscript_shows_as_text(self):
+        for rel, text in self.MS.items():
+            self.r.write(rel, text)
+        self.r.write(f"{self.M}/manuscript.md", "# Methods\n\n<!-- a note for editors -->\n"
+                                                "<script>location='https://example.org'</script>\n\n"
+                                                '<a href="javascript:alert(1)" onclick="x()">click</a>\n\n'
+                                                "[tap](javascript:alert(2)) and <data:text/html,hi>\n")
+        res = self.r.run("build_manuscript.py", self.M)
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        page = (self.r.dir / self.M / "_build/index.html").read_text()
+        self.assertNotIn("<script", page)
+        self.assertNotIn("<a href=\"javascript", page)
+        self.assertNotRegex(page, r'(href|src)="\s*(javascript|data):')  # Markdown links to scripts are made harmless
+        self.assertIn("&lt;script&gt;", page)  # shown as text
+        self.assertIn("&lt;a href=", page)
+        self.assertNotIn("a note for editors", page)
+
     def test_figures_publish_with_the_page_and_leave_with_the_manuscript(self):
         for rel, text in self.MS.items():
             self.r.write(rel, text)
