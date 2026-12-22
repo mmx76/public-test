@@ -124,6 +124,18 @@
    "discussion": "https://github.com/sci-commons/public-test/discussions/43",
    "preregistrations": [],
    "rank": 6
+  },
+  {
+   "id": "P-0007",
+   "question": "How many samples does it take to verify a reference interval?",
+   "path": "priorities/P-0007.md",
+   "votes": 0,
+   "accounts": [],
+   "closed": false,
+   "issue": "https://github.com/sci-commons/public-test/issues/65",
+   "discussion": "https://github.com/sci-commons/public-test/discussions/66",
+   "preregistrations": [],
+   "rank": 7
   }
  ]
 }
