@@ -7,6 +7,7 @@ QUESTIONS = ("same", "adjusted", "older", "log")
 OLDER = 60
 DETECTABLE = sh.CRIT + sh.Z(sh.POWER)          # 3.24: later cycles together have 90% power for effects this clear
 STUDIES, SIZE, SIZES, REPS, SEED = 5, 200, (100, 200, 500), 2000, 20261222
+PILOT, PILOTS = .10, (.05, .10, .20, .50)      # pilot size as a share of the study planned from the estimate alone
 
 
 def use(names, question):
@@ -75,11 +76,49 @@ def part_a(table, swap=False):
                 row = dict(test=test, exposure=exposure, question=q, z_later=t["z"], n_later=t["n"],
                            eligible=abs(t["z"]) >= DETECTABLE)
                 for level, (b, _, v) in (("estimate", est), ("raw", r)):
-                    n = sh.plan(b, v)
-                    m = sh.miss(n, t["beta"], t["v"], t["v_robust"])
-                    row |= {f"n_{level}": n, f"miss_{level}": float(m if b * t["beta"] > 0 else 1.)}
+                    n, m = sh.missed(b, v, t["beta"], t["v"], t["v_robust"])
+                    row |= {f"n_{level}": n, f"miss_{level}": float(m)}
                 row["need"] = sh.plan(t["beta"], t["v"])
                 rows.append(row)
+    return rows
+
+
+def pilots(a, w, size, rng, reps):
+    """Covariance matrices of `reps` pilots of `size` people drawn from one cycle by survey weight."""
+    a = a - (w @ a) / w.sum()
+    i, j = np.triu_indices(a.shape[1])
+    count = rng.multinomial(size, w / w.sum(), size=reps) / size
+    mean, prod = count @ a, count @ (a[:, i] * a[:, j])
+    cov = np.empty((reps, a.shape[1], a.shape[1]))
+    cov[:, i, j] = cov[:, j, i] = prod
+    return cov - mean[:, :, None] * mean[:, None, :]
+
+
+def part_a_pilot(table, reps=REPS, seed=SEED, tests=TESTS):
+    """'Adjusted' only: the published estimate, moved by the difference between the two models in a pilot.
+    Pilots come from the later cycles in turn. One row per blood test, exposure and pilot size."""
+    rows = []
+    for test in tests:
+        for j, exposure in enumerate(EXPOSURES):
+            names, data = pair(table, test, exposure)
+            b0, _, v0 = shared_estimate(data, EARLIER, names)
+            t = truth(data, LATER, names, "adjusted")
+            old, new = use(names, "same"), use(names, "adjusted")
+            for f in PILOTS:
+                rng = np.random.default_rng([seed, 1, list(TESTS).index(test), j, int(1000 * f)])
+                floor = 2 * len(new)                           # twice the number of coefficients, intercept included
+                m = max(int(np.ceil(min(f * sh.plan(b0, v0), 1e12))), floor)
+                cov = np.concatenate([pilots(*data[c], m, rng, reps // len(LATER)) for c in LATER])
+                (b1, v1), (b2, v2) = sh.fit_small(m, cov, old), sh.fit_small(m, cov, new)
+                usable = np.isfinite(b1) & np.isfinite(b2)
+                b, v = np.where(usable, b0 + b2 - b1, b0), np.where(usable, v0 * v2 / v1, v0)
+                n, miss = sh.missed(b, v, t["beta"], t["v"], t["v_robust"])
+                n2, alone = sh.missed(np.where(np.isfinite(b2), b2, 0.), np.where(np.isfinite(v2), v2, 1.),
+                                      t["beta"], t["v"], t["v_robust"]) if np.isfinite(b2).any() else (n, np.ones(len(n)))
+                need = sh.plan(t["beta"], t["v"])
+                rows.append(dict(test=test, exposure=exposure, pilot=f, people=m, at_floor=m == floor,
+                                 eligible=abs(t["z"]) >= DETECTABLE, miss_with_estimate=miss.mean(), miss_alone=alone.mean(),
+                                 unusable=1 - usable.mean(), total_over_need=float(np.median((n + m) / need))))
     return rows
 
 
@@ -107,13 +146,13 @@ def answers(cov, n, names, question):
     b, se, v = sh.fit(n, cov, use(names, "same"))
     z = b / se
     shown = abs(z) > sh.CRIT
-    out, plans = {}, {}
+    out, plans = {}, {}                                    # plans: the pooled effect and v that the next study starts from
     for who, keep in (("all", np.ones_like(shown)), ("significant", shown)):
         for level, (B, S, V) in (("estimate", sh.pool_estimates(b, se, n, keep)),
                                  ("raw", sh.pool_moments(n, cov, use(names, question), keep))):
-            out[level, who], plans[level, who] = np.nan_to_num(B / S), sh.plan(B, V)
+            out[level, who], plans[level, who] = np.nan_to_num(B / S), (B, V)
     out["verdict", "all"] = sh.votes((z > sh.CRIT).sum(1), (z < -sh.CRIT).sum(1), (~shown).sum(1))
-    return out, plans
+    return out, plans, shown.sum(1)
 
 
 def part_b(table, size=SIZE, reps=REPS, seed=SEED, tests=TESTS, chunk=250):
@@ -128,21 +167,27 @@ def part_b(table, size=SIZE, reps=REPS, seed=SEED, tests=TESTS, chunk=250):
                 t = truth(data, LATER, names, q)
                 for null in (True, False):
                     rng = np.random.default_rng([seed, size, i, j, k, null])
-                    hit, missed, got = {}, {}, {}
+                    hit, plans, seen = {}, {}, []
                     for _ in range(reps // chunk):
                         x = np.stack([s.draw(rng, (chunk, size), q if null else None) for s in src], 1)
-                        z, n = answers(sh.moments(x)[2], size, names, q)
+                        z, p, s = answers(sh.moments(x)[2], size, names, q)
+                        seen.append(s)
                         for key, value in z.items():
                             hit[key] = hit.get(key, 0) + (abs(value) > sh.CRIT).sum() / reps
-                        if not null:
-                            for key, m in n.items():
-                                ok = np.isfinite(m)
-                                missed[key] = missed.get(key, 0) + sh.miss(m[ok], t["beta"], t["v"], t["v_robust"]).sum()
-                                got[key] = got.get(key, 0) + ok.sum()
+                        for key, bv in p.items():
+                            plans.setdefault(key, []).append(bv)
+                    seen, need = np.concatenate(seen), sh.plan(t["beta"], t["v"])
+                    some = seen > 0                            # at least one study was significant, so both ways can plan
                     for key in hit:
+                        cost = dict(miss_next=np.nan, miss_next_every=np.nan, size_over_need=np.nan)
+                        if not null and key in plans and some.any():
+                            B, V = np.concatenate(plans[key], 1)
+                            n, m = sh.missed(B[some], V[some], t["beta"], t["v"], t["v_robust"])
+                            cost = dict(miss_next=m.mean(), size_over_need=float(np.median(n / need)), miss_next_every=np.nan
+                                        if key[1] != "all" else sh.missed(B, V, t["beta"], t["v"], t["v_robust"])[1].mean())
                         rows.append(dict(test=test, exposure=exposure, question=q, null=null, size=size, level=key[0],
                                          shared_by=key[1], answered=hit[key], eligible=abs(t["z"]) >= DETECTABLE,
-                                         miss_next=missed[key] / got[key] if got.get(key) else np.nan))
+                                         not_shared=1 - seen.mean() / STUDIES, none_shared=1 - some.mean(), **cost))
     return rows
 
 
@@ -154,8 +199,35 @@ def average(rows, column, **where):
     return sh.bootstrap_mean([x[column] for x in r], [x["test"] for x in r])
 
 
-def decide(a, b):
-    """H1 to H4 from the rows of part A and part B (main size)."""
+def publication_bias(b, size=SIZE):
+    """The same kernel shared by everyone or only by significant studies: false answers (no effect), and effects missed by
+    the next study (real effects). One row each, with means, their difference and ratio, and 95% intervals."""
+    out = []
+    for q in ("same", "adjusted"):
+        for level in ("estimate", "raw"):
+            for name, column, null in (("false answers", "answered", True), ("effects missed next", "miss_next", False)):
+                r = [x for x in b if x["question"] == q and x["level"] == level and x["null"] == null
+                     and (null or x["eligible"])]
+                pairs = {}
+                for x in r:
+                    pairs.setdefault((x["test"], x["exposure"]), {})[x["shared_by"]] = x[column]
+                pairs = {k: v for k, v in pairs.items() if np.isfinite([v["all"], v["significant"]]).all()}
+                if len({k[0] for k in pairs}) < 5:
+                    continue
+                v = np.array([[p["all"], p["significant"]] for p in pairs.values()]).T
+                s = sh.resample(v, [k[0] for k in pairs])
+                e, f = v.mean(1)
+                row = dict(size=size, question=q, level=level, outcome=name, pairs=len(pairs))
+                for k, x, draws in (("everyone", e, s[0]), ("significant", f, s[1]), ("difference", f - e, s[1] - s[0]),
+                                    ("ratio", f / e, s[1] / s[0])):
+                    low, high = np.quantile(draws, [.025, .975])
+                    row |= {k: float(x), k + "_low": float(low), k + "_high": float(high)}
+                out.append(row)
+    return out
+
+
+def decide(a, b, pilot):
+    """H1 to H5 from the rows of part A, part B (main size) and the pilots."""
     A = {(q, l): average(a, f"miss_{l}", question=q, eligible=True) for q in QUESTIONS for l in ("estimate", "raw")}
     B = {(l, w): average(b, "answered", question="adjusted", null=True, level=l, shared_by=w)
          for l, w in (("estimate", "all"), ("raw", "all"), ("raw", "significant"), ("estimate", "significant"))}
@@ -174,4 +246,7 @@ def decide(a, b):
     few, many = get("raw", "significant"), get("estimate", "all")
     d = sh.bootstrap_mean([few[k] - many[k] for k in few], [k[0] for k in few])
     out["H4"] = "supported" if d[1] > 0 else "contradicted" if d[2] < 0 else "inconclusive"
+    A["pilot"] = average(pilot, "miss_with_estimate", pilot=PILOT, eligible=True)
+    s = side(A["pilot"], .2)
+    out["H5"] = words.get(s, "untestable" if s == "untestable" else "inconclusive")
     return out, A, B, d

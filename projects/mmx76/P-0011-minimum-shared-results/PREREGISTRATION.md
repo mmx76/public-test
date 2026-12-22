@@ -6,7 +6,7 @@ Question: [P-0011](../../../priorities/P-0011.md), "How should existing studies 
 
 Written by: AI (drafted by Claude for the account that opens the pull request). No person has run any part of this plan yet.
 
-Status of the data: no NHANES data file has been opened for this plan, and no result it tests has been looked at. The numbers in sections 3 and 4 come from probability theory alone (`code/theory.py`). The code was written first and tested on made-up numbers. Section 10 lists everything looked at before registration.
+Status of the data: no NHANES data file has been opened for this plan, and no result it tests has been looked at. The numbers in section 4 come from probability theory alone (`code/theory.py`). The code was written first and tested on made-up numbers. Section 10 lists everything looked at before registration.
 
 ## 1. What the question means here
 
@@ -24,7 +24,14 @@ A kernel is **good enough** for a job if the error it leads to is at most twice 
 - a next study planned to miss a real effect 10% of the time misses it at most 20% of the time;
 - a question with no effect, which should look answered 5% of the time, looks answered at most 10% of the time.
 
-What makes this hard is that the next team rarely asks exactly the same question. They adjust for something else, study a narrower group, or measure the outcome on another scale. So each kernel is judged on four next questions, from the same to one that nobody planned for.
+The study asks two things about kernels:
+
+- **What has to be in one?** Compare what happens when every study shares a little or a lot.
+- **What is lost when only some studies leave one?** Many findings never appear because they weren't significant. This publication bias distorts what the next team sees, whatever each study shares. The study measures its cost to the next team in two ways: questions that wrongly look answered, and real effects that the next study then misses.
+
+The two meet in one comparison (H4): is a little from every study better than everything from the significant ones?
+
+What makes the first question hard is that the next team rarely asks exactly the same question. They adjust for something else, study a narrower group, or measure the outcome on another scale. So each kernel is judged on four next questions, from the same to one that nobody planned for.
 
 The question is about design, so it sits under P-0011. The answer is also something a scientist can give, so it bears on [P-0010](../../../priorities/P-0010.md).
 
@@ -56,6 +63,7 @@ The question has been studied as two problems. Transfer learning asks how a stud
 
 - van Zwet EW, Goodman SN (2022). How large should the next study be? *Stat Med* 41(16):3090-3101, doi 10.1002/sim.9406. After one result with p = 0.05, an exact repeat needs about 16 times the sample size for 80% power.
 - Roloff V, Higgins JPT, Sutton AJ (2013). Planning future studies based on the conditional power of a meta-analysis. *Stat Med* 32(1):11-24, doi 10.1002/sim.5524. Sizes new studies by what they add to the pooled result.
+- Anderson SF, Kelley K, Maxwell SE (2017). Sample-size planning for more accurate statistical power. *Psychol Sci* 28(11):1547-1562, doi 10.1177/0956797617723724. Earlier estimates taken at face value lead to studies that are too small, because of publication bias and chance. Gives a way to adjust a single earlier estimate.
 - Murayama K, Usami S, Sakaki M (2022). Summary-statistics-based power analysis. *Psychol Methods*, doi 10.1037/met0000330. A way to size a new mixed-model study from summary statistics.
 - Al Amer FM, Lin L (2025). Prediction performance of earlier studies for later studies in Cochrane reviews. *J Eval Clin Pract* 31(4):e70172, doi 10.1111/jep.70172 (a correction was published in 2026 and could not be read). Asks how often later trials agree with earlier ones, not how to size them.
 
@@ -67,7 +75,7 @@ The question has been studied as two problems. Transfer learning asks how a stud
 
 ## 3. What is compared
 
-### Four things an earlier study could leave behind
+### What the next team can work from
 
 | Level | What is shared | How many numbers |
 |---|---|---|
@@ -75,6 +83,10 @@ The question has been studied as two problems. Transfer learning asks how a stud
 | **Estimate** | Coefficient, standard error and sample size, from the model that study ran | 3 |
 | **Moments** | Sample size, means, and the covariance matrix of the outcome, the exposure and every covariate measured | 91 for 12 variables |
 | **Raw data** | The people | all |
+
+These four are what an earlier study could leave behind. A fifth option is for the new team to add something of its own:
+
+- **Estimate plus pilot.** The new team recruits a small pilot with every covariate and fits both the old model and the new one in it. It then moves the published estimate by the difference between the two, and scales the variance v by their ratio. The two fits use the same people, so much of the noise cancels. This is the borrow-then-correct idea of transfer learning, and it is run for the "adjusted" question only. For "log" the two coefficients are in different units, and for "older" there is nothing to cancel against unless the pilot also recruits younger people.
 
 Each study shares its own. Nothing is averaged across studies first, so differences between studies stay visible.
 
@@ -101,24 +113,6 @@ $$
 where v is the variance that one person contributes to the coefficient (n times the squared standard error).
 
 If the shared results can't be refitted to the new question, the team uses the closest answer it has. That is what teams do with a published estimate now.
-
-### A choice still open in this draft: add a pilot?
-
-*For review. This is not part of the plan yet, and this part is removed or written in before merging.*
-
-Transfer learning suggests a cheaper way to handle a new adjustment than sharing more. The new team first recruits a small pilot with every covariate, fits both the old model and the new one in it, and moves the published estimate by the difference. The two fits use the same people, so much of the noise cancels.
-
-Theory for the best case, where the published estimate is exactly right for the old question, gives the share of real effects missed (10% intended):
-
-| Correlation between the two fits | Pilot of 5% of the study needed | 10% | 20% | 50% |
-|---|---|---|---|---|
-| 0.80 | 36% | 25% | 18% | 14% |
-| 0.90 | 25% | 18% | 14% | 12% |
-| 0.95 | 18% | 14% | 12% | 11% |
-| 0.99 | 12% | 11% | 11% | 10% |
-| No earlier estimate, pilot alone | 52% | 40% | 28% | 18% |
-
-So an estimate with a small pilot could be good enough where an estimate alone is not, and that would change the advice. Adding it would mean a fifth row in the comparison, "estimate plus pilot", for the "adjusted" question in part A, and one more hypothesis. It wouldn't change H1 to H4. It has no simple version for "log", where the two coefficients are in different units, and in "older" a pilot has nothing to cancel against unless it also recruits younger people.
 
 ## 4. What theory settles
 
@@ -177,9 +171,9 @@ Suppose the adjusted effect is zero, but the shared estimate still has a small p
 
 It doubles once the bias reaches 0.65 standard errors. So sharing estimates more widely doesn't fix this by itself.
 
-### Sharing only significant results
+### What publication bias costs when the question is the same
 
-If there is no effect, the question is the same, and only studies with p < 0.05 share anything, then even raw data mislead:
+**Questions wrongly look answered.** If there is no effect, the question is the same, and only studies with p < 0.05 share anything, then even raw data mislead:
 
 | Studies done | None is shared | Wrongly looks answered |
 |---|---|---|
@@ -189,7 +183,37 @@ If there is no effect, the question is the same, and only studies with p < 0.05 
 | 10 | 60% | 36% |
 | 20 | 36% | 50% |
 
+**Real effects are missed by the next study.** Significant results from small studies overstate the effect, so the next study is planned too small. With five earlier studies that share their estimates, and 10% misses intended:
+
+| Power of each earlier study | Studies never shared | Missed next, everyone shares | Missed next, only significant studies share | Typical planned size, relative to need (everyone, significant only) |
+|---|---|---|---|---|
+| 10% | 90% | 37% | 84% | 0.51, 0.09 |
+| 30% | 70% | 17% | 55% | 0.89, 0.32 |
+| 50% | 50% | 13% | 35% | 0.98, 0.52 |
+| 80% | 20% | 11% | 18% | 1.00, 0.80 |
+| 95% | 5% | 11% | 12% | 1.00, 0.95 |
+
+Both columns of misses cover the cases where at least one study was significant, so that both teams have something to plan from. The typical size is a median.
+
+So the direction is known. The size depends on how strong real effects are for studies of realistic size, which theory can't say. That is what part B measures.
+
+### A little from everyone, or everything from a few
+
 When the next question adjusts for more, the two problems compete: estimates from everyone are biased by the missing covariates, and raw data from a few are biased by selection. With five studies and a correlation of 0.95 between the two versions of the test, theory has them level when the leftover bias is roughly 0.4 standard errors per study. Which side real questions fall on is H4.
+
+### What a pilot can add
+
+In the best case, the published estimate is exactly right for the old question. The share of real effects missed (10% intended) is then:
+
+| Correlation between the two fits | Pilot of 5% of the study needed | 10% | 20% | 50% |
+|---|---|---|---|---|
+| 0.80 | 36% | 25% | 18% | 14% |
+| 0.90 | 25% | 18% | 14% | 12% |
+| 0.95 | 18% | 14% | 12% | 11% |
+| 0.99 | 12% | 11% | 11% | 10% |
+| No earlier estimate, pilot alone | 52% | 40% | 28% | 18% |
+
+A small pilot can't plan a study by itself, but it might repair an estimate. It can't repair an estimate that was wrong for the old question too.
 
 ## 5. Data
 
@@ -225,6 +249,8 @@ For each pair and each question:
 
 A pair counts for a question if the later cycles show the effect clearly: at least 3.24 standard errors from zero. That is where the later cycles themselves would have 90% power, so it uses the same standard as the plan. Standard errors use the effective sample size after weighting, but don't allow for the clustered survey design.
 
+**The pilot.** For "adjusted", the estimate is also corrected with a pilot, as in section 3. Pilots are drawn from the later cycles, each from one cycle, by survey weight: 2,000 for each pair and size. The pilot's size is 10% of the study planned from the estimate alone, which is the only size the team knows at that point. The 10% follows a common guideline (Lackey and Wingate 1998, as cited by Hertzog 2008, *Res Nurs Health* 31:180-191, doi 10.1002/nur.20247). Hertzog warns that it can be too small for a pilot that has to provide estimates, so 5%, 20% and 50% are run too and all are shown. A pilot has at least 24 people, twice the number of coefficients. If a pilot can't fit both models, the estimate is used as it is. The pilot alone, without the earlier estimate, is shown for comparison. The pilot's people are not counted in the main study, and the total number of people used is reported.
+
 **Primary outcome.** The share of real effects missed, averaged over pairs. Good enough means at most 20%.
 
 **Secondary outcomes.** How far the missed share lands from exactly 10%, and the planned size relative to the size needed in the later cycles. Both count errors in either direction, with no cutoff.
@@ -241,7 +267,18 @@ Real studies are smaller, and many are never published. Here each earlier cycle 
 
 **Primary outcome.** How often the question wrongly looks answered, averaged over pairs. Good enough means at most 10%.
 
-**Secondary outcomes.** How far that rate lands from exactly 5%, with no cutoff. With the real effects left in, how often the question looks answered, and how often the next study planned from what was shared would miss.
+**What publication bias costs.** This is a main result, reported with 95% intervals and no pass or fail. The same thing is shared, either by every study or only by the significant ones, and four numbers are compared:
+
+1. the share of studies that nobody hears about, and how often none of the five is heard of;
+2. how often a question with no effect wrongly looks answered;
+3. with the real effects left in, how often the next study planned from what was shared misses the effect;
+4. how large that next study is, relative to what was needed.
+
+It is given for estimates and for raw data, and for "same" and "adjusted". Numbers 3 and 4 use the pairs that count in part A, and only the draws in which at least one study was significant, so that both ways have something to plan from. A plan in the wrong direction counts as a miss. The difference and the ratio between the two ways are both reported.
+
+This is the extreme case. In practice some studies without a significant result are published, so the real cost lies somewhere between the two columns.
+
+**Secondary outcomes.** How far the primary rate lands from exactly 5%, with no cutoff. With the real effects left in, how often the question looks answered.
 
 There is no version of this for "older" or "log". Removing an effect in one age group but not the rest would create an extreme difference that nobody claims is typical.
 
@@ -251,6 +288,7 @@ There is no version of this for "older" or "log". Removing an effect in one age 
 - **H2 (it is enough when only the group or the scale changes).** In part A, plans made from estimates miss at most 20% for "older" and for "log". The two are judged separately.
 - **H3 (it can also hide an open question).** In part B with studies of 200, for "adjusted" and with every study sharing, estimates make a question with no effect look answered more than 10% of the time.
 - **H4 (a little from everyone beats everything from a few).** In part B with studies of 200, for "adjusted" with no effect, the question wrongly looks answered less often with estimates from every study than with raw data from the significant ones only.
+- **H5 (a small pilot repairs the estimate).** In part A, for "adjusted", plans made from the estimate plus a 10% pilot miss at most 20% of real effects.
 
 Each average comes with a 95% interval from 10,000 bootstrap samples of blood tests, keeping each test's exposures together.
 
@@ -258,24 +296,25 @@ Each average comes with a 95% interval from 10,000 bootstrap samples of blood te
 - **H2** is supported if the interval is wholly at or below 20%, contradicted if wholly above, otherwise inconclusive.
 - **H3** is supported if the interval is wholly above 10%, contradicted if wholly at or below, otherwise inconclusive.
 - **H4** uses the difference for each pair, raw data from the few minus estimates from everyone. It is supported if the interval for the average is wholly above zero, contradicted if wholly below, otherwise inconclusive.
+- **H5** is supported if the interval is wholly at or below 20%, contradicted if wholly above, otherwise inconclusive. If H1 is contradicted, the estimate needed no repair, and H5 is reported with that said.
 
-A hypothesis from part A needs clear effects in at least 5 blood tests, or it can't be tested. H1 is the main result. No correction is made for the four, and all are reported.
+A hypothesis from part A needs clear effects in at least 5 blood tests, or it can't be tested. H1 is the main result. No correction is made for the five, and all are reported.
 
-**These are not blind guesses.** Theory says that a biased estimate can only push H3's rate up, but not whether it passes 10%. For H1 it says that the estimate is wrong, but not by how much, or whether it overstates or understates the effect. H2 and H4 could go either way.
+**These are not blind guesses.** Theory says that a biased estimate can only push H3's rate up, but not whether it passes 10%. For H1 it says that the estimate is wrong, but not by how much, or whether it overstates or understates the effect. H2, H4 and H5 could go either way. The cost of publication bias has no hypothesis, because theory already gives its direction when the question is the same.
 
-**The answer to the question** will be a table like the one in section 4, with a measured error in each cell that theory leaves open, and one sentence of advice for each next question: the smallest level that is good enough. If H1 holds, the advice is that every analysis should leave its means and covariance matrix behind, for every covariate it measured and not only those in its model. If H1 is contradicted, a coefficient, a standard error and a sample size are enough, and what matters is that every study shares them.
+**The answer to the question** will be a table like the one in section 4, with a measured error in each cell that theory leaves open, and one sentence of advice for each next question: the smallest level that is good enough. Beside it will stand what publication bias costs, since a good kernel helps only if it is left behind. If H1 holds, the advice is that every analysis should leave its means and covariance matrix behind, for every covariate it measured and not only those in its model. If H1 is contradicted, a coefficient, a standard error and a sample size are enough, and what matters is that every study shares them. If H1 and H5 both hold, there are two ways to handle a new adjustment: earlier teams share more, or the new team runs a pilot. The people each costs are reported side by side.
 
 ## 9. Secondary analyses, checks and deviations
 
 1. **The other way round:** part A with 2009-2018 as the earlier studies and 1999-2008 as the next.
 2. **The verdict level** in part B.
-3. **Moments from significant studies only,** and estimates from significant studies only, in part B.
-4. **By exposure,** since one could drive the averages.
-5. **Study sizes** of 100 and 500 in part B.
+3. **By exposure,** since one could drive the averages.
+4. **Study sizes** of 100 and 500 in part B, including for the cost of publication bias.
+5. **Pilots** of 5%, 20% and 50%, the pilot alone, and how often the smallest size applied.
 
 Anything else is exploratory and labelled so.
 
-**Code.** `code/shared.py` holds the levels and the planning rule, `nhanes.py` builds the table, `analysis.py` runs both parts and the decision rules, and `run.py` runs everything. `test_code.py` checks them on made-up numbers: moments against a raw-data fit, the planning formula against its own power, the missed share against simulated tests, the removed effect against a 5% error rate, the file reader against files it writes, and the decision rules against an example worked out by hand.
+**Code.** `code/shared.py` holds the levels and the planning rule, `nhanes.py` builds the table, `analysis.py` runs both parts and the decision rules, and `run.py` runs everything. `test_code.py` checks them on made-up numbers: moments against a raw-data fit, the planning formula against its own power, the missed share against simulated tests, the pilots against direct draws, the removed effect against a 5% error rate, the file reader against files it writes, and the decision rules against an example worked out by hand.
 
 **Order after merging.** Raw data shared by everyone must wrongly look answered about 5% of the time in part B. That average is reported before anything else. If it is above 10%, the usual test fails on these data by the plan's own rule, and H3 and H4 are reported as descriptions only.
 
@@ -291,12 +330,13 @@ Anything else is exploratory and labelled so.
 - **Earlier use of the same survey.** The plan for P-0007 uses the biochemistry files from 2013-2014 onwards, and a separate AI session ran it on 2026-12-22. It computed healthy reference intervals and the share of people outside them, by sex. As that session described its work, it didn't relate any blood test to body mass index, smoking or income. Its results were not seen by the AI session that wrote this plan.
 - **General knowledge.** Some of these associations are well known, such as higher uric acid with higher body mass index. None was looked up, and none was used to choose the pairs.
 - **P-0005.** Its finished manuscript was read. It found that only 30% of sampled trial pairs that shared registry terms asked the same question, which is one reason this plan tests changed questions. None of its data are used.
-- **Theory.** All numbers in sections 3 and 4 were computed before registration, with `code/theory.py`.
+- **Theory.** All numbers in section 4 were computed before registration, with `code/theory.py`.
 - **Tests on made-up numbers.** The code was run on made-up tables the size of NHANES or smaller. Their results say nothing about real blood tests.
 - **Also considered.** Planning rules tested on sequences of real trials from Cochrane reviews, which would ask how to use estimates rather than what to share. The data host couldn't be reached and its terms weren't read. The 12 trial sequences used in P-0005 were judged too few, and their results have been seen.
-- **Background rewritten.** On 2026-12-22, after reading the first draft, the account owner asked for the background to come from transfer learning and distributed statistics. Section 2 was rewritten and the open choice in section 3 was added. The data, the hypotheses and the decision rules didn't change.
+- **Background rewritten.** On 2026-12-22, after reading the first draft, the account owner asked for the background to come from transfer learning and distributed statistics. Section 2 was rewritten. The data, the hypotheses and the decision rules didn't change.
+- **Pilot and publication bias.** Later the same day, the account owner agreed to add the pilot (H5) and asked for more weight on what is lost with publication bias, which became a main reported result. H1 to H4 didn't change. While doing this, the code for part B was corrected so that a plan in the wrong direction counts as a miss, as in part A. No data had been opened.
 - **Literature.** No paper was read in full by a person or directly by the AI session. How each was read:
-  - *Automated summary of the full text, or of most of it for the longest papers:* Li, Cai and Li; Li, Cai and Duan; Chen, Owen and Shi (arXiv version); Chatterjee; Kundu; Jordan (arXiv version); Duan; Lin and Zeng; Limpoco; Gao; Huang; Fibrinogen; van Zwet; Roloff; Al Amer; Kuhn.
-  - *Automated summary of the abstract only:* Zhang; Luo and Song; Wang; Turner.
-  - *Not read:* Murayama, known only from its title and library records, and Hedges and Olkin (1980, *Psychol Bull* 88(2):359-369), whose vote-counting rule is written out in the code.
+  - *Automated summary of the full text, or of most of it for the longest papers:* Li, Cai and Li; Li, Cai and Duan; Chen, Owen and Shi (arXiv version); Chatterjee; Kundu; Jordan (arXiv version); Duan; Lin and Zeng; Limpoco; Gao; Huang; Fibrinogen; van Zwet; Roloff; Al Amer; Kuhn; Hertzog.
+  - *Automated summary of the abstract only:* Zhang; Luo and Song; Wang; Anderson; Turner.
+  - *Not read:* Lackey and Wingate (1998), cited through Hertzog; Murayama, known only from its title and library records; and Hedges and Olkin (1980, *Psychol Bull* 88(2):359-369), whose vote-counting rule is written out in the code.
   - *Found but couldn't be opened:* a paper on Bayesian transfer learning (arXiv 2412.02986), which may also use summary statistics.

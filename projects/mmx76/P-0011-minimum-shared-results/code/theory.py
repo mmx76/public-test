@@ -1,4 +1,4 @@
-"""The numbers in sections 3 and 4. Probability only, no data. Written by AI (Claude)."""
+"""The numbers in section 4. Probability only, no data. Written by AI (Claude)."""
 import numpy as np
 from shared import CRIT, POWER, Z, cdf
 
@@ -48,3 +48,15 @@ for rho in (.8, .9, .95, .99, None):                  # None: no earlier estimat
         found = 1 + np.sqrt((1 if rho is None else 2 * (1 - rho)) / f) / A * e        # relative to the true effect
         row[f] = f"{np.mean(np.where(found > 0, cdf(CRIT - A / np.where(found > 0, found, 1)), 1)):.0%}"
     print(f"  rho={rho}", row)
+
+print("Publication bias, same question, real effect, 5 earlier studies: what the next study makes of it")
+K = 5
+for power in (.1, .3, .5, .8, .95):
+    d = CRIT + Z(power)                               # true effect in standard errors of one earlier study
+    z = d + rng.standard_normal((400_000, K))
+    keep = abs(z) > CRIT
+    some = keep.any(1)                                # compared where at least one study was significant
+    every, few = z.mean(1)[some] / d, ((z * keep).sum(1)[some] / keep.sum(1)[some]) / d
+    lost = [np.mean(np.where(r > 0, cdf(CRIT - A / np.where(r > 0, r, 1)), 1)) for r in (every, few)]
+    print(f"  power {power:.0%}: not shared {1 - keep.mean():.0%}, none shared {1 - some.mean():.0%}, missed next: everyone"
+          f" {lost[0]:.0%}, significant only {lost[1]:.0%}; median size {np.median(every ** -2.):.2f} and {np.median(few ** -2.):.2f}")

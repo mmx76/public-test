@@ -94,6 +94,41 @@ def miss(n, beta, v, v_robust=None):
     return cdf((CRIT - np.sqrt(np.asarray(n) / v) * np.abs(beta)) / r)
 
 
+def missed(beta, planned_v, truth, truth_v, truth_robust):
+    """Chance that the study planned from (beta, planned_v) misses the true effect. A wrong direction counts as missed."""
+    n = plan(beta, planned_v)
+    return n, np.where(beta * truth > 0, miss(n, truth, truth_v, truth_robust), 1.)
+
+
+def fit_small(m, cov, use):
+    """As fit, for one small study (m people) at a time: categories nobody belongs to, or that can't be told apart, are
+    left out. Coefficient and v are nan if the exposure itself can't be told apart from the rest."""
+    y, x = use[0], list(use[1:])
+    A, b = cov[..., np.ix_(x, x)[0], np.ix_(x, x)[1]], cov[..., x, y]
+    d = np.sqrt(np.maximum(np.einsum("...jj->...j", A), 0))
+    d = np.where(d > 1e-6, d, 1.)
+    val, vec = np.linalg.eigh(A / d[..., None] / d[..., None, :])
+    good = val > 1e-8
+    inv = np.einsum("...ij,...j,...kj->...ik", vec, np.where(good, 1 / np.where(good, val, 1), 0), vec) / d[..., None] / d[..., None, :]
+    beta = np.einsum("...jk,...k->...j", inv, b)
+    rss = cov[..., y, y] - np.einsum("...j,...j->...", beta, b)
+    df = m - 1 - good.sum(-1)
+    lost = np.where(good, 0, vec[..., 0, :] ** 2).sum(-1) > 1e-6
+    ok = (df > 0) & ~lost & (rss > 0)
+    v = np.where(ok, rss * inv[..., 0, 0] * m / np.where(df > 0, df, 1), np.nan)
+    return np.where(ok, beta[..., 0], np.nan), v
+
+
+def resample(columns, cluster, reps=10_000, seed=11):
+    """Means of several columns over the same bootstrap samples of whole blood tests: (columns, reps)."""
+    c, cluster = np.asarray(columns, float), np.asarray(cluster)
+    ids = np.unique(cluster)
+    tot = np.stack([c[:, cluster == i].sum(1) for i in ids], 1)
+    m = np.array([(cluster == i).sum() for i in ids])
+    k = np.random.default_rng(seed).integers(len(ids), size=(reps, len(ids)))
+    return tot[:, k].sum(-1) / m[k].sum(1)
+
+
 def bootstrap_mean(values, cluster, reps=10_000, seed=11):
     """Mean over pairs with a 95% interval from resampling whole blood tests."""
     values, cluster = np.asarray(values, float), np.asarray(cluster)

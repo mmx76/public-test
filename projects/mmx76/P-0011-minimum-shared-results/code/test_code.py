@@ -117,13 +117,61 @@ def test_part_b_null_is_a_null():
     assert get("adjusted", "estimate", "all") > get("adjusted", "raw", "all") + .1
 
 
+def test_small_fit():
+    """Agrees with fit when all is well; drops an empty category; gives nan when the exposure is constant."""
+    a = rng.normal(size=(3, 30, 5)); a[1, :, 3] = 0; a[2, :, 1] = 1
+    cov = sh.moments(a)[2]
+    b, v = sh.fit_small(30, cov, [0, 1, 2, 3, 4])
+    assert np.allclose([b[0], v[0]], [sh.fit(30, cov[0], [0, 1, 2, 3, 4])[i] for i in (0, 2)])
+    assert np.allclose([b[1], v[1]], [sh.fit(30, cov[1], [0, 1, 2, 4])[i] for i in (0, 2)]) and np.isnan(b[2])
+
+
+def test_wrong_direction_is_missed():
+    n, m = sh.missed(np.array([.2, -.2]), 3., .2, 3., 3.)
+    assert np.allclose(m, [.10, 1.]) and np.isclose(n[0], n[1])
+
+
+def test_pilot_draws():
+    """Pilot covariance matrices have the right average, and match a direct draw's spread."""
+    a, w = rng.normal(size=(300, 3)) @ rng.normal(size=(3, 3)) + 50, rng.uniform(1, 4, 300)
+    cov = an.pilots(a, w, 40, np.random.default_rng(3), 20_000)
+    assert np.allclose(cov.mean(0), sh.moments(a, w)[2] * 39 / 40, rtol=.03, atol=.03)
+    i = np.random.default_rng(4).choice(300, (20_000, 40), p=w / w.sum())
+    assert np.isclose(cov[:, 0, 1].std(), sh.moments(a[i])[2][:, 0, 1].std(), rtol=.03)
+
+
+def test_pilot_repairs():
+    """Hidden links bias the published estimate. A pilot moves it back, and does better than the pilot alone."""
+    r = [x for x in an.part_a_pilot(fake_table(effect=.3, hidden=.6), reps=500, tests=["ALT"]) if x["eligible"]]
+    big = [x for x in r if x["pilot"] == .5]
+    assert big and all(x["miss_with_estimate"] < x["miss_alone"] + .02 for x in big)
+    assert all(0 <= x["miss_with_estimate"] <= 1 and x["people"] >= 24 for x in r)
+
+
+def test_publication_bias():
+    """Same question, small effect: significant-only sharing overstates it, so the next study is too small. Section 4."""
+    rows = an.part_b(fake_table(effect=.05), reps=1000, tests=["ALT"])
+    get = lambda w, c: [x[c] for x in rows if not x["null"] and x["question"] == "same" and x["exposure"] == "BMI"
+                        and x["level"] == "estimate" and x["shared_by"] == w][0]
+    assert get("significant", "miss_next") > get("all", "miss_next") and get("significant", "size_over_need") < 1
+    assert 0 < get("all", "not_shared") < 1
+    b = [dict(test=t, exposure="x", question=q, null=n, level=l, shared_by=w, eligible=True, answered=.1 if w == "all" else .3,
+              miss_next=.15 if w == "all" else .45) for t in range(6) for q in ("same", "adjusted") for n in (True, False)
+         for l in ("estimate", "raw") for w in ("all", "significant")]
+    c = an.publication_bias(b)
+    assert len(c) == 8 and all(np.isclose(x["ratio"], 3) for x in c)
+    assert np.isclose(c[1]["difference_low"], .3) and c[1]["outcome"] == "effects missed next"
+
+
 def test_decide():
     a = [dict(test=t, question=q, eligible=True, miss_estimate=e, miss_raw=.1) for t in range(8) for q, e in
          (("same", .1), ("adjusted", .4), ("older", .15), ("log", .5))]
     b = [dict(test=t, exposure="x", question="adjusted", null=True, level=l, shared_by=w, answered=v) for t in range(8)
          for l, w, v in (("estimate", "all", .15), ("raw", "all", .05), ("raw", "significant", .2), ("estimate", "significant", .3))]
-    v = an.decide(a, b)[0]
-    assert v == {"H1": "supported", "H2 older": "supported", "H2 log": "contradicted", "H3": "supported", "H4": "supported"}
+    p = [dict(test=t, pilot=.1, eligible=True, miss_with_estimate=.15) for t in range(8)]
+    v = an.decide(a, b, p)[0]
+    assert v == {"H1": "supported", "H2 older": "supported", "H2 log": "contradicted", "H3": "supported", "H4": "supported",
+                 "H5": "supported"}
 
 
 def to_ibm(x):
