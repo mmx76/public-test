@@ -1,7 +1,5 @@
 # Pre-registration: How far do effects move between studies, and how much old evidence does that leave?
 
-**DRAFT for review. Not registered until it is merged, and this line is removed first.**
-
 Question: [P-0011](../../../priorities/P-0011.md), "How should existing studies be incorporated into the design of future studies?"
 
 Written by: AI (drafted by Claude for the account that opens the pull request). No person has run any part of this plan yet.
@@ -28,7 +26,7 @@ $$
 
 The argument is short. Take an earlier study with a normal estimate, effect a and standard error s. Against "no effect" it can be expected to give at most a²/(2s²) of evidence, on a log scale. With the allowance, the claim includes every effect up to |g|a, so the distance left is a(1 − |g|), and the most it can give is a²(1 − |g|)²/(2s²). The ratio is the formula.
 
-We did not find this formula in print. It is a derivation the plan needs, not a contribution, and no person has checked it. A longer working note with the details is on the branch `e-values-methods-note` of the same fork, in `projects/mmx76/e-values-changing-studies/`.
+We did not find this formula in print. It is a derivation the plan needs, not a contribution, and no person has checked it. A longer working note with the details is on the branch `e-values-methods-note` of the mmx76 fork, in `projects/mmx76/e-values-changing-studies/`.
 
 | The effect moves by | Evidence kept |
 |---|---|
@@ -186,7 +184,7 @@ These depend on how clear real effects are, which hasn't been looked at.
 
 - **NHANES.** Read: documentation pages for the blood count, cholesterol, HDL, glycohemoglobin, blood pressure and demographics files of all ten cycles, to check that every variable exists in every cycle, what it is called, and what changed in the laboratory. The pages list the range of values and how many people had one. No data file was opened, and no coefficient was computed.
 - **The atlas in section 2** was read as an automated summary. The I² figures quoted there were seen before the hypotheses were written, and are why H1 points the way it does. Its released tables, which probably include the smoking pairs, were not opened, and will not be before this plan is merged.
-- **The companion plan** was read in full, with its code, from its branch on 2026-12-22, at about the time it merged (15:11 UTC). Its analysis was run later the same day by another AI session. Its results are being held back until this plan merges, and the session that wrote this plan has not seen them. The file reader and the recoding of covariates are copied from it.
+- **The companion plan** was read in full, with its code, from its branch on 2026-12-22, at about the time it merged (15:11 UTC). Its analysis was run later the same day by another AI session. When this plan was submitted its results were still being held back, and the session that wrote this plan had not seen them. The file reader and the recoding of covariates are copied from it.
 - **Another plan on NHANES, P-0007,** was run on 2026-12-22 by a separate AI session, on reference intervals for blood chemistry. Its results were not seen by the session that wrote this plan. It uses none of these outcomes.
 - **General knowledge.** Some of these associations are well known, such as lower HDL with higher body mass index. None was looked up, and none was used to choose the pairs.
 - **Changed while testing.** The rule for H4 first gave every pair the same weight. It missed most real drifts in simulations, so precise pairs now count for more. The evidence curve was changed for the reason in section 8.
