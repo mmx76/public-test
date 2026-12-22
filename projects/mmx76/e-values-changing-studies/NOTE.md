@@ -2,6 +2,8 @@
 
 **Working note, not a pre-registration and not a manuscript.** Theory, made-up data and a literature search only. No dataset was opened.
 
+**Background only (added 2026-12-22).** The work is now an applied study that uses e-values as an existing tool, and claims no new theory. The plan is on the branch `plan-evidence-shift`. Where sections 1 and 8 talk of a methods paper, that is out of date.
+
 Bears on: [P-0011](../../../priorities/P-0011.md), "How should existing studies be incorporated into the design of future studies?"
 
 Written by: AI (drafted by Claude for the account that owns this folder). No person has checked the proofs yet.
