@@ -229,8 +229,6 @@
     @media (max-width: 600px) { body { font-size: 16px; margin-top: 1rem; } header#title-block-header h1.title { font-size: 1.55rem; } }
     @media print { nav.ms { display: none; } body { max-width: none; font-size: 11pt; } }
   </style>
-  <script src="/usr/share/javascript/mathjax/MathJax.js"
-  type="text/javascript"></script>
 </head>
 <body>
 <nav class="ms">
@@ -388,10 +386,12 @@ Controls-only harmonization has no analogue for a continuous outcome,
 since there is no group in which the outcome is fixed. After
 harmonization, each feature was regressed on the outcome, age and
 biological sex, and the outcome coefficient was tested with a two-sided
-t-test at <span class="math inline">\(\alpha = 0.05\)</span>. Our ComBat
-implementation matched neuroCombat to within 1e-7, and our controls-only
-implementation matched ComBatFamily’s predict step to within 1e-11 <span
-class="citation" data-cites="neurocombat comfam">(<span>“<span
+t-test at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\alpha = 0.05</annotation></semantics></math>.
+Our ComBat implementation matched neuroCombat to within 1e-7, and our
+controls-only implementation matched ComBatFamily’s predict step to
+within 1e-11 <span class="citation"
+data-cites="neurocombat comfam">(<span>“<span
 class="nocase">neuroCombat</span>: <span>Python</span> Package for
 <span>ComBat</span> Harmonization, Version 0.2.12,”</span> n.d.;
 <span>“<span>ComBatFamily</span>: An <span>R</span> Package for
@@ -399,80 +399,104 @@ class="nocase">neuroCombat</span>: <span>Python</span> Package for
 <h3 id="why-protecting-the-outcome-can-inflate-false-positives">Why
 protecting the outcome can inflate false positives</h3>
 <p>Consider ComBat with location adjustment only and no shrinkage. With
-the outcome <span class="math inline">\(x\)</span> protected, ComBat
-fits each feature on site and <span class="math inline">\(x\)</span>,
+the outcome
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+protected, ComBat fits each feature on site and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
 removes the estimated site means, and keeps the estimated effect of
-<span class="math inline">\(x\)</span>. Regressing the harmonized
-feature on <span class="math inline">\(x\)</span> without site returns
-the same estimate of the <span class="math inline">\(x\)</span> effect.
-However, the downstream standard error uses all of the variance of <span
-class="math inline">\(x\)</span>, while the estimate only used the
-variance of <span class="math inline">\(x\)</span> within sites. Let
-<span class="math inline">\(R^2\)</span> be the share of the variance of
-<span class="math inline">\(x\)</span> explained by site. The naive test
-statistic is then too large by a factor</p>
-<p><span class="math display">\[
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.
+Regressing the harmonized feature on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+without site returns the same estimate of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+effect. However, the downstream standard error uses all of the variance
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
+while the estimate only used the variance of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+within sites. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math>
+be the share of the variance of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+explained by site. The naive test statistic is then too large by a
+factor</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mtext mathvariant="normal">protected</mtext></msub><mo>=</mo><mfrac><mn>1</mn><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>R</mi><mn>2</mn></msup></mrow></msqrt></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
 \lambda_{\text{protected}} = \frac{1}{\sqrt{1 - R^2}}. \qquad (1)
-\]</span></p>
-<p>For case-control status, <span class="math inline">\(R^2 =
-V^2\)</span>, where <span class="math inline">\(V\)</span> is Cramér’s V
-between case status and site.</p>
+</annotation></semantics></math></p>
+<p>For case-control status,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><msup><mi>V</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">R^2 = V^2</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+is Cramér’s V between case status and site.</p>
 <p>For controls-only harmonization, each case is adjusted by its site’s
 control mean, which carries estimation error that the downstream test
-ignores. Let <span class="math inline">\(n_{1s}\)</span> and <span
-class="math inline">\(n_{0s}\)</span> be the numbers of cases and
-controls in site <span class="math inline">\(s\)</span>, with totals
-<span class="math inline">\(n_1\)</span> and <span
-class="math inline">\(n_0\)</span>, and let <span
-class="math inline">\(\sigma^2\)</span> be the residual variance of the
-feature. The difference between case and control means then has variance
-<span class="math inline">\(\sigma^2 \left( 1/n_1 + \sum_s
-(n_{1s}/n_1)^2 / n_{0s} \right)\)</span>, while the downstream test
-assumes <span class="math inline">\(\sigma^2 (1/n_1 + 1/n_0)\)</span>.
+ignores. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mrow><mn>1</mn><mi>s</mi></mrow></msub><annotation encoding="application/x-tex">n_{1s}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mrow><mn>0</mn><mi>s</mi></mrow></msub><annotation encoding="application/x-tex">n_{0s}</annotation></semantics></math>
+be the numbers of cases and controls in site
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>,
+with totals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mn>1</mn></msub><annotation encoding="application/x-tex">n_1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mn>0</mn></msub><annotation encoding="application/x-tex">n_0</annotation></semantics></math>,
+and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math>
+be the residual variance of the feature. The difference between case and
+control means then has variance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><msub><mi>n</mi><mn>1</mn></msub><mo>+</mo><msub><mo>∑</mo><mi>s</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>n</mi><mrow><mn>1</mn><mi>s</mi></mrow></msub><mi>/</mi><msub><mi>n</mi><mn>1</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>/</mi><msub><mi>n</mi><mrow><mn>0</mn><mi>s</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sigma^2 \left( 1/n_1 + \sum_s (n_{1s}/n_1)^2 / n_{0s} \right)</annotation></semantics></math>,
+while the downstream test assumes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><msub><mi>n</mi><mn>1</mn></msub><mo>+</mo><mn>1</mn><mi>/</mi><msub><mi>n</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sigma^2 (1/n_1 + 1/n_0)</annotation></semantics></math>.
 The test statistic is too large by the square root of their ratio,</p>
-<p><span class="math display">\[
-\lambda_{\text{controls}} = k = \sqrt{\frac{1/n_1 + \sum_s
-(n_{1s}/n_1)^2 / n_{0s}}{1/n_1 + 1/n_0}}. \qquad (2)
-\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mtext mathvariant="normal">controls</mtext></msub><mo>=</mo><mi>k</mi><mo>=</mo><msqrt><mfrac><mrow><mn>1</mn><mi>/</mi><msub><mi>n</mi><mn>1</mn></msub><mo>+</mo><munder><mo>∑</mo><mi>s</mi></munder><mo stretchy="false" form="prefix">(</mo><msub><mi>n</mi><mrow><mn>1</mn><mi>s</mi></mrow></msub><mi>/</mi><msub><mi>n</mi><mn>1</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>/</mi><msub><mi>n</mi><mrow><mn>0</mn><mi>s</mi></mrow></msub></mrow><mrow><mn>1</mn><mi>/</mi><msub><mi>n</mi><mn>1</mn></msub><mo>+</mo><mn>1</mn><mi>/</mi><msub><mi>n</mi><mn>0</mn></msub></mrow></mfrac></msqrt><mi>.</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\lambda_{\text{controls}} = k = \sqrt{\frac{1/n_1 + \sum_s (n_{1s}/n_1)^2 / n_{0s}}{1/n_1 + 1/n_0}}. \qquad (2)
+</annotation></semantics></math></p>
 <p>Sites with many cases and few controls therefore drive the
 inflation.</p>
 <p>Under the null hypothesis, the correct test statistic is
-approximately standard normal, so a two-sided test at <span
-class="math inline">\(\alpha = 0.05\)</span> rejects when <span
-class="math inline">\(\lambda |Z| &gt; z_{0.975}\)</span>, where <span
-class="math inline">\(Z \sim N(0, 1)\)</span>, <span
-class="math inline">\(\lambda\)</span> is the inflation factor from
-Equation (1) or (2), and <span class="math inline">\(z_{0.975} \approx
-1.96\)</span> is the 97.5th percentile of the standard normal. The
-expected FPR is therefore</p>
-<p><span class="math display">\[
-\text{FPR} = 2 \left[ 1 - \Phi\left( \frac{z_{0.975}}{\lambda} \right)
-\right], \qquad (3)
-\]</span></p>
-<p>where <span class="math inline">\(\Phi\)</span> is the standard
-normal cumulative distribution function. For protected ComBat this is
-<span class="math inline">\(2 [ 1 - \Phi( z_{0.975} \sqrt{1 - R^2} )
-]\)</span>, and for controls-only ComBat it is <span
-class="math inline">\(2 [ 1 - \Phi( z_{0.975} / k ) ]\)</span>. Equation
-(3) ignores scale adjustment, empirical Bayes shrinkage and the age and
-sex covariates, so we compared it with the observed rates in
+approximately standard normal, so a two-sided test at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\alpha = 0.05</annotation></semantics></math>
+rejects when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo stretchy="false" form="prefix">|</mo><mi>Z</mi><mo stretchy="false" form="prefix">|</mo><mo>&gt;</mo><msub><mi>z</mi><mn>0.975</mn></msub></mrow><annotation encoding="application/x-tex">\lambda |Z| &gt; z_{0.975}</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Z \sim N(0, 1)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+is the inflation factor from Equation (1) or (2), and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>0.975</mn></msub><mo>≈</mo><mn>1.96</mn></mrow><annotation encoding="application/x-tex">z_{0.975} \approx 1.96</annotation></semantics></math>
+is the 97.5th percentile of the standard normal. The expected FPR is
+therefore</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">FPR</mtext><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msub><mi>z</mi><mn>0.975</mn></msub><mi>λ</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\text{FPR} = 2 \left[ 1 - \Phi\left( \frac{z_{0.975}}{\lambda} \right) \right], \qquad (3)
+</annotation></semantics></math></p>
+<p>where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math>
+is the standard normal cumulative distribution function. For protected
+ComBat this is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mn>0.975</mn></msub><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>R</mi><mn>2</mn></msup></mrow></msqrt><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">2 [ 1 - \Phi( z_{0.975} \sqrt{1 - R^2} ) ]</annotation></semantics></math>,
+and for controls-only ComBat it is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mn>0.975</mn></msub><mi>/</mi><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">2 [ 1 - \Phi( z_{0.975} / k ) ]</annotation></semantics></math>.
+Equation (3) ignores scale adjustment, empirical Bayes shrinkage and the
+age and sex covariates, so we compared it with the observed rates in
 Results.</p>
 <h3 id="experiments">Experiments</h3>
 <p>Outcomes were drawn at random, independently of the brain measures,
 so any significant association was a false positive. For case-control
-status, each site’s case proportion was set to <span
-class="math inline">\(\mathrm{logit}^{-1}(\mathrm{logit}(0.3) \pm
-d)\)</span>, with the sign drawn at random per site and <span
-class="math inline">\(d\)</span> ranging from 0 to 2, and every site
-kept at least 5 cases and 5 controls. At <span class="math inline">\(d =
-2\)</span>, about 76% of participants were cases in some sites and about
-6% in others. For a continuous outcome, site means of the outcome
-differed by <span class="math inline">\(\pm c\)</span> within-site
-standard deviations, with <span class="math inline">\(c\)</span> ranging
-from 0 to 2. For the p-factor, observed scores were shuffled within each
-site, which keeps their real site differences (site explains 12% of
-their variance) and removes any association with the brain measures
-within sites.</p>
+status, each site’s case proportion was set to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow><mo stretchy="false" form="prefix">(</mo><mn>0.3</mn><mo stretchy="false" form="postfix">)</mo><mo>±</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{logit}^{-1}(\mathrm{logit}(0.3) \pm d)</annotation></semantics></math>,
+with the sign drawn at random per site and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+ranging from 0 to 2, and every site kept at least 5 cases and 5
+controls. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d = 2</annotation></semantics></math>,
+about 76% of participants were cases in some sites and about 6% in
+others. For a continuous outcome, site means of the outcome differed by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">\pm c</annotation></semantics></math>
+within-site standard deviations, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+ranging from 0 to 2. For the p-factor, observed scores were shuffled
+within each site, which keeps their real site differences (site explains
+12% of their variance) and removes any association with the brain
+measures within sites.</p>
 <p>The <strong>permutation experiment</strong> kept the real brain
 measures, ages, sexes and sites and redrew only the outcome, across
 1,000 replicates for each setting. The <strong>simulation
@@ -490,10 +514,12 @@ association within sites. In the <strong>ABIDE imbalance
 experiment</strong>, case status was drawn at random with d from 0 to 2,
 as in RBC. In the <strong>ABIDE real-diagnosis experiment</strong>, we
 kept the real diagnosis and subsampled each site to the same imbalance
-levels (<span class="math inline">\(d = 0\)</span>, 1 and 2), each
-across 1,000 replicates. Because the true effects of autism are unknown,
-we report its results as rejection rates and as changes in the test
-statistic relative to no harmonization, not as false positives.</p>
+levels
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d = 0</annotation></semantics></math>,
+1 and 2), each across 1,000 replicates. Because the true effects of
+autism are unknown, we report its results as rejection rates and as
+changes in the test statistic relative to no harmonization, not as false
+positives.</p>
 <h3 id="outcomes-and-pre-registration">Outcomes and
 pre-registration</h3>
 <p>The FPR was the proportion of tests with p&lt;0.05, with a 95%
@@ -533,17 +559,22 @@ id="protecting-case-control-status-inflates-false-positives-under-imbalance">Pro
 case-control status inflates false positives under imbalance</h3>
 <p>Protected ComBat kept the FPR near its target when cases were
 balanced across sites, at 4.6% (95% interval 4.1-5.1%; target 5%), and
-inflated it as imbalance grew (<strong>Figure 1</strong>). At <span
-class="math inline">\(d = 1\)</span>, the FPR was 7.0%, at <span
-class="math inline">\(d = 1.5\)</span> it was 10.1% (inconclusive under
-the cutoff), and at <span class="math inline">\(d = 2\)</span> it was
-14.7% (13.7-15.6%). The simulation experiment gave 4.5% when balanced
-and 14.1% (13.6-14.6%) at <span class="math inline">\(d = 2\)</span>. At
-<span class="math inline">\(d = 2\)</span>, at least one of the 20
-features remained significant after Bonferroni correction in 23.3% of
-replicates. Without harmonization, the FPR stayed between 4.9% and 5.5%,
-and ComBat without case status was conservative, falling to 1.0% at
-<span class="math inline">\(d = 2\)</span>.</p>
+inflated it as imbalance grew (<strong>Figure 1</strong>). At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d = 1</annotation></semantics></math>,
+the FPR was 7.0%, at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">d = 1.5</annotation></semantics></math>
+it was 10.1% (inconclusive under the cutoff), and at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d = 2</annotation></semantics></math>
+it was 14.7% (13.7-15.6%). The simulation experiment gave 4.5% when
+balanced and 14.1% (13.6-14.6%) at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d = 2</annotation></semantics></math>.
+At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d = 2</annotation></semantics></math>,
+at least one of the 20 features remained significant after Bonferroni
+correction in 23.3% of replicates. Without harmonization, the FPR stayed
+between 4.9% and 5.5%, and ComBat without case status was conservative,
+falling to 1.0% at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d = 2</annotation></semantics></math>.</p>
 <figure>
 <img src="figures/fig1-permutation.png"
 alt="False positive rates in the permutation experiment. Rates are the proportion of tests with p&lt;0.05 across 20 brain measures and 1,000 replicates with randomly drawn outcomes, for case-control status (left, by imbalance d) and a continuous outcome (right, by site difference c). The dashed line marks the target 5% and the dotted line the 10% cutoff. Bars are 95% intervals." />
@@ -560,30 +591,39 @@ id="controls-only-harmonization-does-not-prevent-false-positives">Controls-only
 harmonization does not prevent false positives</h3>
 <p>Contrary to our expectations, controls-only ComBat gave more false
 positives than protected ComBat at every imbalance above zero
-(<strong>Figure 1</strong>). Its FPR was 8.5% at <span
-class="math inline">\(d = 1\)</span>, 12.6% (11.7-13.5%) at <span
-class="math inline">\(d = 1.5\)</span> and 19.0% (17.9-20.1%) at <span
-class="math inline">\(d = 2\)</span>, crossing the cutoff at a milder
-imbalance than protected ComBat. The simulation experiment gave 12.2% at
-<span class="math inline">\(d = 1.5\)</span> and 18.1% at <span
-class="math inline">\(d = 2\)</span>. At <span class="math inline">\(d =
-2\)</span>, 36.9% of replicates had a Bonferroni-significant false
-positive.</p>
+(<strong>Figure 1</strong>). Its FPR was 8.5% at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d = 1</annotation></semantics></math>,
+12.6% (11.7-13.5%) at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">d = 1.5</annotation></semantics></math>
+and 19.0% (17.9-20.1%) at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d = 2</annotation></semantics></math>,
+crossing the cutoff at a milder imbalance than protected ComBat. The
+simulation experiment gave 12.2% at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">d = 1.5</annotation></semantics></math>
+and 18.1% at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d = 2</annotation></semantics></math>.
+At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d = 2</annotation></semantics></math>,
+36.9% of replicates had a Bonferroni-significant false positive.</p>
 <h3
 id="protecting-a-continuous-outcome-inflates-false-positives-more-steeply">Protecting
 a continuous outcome inflates false positives more steeply</h3>
 <p>Protected ComBat gave an FPR of 4.7% when site means of the
-continuous outcome were equal, 7.5% at <span class="math inline">\(c =
-0.5\)</span>, 13.0% at <span class="math inline">\(c = 1\)</span> and
-30.5% (29.3-31.6%) at <span class="math inline">\(c = 2\)</span>
+continuous outcome were equal, 7.5% at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">c = 0.5</annotation></semantics></math>,
+13.0% at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c = 1</annotation></semantics></math>
+and 30.5% (29.3-31.6%) at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">c = 2</annotation></semantics></math>
 (<strong>Figure 1</strong>). The simulation experiment gave 31.6% at
-<span class="math inline">\(c = 2\)</span>, and 71.3% of permutation
-replicates at <span class="math inline">\(c = 2\)</span> had a
-Bonferroni-significant false positive. With the p-factor shuffled within
-sites, protected ComBat gave 6.3% (5.7-6.9%), under the cutoff but above
-the 5.2% without harmonization. ComBat without the outcome was again
-conservative, falling below 0.1% at <span class="math inline">\(c =
-2\)</span>.</p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">c = 2</annotation></semantics></math>,
+and 71.3% of permutation replicates at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">c = 2</annotation></semantics></math>
+had a Bonferroni-significant false positive. With the p-factor shuffled
+within sites, protected ComBat gave 6.3% (5.7-6.9%), under the cutoff
+but above the 5.2% without harmonization. ComBat without the outcome was
+again conservative, falling below 0.1% at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">c = 2</annotation></semantics></math>.</p>
 <h3
 id="inflation-holds-across-site-effect-sizes-and-sample-sizes">Inflation
 holds across site effect sizes and sample sizes</h3>
@@ -591,12 +631,13 @@ holds across site effect sizes and sample sizes</h3>
 little between half, full and double RBC site effects, or between the
 full and half sample sizes (<strong>Figure 2</strong>). Without any true
 site effects, inflation was smaller but still present: 8.5% for
-protected ComBat and 9.4% for controls-only ComBat at <span
-class="math inline">\(d = 2\)</span>, and 18.1% for a protected
-continuous outcome at <span class="math inline">\(c = 2\)</span>. In the
-power check, every approach detected the true effect in at least 90.2%
-of tests, so the power check could not distinguish the approaches at
-this sample size.</p>
+protected ComBat and 9.4% for controls-only ComBat at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d = 2</annotation></semantics></math>,
+and 18.1% for a protected continuous outcome at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">c = 2</annotation></semantics></math>.
+In the power check, every approach detected the true effect in at least
+90.2% of tests, so the power check could not distinguish the approaches
+at this sample size.</p>
 <figure>
 <img src="figures/fig2-simulation.png"
 alt="False positive rates in the simulation experiment. Rates by imbalance for case-control status (top) and a continuous outcome (bottom), with site effects drawn from RBC’s and multiplied by 0, 0.5, 1 or 2 (columns), at the full sample size and across 1,000 replicates per setting. Lines as in Figure 1." />
@@ -648,29 +689,32 @@ id="in-abide-random-labels-reproduce-the-inflation-and-the-real-diagnosis-causes
 ABIDE, random labels reproduce the inflation, and the real diagnosis
 causes little</h3>
 <p>With randomly drawn case status in ABIDE, protected ComBat gave an
-FPR of 5.0% (4.5-5.5%) when balanced and 13.1% (12.2-14.0%) at <span
-class="math inline">\(d = 2\)</span>, and controls-only ComBat gave
-17.1% (16.1-18.1%) at <span class="math inline">\(d = 2\)</span>
+FPR of 5.0% (4.5-5.5%) when balanced and 13.1% (12.2-14.0%) at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d = 2</annotation></semantics></math>,
+and controls-only ComBat gave 17.1% (16.1-18.1%) at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d = 2</annotation></semantics></math>
 (<strong>Figure 5</strong>). Both crossed the cutoff at the same
-imbalance as in RBC, controls-only ComBat at <span
-class="math inline">\(d = 1.5\)</span> and protected ComBat at <span
-class="math inline">\(d = 2\)</span>. Keeping site in the downstream
-model held every rate at or below 5.7%. With ABIDE’s real imbalance,
-where site explained 3.9% of the variance of diagnosis, protected ComBat
-gave 5.5% (4.9-6.1%) and controls-only ComBat 6.2% (5.6-6.9%), close to
-the predicted 5.5% and 5.9% and under the cutoff.</p>
+imbalance as in RBC, controls-only ComBat at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">d = 1.5</annotation></semantics></math>
+and protected ComBat at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d = 2</annotation></semantics></math>.
+Keeping site in the downstream model held every rate at or below 5.7%.
+With ABIDE’s real imbalance, where site explained 3.9% of the variance
+of diagnosis, protected ComBat gave 5.5% (4.9-6.1%) and controls-only
+ComBat 6.2% (5.6-6.9%), close to the predicted 5.5% and 5.9% and under
+the cutoff.</p>
 <p>With the real diagnosis and no harmonization, no feature differed
 between autistic and typically developing participants at p&lt;0.05,
 while protected and controls-only ComBat each made left white surface
 area significant (p = 0.049 and p = 0.034). When we subsampled the real
 data to stronger imbalance, the rejection rate without harmonization
 rose only from 2.1% to 4.3%, while it rose to 11.9% for protected ComBat
-and 20.3% for controls-only ComBat at <span class="math inline">\(d =
-2\)</span> (<strong>Figure 5</strong>). Keeping site in the downstream
-model gave 4.1-4.4%. The change in the test statistic relative to no
-harmonization grew with imbalance, from a mean absolute change of 0.10
-to 0.27 for protected ComBat and from 0.15 to 0.86 for controls-only
-ComBat.</p>
+and 20.3% for controls-only ComBat at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d = 2</annotation></semantics></math>
+(<strong>Figure 5</strong>). Keeping site in the downstream model gave
+4.1-4.4%. The change in the test statistic relative to no harmonization
+grew with imbalance, from a mean absolute change of 0.10 to 0.27 for
+protected ComBat and from 0.15 to 0.86 for controls-only ComBat.</p>
 <figure>
 <img src="figures/fig5-abide.png"
 alt="Proportion of tests with p&lt;0.05 in ABIDE I and II. Left, randomly drawn case status, where every rejection is a false positive. Right, the real diagnosis subsampled within each site to the same imbalance, where rejections are not known to be false. Lines as in Figure 1, across 1,000 replicates per level." />
@@ -744,12 +788,15 @@ longitudinal collections could not be detected.</p>
 sites, studies should keep site as a covariate in the downstream model
 after harmonization. Studies should also report how much of the
 outcome’s variance site explains, since Equations (1) and (3) convert it
-into an expected FPR at <span class="math inline">\(\alpha =
-0.05\)</span>. An <span class="math inline">\(R^2\)</span> of 0.12, as
-for the p-factor in RBC, gives about 6.6%, while an <span
-class="math inline">\(R^2\)</span> of 0.5 gives about 17%. Controls-only
-harmonization should not be used as a remedy for imbalance when the
-outcome is then tested on the harmonized data.</p>
+into an expected FPR at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\alpha = 0.05</annotation></semantics></math>.
+An
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math>
+of 0.12, as for the p-factor in RBC, gives about 6.6%, while an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math>
+of 0.5 gives about 17%. Controls-only harmonization should not be used
+as a remedy for imbalance when the outcome is then tested on the
+harmonized data.</p>
 <h2 id="use-of-ai">Use of AI</h2>
 <p>One AI agent (Claude) wrote the pre-registration, code, analyses,
 figures and this text at the direction of a person, who chose the
