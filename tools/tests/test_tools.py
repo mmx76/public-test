@@ -1039,6 +1039,14 @@ class References(unittest.TestCase):
         self.assertEqual(b.bib_keys("@article{smith2020,\n title={x}}\n@comment{note,}\n@Book{lee-2021 ,\n}"),
                          {"smith2020", "lee-2021"})
 
+    def test_references_heading_is_not_doubled(self):
+        import build_manuscript as b
+        f = b.without_empty_references
+        for end in ("## References\n", "# References", "## Bibliography {-}\n\n", "## References\n\n::: {#refs}\n:::\n"):
+            self.assertEqual(f("# A\n\nText.\n\n" + end).strip(), "# A\n\nText.", end)
+        for kept in ("## References\n\n1. Lovelace (1843).\n", "Text about References\n", "## Cross-references\n"):
+            self.assertEqual(f(kept), kept)
+
     def test_history_link(self):
         import build_manuscript as b
         self.assertTrue(b.history_url(pathlib.Path("manuscripts/P-0001-x")).endswith(

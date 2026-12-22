@@ -282,7 +282,7 @@ function https(u) { return typeof u === "string" && u.startsWith("https://") ? u
   try { questionItems = (await getJSON("priorities.json")).items; } catch (e) {}
   for (const it of questionItems) questions[it.id] = it.question;
 
-  // Pre-registrations by question. Default: unfinished first (Planned, In progress, Reported), then newest.
+  // Pre-registrations by question, newest first by the date each was locked; one not locked yet comes first.
   const preBox = document.getElementById("preregs");
   const stage = { "Planned": 0, "In progress": 1, "Reported": 2 };
   const preItems = [];
@@ -294,8 +294,7 @@ function https(u) { return typeof u === "string" && u.startsWith("https://") ? u
     const list = el("div");
     preBox.replaceChildren(list);
     function drawPre() {
-      const byStatus = (a, b) => stage[a.status] - stage[b.status] || newer(a.locked, b.locked);
-      const compare = byStatus;
+      const compare = (a, b) => newer(a.locked || "9999", b.locked || "9999");
       const shown = preItems;
       list.replaceChildren();
       if (!shown.length) list.append(el("p", "No pre-registrations yet.", "meta"));
