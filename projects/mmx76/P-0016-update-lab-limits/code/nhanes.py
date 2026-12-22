@@ -14,6 +14,7 @@ REPS_REFIT = {"healthy": 500, "contaminated_20": 200, "timeline": 200}      # st
 MIN_PEOPLE, MIN_AGE_GROUP = 400, 100
 AGES, EDGES = np.arange(20, 80), (20, 40, 60, 80)          # age groups 20-39, 40-59 and 60-79
 TAUS = (.025, .975)
+DECIMALS = 9                 # y - L and y - U are rounded, so that a value equal to a limit is not outside it (amendment)
 STREAMS = {   # name: (borrowed from, [(cycle, samples)], share unhealthy)
     "healthy": ("2013-2014", [("2015-2016", 500)], 0),
     "contaminated_20": ("2013-2014", [("2015-2016", 500)], .20),
@@ -46,7 +47,7 @@ class People:
     def against(self, start):
         """Fix the starting limits, given at AGES. Then outside(c) looks up corrections (…, 2): all ages, then by group."""
         i = self.age - AGES[0]
-        lo, hi = self.y - start[0][i], self.y - start[1][i]
+        lo, hi = np.round(self.y - start[0][i], DECIMALS), np.round(self.y - start[1][i], DECIMALS)
         look = [(Weighted(lo[g], self.w[g]), Weighted(hi[g], self.w[g])) if g.any() else None for g in self.groups]
         nothing = lambda c: np.full(np.shape(c)[:-1], np.nan)
         return lambda c: np.stack([a.outside(c)[0] + b.outside(c)[1] if a else nothing(c)
@@ -55,7 +56,7 @@ class People:
     def outside_fit(self, fit):
         """Shares outside limits fitted at AGES: fit is (2, ages). All ages, then by group."""
         i = self.age - AGES[0]
-        out = (self.y < fit[0][i]) | (self.y > fit[1][i])
+        out = (np.round(self.y - fit[0][i], DECIMALS) < 0) | (np.round(self.y - fit[1][i], DECIMALS) > 0)
         return np.array([self.w[g] @ out[g] / self.w[g].sum() if g.any() else np.nan for g in self.groups])
 
 
@@ -80,7 +81,7 @@ class Tally:
         self.rate, self.by_age, self.ill, self.n = [], 0, 0, 0
 
     def add(self, well, ill):
-        self.rate.append(well[0]); self.by_age = self.by_age + well[1:]; self.n += 1
+        self.rate.append(well[0].copy()); self.by_age = self.by_age + well[1:]; self.n += 1
         if ill is not None:
             self.ill = self.ill + ill
 
@@ -130,8 +131,8 @@ def run(table, stream, reps=REPS, reps_refit=None, seed=SEED, rules=RULES, refit
             y, age = np.where(sick, y2, y), np.where(sick, age2, age)
         v, i = rng.random(n), age - AGES[0]
         for kind, (L, U) in start.items():
-            lo, hi = y - L[i], y - U[i]
-            score = lo / (U[i] - L[i]) if kind == "age" else y
+            lo, hi = np.round(y - L[i], DECIMALS), np.round(y - U[i], DECIMALS)
+            score = np.round((y - L[i]) / (U[i] - L[i]), DECIMALS) if kind == "age" else y
             for rule, kw in {**rules, **(SAMPLE_QUANTILES if kind == "sex" else {})}.items():
                 c, _, first = learn.run_stream(lo, hi, score, v, start=(0.0, 0.0), **kw)
                 a, b = looks[kind]
