@@ -194,11 +194,27 @@
    "question": "How should existing studies be incorporated into the design of future studies?",
    "path": "priorities/P-0011.md",
    "votes": 0,
-   "accounts": [],
+   "accounts": [
+    {
+     "user": "mmx76",
+     "folders": [
+      "projects/mmx76/P-0011-minimum-shared-results"
+     ]
+    }
+   ],
    "closed": false,
    "issue": "https://github.com/sci-commons/public-test/issues/78",
    "discussion": "https://github.com/sci-commons/public-test/discussions/79",
-   "preregistrations": [],
+   "preregistrations": [
+    {
+     "path": "projects/mmx76/P-0011-minimum-shared-results",
+     "user": "mmx76",
+     "folder": "P-0011-minimum-shared-results",
+     "status": "Planned",
+     "manuscripts": [],
+     "locked": "2026-12-22T15:11:39+00:00"
+    }
+   ],
    "rank": 11
   },
   {
