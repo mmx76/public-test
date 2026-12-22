@@ -426,6 +426,19 @@ class ToolTests(unittest.TestCase):
         finally:
             b.ROOT = old
 
+    @unittest.skipUnless(shutil.which("pandoc"), "needs pandoc")
+    def test_formulas_render_as_mathml_with_no_scripts(self):
+        for rel, text in self.MS.items():
+            self.r.write(rel, text)
+        self.r.write(f"{self.M}/manuscript.md", "# Methods\n\nThe rate is $\\alpha = 0.05$.\n\n"
+                                                "$$\\lambda = \\frac{1}{\\sqrt{1 - R^2}}$$\n")
+        res = self.r.run("build_manuscript.py", self.M)
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        page = (self.r.dir / self.M / "_build/index.html").read_text()
+        self.assertEqual(page.count("<math"), 2)
+        self.assertNotIn("<script", page)  # no MathJax, and no polyfill.io
+        self.assertNotIn("polyfill", page)
+
     def test_figures_publish_with_the_page_and_leave_with_the_manuscript(self):
         for rel, text in self.MS.items():
             self.r.write(rel, text)

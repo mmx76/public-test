@@ -61,8 +61,10 @@ built on request (a "/build" comment; see tools/build_request.py).
 
 Other files in a manuscript folder (a to-do list, say) are up to the people
 working on it. Nothing in a manuscript is executed: pandoc reads Markdown with
-raw LaTeX and raw blocks turned off, in its sandbox where it can, and local
-image paths are dropped from DOCX and PDF so no file outside the text is read.
+raw LaTeX and raw blocks turned off, in its sandbox where it can, and DOCX and
+PDF take only real images from the manuscript's own figures/ folder, so no other
+file is read. Formulas ($...$ and $$...$$) become MathML on the page, which
+browsers show with no script, and native equations in the DOCX and PDF.
 """
 import argparse
 import datetime as dt
@@ -505,7 +507,7 @@ def render(md, out, stem, title, top_html, html_name=None, bib="", doc_md=None, 
     bare_pdf = out / f"{stem}-pdf.md"
     bare_pdf.write_text(safe(source, [f for f in figures if f.lower().endswith(PDF_FIGURES)]), encoding="utf-8")
     meta = ["--metadata", f"title={title}", "-f", READER, *cite]
-    subprocess.run(["pandoc", "--sandbox", str(md), "--standalone", "--mathjax", *meta, "--include-before-body",
+    subprocess.run(["pandoc", "--sandbox", str(md), "--standalone", "--mathml", *meta, "--include-before-body",
                     str(top), "--include-in-header", str(head), "-o", str(out / (html_name or f"{stem}.html"))], check=True)
     where = ["--resource-path", str(out)]
     subprocess.run(["pandoc", str(bare), *meta, *where, "-o", str(out / f"{stem}.docx")], check=True, cwd=out)
