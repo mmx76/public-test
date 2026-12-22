@@ -219,6 +219,7 @@
     {
      "user": "mmx76",
      "folders": [
+      "projects/mmx76/P-0011-how-much-sharing",
       "projects/mmx76/P-0011-lasting-evidence",
       "projects/mmx76/P-0011-minimum-shared-results"
      ]
@@ -228,6 +229,15 @@
    "issue": "https://github.com/sci-commons/public-test/issues/78",
    "discussion": "https://github.com/sci-commons/public-test/discussions/79",
    "preregistrations": [
+    {
+     "path": "projects/mmx76/P-0011-how-much-sharing",
+     "user": "mmx76",
+     "folder": "P-0011-how-much-sharing",
+     "status": "Planned",
+     "results": [],
+     "manuscripts": [],
+     "locked": "2026-12-22T17:13:30+00:00"
+    },
     {
      "path": "projects/mmx76/P-0011-lasting-evidence",
      "user": "mmx76",
