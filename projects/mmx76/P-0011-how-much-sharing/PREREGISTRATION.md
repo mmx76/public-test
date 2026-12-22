@@ -177,6 +177,7 @@ Anything else is exploratory and labelled so.
 
 ## 8. Work done before registration
 
+- **A view held beforehand.** The account owner, who asked for this study, already believes that every study's results should be shared, whatever they show, so that the effort of the people who took part and did the work isn't wasted. This study can't test that reason. It tests only what sharing does for planning the next study, and it may find that less than full sharing is nearly as good. The hypotheses, the 5-point line and the verdict rules are fixed before the data are opened, so that this view can't change how the results are judged.
 - **Many Labs 2.** The table has not been opened. We checked that the file exists and read its documentation. We also read automated summaries of the paper and its abstract, which report that 15 of the 28 experiments gave a significant result in the original direction, with a median effect of 0.15. The paper also gives each experiment's average effect, and these are widely known. Together with the theory in section 3 they would allow a rough guess at the answer. We didn't make one.
 - **The first study.** Its results were read before this plan was written. They are why the two ends count as known for the blood tests, and why those tests are secondary here.
 - **The companion plan on lasting evidence** and its verdicts were read. They don't bear on this question.
