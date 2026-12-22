@@ -1,0 +1,271 @@
+test	exposure	question	null	size	level	shared_by	answered	eligible	not_shared	none_shared	miss_next	size_over_need	miss_next_every
+ALT	BMI	same	False	500	estimate	all	1	True	0.1238	0	0.16736	0.86862	0.16736
+ALT	BMI	same	False	500	raw	all	0.949	True	0.1238	0	0.10759	1.1351	0.10759
+ALT	BMI	same	False	500	estimate	significant	1	True	0.1238	0	0.21307	0.76675	nan
+ALT	BMI	same	False	500	raw	significant	1	True	0.1238	0	0.1832	0.83401	nan
+ALT	BMI	same	False	500	verdict	all	0.9995	True	0.1238	0	nan	nan	nan
+ALT	smoking	same	False	500	estimate	all	0.2255	False	0.8735	0.5045	0.90623	0.13732	0.87755
+ALT	smoking	same	False	500	raw	all	0.17	False	0.8735	0.5045	0.78768	0.22875	0.7879
+ALT	smoking	same	False	500	estimate	significant	0.458	False	0.8735	0.5045	0.96164	0.013894	nan
+ALT	smoking	same	False	500	raw	significant	0.4495	False	0.8735	0.5045	0.94573	0.013906	nan
+ALT	smoking	same	False	500	verdict	all	0.0685	False	0.8735	0.5045	nan	nan	nan
+ALT	income	same	False	500	estimate	all	0.0785	False	0.9258	0.6805	0.74503	0.13639	0.68373
+ALT	income	same	False	500	raw	all	0.1245	False	0.9258	0.6805	0.76188	0.10544	0.70926
+ALT	income	same	False	500	estimate	significant	0.3	False	0.9258	0.6805	0.939	0.0064398	nan
+ALT	income	same	False	500	raw	significant	0.3005	False	0.9258	0.6805	0.9344	0.006476	nan
+ALT	income	same	False	500	verdict	all	0.0275	False	0.9258	0.6805	nan	nan	nan
+albumin	BMI	same	False	500	estimate	all	1	True	0	0	0.084137	1.1127	0.084137
+albumin	BMI	same	False	500	raw	all	1	True	0	0	0.083806	1.1138	0.083806
+albumin	BMI	same	False	500	estimate	significant	1	True	0	0	0.084137	1.1127	nan
+albumin	BMI	same	False	500	raw	significant	1	True	0	0	0.083806	1.1138	nan
+albumin	BMI	same	False	500	verdict	all	1	True	0	0	nan	nan	nan
+albumin	smoking	same	False	500	estimate	all	0.4755	True	0.8092	0.3185	0.053662	2.2239	0.060722
+albumin	smoking	same	False	500	raw	all	0.4835	True	0.8092	0.3185	0.049632	2.1944	0.05545
+albumin	smoking	same	False	500	estimate	significant	0.661	True	0.8092	0.3185	0.51359	0.36611	nan
+albumin	smoking	same	False	500	raw	significant	0.6615	True	0.8092	0.3185	0.50839	0.36691	nan
+albumin	smoking	same	False	500	verdict	all	0.2075	True	0.8092	0.3185	nan	nan	nan
+albumin	income	same	False	500	estimate	all	0.9665	True	0.5852	0.061	0.007347	2.6096	0.0068995
+albumin	income	same	False	500	raw	all	0.97	True	0.5852	0.061	0.0074918	2.614	0.0070357
+albumin	income	same	False	500	estimate	significant	0.9385	True	0.5852	0.061	0.091213	1.1548	nan
+albumin	income	same	False	500	raw	significant	0.9385	True	0.5852	0.061	0.090863	1.1631	nan
+albumin	income	same	False	500	verdict	all	0.693	True	0.5852	0.061	nan	nan	nan
+alkaline phosphatase	BMI	same	False	500	estimate	all	1	True	0.1271	0	0.12604	1.0129	0.12604
+alkaline phosphatase	BMI	same	False	500	raw	all	0.994	True	0.1271	0	0.10505	1.1106	0.10505
+alkaline phosphatase	BMI	same	False	500	estimate	significant	1	True	0.1271	0	0.16725	0.87849	nan
+alkaline phosphatase	BMI	same	False	500	raw	significant	0.998	True	0.1271	0	0.15709	0.91498	nan
+alkaline phosphatase	BMI	same	False	500	verdict	all	0.998	True	0.1271	0	nan	nan	nan
+alkaline phosphatase	smoking	same	False	500	estimate	all	1	True	0.3008	0.0005	0.25135	0.67758	0.25122
+alkaline phosphatase	smoking	same	False	500	raw	all	0.998	True	0.3008	0.0005	0.23204	0.71021	0.23192
+alkaline phosphatase	smoking	same	False	500	estimate	significant	0.9995	True	0.3008	0.0005	0.40856	0.46077	nan
+alkaline phosphatase	smoking	same	False	500	raw	significant	0.9995	True	0.3008	0.0005	0.40773	0.46148	nan
+alkaline phosphatase	smoking	same	False	500	verdict	all	0.9805	True	0.3008	0.0005	nan	nan	nan
+alkaline phosphatase	income	same	False	500	estimate	all	1	True	0.0874	0	0.097043	1.0577	0.097043
+alkaline phosphatase	income	same	False	500	raw	all	1	True	0.0874	0	0.088265	1.1004	0.088265
+alkaline phosphatase	income	same	False	500	estimate	significant	1	True	0.0874	0	0.12223	0.96397	nan
+alkaline phosphatase	income	same	False	500	raw	significant	1	True	0.0874	0	0.11574	0.98437	nan
+alkaline phosphatase	income	same	False	500	verdict	all	1	True	0.0874	0	nan	nan	nan
+AST	BMI	same	False	500	estimate	all	0.3985	True	0.8553	0.441	0.39685	0.43802	0.30596
+AST	BMI	same	False	500	raw	all	0.2855	True	0.8553	0.441	0.32418	0.64992	0.2804
+AST	BMI	same	False	500	estimate	significant	0.555	True	0.8553	0.441	0.87239	0.074059	nan
+AST	BMI	same	False	500	raw	significant	0.554	True	0.8553	0.441	0.871	0.074059	nan
+AST	BMI	same	False	500	verdict	all	0.1405	True	0.8553	0.441	nan	nan	nan
+AST	smoking	same	False	500	estimate	all	0.0945	False	0.9052	0.5975	0.67103	1.0214	0.65204
+AST	smoking	same	False	500	raw	all	0.063	False	0.9052	0.5975	0.66054	1.4176	0.6557
+AST	smoking	same	False	500	estimate	significant	0.3645	False	0.9052	0.5975	0.90949	0.050173	nan
+AST	smoking	same	False	500	raw	significant	0.362	False	0.9052	0.5975	0.87739	0.050123	nan
+AST	smoking	same	False	500	verdict	all	0.0245	False	0.9052	0.5975	nan	nan	nan
+AST	income	same	False	500	estimate	all	0.271	False	0.8544	0.429	0.76885	0.069012	0.70415
+AST	income	same	False	500	raw	all	0.2125	False	0.8544	0.429	0.72226	0.085835	0.67619
+AST	income	same	False	500	estimate	significant	0.5315	False	0.8544	0.429	0.92373	0.0071894	nan
+AST	income	same	False	500	raw	significant	0.5355	False	0.8544	0.429	0.92458	0.0072317	nan
+AST	income	same	False	500	verdict	all	0.097	False	0.8544	0.429	nan	nan	nan
+bicarbonate	BMI	same	False	500	estimate	all	1	True	0.1545	0	0.067994	1.2958	0.067994
+bicarbonate	BMI	same	False	500	raw	all	1	True	0.1545	0	0.0656	1.3123	0.0656
+bicarbonate	BMI	same	False	500	estimate	significant	1	True	0.1545	0	0.10667	1.0836	nan
+bicarbonate	BMI	same	False	500	raw	significant	1	True	0.1545	0	0.10541	1.0912	nan
+bicarbonate	BMI	same	False	500	verdict	all	0.9975	True	0.1545	0	nan	nan	nan
+bicarbonate	smoking	same	False	500	estimate	all	0.993	True	0.4783	0.0215	0.18661	0.8185	0.18274
+bicarbonate	smoking	same	False	500	raw	all	0.993	True	0.4783	0.0215	0.19014	0.80772	0.18621
+bicarbonate	smoking	same	False	500	estimate	significant	0.9785	True	0.4783	0.0215	0.43647	0.4263	nan
+bicarbonate	smoking	same	False	500	raw	significant	0.9785	True	0.4783	0.0215	0.43874	0.42307	nan
+bicarbonate	smoking	same	False	500	verdict	all	0.8565	True	0.4783	0.0215	nan	nan	nan
+bicarbonate	income	same	False	500	estimate	all	0.638	True	0.8093	0.3325	0.20604	0.79959	0.16108
+bicarbonate	income	same	False	500	raw	all	0.6405	True	0.8093	0.3325	0.21078	0.78588	0.16427
+bicarbonate	income	same	False	500	estimate	significant	0.663	True	0.8093	0.3325	0.69941	0.19744	nan
+bicarbonate	income	same	False	500	raw	significant	0.663	True	0.8093	0.3325	0.69768	0.1982	nan
+bicarbonate	income	same	False	500	verdict	all	0.238	True	0.8093	0.3325	nan	nan	nan
+blood urea nitrogen	BMI	same	False	500	estimate	all	0.456	False	0.8362	0.407	0.41496	0.433	0.32793
+blood urea nitrogen	BMI	same	False	500	raw	all	0.4515	False	0.8362	0.407	0.41835	0.42393	0.33093
+blood urea nitrogen	BMI	same	False	500	estimate	significant	0.5815	False	0.8362	0.407	0.81115	0.078439	nan
+blood urea nitrogen	BMI	same	False	500	raw	significant	0.5825	False	0.8362	0.407	0.81164	0.078272	nan
+blood urea nitrogen	BMI	same	False	500	verdict	all	0.181	False	0.8362	0.407	nan	nan	nan
+blood urea nitrogen	smoking	same	False	500	estimate	all	1	True	0.2561	0	0.078488	1.1213	0.078488
+blood urea nitrogen	smoking	same	False	500	raw	all	1	True	0.2561	0	0.070118	1.1832	0.070118
+blood urea nitrogen	smoking	same	False	500	estimate	significant	1	True	0.2561	0	0.17256	0.79899	nan
+blood urea nitrogen	smoking	same	False	500	raw	significant	1	True	0.2561	0	0.16763	0.8137	nan
+blood urea nitrogen	smoking	same	False	500	verdict	all	0.9925	True	0.2561	0	nan	nan	nan
+blood urea nitrogen	income	same	False	500	estimate	all	0.705	True	0.7528	0.208	0.053129	1.7987	0.046551
+blood urea nitrogen	income	same	False	500	raw	all	0.6565	True	0.7528	0.208	0.047462	2.0694	0.043052
+blood urea nitrogen	income	same	False	500	estimate	significant	0.7785	True	0.7528	0.208	0.45174	0.42817	nan
+blood urea nitrogen	income	same	False	500	raw	significant	0.7755	True	0.7528	0.208	0.45191	0.43267	nan
+blood urea nitrogen	income	same	False	500	verdict	all	0.3425	True	0.7528	0.208	nan	nan	nan
+calcium	BMI	same	False	500	estimate	all	1	True	0.216	0	0.19251	0.80446	0.19251
+calcium	BMI	same	False	500	raw	all	1	True	0.216	0	0.18656	0.82163	0.18656
+calcium	BMI	same	False	500	estimate	significant	1	True	0.216	0	0.28795	0.6253	nan
+calcium	BMI	same	False	500	raw	significant	1	True	0.216	0	0.28653	0.62882	nan
+calcium	BMI	same	False	500	verdict	all	0.9955	True	0.216	0	nan	nan	nan
+calcium	smoking	same	False	500	estimate	all	0.3025	False	0.8666	0.4715	0.96138	0.16252	0.92938
+calcium	smoking	same	False	500	raw	all	0.3345	False	0.8666	0.4715	0.97793	0.14641	0.94234
+calcium	smoking	same	False	500	estimate	significant	0.5135	False	0.8666	0.4715	0.98455	0.020768	nan
+calcium	smoking	same	False	500	raw	significant	0.514	False	0.8666	0.4715	0.9897	0.020718	nan
+calcium	smoking	same	False	500	verdict	all	0.106	False	0.8666	0.4715	nan	nan	nan
+calcium	income	same	False	500	estimate	all	0.273	False	0.8457	0.401	0.94471	0.54763	0.91409
+calcium	income	same	False	500	raw	all	0.3135	False	0.8457	0.401	0.95401	0.4706	0.92952
+calcium	income	same	False	500	estimate	significant	0.5575	False	0.8457	0.401	0.96842	0.053716	nan
+calcium	income	same	False	500	raw	significant	0.559	False	0.8457	0.401	0.98046	0.053644	nan
+calcium	income	same	False	500	verdict	all	0.115	False	0.8457	0.401	nan	nan	nan
+chloride	BMI	same	False	500	estimate	all	0.873	True	0.6988	0.137	0.55297	0.26575	0.51135
+chloride	BMI	same	False	500	raw	all	0.8515	True	0.6988	0.137	0.52713	0.2918	0.48718
+chloride	BMI	same	False	500	estimate	significant	0.859	True	0.6988	0.137	0.82247	0.086817	nan
+chloride	BMI	same	False	500	raw	significant	0.859	True	0.6988	0.137	0.82113	0.087544	nan
+chloride	BMI	same	False	500	verdict	all	0.4625	True	0.6988	0.137	nan	nan	nan
+chloride	smoking	same	False	500	estimate	all	0.0675	False	0.9296	0.699	0.84905	0.044753	0.81151
+chloride	smoking	same	False	500	raw	all	0.069	False	0.9296	0.699	0.8462	0.045945	0.80967
+chloride	smoking	same	False	500	estimate	significant	0.2785	False	0.9296	0.699	0.95972	0.0020675	nan
+chloride	smoking	same	False	500	raw	significant	0.2785	False	0.9296	0.699	0.95881	0.0020632	nan
+chloride	smoking	same	False	500	verdict	all	0.0225	False	0.9296	0.699	nan	nan	nan
+chloride	income	same	False	500	estimate	all	0.3135	False	0.8908	0.5555	0.98275	0.034236	0.94792
+chloride	income	same	False	500	raw	all	0.3425	False	0.8908	0.5555	0.98466	0.030751	0.94987
+chloride	income	same	False	500	estimate	significant	0.435	False	0.8908	0.5555	0.9906	0.0051689	nan
+chloride	income	same	False	500	raw	significant	0.435	False	0.8908	0.5555	0.99381	0.005182	nan
+chloride	income	same	False	500	verdict	all	0.0815	False	0.8908	0.5555	nan	nan	nan
+creatinine	BMI	same	False	500	estimate	all	0.1355	False	0.9026	0.6025	0.4321	0.78486	0.3882
+creatinine	BMI	same	False	500	raw	all	0.073	False	0.9026	0.6025	0.45062	1.6371	0.47047
+creatinine	BMI	same	False	500	estimate	significant	0.365	False	0.9026	0.6025	0.81768	0.059926	nan
+creatinine	BMI	same	False	500	raw	significant	0.364	False	0.9026	0.6025	0.83219	0.060219	nan
+creatinine	BMI	same	False	500	verdict	all	0.044	False	0.9026	0.6025	nan	nan	nan
+creatinine	smoking	same	False	500	estimate	all	0.562	True	0.8009	0.3255	0.56935	0.26373	0.46754
+creatinine	smoking	same	False	500	raw	all	0.2455	True	0.8009	0.3255	0.42829	1.1299	0.41346
+creatinine	smoking	same	False	500	estimate	significant	0.6455	True	0.8009	0.3255	0.91465	0.06321	nan
+creatinine	smoking	same	False	500	raw	significant	0.6235	True	0.8009	0.3255	0.938	0.06395	nan
+creatinine	smoking	same	False	500	verdict	all	0.2105	True	0.8009	0.3255	nan	nan	nan
+creatinine	income	same	False	500	estimate	all	0.185	False	0.895	0.571	0.93955	0.089199	0.83582
+creatinine	income	same	False	500	raw	all	0.0665	False	0.895	0.571	0.75518	0.31118	0.70036
+creatinine	income	same	False	500	estimate	significant	0.398	False	0.895	0.571	0.98928	0.0088198	nan
+creatinine	income	same	False	500	raw	significant	0.391	False	0.895	0.571	0.97036	0.0088684	nan
+creatinine	income	same	False	500	verdict	all	0.0475	False	0.895	0.571	nan	nan	nan
+GGT	BMI	same	False	500	estimate	all	0.992	True	0.4834	0.022	0.18305	0.83228	0.17906
+GGT	BMI	same	False	500	raw	all	0.941	True	0.4834	0.022	0.097911	1.206	0.095772
+GGT	BMI	same	False	500	estimate	significant	0.978	True	0.4834	0.022	0.4252	0.4288	nan
+GGT	BMI	same	False	500	raw	significant	0.978	True	0.4834	0.022	0.40145	0.45681	nan
+GGT	BMI	same	False	500	verdict	all	0.8445	True	0.4834	0.022	nan	nan	nan
+GGT	smoking	same	False	500	estimate	all	0.9605	True	0.5496	0.032	0.20095	0.8868	0.19546
+GGT	smoking	same	False	500	raw	all	0.9585	True	0.5496	0.032	0.1812	0.94834	0.17629
+GGT	smoking	same	False	500	estimate	significant	0.968	True	0.5496	0.032	0.50462	0.35513	nan
+GGT	smoking	same	False	500	raw	significant	0.968	True	0.5496	0.032	0.49351	0.37335	nan
+GGT	smoking	same	False	500	verdict	all	0.7595	True	0.5496	0.032	nan	nan	nan
+GGT	income	same	False	500	estimate	all	0.936	True	0.6076	0.0655	0.24699	0.71614	0.23404
+GGT	income	same	False	500	raw	all	0.913	True	0.6076	0.0655	0.22336	0.76213	0.21212
+GGT	income	same	False	500	estimate	significant	0.934	True	0.6076	0.0655	0.57527	0.28751	nan
+GGT	income	same	False	500	raw	significant	0.9335	True	0.6076	0.0655	0.56945	0.29298	nan
+GGT	income	same	False	500	verdict	all	0.657	True	0.6076	0.0655	nan	nan	nan
+iron	BMI	same	False	500	estimate	all	1	True	0.0082	0	0.061572	1.1526	0.061572
+iron	BMI	same	False	500	raw	all	1	True	0.0082	0	0.061025	1.1524	0.061025
+iron	BMI	same	False	500	estimate	significant	1	True	0.0082	0	0.063138	1.1425	nan
+iron	BMI	same	False	500	raw	significant	1	True	0.0082	0	0.062597	1.1436	nan
+iron	BMI	same	False	500	verdict	all	1	True	0.0082	0	nan	nan	nan
+iron	smoking	same	False	500	estimate	all	0.5885	False	0.8015	0.317	0.85945	0.037309	0.80481
+iron	smoking	same	False	500	raw	all	0.6055	False	0.8015	0.317	0.86251	0.037069	0.80917
+iron	smoking	same	False	500	estimate	significant	0.673	False	0.8015	0.317	0.93847	0.0083134	nan
+iron	smoking	same	False	500	raw	significant	0.6725	False	0.8015	0.317	0.93773	0.0083227	nan
+iron	smoking	same	False	500	verdict	all	0.2385	False	0.8015	0.317	nan	nan	nan
+iron	income	same	False	500	estimate	all	0.8875	True	0.684	0.1365	0.056806	1.5417	0.050318
+iron	income	same	False	500	raw	all	0.8725	True	0.684	0.1365	0.053103	1.5905	0.047104
+iron	income	same	False	500	estimate	significant	0.861	True	0.684	0.1365	0.36791	0.51184	nan
+iron	income	same	False	500	raw	significant	0.8595	True	0.684	0.1365	0.36515	0.51771	nan
+iron	income	same	False	500	verdict	all	0.507	True	0.684	0.1365	nan	nan	nan
+LDH	BMI	same	False	500	estimate	all	1	True	0.0406	0	0.24182	0.69479	0.24182
+LDH	BMI	same	False	500	raw	all	1	True	0.0406	0	0.22049	0.72043	0.22049
+LDH	BMI	same	False	500	estimate	significant	1	True	0.0406	0	0.25945	0.66038	nan
+LDH	BMI	same	False	500	raw	significant	1	True	0.0406	0	0.24766	0.67904	nan
+LDH	BMI	same	False	500	verdict	all	1	True	0.0406	0	nan	nan	nan
+LDH	smoking	same	False	500	estimate	all	0.917	False	0.6681	0.1155	0.74844	0.12778	0.71821
+LDH	smoking	same	False	500	raw	all	0.901	False	0.6681	0.1155	0.72953	0.13792	0.70071
+LDH	smoking	same	False	500	estimate	significant	0.8815	False	0.6681	0.1155	0.89016	0.048532	nan
+LDH	smoking	same	False	500	raw	significant	0.881	False	0.6681	0.1155	0.89165	0.04939	nan
+LDH	smoking	same	False	500	verdict	all	0.5365	False	0.6681	0.1155	nan	nan	nan
+LDH	income	same	False	500	estimate	all	0.958	True	0.6068	0.066	0.26619	0.66333	0.2505
+LDH	income	same	False	500	raw	all	0.955	True	0.6068	0.066	0.27023	0.65417	0.25435
+LDH	income	same	False	500	estimate	significant	0.933	True	0.6068	0.066	0.61972	0.25221	nan
+LDH	income	same	False	500	raw	significant	0.933	True	0.6068	0.066	0.62048	0.25064	nan
+LDH	income	same	False	500	verdict	all	0.667	True	0.6068	0.066	nan	nan	nan
+phosphorus	BMI	same	False	500	estimate	all	0.745	True	0.7521	0.22	0.065072	1.5899	0.053567
+phosphorus	BMI	same	False	500	raw	all	0.7645	True	0.7521	0.22	0.069566	1.5102	0.056676
+phosphorus	BMI	same	False	500	estimate	significant	0.768	True	0.7521	0.22	0.45652	0.42148	nan
+phosphorus	BMI	same	False	500	raw	significant	0.7675	True	0.7521	0.22	0.45595	0.42202	nan
+phosphorus	BMI	same	False	500	verdict	all	0.3485	True	0.7521	0.22	nan	nan	nan
+phosphorus	smoking	same	False	500	estimate	all	0.8835	False	0.6744	0.1295	0.70872	0.14908	0.67108
+phosphorus	smoking	same	False	500	raw	all	0.872	False	0.6744	0.1295	0.69963	0.15581	0.66231
+phosphorus	smoking	same	False	500	estimate	significant	0.8645	False	0.6744	0.1295	0.87951	0.048818	nan
+phosphorus	smoking	same	False	500	raw	significant	0.864	False	0.6744	0.1295	0.87973	0.049026	nan
+phosphorus	smoking	same	False	500	verdict	all	0.522	False	0.6744	0.1295	nan	nan	nan
+phosphorus	income	same	False	500	estimate	all	0.065	False	0.9271	0.681	0.7107	1.0741	0.67231
+phosphorus	income	same	False	500	raw	all	0.0655	False	0.9271	0.681	0.70813	1.1884	0.67684
+phosphorus	income	same	False	500	estimate	significant	0.299	False	0.9271	0.681	0.95728	0.038785	nan
+phosphorus	income	same	False	500	raw	significant	0.299	False	0.9271	0.681	0.94822	0.038785	nan
+phosphorus	income	same	False	500	verdict	all	0.0215	False	0.9271	0.681	nan	nan	nan
+potassium	BMI	same	False	500	estimate	all	0.065	True	0.8694	0.4845	0.38584	12.463	0.38398
+potassium	BMI	same	False	500	raw	all	0.055	True	0.8694	0.4845	0.45772	13.761	0.44901
+potassium	BMI	same	False	500	estimate	significant	0.4315	True	0.8694	0.4845	0.70756	0.34668	nan
+potassium	BMI	same	False	500	raw	significant	0.43	True	0.8694	0.4845	0.74369	0.34552	nan
+potassium	BMI	same	False	500	verdict	all	0.037	True	0.8694	0.4845	nan	nan	nan
+potassium	smoking	same	False	500	estimate	all	0.9885	False	0.5361	0.026	0.77769	0.11586	0.76947
+potassium	smoking	same	False	500	raw	all	0.9905	False	0.5361	0.026	0.77764	0.11522	0.7695
+potassium	smoking	same	False	500	estimate	significant	0.974	False	0.5361	0.026	0.88215	0.051906	nan
+potassium	smoking	same	False	500	raw	significant	0.974	False	0.5361	0.026	0.88158	0.05233	nan
+potassium	smoking	same	False	500	verdict	all	0.7925	False	0.5361	0.026	nan	nan	nan
+potassium	income	same	False	500	estimate	all	0.0535	False	0.9365	0.7165	0.51658	1.4175	0.48291
+potassium	income	same	False	500	raw	all	0.0555	False	0.9365	0.7165	0.52475	1.569	0.50314
+potassium	income	same	False	500	estimate	significant	0.269	False	0.9365	0.7165	0.89891	0.061337	nan
+potassium	income	same	False	500	raw	significant	0.269	False	0.9365	0.7165	0.91389	0.061401	nan
+potassium	income	same	False	500	verdict	all	0.0185	False	0.9365	0.7165	nan	nan	nan
+sodium	BMI	same	False	500	estimate	all	0.0945	True	0.9365	0.7205	0.27755	3.2228	0.3181
+sodium	BMI	same	False	500	raw	all	0.095	True	0.9365	0.7205	0.27976	3.2283	0.31533
+sodium	BMI	same	False	500	estimate	significant	0.2665	True	0.9365	0.7205	0.74519	0.20653	nan
+sodium	BMI	same	False	500	raw	significant	0.2665	True	0.9365	0.7205	0.75388	0.20698	nan
+sodium	BMI	same	False	500	verdict	all	0.0215	True	0.9365	0.7205	nan	nan	nan
+sodium	smoking	same	False	500	estimate	all	0.426	False	0.8663	0.4995	0.49649	0.30761	0.37803
+sodium	smoking	same	False	500	raw	all	0.4	False	0.8663	0.4995	0.48297	0.32941	0.37213
+sodium	smoking	same	False	500	estimate	significant	0.4925	False	0.8663	0.4995	0.86148	0.060763	nan
+sodium	smoking	same	False	500	raw	significant	0.4925	False	0.8663	0.4995	0.86391	0.060786	nan
+sodium	smoking	same	False	500	verdict	all	0.1395	False	0.8663	0.4995	nan	nan	nan
+sodium	income	same	False	500	estimate	all	0.13	False	0.9217	0.674	0.87128	0.024838	0.81958
+sodium	income	same	False	500	raw	all	0.126	False	0.9217	0.674	0.86719	0.024503	0.81278
+sodium	income	same	False	500	estimate	significant	0.31	False	0.9217	0.674	0.9595	0.001865	nan
+sodium	income	same	False	500	raw	significant	0.31	False	0.9217	0.674	0.95862	0.0018663	nan
+sodium	income	same	False	500	verdict	all	0.0435	False	0.9217	0.674	nan	nan	nan
+bilirubin	BMI	same	False	500	estimate	all	1	True	0.1939	0	0.065292	1.1765	0.065292
+bilirubin	BMI	same	False	500	raw	all	1	True	0.1939	0	0.058828	1.2194	0.058828
+bilirubin	BMI	same	False	500	estimate	significant	1	True	0.1939	0	0.12213	0.92517	nan
+bilirubin	BMI	same	False	500	raw	significant	1	True	0.1939	0	0.11624	0.94471	nan
+bilirubin	BMI	same	False	500	verdict	all	0.9975	True	0.1939	0	nan	nan	nan
+bilirubin	smoking	same	False	500	estimate	all	1	True	0.1556	0	0.2097	0.7164	0.2097
+bilirubin	smoking	same	False	500	raw	all	1	True	0.1556	0	0.19173	0.74723	0.19173
+bilirubin	smoking	same	False	500	estimate	significant	1	True	0.1556	0	0.28411	0.59458	nan
+bilirubin	smoking	same	False	500	raw	significant	1	True	0.1556	0	0.27165	0.60961	nan
+bilirubin	smoking	same	False	500	verdict	all	0.9985	True	0.1556	0	nan	nan	nan
+bilirubin	income	same	False	500	estimate	all	0.917	True	0.6731	0.1125	0.031382	1.8314	0.028882
+bilirubin	income	same	False	500	raw	all	0.854	True	0.6731	0.1125	0.029387	1.9886	0.027111
+bilirubin	income	same	False	500	estimate	significant	0.886	True	0.6731	0.1125	0.28652	0.62916	nan
+bilirubin	income	same	False	500	raw	significant	0.886	True	0.6731	0.1125	0.28539	0.6305	nan
+bilirubin	income	same	False	500	verdict	all	0.5235	True	0.6731	0.1125	nan	nan	nan
+total protein	BMI	same	False	500	estimate	all	0.776	False	0.7401	0.186	0.57525	0.24337	0.51968
+total protein	BMI	same	False	500	raw	all	0.7805	False	0.7401	0.186	0.58113	0.2415	0.52387
+total protein	BMI	same	False	500	estimate	significant	0.809	False	0.7401	0.186	0.85189	0.062131	nan
+total protein	BMI	same	False	500	raw	significant	0.809	False	0.7401	0.186	0.85117	0.062267	nan
+total protein	BMI	same	False	500	verdict	all	0.381	False	0.7401	0.186	nan	nan	nan
+total protein	smoking	same	False	500	estimate	all	0.897	True	0.6576	0.1145	0.34806	0.51283	0.31862
+total protein	smoking	same	False	500	raw	all	0.8995	True	0.6576	0.1145	0.34747	0.51313	0.31859
+total protein	smoking	same	False	500	estimate	significant	0.8795	True	0.6576	0.1145	0.70626	0.17837	nan
+total protein	smoking	same	False	500	raw	significant	0.8795	True	0.6576	0.1145	0.70519	0.17872	nan
+total protein	smoking	same	False	500	verdict	all	0.5595	True	0.6576	0.1145	nan	nan	nan
+total protein	income	same	False	500	estimate	all	1	True	0.2879	0.0005	0.25648	0.65956	0.25635
+total protein	income	same	False	500	raw	all	1	True	0.2879	0.0005	0.25137	0.67134	0.25124
+total protein	income	same	False	500	estimate	significant	0.9995	True	0.2879	0.0005	0.40484	0.45876	nan
+total protein	income	same	False	500	raw	significant	0.9995	True	0.2879	0.0005	0.40359	0.46226	nan
+total protein	income	same	False	500	verdict	all	0.979	True	0.2879	0.0005	nan	nan	nan
+uric acid	BMI	same	False	500	estimate	all	1	True	0	0	0.1101	1.0377	0.1101
+uric acid	BMI	same	False	500	raw	all	1	True	0	0	0.1088	1.0417	0.1088
+uric acid	BMI	same	False	500	estimate	significant	1	True	0	0	0.1101	1.0377	nan
+uric acid	BMI	same	False	500	raw	significant	1	True	0	0	0.1088	1.0417	nan
+uric acid	BMI	same	False	500	verdict	all	1	True	0	0	nan	nan	nan
+uric acid	smoking	same	False	500	estimate	all	0.4135	True	0.858	0.4525	0.1873	0.97	0.1493
+uric acid	smoking	same	False	500	raw	all	0.4065	True	0.858	0.4525	0.18101	1	0.14902
+uric acid	smoking	same	False	500	estimate	significant	0.531	True	0.858	0.4525	0.74872	0.15956	nan
+uric acid	smoking	same	False	500	raw	significant	0.531	True	0.858	0.4525	0.75094	0.15999	nan
+uric acid	smoking	same	False	500	verdict	all	0.126	True	0.858	0.4525	nan	nan	nan
+uric acid	income	same	False	500	estimate	all	0.3805	False	0.8701	0.496	0.4286	0.39991	0.33192
+uric acid	income	same	False	500	raw	all	0.3995	False	0.8701	0.496	0.44449	0.37124	0.34145
+uric acid	income	same	False	500	estimate	significant	0.4945	False	0.8701	0.496	0.86095	0.068495	nan
+uric acid	income	same	False	500	raw	significant	0.495	False	0.8701	0.496	0.85954	0.068579	nan
+uric acid	income	same	False	500	verdict	all	0.119	False	0.8701	0.496	nan	nan	nan
