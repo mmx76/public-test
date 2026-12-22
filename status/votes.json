@@ -69,6 +69,16 @@
    "closed": false,
    "issue": 87,
    "votes": 0
+  },
+  "P-0015": {
+   "closed": false,
+   "issue": 90,
+   "votes": 0
+  },
+  "P-0016": {
+   "closed": false,
+   "issue": 101,
+   "votes": 0
   }
  },
  "repo": "sci-commons/public-test"

@@ -13,6 +13,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 TOOLS = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(TOOLS))
@@ -99,17 +100,62 @@ class ToolTests(unittest.TestCase):
 
     def test_preregistration_status(self):
         self.r.write("priorities/P-0001.md", "One?\n")
-        for f in ("plan", "draft", "done"):
+        for f in ("plan", "draft", "done", "found"):
             self.r.write(f"projects/ada/P-0001-{f}/PREREGISTRATION.md", "x")
+        self.r.write("projects/ada/P-0001-found/RESULTS.md", "Written by: human\n\nNo effect, by hand.\n")
+        self.r.write("projects/ada/P-0001-draft/RESULTS.md", "Tables only.\n")
         self.r.write("projects/ada/P-0001-notes/README.md", "no plan here")
         self.r.write("manuscripts/P-0001-a/manuscript.md", "Uses projects/ada/P-0001-draft.\n")
         self.r.write("manuscripts/P-0001-b/README.md", "From projects/ada/P-0001-done\n")
         self.r.write("manuscripts/P-0001-b/versions/v1.md", "First.\n")
         self.assertEqual(self.r.run("build_priorities.py").returncode, 0)
         pre = self.r.json("docs/priorities.json")["items"][0]["preregistrations"]
-        self.assertEqual([(x["folder"], x["status"]) for x in pre],
-                         [("P-0001-plan", "Planned"), ("P-0001-draft", "In progress"), ("P-0001-done", "Reported")])
+        self.assertEqual([(x["folder"], x["status"], [r["path"] for r in x["results"]]) for x in pre],
+                         [("P-0001-plan", "Planned", []),
+                          ("P-0001-found", "Results posted", ["projects/ada/P-0001-found/RESULTS.md"]),
+                          ("P-0001-draft", "In progress", ["projects/ada/P-0001-draft/RESULTS.md"]),
+                          ("P-0001-done", "Reported", [])])
         self.assertIn("pre-registration planned", (self.r.dir / "README.md").read_text())
+
+    def test_several_people_post_results_for_one_plan(self):
+        self.r.write("priorities/P-0001.md", "One?\n")
+        self.r.write("projects/ada/P-0001-x/PREREGISTRATION.md", "plan")
+        self.r.write("projects/ada/P-0001-x/RESULTS.md", "Ran it myself.\n")
+        with mock.patch.dict(os.environ, {"GIT_COMMITTER_DATE": "2026-12-01T00:00:00Z"}):
+            self.r.commit("ada")
+        self.r.write("projects/lin/P-0001-rerun/RESULTS.md", "**Pre-registration:** projects/ada/P-0001-x\n\nSame.\n")
+        with mock.patch.dict(os.environ, {"GIT_COMMITTER_DATE": "2026-12-02T00:00:00Z"}):
+            self.r.commit("lin")
+        self.r.write("projects/kim/P-0001-again/RESULTS.md",
+                     "Pre-registration: https://github.com/o/r/blob/main/projects/ada/P-0001-x/PREREGISTRATION.md\n")
+        self.r.write("projects/kim/P-0001-again-2/RESULTS.md", "Pre-registration: projects/ada/P-0001-x/\n")
+        self.r.write("projects/kim/P-0001-own/RESULTS.md", "Exploratory, no plan.\n")
+        with mock.patch.dict(os.environ, {"GIT_COMMITTER_DATE": "2026-12-03T00:00:00Z"}):
+            self.r.commit("kim")
+        self.assertEqual(self.r.run("build_priorities.py").returncode, 0)
+        pre = self.r.json("docs/priorities.json")["items"][0]["preregistrations"]
+        self.assertEqual([x["folder"] for x in pre], ["P-0001-x"])  # results-only folders aren't plans
+        self.assertEqual(pre[0]["status"], "Results posted")
+        self.assertEqual([(r["user"], r["path"].split("/")[2]) for r in pre[0]["results"]],
+                         [("ada", "P-0001-x"), ("lin", "P-0001-rerun"),
+                          ("kim", "P-0001-again"), ("kim", "P-0001-again-2")])
+
+    def test_results_must_name_a_real_plan(self):
+        base = {"priorities/P-0001.md": "One?\n", "projects/ada/P-0001-x/PREREGISTRATION.md": "plan\n"}
+        self.assertFails(self.pr({"projects/lin/P-0001-y/RESULTS.md": "Pre-registration: projects/ada/P-0001-nope\n"},
+                                 base_files=base, body="Written by: human"), "has no PREREGISTRATION.md")
+        self.again()
+        self.assertFails(self.pr({"projects/lin/P-0001-y/RESULTS.md": "Pre-registration: ada's plan\n"},
+                                 base_files=base, body="Written by: human"), "isn't a plan's folder")
+        self.again()
+        self.assertPasses(self.pr({"projects/lin/P-0001-y/RESULTS.md": "Pre-registration: projects/ada/P-0001-x\n"},
+                                  base_files=base, body="Written by: human"))
+
+    def test_results_page_in_any_layout_passes(self):
+        base = {"priorities/P-0001.md": "One?\n", "projects/ada/P-0001-x/PREREGISTRATION.md": "plan\n",
+                "status/prereg-lock.json": '{"projects/ada/P-0001-x/PREREGISTRATION.md": {"locked_at": "2026-12-01"}}'}
+        self.assertPasses(self.pr({"projects/ada/P-0001-x/RESULTS.md": "It didn't work. H1 not supported.\n"},
+                                  base_files=base, body="Written by: human"))
 
     # idea box
     def test_import_ideas_light_check(self):
@@ -1038,6 +1084,14 @@ class References(unittest.TestCase):
         self.assertEqual(b.cited_keys(text), {"smith2020", "lee-2021", "jones1999", "kim2018"})
         self.assertEqual(b.bib_keys("@article{smith2020,\n title={x}}\n@comment{note,}\n@Book{lee-2021 ,\n}"),
                          {"smith2020", "lee-2021"})
+
+    def test_references_heading_is_not_doubled(self):
+        import build_manuscript as b
+        f = b.without_empty_references
+        for end in ("## References\n", "# References", "## Bibliography {-}\n\n", "## References\n\n::: {#refs}\n:::\n"):
+            self.assertEqual(f("# A\n\nText.\n\n" + end).strip(), "# A\n\nText.", end)
+        for kept in ("## References\n\n1. Lovelace (1843).\n", "Text about References\n", "## Cross-references\n"):
+            self.assertEqual(f(kept), kept)
 
     def test_history_link(self):
         import build_manuscript as b

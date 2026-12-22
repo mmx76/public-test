@@ -90,7 +90,7 @@ How each hypothesis is tested, and what result would count as support or as no s
 </table>
 
 <h2>Pre-registrations</h2>
-<p>Explore anything. Pre-register when you want to test a hypothesis, and label the rest exploratory. These are the plans for each question, written before any analysis and locked when they merge. <b>Planned</b> means no manuscript names it yet, <b>In progress</b> means a manuscript names its folder, and <b>Reported</b> means a manuscript that names it has released a version. Unfinished plans come first; anyone can rerun one to add compute.</p>
+<p>Explore anything. Pre-register when you want to test a hypothesis, and label the rest exploratory. These are the plans for each question, written before any analysis and locked when they merge. <b>Planned</b> means nothing is reported yet, <b>Results posted</b> means someone posted a <code>RESULTS.md</code> for it (every run is listed, oldest first), <b>In progress</b> means a manuscript names its folder, and <b>Reported</b> means a manuscript that names it has released a version. The newest plans come first; anyone can rerun one to add compute.</p>
 <p><a id="start-prereg" href="https://github.com/sci-commons/sci-commons/new/main/projects">Pre-register</a> <span class="meta">opens GitHub's editor: fill in the question's number and your GitHub name where it says P-XXXX and YOUR-GITHUB-NAME. The plan locks once it merges.</span></p>
 <div id="preregs"><p class="meta">Loading…</p></div>
 
@@ -282,9 +282,9 @@ function https(u) { return typeof u === "string" && u.startsWith("https://") ? u
   try { questionItems = (await getJSON("priorities.json")).items; } catch (e) {}
   for (const it of questionItems) questions[it.id] = it.question;
 
-  // Pre-registrations by question. Default: unfinished first (Planned, In progress, Reported), then newest.
+  // Pre-registrations by question, newest first by the date each was locked; one not locked yet comes first.
   const preBox = document.getElementById("preregs");
-  const stage = { "Planned": 0, "In progress": 1, "Reported": 2 };
+  const stage = { "Planned": 0, "Results posted": 1, "In progress": 2, "Reported": 3 };
   const preItems = [];
   for (const it of questionItems)
     for (const x of it.preregistrations || [])
@@ -294,8 +294,7 @@ function https(u) { return typeof u === "string" && u.startsWith("https://") ? u
     const list = el("div");
     preBox.replaceChildren(list);
     function drawPre() {
-      const byStatus = (a, b) => stage[a.status] - stage[b.status] || newer(a.locked, b.locked);
-      const compare = byStatus;
+      const compare = (a, b) => newer(a.locked || "9999", b.locked || "9999");
       const shown = preItems;
       list.replaceChildren();
       if (!shown.length) list.append(el("p", "No pre-registrations yet.", "meta"));
@@ -306,6 +305,15 @@ function https(u) { return typeof u === "string" && u.startsWith("https://") ? u
           const li = el("li");
           li.append(link("https://github.com/" + repo + "/blob/main/" + x.path + "/PREREGISTRATION.md", x.user + "/" + x.folder),
                     " ", el("span", x.status + (x.locked ? " · locked " + x.locked.slice(0, 10) : ""), "meta"));
+          // Every set of results for this plan, oldest first, each by the account that posted it.
+          // Someone with more than one run is told apart by folder name.
+          const runs = (Array.isArray(x.results) ? x.results : [])
+            .filter(r => /^projects\/[\w.-]+\/[\w.-]+\/RESULTS\.md$/.test(r.path || ""));
+          const per = {};
+          for (const r of runs) per[r.user] = (per[r.user] || 0) + 1;
+          for (const r of runs)
+            li.append(" · ", link("https://github.com/" + repo + "/blob/main/" + r.path,
+                                  "results by " + r.user + (per[r.user] > 1 ? " (" + r.path.split("/")[2] + ")" : "")));
           ul.append(li);
         }
         list.append(ul);

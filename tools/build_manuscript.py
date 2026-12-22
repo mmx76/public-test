@@ -364,6 +364,12 @@ def bib_of(folder, at=None):
     return git("show", f"{at}:{rel(folder / BIB)}")
 
 
+def without_empty_references(text):
+    """The text without a References heading (and its empty {#refs} block) left at its end: the build adds its own."""
+    return re.sub(r"(?:^|\n)#{1,6}[ \t]+(?:References|Bibliography)[ \t]*(?:\{[^}\n]*\})?[ \t]*#*\s*"
+                  r"(?::{3,}[ \t]*\{[ \t]*#refs[ \t]*\}\s*:{3,}\s*)?\Z", "", text, flags=re.I)
+
+
 def text_of(folder, at=None):
     """The manuscript's text, now or as it stood at a commit."""
     if at is None:
@@ -532,7 +538,8 @@ def build(folder):
     st = status(folder)
     bib = bib_of(folder)
     text = [f"> Living draft ({st['written']}), rebuilt on every merge. Anyone can edit it by pull request; "
-            "every edit is in the git history.", "", text_of(folder).strip() or "No text yet.", ""]
+            "every edit is in the git history.", "",
+            (without_empty_references(text_of(folder)) if bib.strip() else text_of(folder)).strip() or "No text yet.", ""]
     if bib.strip():
         text += ["## References", "", "::: {#refs}", ":::", ""]
     text += [f"[Recent changes to this text]({history_url(folder)}): every edit, who made it and when.", ""]
@@ -599,7 +606,8 @@ def build_version(folder, n, path, outdir):
     md = vdir / f"v{n}.md"
     bib = bib_of(folder, at)
     refs = "\n\n## References\n\n::: {#refs}\n:::\n" if bib.strip() else ""
-    md.write_text(f"> Version {n}, released {when} and frozen. {note}\n\n{text.strip() or 'No text.'}\n{refs}", encoding="utf-8")
+    shown_text = (without_empty_references(text) if bib.strip() else text).strip() or "No text."
+    md.write_text(f"> Version {n}, released {when} and frozen. {note}\n\n{shown_text}\n{refs}", encoding="utf-8")
     figs = figure_files(folder, at)  # the figures as they were when this version was released
     stage_figures(figs, vdir)
     render(md, vdir, f"v{n}", f"{title} (version {n})", links_html(folder, st, version=n), html_name="index.html",

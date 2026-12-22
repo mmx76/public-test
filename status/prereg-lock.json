@@ -24,9 +24,34 @@
   "locked_at": "2026-12-20T17:21:30+00:00",
   "sha256": "4ac848fead4748b051c79c7faf103e8d331e47b46a409fb6763a34b94f709ec7"
  },
+ "projects/mmx76/P-0007-verify-reference-interval/AMENDMENT-2026-12-22.md": {
+  "commit": "6a01dde50f8bdb65cb552d9dc9d816609b64fec0",
+  "locked_at": "2026-12-22T16:34:35+00:00",
+  "sha256": "5cb7d57371386810bd4d4b5638b307a716763cc67333fe090679da81fae885a3"
+ },
  "projects/mmx76/P-0007-verify-reference-interval/PREREGISTRATION.md": {
   "commit": "3f97b056c38324bdd35a27d89cc5aaf2935d95de",
   "locked_at": "2026-12-22T00:40:54+00:00",
   "sha256": "0fabd98ad6700d71e749fa52c2e9afb8750933ab1504e82c8c6a7ac4abd27985"
+ },
+ "projects/mmx76/P-0008-calibrate-brain-chart/PREREGISTRATION.md": {
+  "commit": "01019d30966e8d206fc962ef58b80899dfae6a67",
+  "locked_at": "2026-12-22T16:35:08+00:00",
+  "sha256": "86fab4121ea36d044d1675777deeef8c8a864ec2f3cdffc1f2dcff853b2eb911"
+ },
+ "projects/mmx76/P-0011-how-much-sharing/PREREGISTRATION.md": {
+  "commit": "65cb68a573dca18cedad4de3cee6cf0cbd3b84c4",
+  "locked_at": "2026-12-22T17:13:30+00:00",
+  "sha256": "e931793ef07752fcc4615a72f3b764ee02f6ff027508ad21368d4ebaae3c94d4"
+ },
+ "projects/mmx76/P-0011-lasting-evidence/PREREGISTRATION.md": {
+  "commit": "e570eb91e7c03a74493af8a5c7e6fcae5f57b33c",
+  "locked_at": "2026-12-22T16:25:22+00:00",
+  "sha256": "30678a6a5eab801aa4e7e93fc6dcbe0bc935ed1e60544bc9eebcc4bddb3d4ad3"
+ },
+ "projects/mmx76/P-0011-minimum-shared-results/PREREGISTRATION.md": {
+  "commit": "150425799c246ff4ff779a5990d82953e0403e17",
+  "locked_at": "2026-12-22T15:11:39+00:00",
+  "sha256": "d91fa01f07d8ab623eb0e187f290197f18c786cf9a0cac069ca897d6d2a968b4"
  }
 }
