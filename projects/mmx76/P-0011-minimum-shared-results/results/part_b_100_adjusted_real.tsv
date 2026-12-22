@@ -1,0 +1,271 @@
+test	exposure	question	null	size	level	shared_by	answered	eligible	not_shared	none_shared	miss_next	size_over_need	miss_next_every
+ALT	BMI	adjusted	False	100	estimate	all	0.972	True	0.5497	0.05	0.26332	0.71481	0.25132
+ALT	BMI	adjusted	False	100	raw	all	0.8755	True	0.5497	0.05	0.23018	0.89174	0.22575
+ALT	BMI	adjusted	False	100	estimate	significant	0.95	True	0.5497	0.05	0.52797	0.33282	nan
+ALT	BMI	adjusted	False	100	raw	significant	0.9215	True	0.5497	0.05	0.50507	0.34642	nan
+ALT	BMI	adjusted	False	100	verdict	all	0.741	True	0.5497	0.05	nan	nan	nan
+ALT	smoking	adjusted	False	100	estimate	all	0.1275	False	0.9198	0.6545	0.84422	0.24992	0.79946
+ALT	smoking	adjusted	False	100	raw	all	0.0575	False	0.9198	0.6545	0.71428	0.45735	0.66707
+ALT	smoking	adjusted	False	100	estimate	significant	0.3225	False	0.9198	0.6545	0.95196	0.017099	nan
+ALT	smoking	adjusted	False	100	raw	significant	0.1625	False	0.9198	0.6545	0.92798	0.02435	nan
+ALT	smoking	adjusted	False	100	verdict	all	0.0265	False	0.9198	0.6545	nan	nan	nan
+ALT	income	adjusted	False	100	estimate	all	0.0535	False	0.9456	0.752	0.81202	0.16078	0.73155
+ALT	income	adjusted	False	100	raw	all	0.052	False	0.9456	0.752	0.73712	0.26272	0.68285
+ALT	income	adjusted	False	100	estimate	significant	0.236	False	0.9456	0.752	0.96796	0.0073679	nan
+ALT	income	adjusted	False	100	raw	significant	0.105	False	0.9456	0.752	0.96167	0.011472	nan
+ALT	income	adjusted	False	100	verdict	all	0.011	False	0.9456	0.752	nan	nan	nan
+albumin	BMI	adjusted	False	100	estimate	all	1	True	0.1234	0	0.11725	1.0178	0.11725
+albumin	BMI	adjusted	False	100	raw	all	1	True	0.1234	0	0.093938	1.1285	0.093938
+albumin	BMI	adjusted	False	100	estimate	significant	1	True	0.1234	0	0.15501	0.89677	nan
+albumin	BMI	adjusted	False	100	raw	significant	1	True	0.1234	0	0.1271	0.98533	nan
+albumin	BMI	adjusted	False	100	verdict	all	1	True	0.1234	0	nan	nan	nan
+albumin	smoking	adjusted	False	100	estimate	all	0.1545	True	0.9135	0.6305	0.29837	1.1552	0.30079
+albumin	smoking	adjusted	False	100	raw	all	0.271	True	0.9135	0.6305	0.30708	0.81039	0.24312
+albumin	smoking	adjusted	False	100	estimate	significant	0.3525	True	0.9135	0.6305	0.83272	0.097758	nan
+albumin	smoking	adjusted	False	100	raw	significant	0.2515	True	0.9135	0.6305	0.79316	0.1075	nan
+albumin	smoking	adjusted	False	100	verdict	all	0.0415	True	0.9135	0.6305	nan	nan	nan
+albumin	income	adjusted	False	100	estimate	all	0.3925	True	0.8758	0.513	0.58714	0.21481	0.47541
+albumin	income	adjusted	False	100	raw	all	0.079	True	0.8758	0.513	0.38964	1.1446	0.46702
+albumin	income	adjusted	False	100	estimate	significant	0.477	True	0.8758	0.513	0.89572	0.0385	nan
+albumin	income	adjusted	False	100	raw	significant	0.1865	True	0.8758	0.513	0.76417	0.087271	nan
+albumin	income	adjusted	False	100	verdict	all	0.1065	True	0.8758	0.513	nan	nan	nan
+alkaline phosphatase	BMI	adjusted	False	100	estimate	all	0.934	True	0.6333	0.0975	0.24971	0.71589	0.22821
+alkaline phosphatase	BMI	adjusted	False	100	raw	all	0.8695	True	0.6333	0.0975	0.22341	0.81247	0.20785
+alkaline phosphatase	BMI	adjusted	False	100	estimate	significant	0.9015	True	0.6333	0.0975	0.5782	0.28381	nan
+alkaline phosphatase	BMI	adjusted	False	100	raw	significant	0.844	True	0.6333	0.0975	0.54929	0.29975	nan
+alkaline phosphatase	BMI	adjusted	False	100	verdict	all	0.602	True	0.6333	0.0975	nan	nan	nan
+alkaline phosphatase	smoking	adjusted	False	100	estimate	all	0.7425	True	0.7695	0.2635	0.47033	0.35122	0.39294
+alkaline phosphatase	smoking	adjusted	False	100	raw	all	0.65	True	0.7695	0.2635	0.41721	0.41351	0.35319
+alkaline phosphatase	smoking	adjusted	False	100	estimate	significant	0.734	True	0.7695	0.2635	0.81664	0.096104	nan
+alkaline phosphatase	smoking	adjusted	False	100	raw	significant	0.6095	True	0.7695	0.2635	0.77276	0.11103	nan
+alkaline phosphatase	smoking	adjusted	False	100	verdict	all	0.323	True	0.7695	0.2635	nan	nan	nan
+alkaline phosphatase	income	adjusted	False	100	estimate	all	0.9325	True	0.6391	0.101	0.63891	0.21385	0.60338
+alkaline phosphatase	income	adjusted	False	100	raw	all	0.417	True	0.6391	0.101	0.26352	0.82123	0.26671
+alkaline phosphatase	income	adjusted	False	100	estimate	significant	0.8985	True	0.6391	0.101	0.85165	0.083877	nan
+alkaline phosphatase	income	adjusted	False	100	raw	significant	0.5545	True	0.6391	0.101	0.61747	0.20919	nan
+alkaline phosphatase	income	adjusted	False	100	verdict	all	0.5895	True	0.6391	0.101	nan	nan	nan
+AST	BMI	adjusted	False	100	estimate	all	0.2	True	0.9073	0.6065	0.69494	0.1384	0.58642
+AST	BMI	adjusted	False	100	raw	all	0.112	True	0.9073	0.6065	0.58784	0.28901	0.5661
+AST	BMI	adjusted	False	100	estimate	significant	0.3865	True	0.9073	0.6065	0.94439	0.01493	nan
+AST	BMI	adjusted	False	100	raw	significant	0.3005	True	0.9073	0.6065	0.93549	0.016076	nan
+AST	BMI	adjusted	False	100	verdict	all	0.0575	True	0.9073	0.6065	nan	nan	nan
+AST	smoking	adjusted	False	100	estimate	all	0.112	False	0.9182	0.653	0.81115	0.23692	0.77759
+AST	smoking	adjusted	False	100	raw	all	0.06	False	0.9182	0.653	0.72733	0.367	0.73444
+AST	smoking	adjusted	False	100	estimate	significant	0.318	False	0.9182	0.653	0.94885	0.01393	nan
+AST	smoking	adjusted	False	100	raw	significant	0.191	False	0.9182	0.653	0.91992	0.016998	nan
+AST	smoking	adjusted	False	100	verdict	all	0.027	False	0.9182	0.653	nan	nan	nan
+AST	income	adjusted	False	100	estimate	all	0.0835	False	0.9286	0.6875	0.95403	0.0075046	0.92108
+AST	income	adjusted	False	100	raw	all	0.0595	False	0.9286	0.6875	0.92337	0.01355	0.90596
+AST	income	adjusted	False	100	estimate	significant	0.2965	False	0.9286	0.6875	0.98437	0.00040815	nan
+AST	income	adjusted	False	100	raw	significant	0.1385	False	0.9286	0.6875	0.98702	0.00061836	nan
+AST	income	adjusted	False	100	verdict	all	0.0265	False	0.9286	0.6875	nan	nan	nan
+bicarbonate	BMI	adjusted	False	100	estimate	all	0.846	True	0.7157	0.178	0.10768	1.2121	0.091922
+bicarbonate	BMI	adjusted	False	100	raw	all	0.8945	True	0.7157	0.178	0.12028	1.1293	0.10203
+bicarbonate	BMI	adjusted	False	100	estimate	significant	0.8195	True	0.7157	0.178	0.46412	0.40737	nan
+bicarbonate	BMI	adjusted	False	100	raw	significant	0.7625	True	0.7157	0.178	0.45594	0.40384	nan
+bicarbonate	BMI	adjusted	False	100	verdict	all	0.4305	True	0.7157	0.178	nan	nan	nan
+bicarbonate	smoking	adjusted	False	100	estimate	all	0.508	True	0.8501	0.4545	0.29049	0.61781	0.20837
+bicarbonate	smoking	adjusted	False	100	raw	all	0.519	True	0.8501	0.4545	0.28763	0.60631	0.21396
+bicarbonate	smoking	adjusted	False	100	estimate	significant	0.5365	True	0.8501	0.4545	0.76418	0.13949	nan
+bicarbonate	smoking	adjusted	False	100	raw	significant	0.433	True	0.8501	0.4545	0.72102	0.14917	nan
+bicarbonate	smoking	adjusted	False	100	verdict	all	0.165	True	0.8501	0.4545	nan	nan	nan
+bicarbonate	income	adjusted	False	100	estimate	all	0.1915	False	0.9187	0.65	0.85179	0.038115	0.75182
+bicarbonate	income	adjusted	False	100	raw	all	0.0725	False	0.9187	0.65	0.77661	0.090444	0.7302
+bicarbonate	income	adjusted	False	100	estimate	significant	0.3395	False	0.9187	0.65	0.95235	0.0044135	nan
+bicarbonate	income	adjusted	False	100	raw	significant	0.1475	False	0.9187	0.65	0.93567	0.0076903	nan
+bicarbonate	income	adjusted	False	100	verdict	all	0.0415	False	0.9187	0.65	nan	nan	nan
+blood urea nitrogen	BMI	adjusted	False	100	estimate	all	0.1415	False	0.9165	0.6365	0.59883	0.25233	0.52813
+blood urea nitrogen	BMI	adjusted	False	100	raw	all	0.1425	False	0.9165	0.6365	0.62118	0.22908	0.55653
+blood urea nitrogen	BMI	adjusted	False	100	estimate	significant	0.355	False	0.9165	0.6365	0.90678	0.019031	nan
+blood urea nitrogen	BMI	adjusted	False	100	raw	significant	0.2695	False	0.9165	0.6365	0.89847	0.020556	nan
+blood urea nitrogen	BMI	adjusted	False	100	verdict	all	0.0435	False	0.9165	0.6365	nan	nan	nan
+blood urea nitrogen	smoking	adjusted	False	100	estimate	all	0.8165	True	0.7386	0.206	0.2508	0.67801	0.2109
+blood urea nitrogen	smoking	adjusted	False	100	raw	all	0.697	True	0.7386	0.206	0.18055	0.89042	0.16116
+blood urea nitrogen	smoking	adjusted	False	100	estimate	significant	0.789	True	0.7386	0.206	0.68155	0.21653	nan
+blood urea nitrogen	smoking	adjusted	False	100	raw	significant	0.6645	True	0.7386	0.206	0.60753	0.25329	nan
+blood urea nitrogen	smoking	adjusted	False	100	verdict	all	0.3845	True	0.7386	0.206	nan	nan	nan
+blood urea nitrogen	income	adjusted	False	100	estimate	all	0.29	True	0.8851	0.5285	0.67248	0.15183	0.55412
+blood urea nitrogen	income	adjusted	False	100	raw	all	0.074	True	0.8851	0.5285	0.50215	0.67074	0.55307
+blood urea nitrogen	income	adjusted	False	100	estimate	significant	0.4585	True	0.8851	0.5285	0.91659	0.02131	nan
+blood urea nitrogen	income	adjusted	False	100	raw	significant	0.223	True	0.8851	0.5285	0.86561	0.036016	nan
+blood urea nitrogen	income	adjusted	False	100	verdict	all	0.0765	True	0.8851	0.5285	nan	nan	nan
+calcium	BMI	adjusted	False	100	estimate	all	0.7925	True	0.7377	0.211	0.26644	0.66031	0.22218
+calcium	BMI	adjusted	False	100	raw	all	0.7995	True	0.7377	0.211	0.26182	0.67033	0.22019
+calcium	BMI	adjusted	False	100	estimate	significant	0.787	True	0.7377	0.211	0.67042	0.2144	nan
+calcium	BMI	adjusted	False	100	raw	significant	0.716	True	0.7377	0.211	0.64732	0.21726	nan
+calcium	BMI	adjusted	False	100	verdict	all	0.393	True	0.7377	0.211	nan	nan	nan
+calcium	smoking	adjusted	False	100	estimate	all	0.0975	False	0.9369	0.717	0.86007	0.23239	0.77889
+calcium	smoking	adjusted	False	100	raw	all	0.0495	False	0.9369	0.717	0.81601	0.39449	0.66852
+calcium	smoking	adjusted	False	100	estimate	significant	0.2715	False	0.9369	0.717	0.97393	0.014634	nan
+calcium	smoking	adjusted	False	100	raw	significant	0.145	False	0.9369	0.717	0.97576	0.020042	nan
+calcium	smoking	adjusted	False	100	verdict	all	0.018	False	0.9369	0.717	nan	nan	nan
+calcium	income	adjusted	False	100	estimate	all	0.0965	False	0.9233	0.668	0.95531	0.0012017	0.94873
+calcium	income	adjusted	False	100	raw	all	0.1315	False	0.9233	0.668	0.9534	0.0011188	0.94491
+calcium	income	adjusted	False	100	estimate	significant	0.311	False	0.9233	0.668	0.97478	6.6286e-05	nan
+calcium	income	adjusted	False	100	raw	significant	0.188	False	0.9233	0.668	0.97801	8.3069e-05	nan
+calcium	income	adjusted	False	100	verdict	all	0.0275	False	0.9233	0.668	nan	nan	nan
+chloride	BMI	adjusted	False	100	estimate	all	0.3235	False	0.882	0.535	0.71138	0.10751	0.61177
+chloride	BMI	adjusted	False	100	raw	all	0.286	False	0.882	0.535	0.69932	0.12492	0.60054
+chloride	BMI	adjusted	False	100	estimate	significant	0.45	False	0.882	0.535	0.92012	0.015952	nan
+chloride	BMI	adjusted	False	100	raw	significant	0.366	False	0.882	0.535	0.91738	0.017152	nan
+chloride	BMI	adjusted	False	100	verdict	all	0.098	False	0.882	0.535	nan	nan	nan
+chloride	smoking	adjusted	False	100	estimate	all	0.062	False	0.9369	0.723	0.88389	0.035467	0.8187
+chloride	smoking	adjusted	False	100	raw	all	0.0725	False	0.9369	0.723	0.85237	0.044714	0.80028
+chloride	smoking	adjusted	False	100	estimate	significant	0.259	False	0.9369	0.723	0.96507	0.0018837	nan
+chloride	smoking	adjusted	False	100	raw	significant	0.179	False	0.9369	0.723	0.96829	0.0020665	nan
+chloride	smoking	adjusted	False	100	verdict	all	0.0155	False	0.9369	0.723	nan	nan	nan
+chloride	income	adjusted	False	100	estimate	all	0.109	False	0.9329	0.7135	0.86653	0.030214	0.78681
+chloride	income	adjusted	False	100	raw	all	0.108	False	0.9329	0.7135	0.83545	0.03472	0.79493
+chloride	income	adjusted	False	100	estimate	significant	0.275	False	0.9329	0.7135	0.96136	0.002339	nan
+chloride	income	adjusted	False	100	raw	significant	0.16	False	0.9329	0.7135	0.95335	0.0030213	nan
+chloride	income	adjusted	False	100	verdict	all	0.0325	False	0.9329	0.7135	nan	nan	nan
+creatinine	BMI	adjusted	False	100	estimate	all	0.098	False	0.9286	0.6815	0.78817	0.059645	0.74975
+creatinine	BMI	adjusted	False	100	raw	all	0.055	False	0.9286	0.6815	0.7556	0.11664	0.76735
+creatinine	BMI	adjusted	False	100	estimate	significant	0.305	False	0.9286	0.6815	0.91201	0.0035365	nan
+creatinine	BMI	adjusted	False	100	raw	significant	0.201	False	0.9286	0.6815	0.91139	0.0042151	nan
+creatinine	BMI	adjusted	False	100	verdict	all	0.0215	False	0.9286	0.6815	nan	nan	nan
+creatinine	smoking	adjusted	False	100	estimate	all	0.297	True	0.9	0.587	0.72776	0.15364	0.57781
+creatinine	smoking	adjusted	False	100	raw	all	0.191	True	0.9	0.587	0.68041	0.30485	0.6074
+creatinine	smoking	adjusted	False	100	estimate	significant	0.3975	True	0.9	0.587	0.96147	0.02403	nan
+creatinine	smoking	adjusted	False	100	raw	significant	0.2675	True	0.9	0.587	0.9578	0.02715	nan
+creatinine	smoking	adjusted	False	100	verdict	all	0.0575	True	0.9	0.587	nan	nan	nan
+creatinine	income	adjusted	False	100	estimate	all	0.156	False	0.92	0.6725	0.92538	0.083634	0.84981
+creatinine	income	adjusted	False	100	raw	all	0.0765	False	0.92	0.6725	0.69679	0.3974	0.65761
+creatinine	income	adjusted	False	100	estimate	significant	0.308	False	0.92	0.6725	0.98139	0.0087155	nan
+creatinine	income	adjusted	False	100	raw	significant	0.126	False	0.92	0.6725	0.96459	0.017987	nan
+creatinine	income	adjusted	False	100	verdict	all	0.0425	False	0.92	0.6725	nan	nan	nan
+GGT	BMI	adjusted	False	100	estimate	all	0.774	True	0.7627	0.2595	0.47608	0.35023	0.38623
+GGT	BMI	adjusted	False	100	raw	all	0.4865	True	0.7627	0.2595	0.28735	0.73479	0.25553
+GGT	BMI	adjusted	False	100	estimate	significant	0.74	True	0.7627	0.2595	0.8221	0.10447	nan
+GGT	BMI	adjusted	False	100	raw	significant	0.6695	True	0.7627	0.2595	0.80098	0.11117	nan
+GGT	BMI	adjusted	False	100	verdict	all	0.3425	True	0.7627	0.2595	nan	nan	nan
+GGT	smoking	adjusted	False	100	estimate	all	0.388	True	0.8286	0.386	0.34849	0.57606	0.29553
+GGT	smoking	adjusted	False	100	raw	all	0.3885	True	0.8286	0.386	0.34274	0.57922	0.30655
+GGT	smoking	adjusted	False	100	estimate	significant	0.6105	True	0.8286	0.386	0.79959	0.088505	nan
+GGT	smoking	adjusted	False	100	raw	significant	0.4885	True	0.8286	0.386	0.75755	0.10168	nan
+GGT	smoking	adjusted	False	100	verdict	all	0.2055	True	0.8286	0.386	nan	nan	nan
+GGT	income	adjusted	False	100	estimate	all	0.2915	False	0.8862	0.548	0.8425	0.044395	0.75706
+GGT	income	adjusted	False	100	raw	all	0.0785	False	0.8862	0.548	0.71816	0.14419	0.7132
+GGT	income	adjusted	False	100	estimate	significant	0.443	False	0.8862	0.548	0.95958	0.0062031	nan
+GGT	income	adjusted	False	100	raw	significant	0.159	False	0.8862	0.548	0.91619	0.013814	nan
+GGT	income	adjusted	False	100	verdict	all	0.0935	False	0.8862	0.548	nan	nan	nan
+iron	BMI	adjusted	False	100	estimate	all	0.991	True	0.5162	0.0335	0.12052	0.9888	0.11659
+iron	BMI	adjusted	False	100	raw	all	0.979	True	0.5162	0.0335	0.080631	1.1934	0.077967
+iron	BMI	adjusted	False	100	estimate	significant	0.9665	True	0.5162	0.0335	0.34162	0.52904	nan
+iron	BMI	adjusted	False	100	raw	significant	0.917	True	0.5162	0.0335	0.27089	0.61998	nan
+iron	BMI	adjusted	False	100	verdict	all	0.7855	True	0.5162	0.0335	nan	nan	nan
+iron	smoking	adjusted	False	100	estimate	all	0.169	False	0.9062	0.6105	0.82503	0.047861	0.75146
+iron	smoking	adjusted	False	100	raw	all	0.1505	False	0.9062	0.6105	0.78564	0.058544	0.72989
+iron	smoking	adjusted	False	100	estimate	significant	0.3735	False	0.9062	0.6105	0.94705	0.004368	nan
+iron	smoking	adjusted	False	100	raw	significant	0.274	False	0.9062	0.6105	0.94316	0.005044	nan
+iron	smoking	adjusted	False	100	verdict	all	0.056	False	0.9062	0.6105	nan	nan	nan
+iron	income	adjusted	False	100	estimate	all	0.3155	True	0.8908	0.553	0.61257	0.19722	0.48747
+iron	income	adjusted	False	100	raw	all	0.138	True	0.8908	0.553	0.47626	0.45839	0.44683
+iron	income	adjusted	False	100	estimate	significant	0.4355	True	0.8908	0.553	0.90208	0.030922	nan
+iron	income	adjusted	False	100	raw	significant	0.2375	True	0.8908	0.553	0.85374	0.047662	nan
+iron	income	adjusted	False	100	verdict	all	0.08	True	0.8908	0.553	nan	nan	nan
+LDH	BMI	adjusted	False	100	estimate	all	0.9805	True	0.5386	0.047	0.35241	0.51795	0.33733
+LDH	BMI	adjusted	False	100	raw	all	0.92	True	0.5386	0.047	0.24903	0.70911	0.23947
+LDH	BMI	adjusted	False	100	estimate	significant	0.952	True	0.5386	0.047	0.62402	0.24357	nan
+LDH	BMI	adjusted	False	100	raw	significant	0.917	True	0.5386	0.047	0.55248	0.29941	nan
+LDH	BMI	adjusted	False	100	verdict	all	0.7585	True	0.5386	0.047	nan	nan	nan
+LDH	smoking	adjusted	False	100	estimate	all	0.3425	True	0.907	0.615	0.72857	0.1073	0.62187
+LDH	smoking	adjusted	False	100	raw	all	0.3255	True	0.907	0.615	0.71252	0.12575	0.62776
+LDH	smoking	adjusted	False	100	estimate	significant	0.376	True	0.907	0.615	0.92485	0.01823	nan
+LDH	smoking	adjusted	False	100	raw	significant	0.2595	True	0.907	0.615	0.91804	0.021143	nan
+LDH	smoking	adjusted	False	100	verdict	all	0.063	True	0.907	0.615	nan	nan	nan
+LDH	income	adjusted	False	100	estimate	all	0.3885	True	0.8687	0.49	0.69925	0.12249	0.59831
+LDH	income	adjusted	False	100	raw	all	0.2315	True	0.8687	0.49	0.58687	0.21968	0.51563
+LDH	income	adjusted	False	100	estimate	significant	0.5005	True	0.8687	0.49	0.9147	0.020488	nan
+LDH	income	adjusted	False	100	raw	significant	0.28	True	0.8687	0.49	0.86812	0.031917	nan
+LDH	income	adjusted	False	100	verdict	all	0.1165	True	0.8687	0.49	nan	nan	nan
+phosphorus	BMI	adjusted	False	100	estimate	all	0.2165	True	0.9102	0.6205	0.35676	0.6764	0.28225
+phosphorus	BMI	adjusted	False	100	raw	all	0.1815	True	0.9102	0.6205	0.31316	0.83236	0.27504
+phosphorus	BMI	adjusted	False	100	estimate	significant	0.3655	True	0.9102	0.6205	0.84524	0.078922	nan
+phosphorus	BMI	adjusted	False	100	raw	significant	0.273	True	0.9102	0.6205	0.81902	0.087254	nan
+phosphorus	BMI	adjusted	False	100	verdict	all	0.0505	True	0.9102	0.6205	nan	nan	nan
+phosphorus	smoking	adjusted	False	100	estimate	all	0.276	False	0.8915	0.5655	0.78296	0.071107	0.67572
+phosphorus	smoking	adjusted	False	100	raw	all	0.2395	False	0.8915	0.5655	0.74484	0.084965	0.65873
+phosphorus	smoking	adjusted	False	100	estimate	significant	0.4195	False	0.8915	0.5655	0.93152	0.0098756	nan
+phosphorus	smoking	adjusted	False	100	raw	significant	0.3105	False	0.8915	0.5655	0.92814	0.011059	nan
+phosphorus	smoking	adjusted	False	100	verdict	all	0.0865	False	0.8915	0.5655	nan	nan	nan
+phosphorus	income	adjusted	False	100	estimate	all	0.0565	False	0.9415	0.741	0.9042	0.01894	0.8705
+phosphorus	income	adjusted	False	100	raw	all	0.0445	False	0.9415	0.741	0.90501	0.027911	0.87631
+phosphorus	income	adjusted	False	100	estimate	significant	0.2435	False	0.9415	0.741	0.9787	0.0008656	nan
+phosphorus	income	adjusted	False	100	raw	significant	0.1305	False	0.9415	0.741	0.97952	0.0011984	nan
+phosphorus	income	adjusted	False	100	verdict	all	0.015	False	0.9415	0.741	nan	nan	nan
+potassium	BMI	adjusted	False	100	estimate	all	0.058	True	0.925	0.671	0.45381	2.5425	0.46586
+potassium	BMI	adjusted	False	100	raw	all	0.0605	True	0.925	0.671	0.43619	2.9888	0.40205
+potassium	BMI	adjusted	False	100	estimate	significant	0.303	True	0.925	0.671	0.85722	0.093475	nan
+potassium	BMI	adjusted	False	100	raw	significant	0.2255	True	0.925	0.671	0.86273	0.099582	nan
+potassium	BMI	adjusted	False	100	verdict	all	0.0165	True	0.925	0.671	nan	nan	nan
+potassium	smoking	adjusted	False	100	estimate	all	0.4605	True	0.8481	0.435	0.74293	0.099881	0.62973
+potassium	smoking	adjusted	False	100	raw	all	0.371	True	0.8481	0.435	0.69415	0.13182	0.59508
+potassium	smoking	adjusted	False	100	estimate	significant	0.5575	True	0.8481	0.435	0.92995	0.020055	nan
+potassium	smoking	adjusted	False	100	raw	significant	0.4195	True	0.8481	0.435	0.91432	0.024248	nan
+potassium	smoking	adjusted	False	100	verdict	all	0.158	True	0.8481	0.435	nan	nan	nan
+potassium	income	adjusted	False	100	estimate	all	0.0595	False	0.9447	0.7505	0.85919	0.061267	0.79243
+potassium	income	adjusted	False	100	raw	all	0.059	False	0.9447	0.7505	0.83837	0.10369	0.79519
+potassium	income	adjusted	False	100	estimate	significant	0.2355	False	0.9447	0.7505	0.96183	0.0032369	nan
+potassium	income	adjusted	False	100	raw	significant	0.1165	False	0.9447	0.7505	0.96201	0.0045039	nan
+potassium	income	adjusted	False	100	verdict	all	0.012	False	0.9447	0.7505	nan	nan	nan
+sodium	BMI	adjusted	False	100	estimate	all	0.069	True	0.9353	0.716	0.51299	0.946	0.48596
+sodium	BMI	adjusted	False	100	raw	all	0.0655	True	0.9353	0.716	0.48681	1.1221	0.46389
+sodium	BMI	adjusted	False	100	estimate	significant	0.2665	True	0.9353	0.716	0.90081	0.049206	nan
+sodium	BMI	adjusted	False	100	raw	significant	0.2115	True	0.9353	0.716	0.89949	0.051227	nan
+sodium	BMI	adjusted	False	100	verdict	all	0.0165	True	0.9353	0.716	nan	nan	nan
+sodium	smoking	adjusted	False	100	estimate	all	0.112	True	0.9331	0.7045	0.6517	0.24039	0.5368
+sodium	smoking	adjusted	False	100	raw	all	0.106	True	0.9331	0.7045	0.61529	0.28055	0.53076
+sodium	smoking	adjusted	False	100	estimate	significant	0.2815	True	0.9331	0.7045	0.91974	0.017866	nan
+sodium	smoking	adjusted	False	100	raw	significant	0.1905	True	0.9331	0.7045	0.90885	0.020393	nan
+sodium	smoking	adjusted	False	100	verdict	all	0.024	True	0.9331	0.7045	nan	nan	nan
+sodium	income	adjusted	False	100	estimate	all	0.0755	False	0.9338	0.71	0.9816	0.00045489	0.97042
+sodium	income	adjusted	False	100	raw	all	0.061	False	0.9338	0.71	0.97548	0.00087103	0.96494
+sodium	income	adjusted	False	100	estimate	significant	0.271	False	0.9338	0.71	0.99014	2.4813e-05	nan
+sodium	income	adjusted	False	100	raw	significant	0.135	False	0.9338	0.71	0.98831	3.5905e-05	nan
+sodium	income	adjusted	False	100	verdict	all	0.0175	False	0.9338	0.71	nan	nan	nan
+bilirubin	BMI	adjusted	False	100	estimate	all	0.8215	True	0.7683	0.251	0.14144	0.9408	0.11246
+bilirubin	BMI	adjusted	False	100	raw	all	0.842	True	0.7683	0.251	0.14623	0.92558	0.1192
+bilirubin	BMI	adjusted	False	100	estimate	significant	0.7455	True	0.7683	0.251	0.57543	0.30569	nan
+bilirubin	BMI	adjusted	False	100	raw	significant	0.649	True	0.7683	0.251	0.54059	0.3117	nan
+bilirubin	BMI	adjusted	False	100	verdict	all	0.32	True	0.7683	0.251	nan	nan	nan
+bilirubin	smoking	adjusted	False	100	estimate	all	0.882	True	0.7217	0.1895	0.33375	0.53083	0.28779
+bilirubin	smoking	adjusted	False	100	raw	all	0.865	True	0.7217	0.1895	0.29981	0.5806	0.26218
+bilirubin	smoking	adjusted	False	100	estimate	significant	0.808	True	0.7217	0.1895	0.7161	0.18824	nan
+bilirubin	smoking	adjusted	False	100	raw	significant	0.7025	True	0.7217	0.1895	0.66657	0.20624	nan
+bilirubin	smoking	adjusted	False	100	verdict	all	0.419	True	0.7217	0.1895	nan	nan	nan
+bilirubin	income	adjusted	False	100	estimate	all	0.3265	True	0.8928	0.568	0.71995	0.12292	0.59279
+bilirubin	income	adjusted	False	100	raw	all	0.042	True	0.8928	0.568	0.49479	0.97318	0.61767
+bilirubin	income	adjusted	False	100	estimate	significant	0.4235	True	0.8928	0.568	0.93131	0.019464	nan
+bilirubin	income	adjusted	False	100	raw	significant	0.142	True	0.8928	0.568	0.84485	0.048491	nan
+bilirubin	income	adjusted	False	100	verdict	all	0.086	True	0.8928	0.568	nan	nan	nan
+total protein	BMI	adjusted	False	100	estimate	all	0.233	True	0.9067	0.609	0.47476	0.38067	0.37156
+total protein	BMI	adjusted	False	100	raw	all	0.4575	True	0.9067	0.609	0.58199	0.21868	0.46311
+total protein	BMI	adjusted	False	100	estimate	significant	0.379	True	0.9067	0.609	0.88315	0.047449	nan
+total protein	BMI	adjusted	False	100	raw	significant	0.3205	True	0.9067	0.609	0.87164	0.041325	nan
+total protein	BMI	adjusted	False	100	verdict	all	0.0595	True	0.9067	0.609	nan	nan	nan
+total protein	smoking	adjusted	False	100	estimate	all	0.324	True	0.8879	0.5495	0.38922	0.49247	0.28962
+total protein	smoking	adjusted	False	100	raw	all	0.4525	True	0.8879	0.5495	0.44349	0.40048	0.3334
+total protein	smoking	adjusted	False	100	estimate	significant	0.4405	True	0.8879	0.5495	0.84095	0.078499	nan
+total protein	smoking	adjusted	False	100	raw	significant	0.3425	True	0.8879	0.5495	0.82794	0.081157	nan
+total protein	smoking	adjusted	False	100	verdict	all	0.09	True	0.8879	0.5495	nan	nan	nan
+total protein	income	adjusted	False	100	estimate	all	0.7305	True	0.7835	0.293	0.78893	0.089372	0.71253
+total protein	income	adjusted	False	100	raw	all	0.2245	True	0.7835	0.293	0.49299	0.34562	0.47582
+total protein	income	adjusted	False	100	estimate	significant	0.704	True	0.7835	0.293	0.92298	0.024792	nan
+total protein	income	adjusted	False	100	raw	significant	0.3685	True	0.7835	0.293	0.83435	0.056183	nan
+total protein	income	adjusted	False	100	verdict	all	0.2995	True	0.7835	0.293	nan	nan	nan
+uric acid	BMI	adjusted	False	100	estimate	all	1	True	0.0649	0	0.11859	1.0395	0.11859
+uric acid	BMI	adjusted	False	100	raw	all	1	True	0.0649	0	0.10932	1.0809	0.10932
+uric acid	BMI	adjusted	False	100	estimate	significant	1	True	0.0649	0	0.13791	0.96558	nan
+uric acid	BMI	adjusted	False	100	raw	significant	1	True	0.0649	0	0.12839	0.99888	nan
+uric acid	BMI	adjusted	False	100	verdict	all	1	True	0.0649	0	nan	nan	nan
+uric acid	smoking	adjusted	False	100	estimate	all	0.1155	True	0.9347	0.714	0.63648	0.26499	0.53125
+uric acid	smoking	adjusted	False	100	raw	all	0.063	True	0.9347	0.714	0.58282	0.43023	0.55647
+uric acid	smoking	adjusted	False	100	estimate	significant	0.272	True	0.9347	0.714	0.93028	0.020156	nan
+uric acid	smoking	adjusted	False	100	raw	significant	0.1575	True	0.9347	0.714	0.91381	0.02575	nan
+uric acid	smoking	adjusted	False	100	verdict	all	0.021	True	0.9347	0.714	nan	nan	nan
+uric acid	income	adjusted	False	100	estimate	all	0.097	False	0.9325	0.7095	0.83917	0.049137	0.77019
+uric acid	income	adjusted	False	100	raw	all	0.0985	False	0.9325	0.7095	0.80283	0.062315	0.76484
+uric acid	income	adjusted	False	100	estimate	significant	0.2715	False	0.9325	0.7095	0.94209	0.0033917	nan
+uric acid	income	adjusted	False	100	raw	significant	0.1325	False	0.9325	0.7095	0.94401	0.005145	nan
+uric acid	income	adjusted	False	100	verdict	all	0.0255	False	0.9325	0.7095	nan	nan	nan
