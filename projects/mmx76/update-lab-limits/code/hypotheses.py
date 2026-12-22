@@ -1,4 +1,4 @@
-"""Decision rules for H1 to H6 (section 8). Written by AI (Claude)."""
+"""The three hypotheses (section 8) and the planned comparisons without a test (section 9). Written by AI (Claude)."""
 import numpy as np
 from scipy.stats import wilcoxon
 from learn import TOO_HIGH
@@ -7,29 +7,22 @@ from simulate import close_from
 SEED = 20261223
 
 
-def h1(refit_average, conformal_average, grid):
-    """One population. Averages on the same grid of sample counts. Never getting close counts as more than the last."""
-    n = []
-    for avg in (refit_average, conformal_average):
-        i = close_from(avg)
-        n.append(np.inf if i is None else grid[i])
-    return n[0] >= 2 * n[1] and np.isfinite(n[1]), n
-
-
-def h1_verdict(holds):
-    """holds: {'normal': bool, 'skewed': bool}"""
-    v = list(holds.values())
-    return "supported" if all(v) else "contradicted" if not any(v) else "inconclusive"
-
-
-def paired(diff):
-    """One value per analyte, negative when the prediction holds. One-sided signed-rank test, zeros dropped."""
+def estimate(diff):
+    """One value per analyte. The mean and median difference, each with a 95% interval from resampling analytes. No
+    test. The median can be 0 when most analytes don't differ, so the mean and the counts are given beside it."""
     d = np.asarray(diff, float)
-    rng = np.random.default_rng(SEED)
-    boot = np.median(rng.choice(d, (10_000, len(d))), axis=1)
+    boot = np.random.default_rng(SEED).choice(d, (10_000, len(d)))
+    between = lambda x: tuple(np.quantile(x, [.025, .975]))
+    return dict(median=float(np.median(d)), interval=between(np.median(boot, axis=1)),
+                mean=float(d.mean()), mean_interval=between(boot.mean(axis=1)),
+                analytes=len(d), lower=int((d < 0).sum()), higher=int((d > 0).sum()), zeros=int((d == 0).sum()))
+
+
+def paired(diff, level):
+    """estimate(), plus a one-sided signed-rank test that the values are negative, with zeros dropped."""
+    d = np.asarray(diff, float)
     p = 1.0 if np.all(d == 0) else float(wilcoxon(d, alternative="less", zero_method="wilcox").pvalue)
-    return dict(median=float(np.median(d)), interval=tuple(np.quantile(boot, [.025, .975])), p=p,
-                supported=p < .05, analytes=len(d), zeros=int((d == 0).sum()))
+    return dict(estimate(d), p=p, supported=p < level)
 
 
 def share_above(average, before, cutoff=TOO_HIGH):
@@ -42,66 +35,80 @@ def moved_by_change(curves, changes):
     return [a for a, x in curves.items() if any(np.mean([c[t] for c in x]) > TOO_HIGH for t in changes)]
 
 
-def h2(restart, everything, changes):
-    """restart, everything: {analyte: [average-rate curve for each sex]}; changes: samples before each change.
-    Untestable if the changes moved fewer than 5 analytes."""
-    moved = moved_by_change(everything, changes)
-    f = lambda x: np.mean([share_above(c, changes[0]) for c in x])
-    out = paired([f(restart[a]) - f(everything[a]) for a in everything])
-    return dict(out, moved=len(moved), testable=len(moved) >= 5)
+def differences(first, second, f):
+    """Each: {analyte: [curve for each sex]}. f turns a curve into one number, which is averaged over the sexes."""
+    return np.array([np.mean([f(c) for c in first[a]]) - np.mean([f(c) for c in second[a]]) for a in second])
 
 
-def h3(restart, window):
-    """restart, window: {analyte: [distance-from-5% curve for each sex]}, healthy stream, after samples 401 to 500."""
-    f = lambda x: np.mean([np.mean(c[401:501]) for c in x])
-    return paired([f(restart[a]) - f(window[a]) for a in restart])
+# ---- the three hypotheses -------------------------------------------------------------------------
+LEVEL, MARGIN, MIN_MOVED = {"h1": 0.04, "h2": 0.04, "h3": 0.01}, 0.05, 5
 
 
-def h4(contaminated, healthy):
-    """Each: {analyte: [curve of unhealthy people flagged for each sex]}, all samples kept, after 500 samples."""
-    f = lambda x: np.mean([c[500] for c in x])
-    return paired([f(contaminated[a]) - f(healthy[a]) for a in contaminated])
+def h1(timeline, changes):
+    """Each function takes a pair (updating, never), both with age. Here: the average rate in the timeline."""
+    out = paired(differences(*timeline, lambda c: share_above(c, changes[0])), LEVEL["h1"])
+    out["moved"] = len(moved_by_change(timeline[1], changes))
+    return dict(out, testable=out["moved"] >= MIN_MOVED)
 
 
-def h1_nhanes(refit, conformal, grid):
-    """Each: {analyte: [average-rate curve on the grid for each sex]}, healthy stream, all samples kept, limits with
-    age. Sample counts needed to get close; never getting there counts as one step past the last grid point."""
-    late = 2 * grid[-1] - grid[-2]
-    need = lambda c: late if close_from(c) is None else grid[close_from(c)]
-    f = lambda x: np.mean([need(c) for c in x])
-    return paired([2 * f(conformal[a]) - f(refit[a]) for a in refit])
+def h2(stable):
+    """The share of single streams whose own rate is above 10%, in the healthy stream."""
+    d = differences(*stable, lambda c: np.mean(c[1:501]))
+    test = paired(d - MARGIN, LEVEL["h2"])
+    return dict(estimate(d), p=test["p"], supported=test["supported"])       # reported without the margin
 
 
-def h5(with_age, sex_only):
-    """Each: {analyte: [age-gap curve for each sex]}, healthy stream, all samples kept, conformal, after 500 samples."""
-    f = lambda x: np.mean([c[500] for c in x])
-    return paired([f(with_age[a]) - f(sex_only[a]) for a in with_age])
+def h3(contaminated):
+    """The share of unhealthy people flagged after 500 samples, when contaminated."""
+    return paired(differences(*contaminated, lambda c: c[500]), LEVEL["h3"])
 
 
-H6_LEVEL, MARGIN, H6A_MIN = {"a": 0.04, "b": 0.04, "c": 0.01}, 0.05, 5
+def answer(one, two, three):
+    """The results of h1, h2 and h3 to the two answers of section 8."""
+    if not one["testable"]:
+        healthy = "not answered"
+    elif not one["supported"]:
+        healthy = "no evidence that updating is worth it"
+    else:
+        healthy = "yes" if two["supported"] else "only after a change"
+    return dict(healthy=healthy, unknown_health="no" if three["supported"] else "no recommendation")
 
 
-def h6(timeline, stable, contaminated, changes):
-    """Updating (conformal, monitored restart) against never updating, both with age. Each argument is a pair
-    (updating, never) of {analyte: [curve for each sex]}: the average rate in the timeline, the share of single streams
-    whose own rate is above 10% in the healthy stream, and the share of unhealthy people flagged when contaminated."""
-    each = lambda f, pair: [np.mean([f(c) for c in pair[0][a]]) - np.mean([f(c) for c in pair[1][a]]) for a in pair[1]]
-    a = paired(each(lambda c: share_above(c, changes[0]), timeline))
-    b = paired(np.array(each(lambda c: np.mean(c[1:501]), stable)) - MARGIN)
-    b["median"] += MARGIN
-    b["interval"] = tuple(x + MARGIN for x in b["interval"])       # reported without the margin
-    c = paired(each(lambda c: c[500], contaminated))
-    for k, x in (("a", a), ("b", b), ("c", c)):
-        x["supported"] = x["p"] < H6_LEVEL[k]
-    a["moved"] = len(moved_by_change(timeline[1], changes))
-    a["testable"] = a["moved"] >= H6A_MIN
-    return dict(a=a, b=b, c=c, healthy=h6_answer(a["testable"], a["supported"], b["supported"]),
-                unknown_health="no" if c["supported"] else "no recommendation")
+# ---- planned secondary comparisons: estimates only (section 9) ------------------------------------
+def samples_needed(average, grid):
+    """Samples until the average rate gets close and stays there. Never counts as one step past the last grid point."""
+    i = close_from(average)
+    return int(2 * grid[-1] - grid[-2] if i is None else grid[i])
 
 
-def h6_answer(testable, a, b):
-    if not testable:
-        return "not answered"
-    if not a:
-        return "no evidence that updating is worth it"
-    return "yes" if b else "only after a change"
+def learning(refit, conformal, grid):
+    """Extra samples that refitting needs. Average-rate curves on the grid, healthy stream, all samples, with age."""
+    return estimate(differences(refit, conformal, lambda c: samples_needed(c, grid)))
+
+
+def forgetting(restart, everything, changes):
+    """Average-rate curves in the timeline: share of the samples after the first change with a rate above 10%."""
+    out = estimate(differences(restart, everything, lambda c: share_above(c, changes[0])))
+    return dict(out, moved=len(moved_by_change(everything, changes)))
+
+
+def cost_of_forgetting(restart, other):
+    """Distance-from-5% curves in the healthy stream, over samples 401 to 500."""
+    return estimate(differences(restart, other, lambda c: np.mean(c[401:501])))
+
+
+def contamination(contaminated, healthy):
+    """Unhealthy people flagged after 500 samples, all kept: learned with contamination and without."""
+    return estimate(differences(contaminated, healthy, lambda c: c[500]))
+
+
+def age_gap(with_age, sex_only):
+    """Age-gap curves in the healthy stream after 500 samples, all kept, conformal."""
+    return estimate(differences(with_age, sex_only, lambda c: c[500]))
+
+
+def default_rule(after_change, against_window, recovered, recovered_known):
+    """Whether the estimates favor the monitored restart as the default: both mean differences are below 0, and in the
+    main simulated change it recovers (None: never) within twice the samples needed when the change is known."""
+    quick = recovered is not None and recovered_known is not None and recovered <= 2 * recovered_known
+    return bool(after_change["mean"] < 0 and against_window["mean"] < 0 and quick)

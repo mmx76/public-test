@@ -106,7 +106,7 @@ def run(table, stream, reps=REPS, reps_refit=None, seed=SEED, rules=RULES, refit
     source, parts, share = STREAMS[stream]
     src = People(table, source, "healthy")
     well = [People(table, c, "healthy") for c, _ in parts]
-    follow = bool(share) or stream == "healthy"            # H4 compares the two on the same unhealthy people
+    follow = bool(share) or stream == "healthy"            # to compare learning with and without contamination
     ill = [People(table, c, "unhealthy") for c, _ in parts] if follow else None
     size = [n for _, n in parts]
     n = sum(size)

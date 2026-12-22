@@ -11,7 +11,7 @@ Written by AI (Claude) before the plan was merged, and tested on tiny made-up in
 | `simulate.py` | The simulated streams of section 5. Refuses to run without `--plan-merged` |
 | `nhanes.py` | Streams drawn from NHANES cycles, with sex-only limits and limits with age, from a table built with P-0007's released code |
 | `ixi.py` | The IXI starting interval by quantile regression, the stream in scan-date order, and the comparison with random orders |
-| `hypotheses.py` | Decision rules for H1 to H6 |
+| `hypotheses.py` | Tests and decision rules for H1 to H3, and the planned comparisons that are estimates only |
 | `test_code.py` | Tests: `python3 test_code.py`, about 2 seconds |
 
 Needs Python 3 with numpy and scipy.

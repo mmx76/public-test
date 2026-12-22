@@ -217,24 +217,24 @@ def test_cases_and_states():
 def test_summaries():
     assert sim.close_from([.2, .06, .11, .10, .05]) == 3 and sim.close_from([.05, .11]) is None and sim.close_from([.01]) == 0
     s = sim.summarise(np.array([[.01], [.03]]), np.array([[.02], [.06]]))
-    assert near(s["average"], .06) and near(s["distance"], .03) and near(s["doubled"], 0) and near(s["below"], .02)
+    assert near(s["average"], .06) and near(s["distance"], .03) and near(s["doubled"], 0) and near(s["below"], .02) and near(s["average_se"], .03 / 2 ** .5)
+    assert sim.close_range([.2, .101, .099, .05], [0, .001, .001, 0], [20, 30, 40, 50]) == (40, 30, 50)
 
 
-def test_decision_rules():
-    grid = np.array([20, 30, 40, 50, 60])
-    assert hyp.h1([.2, .2, .2, .2, .06], [.06, .06, .05, .05, .05], grid) == (True, [60, 20])
-    assert hyp.h1([.2, .06, .06, .06, .06], [.06] * 5, grid)[0] is False or hyp.h1([.2, .06, .06, .06, .06], [.06] * 5, grid)[0] == False
-    assert hyp.h1([.2] * 5, [.06] * 5, grid)[0] and hyp.h1_verdict({"normal": True, "skewed": False}) == "inconclusive"
-    r = hyp.paired([-1, -2, -3, -4, -5, -6, 0])
-    assert near(r["p"], 1 / 64) and r["supported"] and r["zeros"] == 1
-    assert not hyp.paired([0, 0, 0])["supported"]
+def test_estimates_and_the_signed_rank_test():
+    r = hyp.paired([-1, -2, -3, -4, -5, -6, 0], .05)
+    assert near(r["p"], 1 / 64) and r["supported"] and (r["lower"], r["higher"], r["zeros"]) == (6, 0, 1)
+    assert near(r["median"], -3) and near(r["mean"], -3)
+    assert not hyp.paired([-1, -2, -3, -4, -5, -6, 0], .01)["supported"] and not hyp.paired([0, 0, 0], .05)["supported"]
+    e = hyp.estimate([0, 0, 0, 0, -1])                                      # most analytes don't differ
+    assert e["median"] == 0 and near(e["mean"], -.2) and "p" not in e and "supported" not in e
+    assert e["mean_interval"][0] < -.2 < e["mean_interval"][1] <= 0
     # after sample 1 of 3 comes the change; positions 1 and 2 count, position 3 is past the last sample
     flat, high = np.array([.05, .05, .05, .05]), np.array([.05, .12, .05, .12])
     assert near(hyp.share_above(high, 1), .5) and hyp.share_above(flat, 1) == 0
     ev = {a: [high, high] for a in "abcde"}; re = {a: [flat, high] for a in "abcde"}
-    out = hyp.h2(re, ev, [1])
-    assert out["testable"] and near(out["median"], -.25) and near(out["p"], 1 / 32)
-    assert not hyp.h2({"a": [flat]}, {"a": [flat]}, [1])["testable"]
+    out = hyp.forgetting(re, ev, [1])
+    assert out["moved"] == 5 and near(out["mean"], -.25) and hyp.forgetting({"a": [flat]}, {"a": [flat]}, [1])["moved"] == 0
 
 
 def made_up_table(n=60, sizes=(0, 0, 2)):
@@ -303,38 +303,44 @@ def test_nhanes_streams():
         nhanes.MIN_PEOPLE = old; nhanes.STREAMS.update(streams)
 
 
-def test_new_decision_rules():
+def test_planned_comparisons():
     grid = np.array([20, 30, 40, 50])
     never, late, early = [.2] * 4, [.2, .2, .2, .05], [.05] * 4
-    r = hyp.h1_nhanes({a: [never, late] for a in "abcde"}, {a: [early, early] for a in "abcde"}, grid)
-    assert near(r["median"], 2 * 20 - (60 + 50) / 2) and r["supported"]
-    r = hyp.h1_nhanes({a: [never] for a in "abcde"}, {a: [early] for a in "abcde"}, grid)
-    assert near(r["median"], -20) and r["supported"] and near(r["p"], 1 / 32)
-    r = hyp.h1_nhanes({a: [[.2, .05, .05, .05]] for a in "abcde"}, {a: [early] for a in "abcde"}, grid)
-    assert near(r["median"], 10) and not r["supported"]                          # 30 is less than twice 20
+    assert [hyp.samples_needed(x, grid) for x in (never, late, early)] == [60, 50, 20]
+    r = hyp.learning({a: [never, late] for a in "abcde"}, {a: [early, early] for a in "abcde"}, grid)
+    assert near(r["mean"], (60 + 50) / 2 - 20) and "supported" not in r
     curve = lambda x: np.append(np.zeros(500), x)
-    r = hyp.h5({a: [curve(.01), curve(.03)] for a in "abcde"}, {a: [curve(.04), curve(.02)] for a in "abcde"})
-    assert near(r["median"], -.01) and r["supported"]
+    r = hyp.age_gap({a: [curve(.01), curve(.03)] for a in "abcde"}, {a: [curve(.04), curve(.02)] for a in "abcde"})
+    assert near(r["mean"], -.01)
+    r = hyp.contamination({"a": [curve(.1)]}, {"a": [curve(.5)]})
+    assert near(r["mean"], -.4)
+    x = np.zeros(501); x[401:] = .02; y = np.zeros(501); y[:401] = 1; y[401:] = .03      # only 401 to 500 count
+    assert near(hyp.cost_of_forgetting({"a": [x]}, {"a": [y]})["mean"], -.01)
+    good, bad = dict(mean=-.1), dict(mean=0.)
+    assert hyp.default_rule(good, good, 40, 20) and not hyp.default_rule(good, good, 41, 20)
+    assert not hyp.default_rule(bad, good, 30, 20) and not hyp.default_rule(good, bad, 30, 20)
+    assert not hyp.default_rule(good, good, None, 20)
 
 
-def test_h6():
+def test_hypotheses_and_answers():
     names = "abcde"
     stay = lambda x, n=501: np.full(n, float(x))
     never = {a: [np.array([.05, .05, .06, .06, .2, .2, .2])] for a in names}    # first change after 2, second after 4
     fixed = {a: [np.array([.05, .05, .06, .06, .2, .05, .2])] for a in names}   # the last entry is past the stream
     assert hyp.moved_by_change(never, [2]) == [] and len(hyp.moved_by_change(never, [2, 4])) == 5
-    pair = lambda x, y: ({a: [stay(x)] for a in names}, {a: [stay(y)] for a in names})
-    seven = lambda x, y: ({a: [stay(x)] for a in "abcdefg"}, {a: [stay(y)] for a in "abcdefg"})
-    r = hyp.h6((fixed, never), pair(.03, 0), seven(.1, .5), [2, 4])
-    assert near(r["a"]["median"], 1 / 4 - 2 / 4) and near(r["a"]["p"], 1 / 32) and r["a"]["testable"]
-    assert near(r["b"]["median"], .03) and r["b"]["supported"] and near(r["c"]["median"], -.4)
-    assert r["healthy"] == "yes" and r["unknown_health"] == "no"
-    r = hyp.h6((fixed, never), pair(.06, 0), pair(.1, .5), [2, 4])              # five blood tests can't reach 0.01
-    assert r["healthy"] == "only after a change" and r["unknown_health"] == "no recommendation"
+    pair = lambda x, y, k="abcdefg": ({a: [stay(x)] for a in k}, {a: [stay(y)] for a in k})
+    one, two, three = hyp.h1((fixed, never), [2, 4]), hyp.h2(pair(.03, 0, names)), hyp.h3(pair(.1, .5))
+    assert near(one["median"], 1 / 4 - 2 / 4) and near(one["p"], 1 / 32) and one["testable"] and one["supported"]
+    assert near(two["median"], .03) and two["supported"] and near(three["median"], -.4) and three["supported"]
+    assert hyp.answer(one, two, three) == dict(healthy="yes", unknown_health="no")
+    harm, weak = hyp.h2(pair(.06, 0, names)), hyp.h3(pair(.1, .5, names))       # five blood tests can't reach 0.01
+    assert near(harm["mean"], .06)                                             # reported without the margin
+    assert hyp.answer(one, harm, weak) == dict(healthy="only after a change", unknown_health="no recommendation")
     four = lambda d: {a: d[a] for a in names[:4]}
-    r = hyp.h6((four(fixed), four(never)), pair(.03, 0), seven(.1, .5), [2, 4])
-    assert not r["a"]["supported"] and r["healthy"] == "not answered"
-    assert hyp.h6((never, never), pair(.03, 0), seven(.1, .5), [2, 4])["healthy"] == "no evidence that updating is worth it"
+    few = hyp.h1((four(fixed), four(never)), [2, 4])
+    assert not few["supported"] and hyp.answer(few, two, three)["healthy"] == "not answered"
+    same = hyp.h1((never, never), [2, 4])
+    assert hyp.answer(same, two, three)["healthy"] == "no evidence that updating is worth it"
 
 
 def test_ixi_stream():

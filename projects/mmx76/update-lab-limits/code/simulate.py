@@ -150,7 +150,7 @@ def summarise(lo, hi):
     """lo, hi: streams by position. Averages, the band that holds 90% of streams, and the distance from 5%."""
     r = lo + hi
     q = np.quantile(r, [.05, .95], axis=0)
-    return dict(average=r.mean(0), band_low=q[0], band_high=q[1], distance=np.abs(r - .05).mean(0),
+    return dict(average=r.mean(0), average_se=r.std(0) / np.sqrt(len(r)), band_low=q[0], band_high=q[1], distance=np.abs(r - .05).mean(0),
                 doubled=(r > learn.TOO_HIGH).mean(0),
                 below=lo.mean(0), above=hi.mean(0))
 
@@ -161,6 +161,12 @@ def close_from(average, cutoff=learn.TOO_HIGH):
     if len(bad) == 0:
         return 0
     return None if bad[-1] == len(average) - 1 else int(bad[-1] + 1)
+
+
+def close_range(average, average_se, grid):
+    """Sample count at which the average rate gets close, with the counts for the two ends of its 95% interval."""
+    at = [close_from(np.asarray(average) + z * np.asarray(average_se)) for z in (0, -1.96, 1.96)]
+    return tuple(None if i is None else int(grid[i]) for i in at)
 
 
 def _work(a):
