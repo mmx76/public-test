@@ -158,11 +158,27 @@
    "question": "How many samples does it take to calibrate a brain chart?",
    "path": "priorities/P-0008.md",
    "votes": 0,
-   "accounts": [],
+   "accounts": [
+    {
+     "user": "mmx76",
+     "folders": [
+      "projects/mmx76/P-0008-calibrate-brain-chart"
+     ]
+    }
+   ],
    "closed": false,
    "issue": "https://github.com/sci-commons/public-test/issues/69",
    "discussion": "https://github.com/sci-commons/public-test/discussions/70",
-   "preregistrations": [],
+   "preregistrations": [
+    {
+     "path": "projects/mmx76/P-0008-calibrate-brain-chart",
+     "user": "mmx76",
+     "folder": "P-0008-calibrate-brain-chart",
+     "status": "Planned",
+     "manuscripts": [],
+     "locked": "2026-12-22T16:35:08+00:00"
+    }
+   ],
    "rank": 8
   },
   {
