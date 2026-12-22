@@ -99,7 +99,7 @@ Under the null hypothesis, the correct test statistic is approximately standard 
 The expected FPR is therefore
 
 $$
-\text{FPR} = 2 \left[ 1 - \Phi\!\left( \frac{z_{0.975}}{\lambda} \right) \right], \qquad (3)
+\text{FPR} = 2 \left[ 1 - \Phi\left( \frac{z_{0.975}}{\lambda} \right) \right], \qquad (3)
 $$
 
 where $\Phi$ is the standard normal cumulative distribution function.
@@ -109,7 +109,7 @@ Equation (3) ignores scale adjustment, empirical Bayes shrinkage and the age and
 ### Experiments
 
 Outcomes were drawn at random, independently of the brain measures, so any significant association was a false positive.
-For case-control status, each site's case proportion was set to $\operatorname{logit}^{-1}(\operatorname{logit}(0.3) \pm d)$, with the sign drawn at random per site and $d$ ranging from 0 to 2, and every site kept at least 5 cases and 5 controls.
+For case-control status, each site's case proportion was set to $\mathrm{logit}^{-1}(\mathrm{logit}(0.3) \pm d)$, with the sign drawn at random per site and $d$ ranging from 0 to 2, and every site kept at least 5 cases and 5 controls.
 At $d = 2$, about 76% of participants were cases in some sites and about 6% in others.
 For a continuous outcome, site means of the outcome differed by $\pm c$ within-site standard deviations, with $c$ ranging from 0 to 2.
 For the p-factor, observed scores were shuffled within each site, which keeps their real site differences (site explains 12% of their variance) and removes any association with the brain measures within sites.
