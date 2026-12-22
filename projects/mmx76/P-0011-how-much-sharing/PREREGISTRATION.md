@@ -137,18 +137,18 @@ No correction is made for the two, and both are reported.
 
 ## 6. Tests on made-up numbers
 
-`code/simulate.py` makes up 15 experiments with 55 labs of about 100 people each, 100 times for each row. In half of the rows, the real effect also varies between labs by 30%.
+`code/simulate.py` makes up 15 experiments with 55 labs of about 100 people each, 100 times for each row. There are two rows for each strength of effect. In the first, the real effect is exactly the same in every lab, so results differ only by chance. In the second, the real effect itself is somewhat larger in some labs and smaller in others (a standard deviation of 30% of the effect), as it would be if places or participants matter.
 
 | Chance that a lab finds the effect | Extra missed at half | H1 supported / inconclusive / contradicted | Extra missed at three quarters | H2 supported / inconclusive / contradicted |
 |---|---|---|---|---|
 | 10% to 30% | 13 points | 100 / 0 / 0 | 5 points | 0 / 81 / 19 |
-| the same, labs vary | 14 points | 100 / 0 / 0 | 6 points | 0 / 49 / 51 |
+| the same, but the real effect differs between labs | 14 points | 100 / 0 / 0 | 6 points | 0 / 49 / 51 |
 | 10% to 95% | 7 points | 19 / 81 / 0 | 3 points | 98 / 2 / 0 |
-| the same, labs vary | 8 points | 67 / 33 / 0 | 3 points | 91 / 9 / 0 |
+| the same, but the real effect differs between labs | 8 points | 67 / 33 / 0 | 3 points | 91 / 9 / 0 |
 | 30% to 70% | 6 points | 48 / 52 / 0 | 3 points | 100 / 0 / 0 |
-| the same, labs vary | 7 points | 98 / 2 / 0 | 3 points | 100 / 0 / 0 |
+| the same, but the real effect differs between labs | 7 points | 98 / 2 / 0 | 3 points | 100 / 0 / 0 |
 | 70% to 95% | 2 points | 0 / 0 / 100 | 1 point | 100 / 0 / 0 |
-| the same, labs vary | 4 points | 0 / 5 / 95 | 2 points | 100 / 0 / 0 |
+| the same, but the real effect differs between labs | 4 points | 0 / 5 / 95 | 2 points | 100 / 0 / 0 |
 
 The intervals covered the average in 92% to 99% of cases. Both hypotheses can come out either way, and H1 may well be inconclusive if effects are a mix of weak and strong.
 
@@ -183,4 +183,4 @@ Anything else is exploratory and labelled so.
 - **The first study.** Its results were read before this plan was written. They are why the two ends count as known for the blood tests, and why those tests are secondary here.
 - **The companion plan on lasting evidence** and its verdicts were read. They don't bear on this question.
 - **Theory and simulations.** Everything in sections 3 and 6 was computed before registration. The 5-point line was set after seeing the theory table, and before any real data.
-- **Literature.** No paper was read in full by the AI session that wrote this. *Automated summary of the full text or most of it:* Nissen; van Aert; Carter; de Winter; van Assen; McElreath; Frankel (working paper); Anderson; Albers; Andrews (working paper); Franco (its table of rates); Turner 2022; Klein. *Abstract only:* Nuijten, and the 2025 update of Franco. No person has checked the references, and most volume and page numbers weren't checked against a database.
+- **Literature.** No paper was read in full by the AI session that wrote this. *Automated summary of the full text or most of it:* Nissen; van Aert; Carter; de Winter; van Assen; McElreath; Frankel (working paper); Anderson; Albers; Andrews (working paper); Franco (its table of rates); Turner 2022; Klein. *Abstract only:* Nuijten, and the 2025 update of Franco. Volume and page numbers were compared with publisher, university or index pages, not with one single database. No person has checked the references.
