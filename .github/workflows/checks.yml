@@ -14,6 +14,7 @@ jobs:
   guard:
     name: Folders, questions, pre-registrations, data and secrets
     runs-on: ubuntu-latest
+    timeout-minutes: 10   # normal runs take a few minutes; a stuck one stops here
     steps:
       # The pull request's files, with history so the base branch can be read.
       - uses: actions/checkout@v4
@@ -55,6 +56,7 @@ jobs:
   tools:
     name: Tool tests
     runs-on: ubuntu-latest
+    timeout-minutes: 10   # normal runs take a few minutes; a stuck one stops here
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

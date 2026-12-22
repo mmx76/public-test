@@ -39,6 +39,7 @@ jobs:
   vote:
     if: github.event_name != 'issue_comment' || github.event.issue.pull_request
     runs-on: ubuntu-latest
+    timeout-minutes: 10   # normal runs take a few minutes; a stuck one stops here
     steps:
       - uses: actions/checkout@v4
         with:

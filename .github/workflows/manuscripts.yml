@@ -30,6 +30,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30   # normal runs take a few minutes; a stuck one stops here
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,6 +40,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install pandoc and LaTeX for PDF
+        timeout-minutes: 15
         run: |
           sudo apt-get update -q
           sudo apt-get install -y -q pandoc texlive-xetex texlive-fonts-recommended lmodern
