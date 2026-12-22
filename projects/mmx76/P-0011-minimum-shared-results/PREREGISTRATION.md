@@ -197,7 +197,7 @@ A pair counts for a question if the later cycles show the effect clearly: at lea
 
 **Primary outcome.** The share of real effects missed, averaged over pairs. Good enough means at most 20%.
 
-**Secondary outcome.** Any deviation: the planned size relative to the size needed in the later cycles, in both directions, with no cutoff.
+**Secondary outcomes.** How far the missed share lands from exactly 10%, and the planned size relative to the size needed in the later cycles. Both count errors in either direction, with no cutoff.
 
 Moments are not run separately. By section 4 they equal the raw data for "same" and "adjusted", and for "older" and "log" they can only give the whole-group, original-scale answer that the estimate already gives.
 
@@ -211,7 +211,7 @@ Real studies are smaller, and many are never published. Here each earlier cycle 
 
 **Primary outcome.** How often the question wrongly looks answered, averaged over pairs. Good enough means at most 10%.
 
-**Secondary outcomes.** Any deviation from 5%. With the real effects left in, how often the question looks answered, and how often the next study planned from what was shared would miss.
+**Secondary outcomes.** How far that rate lands from exactly 5%, with no cutoff. With the real effects left in, how often the question looks answered, and how often the next study planned from what was shared would miss.
 
 There is no version of this for "older" or "log". Removing an effect in one age group but not the rest would create an extreme difference that nobody claims is typical.
 
@@ -231,7 +231,7 @@ Each average comes with a 95% interval from 10,000 bootstrap samples of blood te
 
 A hypothesis from part A needs clear effects in at least 5 blood tests, or it can't be tested. H1 is the main result. No correction is made for the four, and all are reported.
 
-**These are not blind guesses.** Theory gives the direction of the error in H1 and H3, but not whether it passes the limit. H2 and H4 could go either way.
+**These are not blind guesses.** Theory says that a biased estimate can only push H3's rate up, but not whether it passes 10%. For H1 it says that the estimate is wrong, but not by how much, or whether it overstates or understates the effect. H2 and H4 could go either way.
 
 **The answer to the question** will be a table like the one in section 4, with a measured error in each cell that theory leaves open, and one sentence of advice for each next question: the smallest level that is good enough. If H1 holds, the advice is that every analysis should leave its means and covariance matrix behind, for every covariate it measured and not only those in its model. If H1 is contradicted, a coefficient, a standard error and a sample size are enough, and what matters is that every study shares them.
 
