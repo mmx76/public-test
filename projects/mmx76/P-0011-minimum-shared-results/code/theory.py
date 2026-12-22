@@ -1,4 +1,4 @@
-"""The numbers in section 4. Probability only, no data. Written by AI (Claude)."""
+"""The numbers in sections 3 and 4. Probability only, no data. Written by AI (Claude)."""
 import numpy as np
 from shared import CRIT, POWER, Z, cdf
 
@@ -39,3 +39,12 @@ for rho in (.95, .8):
 
 p = lambda k: k * (k + 3) // 2 + 1
 print("Numbers in the moments of 12 variables:", p(12), "  of 3 age bands:", 3 * p(12))
+
+print("Estimate plus pilot: shared estimate exact for the old model, pilot of f x the study needed, both models fitted in it")
+A, e = CRIT + Z(POWER), rng.standard_normal(400_000)
+for rho in (.8, .9, .95, .99, None):                  # None: no earlier estimate, planned from the pilot alone
+    row = {}
+    for f in (.05, .1, .2, .5):
+        found = 1 + np.sqrt((1 if rho is None else 2 * (1 - rho)) / f) / A * e        # relative to the true effect
+        row[f] = f"{np.mean(np.where(found > 0, cdf(CRIT - A / np.where(found > 0, found, 1)), 1)):.0%}"
+    print(f"  rho={rho}", row)

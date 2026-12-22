@@ -6,7 +6,7 @@ Question: [P-0011](../../../priorities/P-0011.md), "How should existing studies 
 
 Written by: AI (drafted by Claude for the account that opens the pull request). No person has run any part of this plan yet.
 
-Status of the data: no NHANES data file has been opened for this plan, and no result it tests has been looked at. The numbers in section 4 come from probability theory alone (`code/theory.py`). The code was written first and tested on made-up numbers. Section 10 lists everything looked at before registration.
+Status of the data: no NHANES data file has been opened for this plan, and no result it tests has been looked at. The numbers in sections 3 and 4 come from probability theory alone (`code/theory.py`). The code was written first and tested on made-up numbers. Section 10 lists everything looked at before registration.
 
 ## 1. What the question means here
 
@@ -30,28 +30,40 @@ The question is about design, so it sits under P-0011. The answer is also someth
 
 ## 2. What is already known
 
-**Sharing sums instead of people is exact for linear models.** This is not new and is not tested here.
+The question has been studied as two problems. Transfer learning asks how a study can borrow from earlier ones that differ from it. Distributed statistics asks what sites must send when the people can't be moved.
 
-- Chen AA et al. (2022). Privacy-preserving harmonization via distributed ComBat. *NeuroImage* 248:118822, doi 10.1016/j.neuroimage.2021.118822. Each site sends its covariate cross-products (WᵀW and Wᵀy), and in a second round its sum of squared residuals. The harmonized data equal those from pooled ComBat, up to rounding error.
-- Limpoco MAA, Faes C, Hens N. Linear mixed modelling of federated data when only the mean, covariance, and sample size are available. arXiv 2407.20796. Shows the same for linear and linear mixed models, with one round of sharing.
-- Lin DY, Zeng D (2010). On the relative efficiency of using summary statistics versus individual-level data in meta-analysis. *Biometrika* 97(2):321-332, doi 10.1093/biomet/asq006. If every study fits the same main effect, combining the estimates is as efficient as pooling the raw data in large samples.
+**Transfer learning: borrow, then correct.**
 
-**Different covariates break the published estimate.**
+- Li S, Cai TT, Li H (2022). Transfer learning for high-dimensional linear regression: prediction, estimation and minimax optimality. *J R Stat Soc B* 84(1):149-173, doi 10.1111/rssb.12479. Fits the earlier data first, then uses the new study's own data to correct the difference. Borrowing helps only if the difference is small or simple enough.
+- Chen A, Owen AB, Shi M (2015). Data enriched linear regression. *Electron J Stat* 9(1):1078-1112, doi 10.1214/15-EJS1027. Combines a small study with a large, possibly biased one. With at least 5 coefficients and enough people, the right mix beats using the small study alone, however large the bias. From the large study, the method uses only quantities that can be worked out from its cross-products.
+- Chatterjee N, Chen YH, Maas P, Carroll RJ (2016). Constrained maximum likelihood estimation for model calibration using summary-level information from external big data sources. *J Am Stat Assoc* 111(513):107-117, doi 10.1080/01621459.2015.1123157. The large study shares only the coefficients of a smaller model, and the new study has its own people with more covariates. It can be badly biased if the two populations differ, unless a reference sample corrects for that.
+- Kundu P, Tang R, Chatterjee N (2019). Generalized meta-analysis for multiple regression models across studies with disparate covariate information. *Biometrika* 106(3):567-585, doi 10.1093/biomet/asz030. Combines studies with different covariates, using a reference sample that has them all.
 
-- Fibrinogen Studies Collaboration (2009). Systematically missing confounders in individual participant data meta-analysis of observational cohort studies. *Stat Med* 28(8):1218-1237, doi 10.1002/sim.3540. Only 14 of 31 cohorts had every confounder. Combines partly and fully adjusted estimates.
-- Kundu P, Tang R, Chatterjee N (2019). Generalized meta-analysis for multiple regression models across studies with disparate covariate information. *Biometrika* 106(3):567-585, doi 10.1093/biomet/asz030. Repairs the problem with a reference sample that has every covariate.
+**Distributed statistics: what to send.**
+
+- For linear models, sending sums instead of people is exact. This is not new and is not tested here. Li S, Cai T, Duan R (2023), Targeting underrepresented populations in precision medicine: a federated transfer learning approach, *Ann Appl Stat* 17(4):2970-2992, doi 10.1214/23-AOAS1747, share the cross-products XᵀX and Xᵀy in the linear case. Limpoco MAA, Faes C, Hens N, arXiv 2407.20796, show that means, covariances and sample sizes are enough for linear mixed models too.
+- For other models, sites send slopes (and sometimes curvatures) of the likelihood at a starting value that everyone agrees on first. Jordan MI, Lee JD, Yang Y (2019), Communication-efficient distributed statistical inference, *J Am Stat Assoc* 114(526):668-681, arXiv 1605.07689. Duan R et al. (2020), *J Am Med Inform Assoc* 27(3):376-385, doi 10.1093/jamia/ocz199, do it in one exchange for logistic regression, close to the pooled answer but not identical.
+- If every study fits the same main effect, combining the estimates is as efficient as pooling the raw data in large samples. Lin DY, Zeng D (2010), *Biometrika* 97(2):321-332, doi 10.1093/biomet/asq006.
+- Studies that arrive one after another can be handled by keeping running summaries. Luo L, Song PXK (2020), *J R Stat Soc B* 82(1):69-97, doi 10.1111/rssb.12352. Wang C et al. (2018), Online updating method with new variables for big data streams, *Can J Stat* 46(1):123-146, doi 10.1002/cjs.11330, covers a variable that only later studies measured, by correcting the earlier summaries for bias.
+- The least that must be sent has a theory. Zhang Y, Duchi J, Jordan MI, Wainwright MJ (2013), *NeurIPS* 26, give lower bounds on the communication needed to estimate a mean or a linear regression at the best possible rate. The target is fixed before anything is sent.
+- A review: Gao Y et al. (2022). A review of distributed statistical inference. *Stat Theory Relat Fields* 6(2):89-99, arXiv 2304.06245. Names differences between sites as an open problem.
+
+**Which summaries help most has been compared, for a different purpose.** Huang MY, Qin J, Huang CY, arXiv 2603.01378, compare three kinds of published means for sharpening the estimates of a study that already has its data. Covariate means within groups of the outcome helped most for continuous outcomes.
+
+**A different adjustment is a known problem in meta-analysis.** Fibrinogen Studies Collaboration (2009). *Stat Med* 28(8):1218-1237, doi 10.1002/sim.3540. Only 14 of 31 cohorts had every confounder. Combines partly and fully adjusted estimates.
 
 **Planning from earlier estimates goes wrong even when the question is the same.**
 
 - van Zwet EW, Goodman SN (2022). How large should the next study be? *Stat Med* 41(16):3090-3101, doi 10.1002/sim.9406. After one result with p = 0.05, an exact repeat needs about 16 times the sample size for 80% power.
 - Roloff V, Higgins JPT, Sutton AJ (2013). Planning future studies based on the conditional power of a meta-analysis. *Stat Med* 32(1):11-24, doi 10.1002/sim.5524. Sizes new studies by what they add to the pooled result.
+- Murayama K, Usami S, Sakaki M (2022). Summary-statistics-based power analysis. *Psychol Methods*, doi 10.1037/met0000330. A way to size a new mixed-model study from summary statistics.
 - Al Amer FM, Lin L (2025). Prediction performance of earlier studies for later studies in Cochrane reviews. *J Eval Clin Pract* 31(4):e70172, doi 10.1111/jep.70172 (a correction was published in 2026 and could not be read). Asks how often later trials agree with earlier ones, not how to size them.
 
 **Published studies are a selected set.** Turner EH et al. (2008), *NEJM* 358(3):252-260, doi 10.1056/NEJMsa065779. Of 74 antidepressant studies registered with the FDA, 31% were never published, and the published effects were 32% larger.
 
 **Small shareable results have been tried.** Nanopublications package one claim with its source. Kuhn T et al. (2018), arXiv 1809.06532, count more than 10 million, mostly from a few life science databases, with 41 distinct creator identifiers. A nanopublication need not hold the numbers a later study would need, and that paper reports no use in planning one.
 
-To our knowledge, nobody has measured how much a study must share for the next study to be designed well when its question has changed. That rests on a targeted search, not a systematic review.
+**What is still open.** In the work above, the summaries serve a model that is known when they are made, or a new study that already has data to correct them with. A planner has neither: the question has changed since the summaries were made, and no one has been recruited. To our knowledge, nobody has measured how well each kind of shared result plans the next study in that position, or how often it makes an open question look answered. That rests on a targeted search, not a systematic review.
 
 ## 3. What is compared
 
@@ -89,6 +101,24 @@ $$
 where v is the variance that one person contributes to the coefficient (n times the squared standard error).
 
 If the shared results can't be refitted to the new question, the team uses the closest answer it has. That is what teams do with a published estimate now.
+
+### A choice still open in this draft: add a pilot?
+
+*For review. This is not part of the plan yet, and this part is removed or written in before merging.*
+
+Transfer learning suggests a cheaper way to handle a new adjustment than sharing more. The new team first recruits a small pilot with every covariate, fits both the old model and the new one in it, and moves the published estimate by the difference. The two fits use the same people, so much of the noise cancels.
+
+Theory for the best case, where the published estimate is exactly right for the old question, gives the share of real effects missed (10% intended):
+
+| Correlation between the two fits | Pilot of 5% of the study needed | 10% | 20% | 50% |
+|---|---|---|---|---|
+| 0.80 | 36% | 25% | 18% | 14% |
+| 0.90 | 25% | 18% | 14% | 12% |
+| 0.95 | 18% | 14% | 12% | 11% |
+| 0.99 | 12% | 11% | 11% | 10% |
+| No earlier estimate, pilot alone | 52% | 40% | 28% | 18% |
+
+So an estimate with a small pilot could be good enough where an estimate alone is not, and that would change the advice. Adding it would mean a fifth row in the comparison, "estimate plus pilot", for the "adjusted" question in part A, and one more hypothesis. It wouldn't change H1 to H4. It has no simple version for "log", where the two coefficients are in different units, and in "older" a pilot has nothing to cancel against unless it also recruits younger people.
 
 ## 4. What theory settles
 
@@ -253,7 +283,7 @@ Anything else is exploratory and labelled so.
 
 **What will be shared.** In this folder, after this file is merged and locked: a README with sources and download dates, and summary tables by blood test, exposure, question and level. No table with one row per person is committed.
 
-**What this can't show.** It covers linear models with a handful of covariates in one survey. It can't say how often real teams change the question, whether they would share a kernel if asked, or what happens when studies measure the same thing differently. Yes-or-no and survival outcomes, where no small set of sums is exact, are the natural next step.
+**What this can't show.** It covers linear models with a handful of covariates in one survey. It can't say how often real teams change the question, whether they would share a kernel if asked, or what happens when studies measure the same thing differently. Yes-or-no and survival outcomes are the natural next step. No small set of sums is exact there, and the usual substitute, slopes and curvatures at an agreed starting value (section 2), has to be made for a model chosen in advance.
 
 ## 10. Work done before registration
 
@@ -261,7 +291,12 @@ Anything else is exploratory and labelled so.
 - **Earlier use of the same survey.** The plan for P-0007 uses the biochemistry files from 2013-2014 onwards, and a separate AI session ran it on 2026-12-22. It computed healthy reference intervals and the share of people outside them, by sex. As that session described its work, it didn't relate any blood test to body mass index, smoking or income. Its results were not seen by the AI session that wrote this plan.
 - **General knowledge.** Some of these associations are well known, such as higher uric acid with higher body mass index. None was looked up, and none was used to choose the pairs.
 - **P-0005.** Its finished manuscript was read. It found that only 30% of sampled trial pairs that shared registry terms asked the same question, which is one reason this plan tests changed questions. None of its data are used.
-- **Theory.** All numbers in section 4 were computed before registration, with `code/theory.py`.
+- **Theory.** All numbers in sections 3 and 4 were computed before registration, with `code/theory.py`.
 - **Tests on made-up numbers.** The code was run on made-up tables the size of NHANES or smaller. Their results say nothing about real blood tests.
 - **Also considered.** Planning rules tested on sequences of real trials from Cochrane reviews, which would ask how to use estimates rather than what to share. The data host couldn't be reached and its terms weren't read. The 12 trial sequences used in P-0005 were judged too few, and their results have been seen.
-- **Literature.** The Distributed ComBat, Lin and Zeng, Kundu, Fibrinogen, van Zwet, Al Amer, Limpoco and Kuhn papers were read through an automated summary of their full text, Roloff the same way, and Turner as an abstract. Hedges and Olkin (1980, *Psychol Bull* 88(2):359-369) was not read; the vote-counting rule is written out in the code.
+- **Background rewritten.** On 2026-12-22, after reading the first draft, the account owner asked for the background to come from transfer learning and distributed statistics. Section 2 was rewritten and the open choice in section 3 was added. The data, the hypotheses and the decision rules didn't change.
+- **Literature.** No paper was read in full by a person or directly by the AI session. How each was read:
+  - *Automated summary of the full text, or of most of it for the longest papers:* Li, Cai and Li; Li, Cai and Duan; Chen, Owen and Shi (arXiv version); Chatterjee; Kundu; Jordan (arXiv version); Duan; Lin and Zeng; Limpoco; Gao; Huang; Fibrinogen; van Zwet; Roloff; Al Amer; Kuhn.
+  - *Automated summary of the abstract only:* Zhang; Luo and Song; Wang; Turner.
+  - *Not read:* Murayama, known only from its title and library records, and Hedges and Olkin (1980, *Psychol Bull* 88(2):359-369), whose vote-counting rule is written out in the code.
+  - *Found but couldn't be opened:* a paper on Bayesian transfer learning (arXiv 2412.02986), which may also use summary statistics.
