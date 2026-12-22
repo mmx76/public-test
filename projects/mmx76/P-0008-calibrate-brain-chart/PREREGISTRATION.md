@@ -1,0 +1,226 @@
+# Pre-registration: How many samples does it take to calibrate a brain chart?
+
+Question: [P-0008](../../../priorities/P-0008.md), "How many samples does it take to calibrate a brain chart?"
+
+Written by: AI (drafted by Claude for the account that opens the pull request). No person has run any part of this plan yet.
+
+Status of the data: no OpenBHB file has been downloaded, and no false positive rate has been computed from it. The predictions in section 6 come from probability theory and simulated data. Section 10 lists everything looked at before registration.
+
+## 1. What the question means here
+
+A brain chart gives the range of a brain measure expected in healthy people of a given age and sex. A 95% reference interval should flag 5% of healthy people. At a new site, a different scanner or sample can push that false positive rate (FPR) well above 5%.
+The remedy is to calibrate the chart with some of the site's own healthy controls. This study asks two things, with equal weight:
+
+1. **How bad is it?** What share of healthy people does an uncalibrated chart flag, site by site, across the major cortical measures from FreeSurfer's recon-all?
+2. **How many local controls fix it?** For each calibration method, what is the smallest number that brings the rate close to its target?
+
+The target is 5% in total, counting both tails. **Close** means an average total FPR of at most 7%, two points above the target. The answer for a method is therefore:
+
+> the smallest number of local controls at which the average total FPR is at most 7%, there and at every larger number tested.
+
+Only the high side is capped. A rate below 5% flags too few people, not too many, and its cost shows up as a wider interval, which is reported.
+An average hides luck: each site gets only one calibration sample. So the main figure shows the average at each sample size with a band that holds 90% of single calibration samples.
+
+## 2. What is already known
+
+- Bethlehem RAI et al. (2022). Brain charts for the human lifespan. *Nature* 604:525-533. Fits generalized gamma (GG) charts and scores new studies by estimating study offsets by maximum likelihood (out-of-sample, OOS, centile scoring). Recommends more than 100 scans for stable scores.
+- Chen AA et al. (2026). Calibration of MRI-based reference intervals to new samples. *Imaging Neuroscience* (preprint doi 10.1101/2025.11.25.690453). Introduces ReForm, which recalibrates an interval by conformal prediction, with Box-Cox t (BCT) charts of one measure. Recommends 80 samples for a 95% interval.
+- Sharma N et al. (2026). Transferable conditional brain charts link cortico-subcortical structure to Alzheimer's disease progression. arXiv 2610.21660. Re-estimates one, two or four parameters of a chart from 5 to 100 local people. Location alone gave the best overall fit at 20, and all four matched or beat it from about 50. It does not report FPR.
+- Adamson C et al. (2026). *Human Brain Mapping* 47(3):e70476. Stabilizes OOS offsets in small samples with repeat scans, and notes unstable estimates at 100 or fewer.
+- Crawford JR, Howell DC (1998). Comparing an individual's test score against norms derived from small samples. *The Clinical Neuropsychologist* 12(4):482-486. Compares one person with a small control group using a t distribution and a factor for the group's size. The prediction adjustment below is the same idea.
+- Kia SM et al. (2022). Closing the life-cycle of normative modeling using federated hierarchical Bayesian regression. *PLOS ONE*. Bayesian charts that adapt to new sites, another route to carrying uncertainty about a site.
+
+In the GAMLSS-based papers above, and in the *gamlss2charts* package, we found no OOS centile scoring that widens the interval for having few local controls. That is a search of a few sources, not a systematic review.
+
+## 3. Data
+
+| Source | In `datasets/`? | Access and terms | Use |
+|---|---|---|---|
+| OpenBHB, the public training and validation parts: FreeSurfer measures by Desikan region, participant table, quality-control table, site labels | Not on the restricted list or the no-AI list | CC BY-NC-SA 3.0. Its Hugging Face page says that downloading means agreeing to the strictest data use agreement among its ten source studies. No page read mentions AI tools. The account owner accepts those terms before any download | All real-data analyses |
+
+Before any file is opened, the source studies' own terms are checked, including what they say about AI tools. A study whose terms forbid them is left out, and the change is recorded in an amendment. No data are committed, only code and summary tables, which carry OpenBHB's CC BY-NC-SA terms.
+
+OpenBHB holds healthy controls only, one scan each: 5,330 people from 71 sites in 10 studies, with a mean age of 25. The public parts hold 3,984 of them.
+
+### Sample
+
+- Age, sex and site recorded, and every measure below present and positive.
+- OpenBHB's own quality rule (Euler number above -217). No further rule is added.
+- A **site** is OpenBHB's official label, a pair of acquisition site and scanner setting.
+- At a target site, people outside the 1st to 99th percentile of the chart's training ages are left out.
+- Anyone who can be identified as a repeat participant or relative at the same site is kept once, because both break the assumption that people are exchangeable.
+
+### Measures
+
+- **Main set (204):** cortical thickness, surface area and gray matter volume in each of the 68 Desikan regions.
+- **Global (3), reported separately:** mean cortical thickness (average over regions, weighted by area), total surface area and total cortical gray matter volume (sums over regions).
+
+OpenBHB's FreeSurfer tables cover the cortex only. They have no subcortical, ventricular, white matter or intracranial volumes, so this study can't speak to those. OpenBHB's subcortical volumes come from other software (CAT12) and are not used. The curvature measures and the standard deviation of thickness are available but left out, because few brain charts use them.
+
+### Which sites
+
+| Use | Controls a site needs | Sites expected |
+|---|---|---|
+| Part 1, uncalibrated FPR | 20 | about 40 to 50 |
+| Part 2, main analysis (5 to 50 local controls, at least 20 left to test) | 70 | about 12 to 17 |
+| 80 local controls | 100 | about 10 to 12 |
+| 120 local controls | 140 | about 5 to 7 |
+| 199 local controls, ReForm's minimum for a 99% interval | 219 | about 3 to 6 |
+
+OpenBHB's pages give no count per site, so these are estimates. For ABIDE I and II and CoRR they come from the studies' own participant tables, scaled by the public share of OpenBHB (75%). For the rest they come from published totals, with assumed splits between scanners where the split is unknown, so the last rows are the least certain.
+The actual counts are posted in an amendment after the download and before any rate is computed. If fewer than 5 sites qualify for the main analysis of part 2, it is reported as a description without H2 to H4.
+
+## 4. Charts
+
+- **Families:** GG, as in Bethlehem et al. (2022), and BCT, as in Chen et al. (2026). Both are fitted to every measure, and neither is chosen over the other after seeing results.
+- **Location and scale:** a smooth term for age, a fixed effect of sex and a random effect of site, each with a log link. A log link makes a site offset a percentage change.
+- **Skewness (both families) and tail weight (BCT):** constant.
+- **Software:** the R package *gamlss2*, with its default smooths, at the commit pinned by *gamlss2charts*.
+
+Site random effects follow Bethlehem et al. (2022). Chen et al. (2026) had no site term. Leaving it out here would count differences between sites as spread between people, and so widen every interval.
+
+**Every site is new to its chart.** Sites are grouped so that no one's own institution helps build their chart: by institution for ABIDE I, ABIDE II and CoRR, which share several, and by study for the rest. The groups are split at random into five folds of similar size (seed 20261222). Each chart is fitted on four folds and used on the fifth with site effects set to zero.
+
+A chart that doesn't converge is refitted once with more iterations. If it still fails, that measure is dropped for that family and listed.
+
+## 5. Methods compared
+
+Let F be the chart's distribution for a person's age and sex, and let n be the number of local controls used for calibration. The interval has a target rate of alpha = 5%.
+
+**Unadjusted.** The interval runs from the chart's 2.5th to 97.5th percentile.
+
+**OOS refit.** The chart is held fixed. The site's offsets in log location and log scale are estimated from the n controls by maximum likelihood. A person's centile under the refitted chart is turned into a z-score:
+
+$$
+r = \Phi^{-1}\left(\hat F_{\mathrm{site}}(y)\right)
+$$
+
+The plain version flags a person when |r| > 1.96. It treats the estimated offsets as if they were known.
+
+**OOS refit with prediction adjustment.** The same offsets, with a cutoff that allows for estimating two of them from n people:
+
+$$
+|r| > t_{n-1,0.975} \sqrt{\frac{n+1}{n-1}}
+$$
+
+Here t is the 97.5th percentile of a t distribution with n - 1 degrees of freedom. The usual textbook factor is the square root of 1 + 1/n, for a standard deviation that divides by n - 1. Maximum likelihood divides by n, which gives the factor above. The cutoff is 3.40 at n = 5, 2.50 at n = 10, 2.20 at n = 20 and 2.07 at n = 40.
+This is exact when the z-scores are normal with a shifted mean and spread. For GG and BCT it is an approximation, applied on the z-score scale and checked in section 6.
+
+**ReForm.** Each bound of the unadjusted interval is moved by a conformal correction. With L and U the unadjusted bounds, the n controls give the residuals
+
+$$
+e_i^{L} = L(x_i) - y_i
+\qquad
+e_i^{U} = y_i - U(x_i)
+$$
+
+and each bound moves outward by the k-th smallest of its own residuals (inward if that is negative), where
+
+$$
+k = \min\left(\left\lceil (1-\alpha/2)(n+1) \right\rceil, n\right)
+$$
+
+A 2.5% tail needs at least 39 controls. Below that the largest residual is used, as in version 0.1.0 of the *ReForm* package, and the guarantee no longer holds.
+
+## 6. What theory and simulation predict
+
+If the local z-scores are normal apart from a shift and a change of spread, the average rate and its band can be computed. Each cell gives the average total FPR, with the range that holds 90% of single calibration samples in brackets:
+
+| Local controls | Plain refit | Adjusted refit | ReForm |
+|---|---|---|---|
+| 10 | 11.0% (1.4 to 28.7) | 5.0% (0.2 to 17.3) | 18.2% (3.7 to 39.4) |
+| 20 | 7.8% (1.8 to 17.6) | 5.0% (0.8 to 12.8) | 9.5% (1.8 to 21.6) |
+| 30 | 6.8% (2.1 to 13.9) | 5.0% (1.3 to 11.0) | 6.5% (1.2 to 14.9) |
+| 40 | 6.3% (2.3 to 12.1) | 5.0% (1.6 to 10.1) | 4.9% (0.9 to 11.3) |
+| 50 | 6.1% (2.5 to 11.1) | 5.0% (1.9 to 9.5) | 3.9% (0.7 to 9.1) |
+| 80 | 5.6% (2.9 to 9.3) | 5.0% (2.4 to 8.4) | 4.9% (1.7 to 9.4) |
+| **At most 7% from** | **28** | **any number** | **28** |
+
+ReForm's average dips and recovers (2.5% at 78 controls, 5.0% at 79) because its correction moves in whole ranks.
+
+**The adjustment under GG and BCT.** In simulated sites, with the same spread as the chart or 15% more, the adjusted refit averaged 4.8% to 5.2% with GG and 2.9% to 4.8% with BCT, for 5 to 35 controls. It is cautious with BCT in the smallest samples. The plain refit fell to 7% or less at 30 controls with GG and 25 with BCT.
+
+**ReForm's rate is fixed by arithmetic here.** When calibration and test people are a random split of the same site, the distribution of ReForm's rate depends only on n and the number tested, whatever the site or measure, unless values are tied. So its FPR results in part 2 check the code and are not evidence about brains. What the data can show for ReForm is how wide its intervals are and what happens when the calibration controls differ from the people tested (section 8).
+The refits have no such guarantee. Their results depend on whether the chart's shape fits the site, which is the empirical question.
+
+## 7. Outcomes and analysis
+
+### Part 1: the uncalibrated chart
+
+For each site with at least 20 controls, the total FPR is the share of its people outside the unadjusted interval, averaged over the 204 measures. Reported:
+
+- the mean, median, interquartile range, 90th percentile and worst site;
+- the number of sites above 7%;
+- the same for each type of measure, for the global measures and for each region.
+
+### Part 2: how many local controls
+
+For each site with at least 70 controls, and for n = 5, 10, 15, ... 50:
+
+1. Draw n calibration controls at random 1,000 times. The rest of the site is the test set, of size m. All methods share the same draws.
+2. For each draw, compute the share of the test set outside the interval. The site's total FPR at n is the mean over the draws.
+
+This is averaged over the 204 measures within each site, and then over sites with equal weight. The same sites are used at every n, so the curve doesn't move because sites drop out. **The answer for a method is the smallest n at which this average is at most 7%, there and at every larger n tested.** If it isn't reached by 50, the answer is "more than 50". Sizes of 60, 80, 100 and 120 are reported for the sites that allow them.
+
+**The band.** The rate for one draw is measured on few people, so its spread mixes real differences between calibration samples with luck in who is tested. The counts X over the 1,000 draws are fitted with a beta-binomial model, which separates the two:
+
+$$
+X \mid p \sim \mathrm{Binomial}(m, p)
+\qquad
+p \sim \mathrm{Beta}(a, b)
+$$
+
+The band runs from the 5th to the 95th percentile of the fitted p, averaged over measures and sites. It uses only sites with at least 60 people left to test, because it came out too narrow with fewer in simulation (section 10). The average rate needs no such correction.
+
+Confidence intervals for both parts are 95% percentile intervals from 10,000 bootstrap samples of the groups in section 4. Regions and sites within a group are kept together.
+
+### Hypotheses and decision rules
+
+- **H1 (uncalibrated charts are not close).** The mean total FPR across sites is above 7%. Supported if the lower confidence limit is above 7%.
+- **H2 (the adjusted refit is close with few controls).** With 10 local controls, the average rate of the adjusted refit is at most 7%. Supported if the upper confidence limit is at most 7%.
+- **H3 (the plain refit is not).** With 10 local controls, the average rate of the plain refit is above 7%. Supported if the lower confidence limit is above 7%.
+- **H4 (location alone never gets close).** Re-estimating only the site's location leaves the average rate above 7% at every n from 5 to 50. Supported if the lower confidence limit is above 7% at every n.
+
+A hypothesis is supported only if its rule holds for both GG and BCT. If the opposite limit crosses the threshold in both, it is contradicted. Anything else is inconclusive. No correction is made across the four, and all are reported.
+
+H4 could well fail. More controls can't correct a wrong spread, so location alone settles at a rate set by the sites. It settles above 7% only if spread at the sites is about 8% larger than the chart's or more. At 15% larger it settles at about 9%, and a site with a smaller spread than the chart falls below 5%.
+
+## 8. Secondary analyses
+
+1. **One to four parameters.** Refits of location only; location and scale; plus skewness; plus tail weight (BCT only). These use the plain cutoff, since the adjustment is derived for two parameters.
+2. **Per tail.** Each tail against its own 2.5% target, with 3.5% as close.
+3. **Width.** The mean width of each calibrated interval divided by the width of the unadjusted one, and how far each bound moves. Among methods that are close to the target at the same n, the narrower is preferred. With normal data and 50 controls, ReForm's interval should be about 12% wider than the adjusted refit's.
+4. **Site by site.** The number of sites within 7% at each n, for each method.
+5. **90% and 99% intervals,** with the margin in the same proportion to the target, as in the table below. Few sites can support the 99% interval, so it will rest partly on data simulated from the fitted charts.
+6. **Controls who differ from the people tested.** At sites with at least 80 people, 30 controls are drawn from the younger half and tested on the older half, and the reverse. Random halves of the same size are the comparison. This is where ReForm's guarantee can fail.
+7. **Agreement with theory.** The observed average and band at each n against section 6, by family.
+
+The number of local controls predicted by theory for each interval, by the main rule:
+
+| Interval | Target | Close | ReForm's minimum | Plain refit | Adjusted refit | ReForm |
+|---|---|---|---|---|---|---|
+| 90% | 10% | 14% | 19 | 18 | any number | 14 |
+| 99% | 1% | 1.4% | 199 | 60 | any number | 142 |
+
+ReForm can be close to the target below its minimum, where the guarantee no longer holds.
+
+Anything else is exploratory and labelled so.
+
+## 9. Code, checks and deviations
+
+The analysis code is written and tested on simulated data before any OpenBHB rate is computed. The refits are repeated millions of times, so they use a fast version written for this study. It must match *gamlss2charts* to within 0.01 in z-score on 200 calibration samples, and the ReForm step must match the *ReForm* package. Both packages have known bugs, which the checks avoid: *gamlss2charts* counts the site adjustment twice with recent versions of *gamlss2*, so the pinned version is used.
+
+Any change to this plan goes in a dated `AMENDMENT-YYYY-MM-DD.md` beside this file before the affected analysis is run. If *gamlss2* can't be installed, the replacement is named in an amendment before any chart is fitted.
+
+**What will be shared.** In this folder, after this file is merged and locked: the code, the tests on simulated data, a README with the data source, download date and terms, and summary tables by site and method. No participant-level table is committed.
+
+## 10. Work done before registration
+
+- **An earlier version of this study exists and its results were seen.** The account owner ran a similar comparison of these methods with data from a restricted collection, not named here, whose terms don't allow its results to be shared. The prediction adjustment was exploratory there and is planned from the start here. The hypotheses were written knowing those results and are not blind predictions. No number, table or figure from it is used here.
+- **Some people may be in both.** The restricted collection includes at least ABIDE, IXI, Narratives and the Brain Genomics Superstruct Project, all of them sources of OpenBHB. This study is not independent of the earlier one.
+- **ABIDE has been used by this account.** The analysis for [P-0001](../../../priorities/P-0001.md) read FreeSurfer measures of ABIDE I and II. It computed no share outside a reference interval.
+- **A companion plan uses the same data.** [P-0007](../../../priorities/P-0007.md), "How many samples does it take to verify a reference interval?", by the same account, uses OpenBHB to ask how many people it takes to notice that an interval doesn't transfer. This plan asks how many it takes to fix it. Both estimate the uncalibrated rate at some of the same sites, with different charts, so their results overlap.
+- **Read:** OpenBHB's project, IEEE DataPort and Hugging Face pages, a paper that lists its FreeSurfer measures, and the works in section 2 (some as abstracts or summaries only).
+- **Counted:** healthy controls per site in the participant tables of ABIDE I, ABIDE II (16 of its 19 collections) and CoRR (34 of its 35), to estimate the number of usable sites. No brain measure was read.
+- **Computed from theory or simulated data:** the predictions in section 6 and two checks of section 7. The band was checked in simulated sites of 70, 110 and 200 people, 30 of each, with 400 draws. With 60 or more people left to test, its limits were within 1.5 points of the truth on average. With 20 left, they were off by up to 3.1 points. The rule was checked in 60 simulated studies of 10 sites: with a margin of two points the plain refit's answer came out at 30 in at least 9 of 10 studies, while a margin of one point gave anything from 45 to 65.
+- **An earlier draft of this plan,** not published, judged methods by the chance that one calibration sample leaves the rate above 10%. The account owner replaced it with the average rate before any data were downloaded.
