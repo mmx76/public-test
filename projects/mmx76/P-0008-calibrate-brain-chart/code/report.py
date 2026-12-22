@@ -1,4 +1,4 @@
-"""Main results of the plan: part 1, the answer for each method, the band, the distance from the target, and H1 to H5.
+"""Main results of the plan: part 1, the answer for each method, the band, the distance from the target, and H1 to H4.
 Usage: python3 report.py out_dir people.csv"""
 import glob, sys
 import numpy as np, pandas as pd
@@ -14,7 +14,7 @@ def verdict(sup, con): return "supported" if all(sup) else "contradicted" if all
 
 def main(out, people, B=10000):
     t = pd.concat(pd.read_csv(f) for f in glob.glob(f"{out}/*.csv")); t = t[~t.measure.isin(GLOBAL)]
-    grp = pd.read_csv(people).drop_duplicates("site").set_index("site").group; H = {k: ([], []) for k in ("H1", "H2", "H3", "H4", "H5")}
+    grp = pd.read_csv(people).drop_duplicates("site").set_index("site").group; H = {k: ([], []) for k in ("H1", "H2", "H3", "H4")}
     def add(h, s, c): H[h][0].append(bool(s)); H[h][1].append(bool(c))
     for fam, f in t.groupby("family"):
         u = site_table(f[f.arm == "unadjusted"], "total"); m, lo, hi = boot(u.to_numpy(), grp[u.index].to_numpy(), B)
@@ -28,14 +28,13 @@ def main(out, people, B=10000):
             A, Bb = (q.pivot(index="site", columns="measure", values=x).to_numpy() for x in ("beta_a", "beta_b"))
             print("  ", arm.ljust(9), np.round(r.to_numpy(), 3), "answer", answer(MAIN, r) or f"more than {MAIN[-1]}", "band at 10", np.round(band(A, Bb), 3))
         add("H2", hi[5, "adjusted"] <= LIM, lo[5, "adjusted"] > LIM); add("H3", lo[5, "plain"] > LIM, hi[5, "plain"] <= LIM)
-        l = lo.xs("loc", level="arm").reindex(MAIN); h = hi.xs("loc", level="arm").reindex(MAIN); add("H4", (l > TARGET).all(), (h <= TARGET).any())
         # distance from the target: sites with at least 60 people left to test; the same sites for both methods at each n
         q = c[c.beta_a.notna()]; q = q.assign(dist=distance(q.beta_a.to_numpy(), q.beta_b.to_numpy(), TARGET))
         for n in MAIN:
             v = site_table(q[q.n == n], "dist")[n]; b = boot(v.to_numpy(), grp[v.index].to_numpy(), B)
             print(f"  distance at {n}, {len(v)} sites:", "  ".join(f"{a} {100 * x:.1f} ({100 * y:.1f} to {100 * z:.1f})" for a, x, y, z in zip(v.columns, *b)))
             d = lambda one, two: boot((v[one] - v[two]).to_numpy()[:, None], grp[v.index].to_numpy(), B)
-            if n == 10: _, l, h = d("eb", "adjusted"); add("H5", h[0] < 0 and hi[10, "eb"] <= LIM, l[0] > 0 or lo[10, "eb"] > LIM)
+            if n == 10: _, l, h = d("eb", "adjusted"); add("H4", h[0] < 0 and hi[10, "eb"] <= LIM, l[0] > 0 or lo[10, "eb"] > LIM)
     print(); [print(k, verdict(*v)) for k, v in H.items()]
 
 if __name__ == "__main__": main(*sys.argv[1:3])

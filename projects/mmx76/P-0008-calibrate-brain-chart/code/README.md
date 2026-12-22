@@ -8,7 +8,7 @@ Written by: AI. Draft code. It has run only on made-up data: no OpenBHB file has
 | Fit the GG and BCT charts, each with a random effect of site | `fit_charts.R`, `offset_guard.R` |
 | Calibrate each site and measure | `run.py`, `calibrate.py`, `refit.py`, `ebayes.py`, `dist.py`, `betabin.py` |
 | 90% and 99% intervals, controls of a different age | `secondary.py` |
-| Site averages, the band, distance from the target, H1 to H5 | `report.py`, `summarise.py` |
+| Site averages, the band, distance from the target, H1 to H4 | `report.py`, `summarise.py` |
 | Empirical Bayes at sites unlike the chart's own | `far_sites.py` |
 | Figures 1 to 3 | `figures.py` |
 | Tests on made-up people | `test_simulated.py`, `test_pipeline.py`, `test_load.py` |
