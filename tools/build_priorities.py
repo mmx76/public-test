@@ -11,7 +11,10 @@ import json
 import re
 import sys
 
-from commons import PRIORITIES_END, PRIORITIES_START, ROOT, STATUS, load_json, numbered, question_of, today
+import subprocess
+
+from commons import (PRIORITIES_END, PRIORITIES_START, ROOT, STATUS, load_json, numbered, question_of, results_plan,
+                     today)
 
 LEGACY_NOTICE = """# Priorities list moved
 
@@ -44,12 +47,35 @@ def work_folders():
 STAGES = ("Planned", "Results posted", "In progress", "Reported")
 
 
+def added_at(rel_path):
+    """When a file first reached the branch (ISO time), or "" if git has no record of it."""
+    r = subprocess.run(["git", "log", "--diff-filter=A", "--follow", "--format=%cI", "--", rel_path], cwd=ROOT,
+                       capture_output=True, text=True)
+    found = r.stdout.split()
+    return found[-1] if r.returncode == 0 and found else ""
+
+
+def all_results():
+    """{plan folder: [{"path", "user", "added"}]}: every RESULTS.md that reports on a plan, oldest first.
+    Each folder is one run, so one person can post several (each in its own folder); none replaces another."""
+    out = {}
+    for p in sorted((ROOT / "projects").glob("*/*/RESULTS.md")):
+        rel = p.relative_to(ROOT).as_posix()
+        plan = results_plan(rel, p.read_text(encoding="utf-8", errors="replace"))
+        if plan and (ROOT / plan / "PREREGISTRATION.md").is_file():
+            out.setdefault(plan, []).append({"path": rel, "user": rel.split("/")[1], "added": added_at(rel)})
+    for runs in out.values():
+        runs.sort(key=lambda r: (r["added"] or "9999", r["path"].split("/")))
+    return out
+
+
 def preregistrations():
     """{"projects/ada/P-0001-x": {"status", "manuscripts"}} for every project folder with a PREREGISTRATION.md.
 
-    Planned: nothing reported yet. Results posted: the folder has a RESULTS.md (in any layout) and no
-    manuscript names it yet. In progress: a manuscript's text or README.md names its path. Reported: a
-    manuscript that names it has released a version. "results" links RESULTS.md whatever the status.
+    Planned: nothing reported yet. Results posted: someone posted a RESULTS.md for it (beside it, or in their
+    own folder naming it) and no manuscript names it yet. In progress: a manuscript's text or README.md names
+    its path. Reported: a manuscript that names it has released a version. "results" lists every RESULTS.md
+    for it, oldest first, whatever the status.
     """
     texts = {}
     base = ROOT / "manuscripts"
@@ -59,15 +85,16 @@ def preregistrations():
                                       for p in (m / "manuscript.md", m / "manuscript.qmd", m / "README.md") if p.is_file()),
                              any((m / "versions").glob("v*.md")) if (m / "versions").is_dir() else False)
     locks = load_json(STATUS / "prereg-lock.json", {})
+    found = all_results()
     out = {}
     for pre in sorted((ROOT / "projects").glob("*/*/PREREGISTRATION.md")):
         folder = pre.parent.relative_to(ROOT).as_posix()
         citing = [name for name, (text, _) in texts.items() if re.search(re.escape(folder) + r"(?![\w-])", text)]
         released = any(texts[name][1] for name in citing)
-        results = (pre.parent / "RESULTS.md").is_file()
+        results = found.get(folder, [])
         out[folder] = {"status": "Reported" if released else "In progress" if citing
                        else "Results posted" if results else "Planned",
-                       "results": f"{folder}/RESULTS.md" if results else "",
+                       "results": results,
                        "manuscripts": citing,
                        "locked": str((locks.get(f"{folder}/PREREGISTRATION.md") or {}).get("locked_at", ""))}
     return out

@@ -34,7 +34,7 @@ If the person hasn't said what to work on, suggest a few open things of differen
 ## 3. Pre-registrations
 
 - Explore anything. Pre-register when you want to test a hypothesis, and label the rest exploratory. If the plan uses a restricted dataset that isn't in `datasets/restricted.txt`, add it to the list too. A pre-registration is `PREREGISTRATION.md` in its own folder; merge it before the work it plans, since git history shows the order.
-- When a pre-registered analysis is done, write its results in `RESULTS.md` beside the plan, in any layout; [`.github/results-template.md`](.github/results-template.md) is optional. Report every hypothesis, including those not supported, and say what differed from the plan. Write the manuscript only if the results call for one.
+- When a pre-registered analysis is done, write its results in `RESULTS.md` beside the plan, in any layout; [`.github/results-template.md`](.github/results-template.md) is optional. Report every hypothesis, including those not supported, and say what differed from the plan. Write the manuscript only if the results call for one. To run someone else's plan, put `RESULTS.md` in a folder of the person's own, `projects/<their-github-name>/P-NNNN-<name>/`, with a line `Pre-registration: projects/<owner>/<folder>`; a second run goes in a new folder.
 - On merge it is locked. Changes go in a dated `AMENDMENT-YYYY-MM-DD.md` beside it.
 - One folder per plan; several plans may answer the same question.
 
