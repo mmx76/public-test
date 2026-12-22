@@ -1,24 +1,12 @@
-# Results of the P-0011 minimum shared results plan
+# Full results of the P-0011 minimum shared results plan
 
 Written by: AI (Claude). No person has checked these numbers yet.
 
 The analysis was run on 2026-12-22 with the locked plan's code, unchanged, after the plan merged. There was no amendment and no deviation. The results stayed unread until the plan in `../../P-0011-lasting-evidence/` was locked too.
 
-**In short:** one part of one hypothesis was supported and the rest were inconclusive. None was contradicted.
+The answer and the verdict on each hypothesis are in [RESULTS.md](../RESULTS.md). This page holds the details.
 
-## Verdicts
-
-Shares are averages over pairs of a blood test and an exposure, with 95% intervals from resampling blood tests.
-
-| Hypothesis | Result | Limit | Verdict |
-|---|---|---|---|
-| **H1** (main). "Adjusted": plans from estimates miss too many effects, plans from raw data don't | Estimates 23.9% (16.0 to 30.9), raw data 14.8% (7.4 to 22.6), 34 pairs | 20% | Inconclusive |
-| **H2, older.** Estimates are good enough | 20.4% (13.8 to 28.0), 23 pairs | 20% | Inconclusive |
-| **H2, log.** Estimates are good enough | 9.7% (4.1 to 16.3), 34 pairs | 20% | **Supported** |
-| **H3.** "Adjusted", no effect: estimates from everyone look answered too often | 12.8% (9.3 to 16.7), 54 pairs | 10% | Inconclusive |
-| **H4.** Estimates from everyone give fewer false answers than raw data from the significant few | Difference 1.5 points (-2.3 to 4.9), 54 pairs | 0 | Inconclusive |
-| **H5.** Estimate plus a 10% pilot is good enough | 25.6% (19.4 to 31.0), 34 pairs | 20% | Inconclusive |
-| **H6.** Sharing only significant results at least doubles the effects missed next | Ratio 2.26 (1.96 to 2.62), 33 pairs | 2 | Inconclusive |
+## First check and the same question
 
 First check: with no effect, raw data shared by everyone looked answered 5.0% of the time (4.9 to 5.2), as they should.
 
@@ -26,7 +14,7 @@ For the same question, estimates (10.3% missed, 6.1 to 15.2) did as well as raw 
 
 ## What publication bias costs
 
-Five earlier studies of 200 people each. The two columns share the same thing, either from every study or only from the significant ones.
+Five earlier studies of 200 people each. Brackets hold 95% intervals from resampling blood tests. The two columns share the same thing, either from every study or only from the significant ones.
 
 | Next question | Shared | Outcome | Everyone shares | Only significant studies share | Ratio |
 |---|---|---|---|---|---|
