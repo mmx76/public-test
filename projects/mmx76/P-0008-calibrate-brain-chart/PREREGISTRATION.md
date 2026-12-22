@@ -20,7 +20,7 @@ The target is 5% in total, counting both tails. **The limit is double the target
 
 This is the primary outcome. Only the high side is capped. A rate below 5% flags too few people, not too many, and its cost shows up as a wider interval.
 
-**The secondary outcome has no cutoff.** It is the distance of the rate from 5%, in either direction, at each number of controls. A method that is often far too low or far too high does badly here even if its average looks right.
+**The secondary target is exactly 5%.** We report how far each method lands from it, in either direction, at each number of controls. There is no pass or fail. A method that is often far too low or far too high does badly here even if its average looks right.
 
 Doubling is a judgment, not a standard. It has a precedent in laboratory medicine: the usual check of a borrowed reference interval accepts it when at most 2 of 20 healthy people, 10%, fall outside, though the article that describes it gives no reason for that cutoff (Ozarda et al. 2019). It is also the main case in the companion plan, [P-0007](../../../priorities/P-0007.md). Limits on a laboratory's bias are stricter. The usual one, a quarter of the spread between people (Koerbin et al. 2014), would put only about 5.7% outside if values are normal. This is one reason for the secondary outcome.
 
@@ -191,7 +191,7 @@ So it is a trade. A typical site gets a much steadier result from few controls. 
 **ReForm's rate is fixed by arithmetic here.** When calibration and test people are a random split of the same site, the distribution of ReForm's rate depends only on n and the number tested, whatever the site or measure, unless values are tied. So its FPR results in part 2 check the code and are not evidence about brains. What the data can show for ReForm is how wide its intervals are and what happens when the calibration controls differ from the people tested (section 8).
 The refits have no such guarantee. Their results depend on whether the chart's shape fits the site, which is the empirical question.
 
-**Distance from 5%.** An average of 5% can hide rates that are far off on both sides. The secondary outcome is the average distance of a single calibration sample's rate from 5%, in percentage points. For the same simulated sites, "like the chart's own":
+**Distance from 5%.** An average of 5% can hide rates that are far off on both sides. The secondary target is exactly 5%, so this table gives the average distance of a single calibration sample's rate from it, in percentage points. For the same simulated sites, "like the chart's own":
 
 | Controls | Location only | Plain refit | Adjusted refit | Empirical Bayes | ReForm |
 |---|---|---|---|---|---|
@@ -233,13 +233,13 @@ $$
 
 The fitted distributions of p are pooled over measures and sites, with equal weight per site, and the band runs from the 5th to the 95th percentile of the pool. It therefore covers both kinds of luck: which controls a site draws, and which site it is. It uses only sites with at least 60 people left to test, because it came out too narrow with fewer in simulation (section 10). The average rate needs no such correction.
 
-**Distance from the target (secondary outcome).** With the same fitted distributions, the distance for one site and measure at n controls is
+**Distance from exactly 5% (secondary outcome).** With the same fitted distributions, the distance for one site and measure at n controls is
 
 $$
 D = E\left| p - 0.05 \right|
 $$
 
-It is averaged over measures and then over sites, like the rate, and drawn as a curve over n with its confidence interval for every method. It has no cutoff. It uses the same sites as the band, with at least 60 people left to test, so fewer sites count at larger n and the number is shown beside each point.
+It is averaged over measures and then over sites, like the rate, and drawn as a curve over n with its confidence interval for every method. It has no cutoff and no pass or fail. It uses the same sites as the band, with at least 60 people left to test, so fewer sites count at larger n and the number is reported. Methods are compared at the same n, where they share the same sites. A change along one curve can come from sites dropping out.
 In simulation it was right to within 0.1 points for the adjusted refit. It came out 0.1 to 0.6 points too high for location only and up to 0.5 too high for empirical Bayes, because a site's own small sample adds error that these two don't absorb. Comparisons that hang on a gap that small are not interpreted.
 
 Confidence intervals for both parts are 95% percentile intervals from 10,000 bootstrap samples of the groups in section 4. Regions and sites within a group are kept together.
@@ -306,4 +306,4 @@ Any change to this plan goes in a dated `AMENDMENT-YYYY-MM-DD.md` beside this fi
 - **Counted:** healthy controls per site in the participant tables of ABIDE I, ABIDE II (16 of its 19 collections) and CoRR (34 of its 35), to estimate the number of usable sites. No brain measure was read.
 - **Computed from theory or simulated data:** the predictions in section 6 and two checks of section 7. The table for the empirical Bayes refit used 2,500 simulated sites per row. The band was checked in simulated sites of 70, 110 and 200 people, 30 of each, with 400 draws. With 60 or more people left to test, its limits were within 1.5 points of the truth on average. With 20 left, they were off by up to 3.1 points. The distance table used 3,000 simulated sites per row, and the distance estimate was checked in 80 simulated sites each of 70, 110 and 200 people. The rule was checked in 60 simulated studies of 10 sites: the plain refit's answer came out at 12 or 15 in at least 9 of 10 studies.
 - **The empirical Bayes refit was added late.** The first version of this plan was put on a public branch without it. The account owner then suggested it, and it was added with H5 before this file was merged and before any OpenBHB file was downloaded.
-- **The limit changed before registration.** A first draft, not published, judged methods by the chance that one calibration sample leaves the rate above 10%. The account owner replaced that with the average rate and a limit of 7%, and that version was put on the public branch. On 22 December 2026 the account owner changed the limit to double the target, 10%, because a two-point margin was arbitrary. The same day the account owner made any deviation from 5% the secondary outcome. H1 to H5 were rewritten to match. No OpenBHB file had been opened at any of these points.
+- **The limit changed before registration.** A first draft, not published, judged methods by the chance that one calibration sample leaves the rate above 10%. The account owner replaced that with the average rate and a limit of 7%, and that version was put on the public branch. On 22 December 2026 the account owner changed the limit to double the target, 10%, because a two-point margin was arbitrary. The same day the account owner set exactly 5% as the secondary target, with no cutoff. H1 to H5 were rewritten to match. No OpenBHB file had been opened at any of these points.
