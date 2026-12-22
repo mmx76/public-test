@@ -176,6 +176,18 @@
    "discussion": "https://github.com/sci-commons/public-test/discussions/73",
    "preregistrations": [],
    "rank": 9
+  },
+  {
+   "id": "P-0010",
+   "question": "What can a scientist give to future scientists to reduce costs and/or redundancy?",
+   "path": "priorities/P-0010.md",
+   "votes": 0,
+   "accounts": [],
+   "closed": false,
+   "issue": "https://github.com/sci-commons/public-test/issues/75",
+   "discussion": "https://github.com/sci-commons/public-test/discussions/76",
+   "preregistrations": [],
+   "rank": 10
   }
  ]
 }
