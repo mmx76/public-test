@@ -1,0 +1,85 @@
+family,measures,method,answer,answer_at_ci_low,answer_at_ci_high
+BCT,all regions,adjusted,5,5,5
+BCT,all regions,eb,5,5,5
+BCT,all regions,ebplain,5,5,5
+BCT,all regions,loc,5,5,5
+BCT,all regions,plain,12,12,12
+BCT,all regions,reform,20,20,20
+BCT,area,adjusted,5,5,5
+BCT,area,eb,5,5,5
+BCT,area,ebplain,5,5,5
+BCT,area,loc,5,5,5
+BCT,area,plain,12,12,12
+BCT,area,reform,20,20,20
+BCT,mean_thickness,adjusted,5,5,5
+BCT,mean_thickness,eb,5,5,5
+BCT,mean_thickness,ebplain,5,5,5
+BCT,mean_thickness,loc,5,5,8
+BCT,mean_thickness,plain,12,12,12
+BCT,mean_thickness,reform,20,20,20
+BCT,thickness,adjusted,5,5,5
+BCT,thickness,eb,5,5,5
+BCT,thickness,ebplain,5,5,5
+BCT,thickness,loc,5,5,5
+BCT,thickness,plain,12,12,12
+BCT,thickness,reform,20,20,20
+BCT,total_area,adjusted,5,5,5
+BCT,total_area,eb,5,5,5
+BCT,total_area,ebplain,5,5,5
+BCT,total_area,loc,5,5,5
+BCT,total_area,plain,12,12,15
+BCT,total_area,reform,20,20,20
+BCT,total_volume,adjusted,5,5,5
+BCT,total_volume,eb,5,5,5
+BCT,total_volume,ebplain,5,5,5
+BCT,total_volume,loc,5,5,5
+BCT,total_volume,plain,12,10,15
+BCT,total_volume,reform,20,20,20
+BCT,volume,adjusted,5,5,5
+BCT,volume,eb,5,5,5
+BCT,volume,ebplain,5,5,5
+BCT,volume,loc,5,5,5
+BCT,volume,plain,12,12,12
+BCT,volume,reform,20,20,20
+GG,all regions,adjusted,5,5,5
+GG,all regions,eb,5,5,5
+GG,all regions,ebplain,5,5,5
+GG,all regions,loc,5,5,5
+GG,all regions,plain,12,12,15
+GG,all regions,reform,20,20,20
+GG,area,adjusted,5,5,5
+GG,area,eb,5,5,5
+GG,area,ebplain,5,5,5
+GG,area,loc,5,5,5
+GG,area,plain,12,12,15
+GG,area,reform,20,20,20
+GG,mean_thickness,adjusted,5,5,5
+GG,mean_thickness,eb,5,5,5
+GG,mean_thickness,ebplain,5,5,5
+GG,mean_thickness,loc,5,5,5
+GG,mean_thickness,plain,15,12,15
+GG,mean_thickness,reform,20,20,20
+GG,thickness,adjusted,5,5,5
+GG,thickness,eb,5,5,5
+GG,thickness,ebplain,5,5,5
+GG,thickness,loc,5,5,5
+GG,thickness,plain,12,12,15
+GG,thickness,reform,20,20,20
+GG,total_area,adjusted,5,5,5
+GG,total_area,eb,5,5,5
+GG,total_area,ebplain,5,5,5
+GG,total_area,loc,5,5,5
+GG,total_area,plain,15,12,15
+GG,total_area,reform,20,20,20
+GG,total_volume,adjusted,5,5,5
+GG,total_volume,eb,5,5,5
+GG,total_volume,ebplain,5,5,5
+GG,total_volume,loc,5,5,5
+GG,total_volume,plain,12,12,15
+GG,total_volume,reform,20,20,20
+GG,volume,adjusted,5,5,5
+GG,volume,eb,5,5,5
+GG,volume,ebplain,5,5,5
+GG,volume,loc,5,5,5
+GG,volume,plain,12,12,15
+GG,volume,reform,20,20,20

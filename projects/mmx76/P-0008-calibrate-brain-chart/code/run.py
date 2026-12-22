@@ -11,6 +11,12 @@ MAIN, EXTRA = [5, 8, 10, 12, 15, 20, 25, 30, 40, 50], [60, 80, 100, 120]
 ARMS = dict(main=["loc", "plain", "adjusted", "eb", "reform"], more=["three", "four"], all=None)
 COLS = "n arm total lower upper beta_a beta_b width shift_lower shift_upper".split()
 
+TAU_MAX = 1e5                                                    # above this BCT is normal to 5 digits, and larger values lose precision
+
+def params(s, fam):
+    """Chart parameters of the people in s, as arrays."""
+    p = [s[c].to_numpy(float) for c in ("mu", "sigma", "nu")]; return tuple(p + [np.minimum(s.tau.to_numpy(float), TAU_MAX)] if fam == "BCT" else p)
+
 def one(a):
     f, people, out, draws, stage = a; name = os.path.basename(f)[:-4]; measure, fam, _ = name.rsplit(".", 2); dst = f"{out}/{name}.{stage}.csv"
     if os.path.exists(dst): return name
@@ -18,7 +24,7 @@ def one(a):
     for site, s in d.groupby("site"):
         s = s.sort_values("id"); y = s.y.to_numpy(); N = len(y)       # fixed order, so all measures share the draws
         if N < 20: continue
-        par = tuple(s[c].to_numpy() for c in (["mu", "sigma", "nu"] + (["tau"] if fam == "BCT" else [])))
+        par = params(s, fam)
         _, _, lo, hi = unadjusted(y, par, fam)
         if stage != "more": rows.append((0, "unadjusted", lo + hi, lo, hi) + (np.nan,) * 5 + (site, N))
         if N >= 70:

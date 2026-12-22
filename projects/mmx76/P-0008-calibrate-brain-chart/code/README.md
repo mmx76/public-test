@@ -12,12 +12,28 @@ Written by: AI. The code was written and tested on made-up data before the plan 
 | 90% and 99% intervals, controls of a different age | `secondary.py` |
 | Site averages, the band, distance from the target, H1 to H4 | `report.py`, `summarise.py` |
 | Empirical Bayes at sites unlike the chart's own | `far_sites.py` |
+| Tables in `results/` | `tables.py`, `secondary_tables.py` |
 | Figures 1 to 3 | `figures.py` |
+| Second calculation in R, and its comparison with the main one | `second_check.R`, `compare_second.py` |
+| Whether every chart fit converged | `check_convergence.R` |
 | Tests on made-up people | `test_simulated.py`, `test_pipeline.py`, `test_load.py` |
 | Checks against *gamlss2charts* and *ReForm*, and that offsets count once | `check_packages.R`, `check_packages.py`, `check_offsets.R`, `check_offsets.py` |
 | Predictions and checks quoted in the plan | `theory3.py`, `theory4.py`, `sim4.py`, `sim7.py` to `sim12.py` |
 | Estimated site counts from source studies' participant tables | `count.py`, `usable.py` |
 
 The loader uses `openbhb_load.py` from P-0007, so set `OPENBHB_LOADER` to its folder until that is merged.
+
+To repeat the analysis, with `D` a private folder outside the repository that holds OpenBHB's four tables:
+
+```
+OPENBHB_DIR=$D python3 load_openbhb.py institutions.csv $D/ready
+python3 counts.py $D/ready/people.csv $D/ready/site_counts.csv
+Rscript fit_charts.R $D/ready/people.csv $D/ready/measures.txt $D/charts
+export OMP_NUM_THREADS=1
+python3 run.py $D/charts $D/ready/people.csv $D/out 1000 4 main
+python3 report.py $D/out $D/ready/people.csv
+```
+
+The charts take about 20 minutes and the main run about 80 minutes on four cores.
 
 Needs gcc, Python 3 with numpy, scipy, pandas and matplotlib, and R with *gamlss2* at commit `f34c742`, *gamlss*, *gamlss.dist*, *gamlss2charts* and *ReForm*. Run `python3 test_simulated.py` and `python3 test_pipeline.py` from this folder. Each takes one to two minutes on four cores.

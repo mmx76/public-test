@@ -1,0 +1,114 @@
+# Results: How many samples does it take to calibrate a brain chart?
+
+Question: [P-0008](../../../priorities/P-0008.md). Plan: [PREREGISTRATION.md](PREREGISTRATION.md), locked on 2026-12-22 before any OpenBHB file was opened. The [site counts](AMENDMENT-2026-12-22.md) were posted before any rate was computed.
+
+Written by: AI (Claude). No person has checked these numbers yet.
+
+## The question
+
+A brain chart says what range of a brain measure is normal for someone's age and sex. A 95% range should flag 5% of healthy people as unusual. At a hospital whose scanner wasn't used to build the chart, it can flag many more. The fix is to scan some healthy local people and adjust the chart to them. How many do you need?
+
+## How we tested it
+
+OpenBHB is a public collection of MRI scans of healthy people from many sites. We used 3,984 people at 64 sites and 204 measures: the thickness, area and gray matter volume of 68 regions of the cortex.
+
+We built each chart without the site being tested, and without anyone from the same institution. Then we counted how many healthy people it flagged there. Next we picked a few of the site's own people at random, adjusted the chart to them, and counted again among the rest. We repeated that 1,000 times for each number of people, from 5 to 50.
+
+We called a chart good enough if it flagged at most 10% on average, twice the 5% it should. We also measured how far each single attempt landed from exactly 5%, because a real site gets only one.
+
+We compared five ways to adjust a chart:
+
+- **Shift only:** move the chart up or down.
+- **Plain refit:** move it, and make its range wider or narrower. This is the usual way to score people from a new site.
+- **Adjusted refit:** the same, with a slightly wider cutoff that allows for having few local people.
+- **Empirical Bayes refit:** the same, but starting from how much sites usually differ. A few local people then move the chart less.
+- **ReForm:** move each end of the range by an amount read directly from the local people.
+
+**An example.** At one site with 235 healthy people, the chart for the thickness of the left pericalcarine cortex flagged 60% of them, all as too thick. After adjusting it to 10 local people, the plain refit flagged 10% on average, the adjusted refit 5%, empirical Bayes 5% and ReForm 18%. We picked this example because it shows the problem clearly. Most regions and sites are far less extreme.
+
+## What we found
+
+- **Without local people, charts flag about twice as many as they should.** The average over 44 sites was 9.7%. Sites ranged from 4% to 20%, and 14 of the 44 were above 10%. Thickness was worst, at 13%, against 7% for area and 9% for volume.
+- **The usual refit needs about 12 local people.** ReForm needs about 20.
+- **With the adjusted cutoff, 5 people were enough on average.** The same was true of empirical Bayes, and of shifting alone.
+- **An average hides luck.** With 10 people, the adjusted refit flagged 5% on average, but single attempts ran from 0% to 17%. Empirical Bayes ran from 2% to 9%, the steadiest of the five.
+- **Empirical Bayes has a weak spot.** Where a site's spread was far larger than usual for that measure, it still flagged 8% to 9% with 10 people. The adjusted refit stayed at 5%.
+
+## Our predictions, one by one
+
+The brackets are 95% intervals. We fitted two kinds of chart, GG and BCT, and a prediction counts only if both agree.
+
+| | What we predicted | GG charts | BCT charts | The line | Verdict |
+|---|---|---|---|---|---|
+| **H1** | Uncalibrated charts flag more than 10% on average | 9.7% (8.4 to 11.1) | 9.5% (8.3 to 10.9) | 10% | Inconclusive |
+| **H2** | With 5 local people, the adjusted refit flags at most 10% | 5.2% (5.2 to 5.3) | 4.0% (3.9 to 4.1) | 10% | **Supported** |
+| **H3** | With 5 local people, the plain refit flags more than 10% | 18.6% (18.5 to 18.7) | 17.7% (17.6 to 17.8) | 10% | **Supported** |
+| **H4** | With 10 local people, empirical Bayes lands closer to 5% than the adjusted refit, and flags at most 10% | 2.4 points closer (2.2 to 2.5), and 4.9% (4.5 to 5.4) | 2.2 points closer (2.1 to 2.3), and 4.8% (4.4 to 5.3) | 0 points, and 10% | **Supported** |
+
+**Read H2 to H4 with care.** Only 10 sites had enough people, and they come from 7 independent groups, so these intervals may be too narrow. Leaving out any one group changed no average by more than 0.4 points, and none of these three verdicts.
+
+H2 and H3 also had little room to fail. For a refit that moves the chart and changes its spread, theory already gives the average rate, whatever the site, as long as the chart's shape fits. Theory says 5.0% and 18.5% with 5 people. What the data add is that the shape does fit well enough, across 204 measures.
+
+ReForm's average is fixed by arithmetic when local people are picked at random, so its 20 is a check of the code and not a finding about brains.
+
+## How many local people each method needs
+
+The average share of healthy people flagged, with GG charts. The range in brackets holds 90% of single attempts.
+
+| Local people | Shift only | Plain refit | Adjusted refit | Empirical Bayes | ReForm |
+|---|---|---|---|---|---|
+| 5 | 7.5% (2 to 15) | 18.6% (1 to 51) | 5.2% (0 to 24) | 4.8% (1 to 9) | 33.3% (8 to 66) |
+| 10 | 6.3% (2 to 11) | 11.1% (1 to 28) | 5.2% (0 to 17) | 4.9% (2 to 9) | 18.2% (4 to 39) |
+| 12 | 6.1% (2 to 11) | 10.0% (1 to 24) | 5.2% (0 to 15) | 4.9% (2 to 9) | 15.4% (3 to 34) |
+| 15 | 5.9% (2 to 11) | 8.9% (1 to 21) | 5.2% (0 to 14) | 5.0% (2 to 9) | 12.5% (2 to 28) |
+| 20 | 5.8% (2 to 10) | 7.9% (2 to 17) | 5.2% (1 to 13) | 5.0% (2 to 9) | 9.5% (2 to 22) |
+| 30 | 5.6% (2 to 10) | 6.9% (2 to 14) | 5.1% (1 to 11) | 5.0% (2 to 9) | 6.5% (1 to 15) |
+| 50 | 5.4% (2 to 10) | 6.1% (2 to 11) | 5.1% (2 to 9) | 5.0% (3 to 8) | 3.9% (1 to 9) |
+| **At most 10% from** | **5** | **12** | **5** | **5** | **20** |
+
+Five was the smallest number we tried. BCT charts gave the same answers.
+
+How far a single attempt lands from exactly 5%, on average, in percentage points:
+
+| Local people | Shift only | Plain refit | Adjusted refit | Empirical Bayes | ReForm |
+|---|---|---|---|---|---|
+| 5 | 3.5 | 14.8 | 5.9 | 1.9 | 28.4 |
+| 10 | 2.3 | 7.4 | 4.1 | 1.8 | 13.5 |
+| 20 | 2.0 | 4.1 | 2.9 | 1.6 | 5.6 |
+| 30 | 1.9 | 3.0 | 2.4 | 1.5 | 3.3 |
+| 50 | 1.8 | 2.2 | 1.8 | 1.3 | 2.4 |
+
+With few local people, shifting alone lands closer to 5% than the adjusted refit, even though its average is a little higher.
+
+## Still running
+
+The planned secondary analyses aren't here yet: 90% and 99% ranges, refits that change the shape of the chart too, and local people of a different age from the people tested. They can't change the four verdicts above.
+
+## What differed from the plan
+
+- **Fewer sites.** 10 sites were large enough for the main comparison, not the 12 to 17 expected.
+- **A numerical limit.** In 79 of the 1,035 BCT charts, the estimated tail was as light as a normal curve's and its parameter was too large to compute with. It was capped at 100,000. On made-up data, a higher cap gave the same rates to within 0.02 points.
+- **Faster code.** The calibration was rewritten to run faster before any rate was computed. On made-up sites it gave the same rates as the version tested before the plan was locked.
+
+Nothing else changed. All 2,070 chart fits converged.
+
+## What this can't tell you
+
+- The local people were picked at random from the same site as the people tested. Real local controls may differ from patients in age or in other ways.
+- OpenBHB's people are mostly young, with an average age of 25, and all scans went through one processing pipeline. Differences in software between hospitals could make uncalibrated charts worse than shown here.
+- It covers the cortex only.
+- The account behind this study had already seen results of an earlier version on restricted data, as the plan discloses.
+
+## Checks
+
+We computed the main numbers a second time in R, with separate code and separate random draws.
+
+- **Uncalibrated charts:** the two agreed exactly for every site and region.
+- **Adjusted charts:** we repeated 24 of the 204 measures. From 10 local people up, the averages agreed to within 0.2 points for every method. With 5 people, the largest gap was 0.8 points. That looks like chance in the smaller second run: it was the same size for ReForm, whose right answer there is known (33.3%), and the main run gave it.
+- **The gamlss2 offset bug** named in the plan can't affect these numbers. The scripts stop if they find a version that has it.
+
+## Data, code and tables
+
+- [Tables](results/) and [code](code/README.md). `figures.py` draws the figures. The repository doesn't take pictures here.
+- Data: OpenBHB, public training and validation parts, downloaded on 2026-12-22, CC BY-NC-SA 3.0. No one's individual data are in this folder. These results carry the same license. They include results from the Brain Genomics Superstruct Project (GSP), so its Open Access Data Use Terms (22 April 2014) apply to them too.
+- Data were provided in part by the Brain Genomics Superstruct Project of Harvard University and the Massachusetts General Hospital, (Principal Investigators: Randy Buckner, Joshua Roffman, and Jordan Smoller), with support from the Center for Brain Science Neuroinformatics Research Group, the Athinoula A. Martinos Center for Biomedical Imaging, and the Center for Human Genetic Research. 20 individual investigators at Harvard and MGH generously contributed data to the overall project. The project's methods are described in Holmes et al. (2015), *Scientific Data* 2:150031.

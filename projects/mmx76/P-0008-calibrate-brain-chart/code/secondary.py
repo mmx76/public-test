@@ -5,7 +5,7 @@ import os, sys, zlib, warnings
 import numpy as np, pandas as pd
 from multiprocessing import Pool
 from calibrate import site_measure
-from run import ARMS, COLS, MAIN, EXTRA
+from run import ARMS, COLS, MAIN, EXTRA, params
 from refit import quant
 warnings.filterwarnings("ignore"); LEVELS = {.10: .20, .01: .02}          # interval's alpha: limit on the average rate, double the target
 
@@ -15,7 +15,7 @@ def one(a):
     d = pd.read_csv(f).merge(pd.read_csv(people, usecols=["id", "site", "group", "age"]), on="id"); rows = []
     for site, s in d.groupby("site"):
         s = s.sort_values("id"); y = s.y.to_numpy(); N = len(y); sd = (s.sd_mu.iloc[0], s.sd_sigma.iloc[0])
-        par = tuple(s[c].to_numpy() for c in (["mu", "sigma", "nu"] + (["tau"] if fam == "BCT" else []))); kw = dict(draws=draws, key=str(site), prior=sd, arms=ARMS["main"])
+        par = params(s, fam); kw = dict(draws=draws, key=str(site), prior=sd, arms=ARMS["main"])
         if N >= 70:
             fits = {}
             for al in LEVELS: rows += [r + (f"level_{1 - al:.2f}", site, N) for r in site_measure(y, par, fam, MAIN + EXTRA + ([199] if al == .01 else []), alpha=al, fits=fits, **kw)]
@@ -25,7 +25,7 @@ def one(a):
                 rows += [r + (nm, site, N) for r in site_measure(y, par, fam, [30], pools=(p, q), **kw)]
     if int(name.rsplit(".", 1)[1]) == zlib.crc32(measure.encode()) % 5:          # one simulated site per measure and family
         g = np.random.default_rng([3, zlib.crc32(f"{measure}.{fam}".encode())]); s = d.iloc[g.integers(0, len(d), 500)]; sd = (s.sd_mu.iloc[0], s.sd_sigma.iloc[0])
-        par = tuple(s[c].to_numpy() for c in (["mu", "sigma", "nu"] + (["tau"] if fam == "BCT" else []))); off = np.array([g.normal(0, sd[0]), g.normal(0, sd[1]), 0, 0])
+        par = params(s, fam); off = np.array([g.normal(0, sd[0]), g.normal(0, sd[1]), 0, 0])
         rows += [r + ("simulated_0.99", "simulated", 500) for r in site_measure(quant(g.random(500), par, off, fam), par, fam, [50, 80, 100, 120, 199, 300], alpha=.01, draws=draws, key=measure, prior=sd, arms=ARMS["main"])]
     t = pd.DataFrame(rows, columns=COLS + ["analysis", "site", "N"]).assign(measure=measure, family=fam); t.to_csv(dst + ".tmp", index=False); os.replace(dst + ".tmp", dst); return name
 
