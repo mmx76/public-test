@@ -18,8 +18,12 @@ on:
 permissions:
   contents: write
 
+# Its own queue: GitHub keeps one waiting run per queue and cancels an older one, so a shared
+# queue let Maintain or Auto-merge knock a waiting build out. A newer waiting build replacing an
+# older one is fine, since each build checks out main as it is when it starts. Pushes that
+# land at the same time as Maintain's are rebased and retried below.
 concurrency:
-  group: write-main
+  group: manuscripts
   cancel-in-progress: false
 
 jobs:

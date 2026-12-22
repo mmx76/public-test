@@ -22,8 +22,10 @@ permissions:
   pull-requests: read  # to list pull requests waiting for a vote
   statuses: read
 
+# Its own queue, so a waiting Manuscripts or Auto-merge run can't cancel it (or it them); each
+# run works on main as it is when it starts, and its push is rebased and retried.
 concurrency:
-  group: write-main
+  group: maintain
   cancel-in-progress: false
 
 jobs:

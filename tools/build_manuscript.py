@@ -61,8 +61,10 @@ built on request (a "/build" comment; see tools/build_request.py).
 
 Other files in a manuscript folder (a to-do list, say) are up to the people
 working on it. Nothing in a manuscript is executed: pandoc reads Markdown with
-raw LaTeX and raw blocks turned off, in its sandbox where it can, and local
-image paths are dropped from DOCX and PDF so no file outside the text is read.
+raw LaTeX and raw blocks turned off, in its sandbox where it can, and DOCX and
+PDF take only real images from the manuscript's own figures/ folder, so no other
+file is read. Formulas ($...$ and $$...$$) become MathML on the page, which
+browsers show with no script, and native equations in the DOCX and PDF.
 """
 import argparse
 import datetime as dt
@@ -373,11 +375,61 @@ def text_of(folder, at=None):
     return quarto_md(text) if name.endswith(".qmd") else text
 
 
-def safe(md_text, keep_images=True):
-    """Text pandoc may read: local image paths dropped unless kept for HTML (which only links them)."""
-    if keep_images:
+FIGURE_TYPES = {".png": (b"\x89PNG\r\n\x1a\n",), ".jpg": (b"\xff\xd8\xff",), ".jpeg": (b"\xff\xd8\xff",),
+                ".gif": (b"GIF87a", b"GIF89a"), ".webp": (b"RIFF",)}
+PDF_FIGURES = (".png", ".jpg", ".jpeg")  # what LaTeX can place in a PDF
+IMAGE = re.compile(r"!\[((?:[^\[\]]|\[[^\]]*\])*)\]\(([^)\s]*)([^)]*)\)")
+
+
+def figure_files(folder, at=None):
+    """{"figures/<name>": bytes} for the real image files in the manuscript's own figures/ folder, now or at a
+    commit: only plain files (never links) of the picture types the checks accept, whose first bytes match."""
+    out = {}
+    if at is None:
+        d = folder / "figures"
+        found = [(p.relative_to(folder).as_posix(), p) for p in sorted(d.rglob("*"))] if d.is_dir() else []
+        items = [(r, p.read_bytes()) for r, p in found if p.is_file() and not p.is_symlink()
+                 and not any(q.is_symlink() for q in p.relative_to(folder).parents if str(q) != ".")]
+    else:
+        items = []
+        for line in git("ls-tree", "-r", at, "--", rel(folder / "figures") + "/").splitlines():
+            meta, _, path = line.partition("\t")
+            mode, kind, sha = meta.split()
+            if kind == "blob" and mode in ("100644", "100755"):
+                r = subprocess.run(["git", "cat-file", "blob", sha], cwd=ROOT, capture_output=True)
+                items.append((pathlib.PurePosixPath(path).relative_to(rel(folder)).as_posix(), r.stdout))
+    for r, data in items:
+        magic = FIGURE_TYPES.get(pathlib.PurePosixPath(r).suffix.lower())
+        if magic and data.startswith(magic) and (not r.lower().endswith(".webp") or data[8:12] == b"WEBP"):
+            out[r] = data
+    return out
+
+
+def stage_figures(figs, dest):
+    """Write the figures under dest/figures/, after clearing out any left from an earlier build."""
+    d = dest / "figures"
+    if d.is_dir():
+        shutil.rmtree(d)
+    for r, data in figs.items():
+        p = dest / r
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(data)
+
+
+def safe(md_text, figures=None):
+    """Text pandoc may read for the DOCX and PDF. A leading YAML block is dropped (the title comes from the
+    README), and an image stays only when it names one of figures ("figures/<name>") exactly; any other image,
+    an outside link included, becomes "[figure: caption]", so nothing outside the manuscript's figures is read.
+    With figures None the text is returned as it is (the web page only links its images)."""
+    if figures is None:
         return md_text
-    return re.sub(r"!\[([^\]]*)\]\((?!https://)[^)]*\)", r"[figure: \1]", md_text)
+    md_text = re.sub(r"\A---\n.*?\n---[ \t]*\n", "", md_text, flags=re.S)
+    allowed = set(figures)
+
+    def keep(m):
+        path = m.group(2).strip("<>")
+        return m.group(0) if path in allowed else f"[figure: {m.group(1)}]"
+    return IMAGE.sub(keep, md_text)
 
 
 def version_commit(path):
@@ -432,11 +484,13 @@ PAGE_CSS = """<style>
 """
 
 
-def render(md, out, stem, title, top_html, html_name=None, bib="", doc_md=None):
+def render(md, out, stem, title, top_html, html_name=None, bib="", doc_md=None, figures=()):
     """HTML, DOCX and PDF from a Markdown file, if pandoc is installed; bib is references.bib's text. doc_md, if
     given, is the Markdown for the DOCX and PDF when it differs from the page's."""
     if not shutil.which("pandoc"):
         return
+    out, md = pathlib.Path(out).resolve(), pathlib.Path(md).resolve()  # pandoc runs from out/ for the figures
+    doc_md = pathlib.Path(doc_md).resolve() if doc_md else None
     refs = out / f"{stem}-references.bib"
     cite = []
     if bib.strip():
@@ -446,21 +500,27 @@ def render(md, out, stem, title, top_html, html_name=None, bib="", doc_md=None):
     top.write_text(top_html, encoding="utf-8")
     head = out / f"{stem}-style.html"
     head.write_text(PAGE_CSS, encoding="utf-8")
-    bare = out / f"{stem}-noimages.md"
-    bare.write_text(safe((doc_md or md).read_text(encoding="utf-8"), keep_images=False), encoding="utf-8")
+    # The DOCX and PDF embed only the manuscript's own figures, staged in out/figures/ and read from out/.
+    source = (doc_md or md).read_text(encoding="utf-8")
+    bare = out / f"{stem}-doc.md"
+    bare.write_text(safe(source, figures), encoding="utf-8")
+    bare_pdf = out / f"{stem}-pdf.md"
+    bare_pdf.write_text(safe(source, [f for f in figures if f.lower().endswith(PDF_FIGURES)]), encoding="utf-8")
     meta = ["--metadata", f"title={title}", "-f", READER, *cite]
-    subprocess.run(["pandoc", "--sandbox", str(md), "--standalone", "--mathjax", *meta, "--include-before-body",
+    subprocess.run(["pandoc", "--sandbox", str(md), "--standalone", "--mathml", *meta, "--include-before-body",
                     str(top), "--include-in-header", str(head), "-o", str(out / (html_name or f"{stem}.html"))], check=True)
-    subprocess.run(["pandoc", str(bare), *meta, "-o", str(out / f"{stem}.docx")], check=True)
+    where = ["--resource-path", str(out)]
+    subprocess.run(["pandoc", str(bare), *meta, *where, "-o", str(out / f"{stem}.docx")], check=True, cwd=out)
     engine = next((e for e in ("xelatex", "pdflatex") if shutil.which(e)), None)
     if engine:
-        res = subprocess.run(["pandoc", str(bare), *meta, f"--pdf-engine={engine}", "-V", "geometry:margin=1in",
-                              "-o", str(out / f"{stem}.pdf")], capture_output=True, text=True)
+        res = subprocess.run(["pandoc", str(bare_pdf), *meta, *where, f"--pdf-engine={engine}", "-V",
+                              "geometry:margin=1in", "-o", str(out / f"{stem}.pdf")], capture_output=True, text=True, cwd=out)
         if res.returncode:
             print(f"::warning::{stem}: PDF not built: {res.stderr.strip()[-300:]}")
     top.unlink()
     head.unlink()
     bare.unlink()
+    bare_pdf.unlink()
     if cite:
         refs.unlink()
 
@@ -514,11 +574,14 @@ def build(folder):
         signed += ["None yet.", ""]
     out = folder / "_build"
     out.mkdir(exist_ok=True)
+    figs = figure_files(folder)
+    stage_figures(figs, out)
     md = out / "living.md"
     md.write_text("\n".join(signed + reviews + text) + "\n", encoding="utf-8")
     doc = out / "living-doc.md"
     doc.write_text("\n".join(text + reviews + signed) + "\n", encoding="utf-8")
-    render(md, out, "manuscript", title, links_html(folder, st), html_name="index.html", bib=bib, doc_md=doc)
+    render(md, out, "manuscript", title, links_html(folder, st), html_name="index.html", bib=bib, doc_md=doc,
+           figures=sorted(figs))
     print(f"built {rel(md)}")
 
 
@@ -537,8 +600,10 @@ def build_version(folder, n, path, outdir):
     bib = bib_of(folder, at)
     refs = "\n\n## References\n\n::: {#refs}\n:::\n" if bib.strip() else ""
     md.write_text(f"> Version {n}, released {when} and frozen. {note}\n\n{text.strip() or 'No text.'}\n{refs}", encoding="utf-8")
+    figs = figure_files(folder, at)  # the figures as they were when this version was released
+    stage_figures(figs, vdir)
     render(md, vdir, f"v{n}", f"{title} (version {n})", links_html(folder, st, version=n), html_name="index.html",
-           bib=bib)
+           bib=bib, figures=sorted(figs))
     md.unlink()
     prev_at = version_commit(folder / "versions" / f"v{n - 1}.md") if n > 1 else None
     old = text_of(folder, prev_at) if prev_at else ""
@@ -755,6 +820,10 @@ def publish(folders, outdir, readme_path=None):
         for old in d.iterdir():
             if old.is_file():
                 old.unlink()
+        if (d / "figures").is_dir():
+            shutil.rmtree(d / "figures")  # figures taken out of a manuscript leave the site too
+        if (f / "_build" / "figures").is_dir():
+            shutil.copytree(f / "_build" / "figures", d / "figures")
         entry = {"name": f.name, "title": title_of(f), **status(f), "files": [], "built": []}
         for src in sorted((f / "_build").glob("*")) if (f / "_build").is_dir() else []:
             if src.suffix in (".html", ".docx", ".pdf"):
