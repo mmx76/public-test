@@ -28,3 +28,5 @@ if FIT:
     c = pd.concat(pd.read_csv(f"{charts}/{f}") for f in os.listdir(charts)); print("site SDs, location and spread:", c.sd_mu.median().round(3), c.sd_sigma.median().round(3), "true", SD)
 subprocess.run([sys.executable, "run.py", charts, f"{tmp}/people.csv", f"{tmp}/out", "40"], check=True, stdout=subprocess.DEVNULL)
 subprocess.run([sys.executable, "report.py", f"{tmp}/out", f"{tmp}/people.csv"], check=True)
+subprocess.run([sys.executable, "far_sites.py", charts, f"{tmp}/people.csv", f"{tmp}/out", f"{tmp}/far_sites.csv"], check=True)
+subprocess.run([sys.executable, "figures.py", f"{tmp}/out", f"{tmp}/figures", "Made-up data"], check=True); assert len(os.listdir(f"{tmp}/figures")) == 3
