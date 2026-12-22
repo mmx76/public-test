@@ -1,0 +1,65 @@
+site,studies,group,fold,before_age_rule,people
+3,GSP,study:GSP,0,957,957
+1,GSP,study:GSP,0,277,277
+10,IXI,study:IXI,1,268,244
+17,MPI-Leipzig,study:MPI-Leipzig,3,237,235
+15,Narratives,study:Narratives,2,166,166
+16,ABIDE1+ABIDE2,inst:KKI,4,157,153
+24,IXI,study:IXI,1,160,150
+4,CoRR,inst:Pittsburgh,2,91,91
+13,ABIDE1+ABIDE2,inst:NYU,3,103,90
+25,GSP,study:GSP,0,73,73
+36,Narratives,study:Narratives,2,61,61
+11,NPC,study:NPC,1,56,56
+57,IXI,study:IXI,1,56,52
+19,CoRR,inst:IPCAS,4,62,52
+42,ABIDE1+ABIDE2,inst:OHSU,4,57,51
+32,CoRR,inst:Beijing Normal,3,50,50
+22,CoRR,inst:Beijing Normal,3,47,47
+8,ABIDE1+ABIDE2,inst:Utah,2,45,45
+5,CoRR,inst:Berlin,3,44,44
+37,ABIDE1,inst:Michigan,2,42,42
+34,ABIDE2,inst:Georgetown,4,42,40
+28,ABIDE1+ABIDE2,inst:SDSU,2,38,38
+43,ABIDE1+ABIDE2,inst:Stanford,1,36,35
+14,RBP,study:RBP,3,34,34
+49,Localizer,study:Localizer,2,33,33
+31,CoRR,inst:IBA TRT,2,32,32
+6,Localizer,study:Localizer,2,32,32
+27,CoRR,inst:LMU Munich,4,35,32
+18,CoRR,inst:IPCAS,4,32,32
+26,CoRR,inst:IPCAS,4,28,28
+54,ABIDE1,inst:LMU Munich,4,28,27
+56,ABIDE2,inst:ONRC,4,27,27
+58,CoRR,inst:IACAS,3,26,26
+55,ABIDE2,inst:BNI,1,25,25
+0,Narratives,study:Narratives,2,24,24
+50,GSP,study:GSP,0,24,24
+23,CoRR,inst:IPCAS,4,24,24
+35,ABIDE1,inst:UCLA,3,24,24
+30,CoRR,inst:Hangzhou Normal,3,24,24
+39,ABIDE1,inst:Pittsburgh,2,23,23
+12,ABIDE1,inst:Yale,2,24,23
+41,ABIDE2,inst:Institut Pasteur,4,23,22
+40,CoRR,inst:LMU Munich,4,21,21
+48,ABIDE2,inst:ETH Zurich,1,20,20
+52,ABIDE1,inst:Trinity Dublin,4,18,18
+62,CoRR,inst:IPCAS,4,18,18
+59,ABIDE1,inst:Michigan,2,18,18
+63,ABIDE1,inst:Leuven,1,17,17
+20,CoRR,inst:Beijing Normal,3,17,17
+61,ABIDE2,inst:Trinity Dublin,4,17,17
+46,CoRR,inst:LMU Munich,4,24,16
+2,ABIDE2,inst:Indiana,4,16,16
+51,ABIDE1,inst:Caltech,2,14,14
+47,ABIDE1,inst:Olin,3,14,14
+7,CoRR,inst:IPCAS,4,14,14
+45,ABIDE1,inst:SBL,1,12,12
+44,ABIDE1,inst:Leuven,1,12,12
+9,ABIDE2,inst:Erasmus MC,2,20,12
+60,GSP,study:GSP,0,11,11
+53,ABIDE1,inst:UCLA,3,11,11
+38,ABIDE2,inst:UCLA,3,13,11
+29,CoRR,inst:IPCAS,4,11,11
+21,ABIDE1,inst:CMU,3,10,10
+33,ABIDE2,inst:UCLA,3,9,7
