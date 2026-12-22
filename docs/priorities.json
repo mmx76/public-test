@@ -23,6 +23,7 @@
      "user": "mmx76",
      "folder": "P-0001-protected-covariate-false-positives",
      "status": "In progress",
+     "results": [],
      "manuscripts": [
       "P-0001-protected-covariate-false-positives"
      ],
@@ -53,6 +54,7 @@
      "user": "mmx76",
      "folder": "P-0002-late-birth-maternal-cognition",
      "status": "Planned",
+     "results": [],
      "manuscripts": [],
      "locked": "2026-12-20T06:10:34+00:00"
     }
@@ -105,6 +107,7 @@
      "user": "mmx76",
      "folder": "P-0005-trials-building-on-trials",
      "status": "In progress",
+     "results": [],
      "manuscripts": [
       "P-0005-trials-building-on-trials"
      ],
@@ -147,6 +150,7 @@
      "user": "mmx76",
      "folder": "P-0007-verify-reference-interval",
      "status": "Planned",
+     "results": [],
      "manuscripts": [],
      "locked": "2026-12-22T00:40:54+00:00"
     }
@@ -175,6 +179,7 @@
      "user": "mmx76",
      "folder": "P-0008-calibrate-brain-chart",
      "status": "Planned",
+     "results": [],
      "manuscripts": [],
      "locked": "2026-12-22T16:35:08+00:00"
     }
@@ -227,7 +232,14 @@
      "path": "projects/mmx76/P-0011-lasting-evidence",
      "user": "mmx76",
      "folder": "P-0011-lasting-evidence",
-     "status": "Planned",
+     "status": "Results posted",
+     "results": [
+      {
+       "path": "projects/mmx76/P-0011-lasting-evidence/RESULTS.md",
+       "user": "mmx76",
+       "added": "2026-12-22T16:47:26Z"
+      }
+     ],
      "manuscripts": [],
      "locked": "2026-12-22T16:25:22+00:00"
     },
@@ -235,7 +247,14 @@
      "path": "projects/mmx76/P-0011-minimum-shared-results",
      "user": "mmx76",
      "folder": "P-0011-minimum-shared-results",
-     "status": "Planned",
+     "status": "Results posted",
+     "results": [
+      {
+       "path": "projects/mmx76/P-0011-minimum-shared-results/RESULTS.md",
+       "user": "mmx76",
+       "added": "2026-12-22T16:47:01Z"
+      }
+     ],
      "manuscripts": [],
      "locked": "2026-12-22T15:11:39+00:00"
     }
