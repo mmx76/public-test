@@ -1,4 +1,4 @@
-# Do new randomized trials build on earlier trials of the same treatment?
+# Measuring whether new randomized trials build on earlier trials of the same treatment
 
 Question: P-0005
 
