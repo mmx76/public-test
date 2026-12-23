@@ -1,0 +1,199 @@
+case	people	method	samples_until_close	low	high	rate_at_100	rate_at_end	distance_end
+healthy	normal	conformal_all	20	20	20	0.039592	0.049962	0.0058153
+healthy	normal	conformal_restart	20	20	20	0.040228	0.048579	0.0092681
+healthy	normal	conformal_window	20	20	20	0.04931	0.050162	0.019663
+healthy	normal	refit_xy_all	90	80	90	0.092807	0.053838	0.006691
+healthy	normal	refit_xy_restart	90	90	100	0.0962	0.061724	0.014636
+healthy	normal	refit_xy_window				0.10254	0.10166	0.052361
+healthy	skewed	conformal_all	20	20	20	0.039505	0.050061	0.0054198
+healthy	skewed	conformal_restart	20	20	20	0.040608	0.048542	0.0094349
+healthy	skewed	conformal_window	20	20	20	0.050187	0.048696	0.01908
+healthy	skewed	refit_xy_all	90	80	90	0.091836	0.053901	0.0063541
+healthy	skewed	refit_xy_restart	90	90	100	0.095813	0.062096	0.014782
+healthy	skewed	refit_xy_window				0.10218	0.10186	0.052457
+contaminated_20	normal	conformal_all	20	20	20	0.02487	0.032033	0.017992
+contaminated_20	normal	conformal_restart	20	20	20	0.025246	0.03159	0.019831
+contaminated_20	normal	conformal_window	20	20	20	0.032112	0.032082	0.024341
+contaminated_20	normal	refit_xy_all	60	60	60	0.064788	0.034718	0.015363
+contaminated_20	normal	refit_xy_restart	60	60	60	0.06648	0.041048	0.01848
+contaminated_20	normal	refit_xy_window	60	60	60	0.073363	0.072704	0.029178
+contaminated_20	skewed	conformal_all	20	20	20	0.029258	0.037524	0.012641
+contaminated_20	skewed	conformal_restart	20	20	20	0.029824	0.03675	0.015678
+contaminated_20	skewed	conformal_window	20	20	20	0.037246	0.038166	0.021444
+contaminated_20	skewed	refit_xy_all	70	70	70	0.07228	0.040466	0.010091
+contaminated_20	skewed	refit_xy_restart	70	70	70	0.07492	0.048054	0.015374
+contaminated_20	skewed	refit_xy_window	70	70	70	0.080633	0.081586	0.035159
+contaminated_05	normal	conformal_all	20	20	20	0.027606	0.03471	0.01534
+contaminated_05	normal	conformal_restart	20	20	20	0.028138	0.034111	0.017858
+contaminated_05	normal	conformal_window	20	20	20	0.035733	0.037109	0.021267
+contaminated_05	normal	refit_xy_all	70	70	70	0.0763	0.038354	0.011872
+contaminated_05	normal	refit_xy_restart	70	70	70	0.078816	0.046655	0.016638
+contaminated_05	normal	refit_xy_window	70	70	70	0.085155	0.086716	0.039053
+contaminated_05	skewed	conformal_all	20	20	20	0.033337	0.041889	0.008879
+contaminated_05	skewed	conformal_restart	20	20	20	0.03395	0.040916	0.012104
+contaminated_05	skewed	conformal_window	20	20	20	0.042613	0.041857	0.018802
+contaminated_05	skewed	refit_xy_all	80	70	80	0.08132	0.045328	0.006662
+contaminated_05	skewed	refit_xy_restart	80	80	80	0.084295	0.053369	0.013375
+contaminated_05	skewed	refit_xy_window	80	70	80	0.090661	0.090159	0.041746
+contaminated_10	normal	conformal_all	20	20	20	0.025385	0.03072	0.019288
+contaminated_10	normal	conformal_restart	20	20	20	0.02586	0.030033	0.021222
+contaminated_10	normal	conformal_window	20	20	20	0.032753	0.032314	0.024053
+contaminated_10	normal	refit_xy_all	70	60	70	0.068487	0.033809	0.016218
+contaminated_10	normal	refit_xy_restart	70	60	70	0.07101	0.040688	0.01914
+contaminated_10	normal	refit_xy_window	70	60	70	0.077815	0.078082	0.032792
+contaminated_10	skewed	conformal_all	20	20	20	0.030065	0.038406	0.011805
+contaminated_10	skewed	conformal_restart	20	20	20	0.030614	0.037364	0.014332
+contaminated_10	skewed	conformal_window	20	20	20	0.038758	0.038963	0.020108
+contaminated_10	skewed	refit_xy_all	70	70	70	0.07493	0.041644	0.0090377
+contaminated_10	skewed	refit_xy_restart	70	70	70	0.07769	0.048383	0.013713
+contaminated_10	skewed	refit_xy_window	70	70	70	0.084431	0.084328	0.036512
+contaminated_50	normal	conformal_all	20	20	20	0.039869	0.04998	0.0076684
+contaminated_50	normal	conformal_restart	20	20	20	0.040699	0.048092	0.011837
+contaminated_50	normal	conformal_window	20	20	20	0.050352	0.049641	0.025671
+contaminated_50	normal	refit_xy_all	90	80	90	0.093063	0.053847	0.0084791
+contaminated_50	normal	refit_xy_restart	100	90	100	0.096486	0.060635	0.015883
+contaminated_50	normal	refit_xy_window		890		0.10272	0.10118	0.053909
+contaminated_50	skewed	conformal_all	20	20	30	0.040767	0.052525	0.0080432
+contaminated_50	skewed	conformal_restart	20	20	30	0.041261	0.050859	0.011405
+contaminated_50	skewed	conformal_window	20	20	30	0.052463	0.053249	0.026389
+contaminated_50	skewed	refit_xy_all	100	90	100	0.095367	0.056645	0.009782
+contaminated_50	skewed	refit_xy_restart	100	100	110	0.09874	0.063965	0.017524
+contaminated_50	skewed	refit_xy_window				0.10711	0.10849	0.060504
+contaminated_20_both_ways	normal	conformal_all	20	20	20	0.0056831	0.0062444	0.043756
+contaminated_20_both_ways	normal	conformal_restart	20	20	20	0.0059331	0.0064872	0.043914
+contaminated_20_both_ways	normal	conformal_window	20	20	20	0.0089974	0.0090256	0.041155
+contaminated_20_both_ways	normal	refit_xy_all	50	50	50	0.036521	0.0080635	0.041937
+contaminated_20_both_ways	normal	refit_xy_restart	50	50	50	0.03943	0.014402	0.041174
+contaminated_20_both_ways	normal	refit_xy_window	50	50	50	0.04586	0.04629	0.021463
+contaminated_20_both_ways	skewed	conformal_all	20	20	20	0.0088748	0.011202	0.038798
+contaminated_20_both_ways	skewed	conformal_restart	20	20	20	0.0090436	0.011379	0.039069
+contaminated_20_both_ways	skewed	conformal_window	20	20	20	0.011763	0.012052	0.038032
+contaminated_20_both_ways	skewed	refit_xy_all	50	50	50	0.036687	0.012338	0.037662
+contaminated_20_both_ways	skewed	refit_xy_restart	50	50	50	0.038659	0.01832	0.037357
+contaminated_20_both_ways	skewed	refit_xy_window	50	50	50	0.04582	0.04566	0.020941
+change_20	normal	conformal_all	50	50	50	0.039702	0.038348	0.012378
+change_20	normal	conformal_restart	20	20	20	0.040243	0.045667	0.010777
+change_20	normal	conformal_window	20	20	20	0.049839	0.050032	0.019572
+change_20	normal	refit_xy_all	70	70	80	0.093019	0.044485	0.0085555
+change_20	normal	refit_xy_restart	70	70	70	0.095371	0.062815	0.01607
+change_20	normal	refit_xy_window				0.10209	0.10168	0.052372
+change_20	skewed	conformal_all	30	30	30	0.03986	0.032809	0.017368
+change_20	skewed	conformal_restart	10	10	10	0.040087	0.043231	0.013923
+change_20	skewed	conformal_window	20	20	20	0.050395	0.050454	0.01992
+change_20	skewed	refit_xy_all	70	60	70	0.09313	0.037453	0.013228
+change_20	skewed	refit_xy_restart	60	50	60	0.095936	0.061599	0.018366
+change_20	skewed	refit_xy_window				0.10306	0.10299	0.053602
+change_15	normal	conformal_all	30	30	30	0.039631	0.040588	0.01065
+change_15	normal	conformal_restart	20	20	20	0.039844	0.046837	0.010575
+change_15	normal	conformal_window	10	10	10	0.050185	0.050274	0.019318
+change_15	normal	refit_xy_all	60	60	60	0.092564	0.047063	0.0074604
+change_15	normal	refit_xy_restart	80	80	90	0.094736	0.063697	0.016438
+change_15	normal	refit_xy_window				0.10201	0.10258	0.053105
+change_15	skewed	conformal_all	20	20	20	0.039765	0.032051	0.018123
+change_15	skewed	conformal_restart	10	10	10	0.040339	0.043503	0.012772
+change_15	skewed	conformal_window	10	10	10	0.050443	0.05029	0.019627
+change_15	skewed	refit_xy_all	50	50	50	0.093304	0.036396	0.014118
+change_15	skewed	refit_xy_restart	60	50	60	0.09638	0.060616	0.016429
+change_15	skewed	refit_xy_window				0.10205	0.10278	0.053161
+change_40	normal	conformal_all	60	60	60	0.039211	0.034926	0.015465
+change_40	normal	conformal_restart	10	10	20	0.039631	0.044294	0.011853
+change_40	normal	conformal_window	20	20	20	0.050118	0.049339	0.018927
+change_40	normal	refit_xy_all	90	90	100	0.092458	0.040106	0.011328
+change_40	normal	refit_xy_restart	70	60	70	0.095053	0.061042	0.0156
+change_40	normal	refit_xy_window				0.10259	0.1015	0.052236
+spread_up	normal	conformal_all	140	140	140	0.039851	0.065475	0.01593
+spread_up	normal	conformal_restart	30	30	40	0.040495	0.046298	0.009911
+spread_up	normal	conformal_window	40	40	40	0.050601	0.049005	0.018858
+spread_up	normal	refit_xy_all	220	220	230	0.09272	0.074386	0.024438
+spread_up	normal	refit_xy_restart	100	100	100	0.095331	0.062495	0.014973
+spread_up	normal	refit_xy_window		500		0.10306	0.10105	0.051781
+spread_up	skewed	conformal_all	140	130	140	0.040026	0.064557	0.015076
+spread_up	skewed	conformal_restart	40	30	40	0.040534	0.046776	0.01049
+spread_up	skewed	conformal_window	40	40	40	0.049786	0.049492	0.019277
+spread_up	skewed	refit_xy_all	210	200	210	0.092685	0.073059	0.023142
+spread_up	skewed	refit_xy_restart	100	100	100	0.095296	0.063284	0.016196
+spread_up	skewed	refit_xy_window		500		0.10154	0.10147	0.052081
+spread_down	normal	conformal_all	0	0	0	0.038668	0.028195	0.021822
+spread_down	normal	conformal_restart	0	0	0	0.038987	0.04715	0.012622
+spread_down	normal	conformal_window	0	0	0	0.049752	0.049165	0.018735
+spread_down	normal	refit_xy_all	0	0	0	0.091017	0.034074	0.016022
+spread_down	normal	refit_xy_restart	0	0	0	0.093553	0.064803	0.019818
+spread_down	normal	refit_xy_window		450		0.10063	0.1006	0.051286
+spread_down	skewed	conformal_all	0	0	0	0.039957	0.023223	0.026777
+spread_down	skewed	conformal_restart	0	0	0	0.040453	0.047419	0.011697
+spread_down	skewed	conformal_window	0	0	0	0.050511	0.050763	0.019183
+spread_down	skewed	refit_xy_all	0	0	0	0.093265	0.029194	0.020829
+spread_down	skewed	refit_xy_restart	0	0	0	0.096177	0.065377	0.019611
+spread_down	skewed	refit_xy_window				0.10263	0.10243	0.053089
+change_20_gradual	normal	conformal_all	210	210	210	0.039822	0.048223	0.0084484
+change_20_gradual	normal	conformal_restart	0	0	0	0.039946	0.046077	0.01135
+change_20_gradual	normal	conformal_window	0	0	0	0.05008	0.049688	0.018533
+change_20_gradual	normal	refit_xy_all	240	230	240	0.093016	0.055186	0.00941
+change_20_gradual	normal	refit_xy_restart	230	220	230	0.094679	0.065219	0.018231
+change_20_gradual	normal	refit_xy_window		500		0.10178	0.10132	0.051897
+change_20_gradual	skewed	conformal_all	0	0	0	0.03874	0.042589	0.01035
+change_20_gradual	skewed	conformal_restart	0	0	0	0.039352	0.042752	0.01414
+change_20_gradual	skewed	conformal_window	0	0	0	0.048755	0.050722	0.019257
+change_20_gradual	skewed	refit_xy_all	220	220	230	0.092305	0.048329	0.0088114
+change_20_gradual	skewed	refit_xy_restart	230	230	240	0.0951	0.064323	0.020447
+change_20_gradual	skewed	refit_xy_window				0.10051	0.10223	0.052841
+change_20_late	normal	conformal_all	110	110	120	0.039493	0.049738	0.0073119
+change_20_late	normal	conformal_restart	20	20	20	0.039823	0.04567	0.010995
+change_20_late	normal	conformal_window	20	20	20	0.049087	0.049524	0.01899
+change_20_late	normal	refit_xy_all	140	140	140	0.092577	0.05361	0.0078569
+change_20_late	normal	refit_xy_restart	70	70	70	0.095039	0.062939	0.016429
+change_20_late	normal	refit_xy_window				0.10037	0.10191	0.052444
+change_20_late	skewed	conformal_all	90	90	90	0.039936	0.045269	0.008195
+change_20_late	skewed	conformal_restart	10	10	10	0.040506	0.042423	0.013927
+change_20_late	skewed	conformal_window	20	20	20	0.051318	0.050293	0.018949
+change_20_late	skewed	refit_xy_all	120	120	120	0.093845	0.048437	0.0073501
+change_20_late	skewed	refit_xy_restart	60	60	60	0.09725	0.059478	0.016787
+change_20_late	skewed	refit_xy_window				0.10281	0.10215	0.052789
+other_slope	normal	conformal_all	20	20	20	0.039836	0.050011	0.0056054
+other_slope	normal	conformal_all/age_20_40	30	30	30	0.045171	0.056081	0.0089586
+other_slope	normal	conformal_all/age_40_60	20	20	20	0.031341	0.039421	0.010826
+other_slope	normal	conformal_all/age_60_80	20	20	20	0.043048	0.054568	0.0076076
+other_slope	normal	conformal_restart	20	20	20	0.040556	0.048473	0.0090756
+other_slope	normal	conformal_restart/age_20_40	30	30	30	0.045934	0.054186	0.01238
+other_slope	normal	conformal_restart/age_40_60	20	20	20	0.032016	0.0383	0.013723
+other_slope	normal	conformal_restart/age_60_80	20	20	20	0.043771	0.052964	0.011112
+other_slope	normal	conformal_window	20	20	20	0.050759	0.050611	0.019492
+other_slope	normal	conformal_window/age_20_40	30	30	30	0.057697	0.05743	0.02685
+other_slope	normal	conformal_window/age_40_60	20	20	20	0.040787	0.040625	0.019754
+other_slope	normal	conformal_window/age_60_80	20	20	20	0.053888	0.053867	0.022152
+other_slope	normal	refit_xy_all	90	80	90	0.092358	0.05368	0.0062647
+other_slope	normal	refit_xy_all/age_20_40	100	100	110	0.099427	0.054305	0.0098082
+other_slope	normal	refit_xy_all/age_40_60	70	70	70	0.082042	0.052774	0.0084564
+other_slope	normal	refit_xy_all/age_60_80	100	90	100	0.095699	0.053971	0.0094509
+other_slope	normal	refit_xy_restart	100	90	100	0.095604	0.061323	0.013845
+other_slope	normal	refit_xy_restart/age_20_40	110	110	120	0.10274	0.06338	0.01886
+other_slope	normal	refit_xy_restart/age_40_60	70	70	70	0.084982	0.05861	0.015061
+other_slope	normal	refit_xy_restart/age_60_80	100	100	110	0.099178	0.062012	0.018268
+other_slope	normal	refit_xy_window				0.10262	0.10152	0.052082
+other_slope	normal	refit_xy_window/age_20_40				0.11175	0.11112	0.065735
+other_slope	normal	refit_xy_window/age_40_60	70	70	70	0.088753	0.086786	0.044616
+other_slope	normal	refit_xy_window/age_60_80				0.10747	0.10677	0.061636
+other_slope	skewed	conformal_all	20	20	20	0.03931	0.049932	0.0054607
+other_slope	skewed	conformal_all/age_20_40	40	30	40	0.064182	0.081969	0.031972
+other_slope	skewed	conformal_all/age_40_60	20	20	20	0.024019	0.030247	0.019761
+other_slope	skewed	conformal_all/age_60_80	20	20	20	0.030568	0.038662	0.011778
+other_slope	skewed	conformal_restart	20	20	20	0.039697	0.048557	0.0088554
+other_slope	skewed	conformal_restart/age_20_40	40	30	40	0.064716	0.079535	0.031829
+other_slope	skewed	conformal_restart/age_40_60	20	20	20	0.024378	0.029643	0.021618
+other_slope	skewed	conformal_restart/age_60_80	20	20	20	0.030844	0.037543	0.014779
+other_slope	skewed	conformal_window	20	20	20	0.049444	0.05039	0.018979
+other_slope	skewed	conformal_window/age_20_40	40	30	40	0.079708	0.081192	0.039143
+other_slope	skewed	conformal_window/age_40_60	20	20	20	0.031795	0.032518	0.023198
+other_slope	skewed	conformal_window/age_60_80	20	20	20	0.037876	0.038527	0.02266
+other_slope	skewed	refit_xy_all	90	80	90	0.092336	0.053711	0.0063355
+other_slope	skewed	refit_xy_all/age_20_40	100	100	110	0.099702	0.054159	0.0096477
+other_slope	skewed	refit_xy_all/age_40_60	70	70	70	0.082198	0.052725	0.0085681
+other_slope	skewed	refit_xy_all/age_60_80	100	90	100	0.09522	0.054247	0.009638
+other_slope	skewed	refit_xy_restart	90	90	100	0.094406	0.060973	0.01363
+other_slope	skewed	refit_xy_restart/age_20_40	110	100	110	0.10187	0.062939	0.019118
+other_slope	skewed	refit_xy_restart/age_40_60	70	70	70	0.083819	0.058218	0.014684
+other_slope	skewed	refit_xy_restart/age_60_80	100	90	110	0.097636	0.061791	0.017422
+other_slope	skewed	refit_xy_window				0.10082	0.10222	0.052837
+other_slope	skewed	refit_xy_window/age_20_40				0.10793	0.11388	0.067855
+other_slope	skewed	refit_xy_window/age_40_60	70	70	70	0.086752	0.087424	0.045081
+other_slope	skewed	refit_xy_window/age_60_80				0.10778	0.10555	0.060729
