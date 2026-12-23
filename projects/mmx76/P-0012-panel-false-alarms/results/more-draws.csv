@@ -1,0 +1,4 @@
+sets,sets_per_round,conformal_false_alarms,borrowed_false_alarms,raise_borrowed,raise_conformal,difference,noise_of_the_draws,without_the_fair_step,difference_2013-2014,difference_2015-2016,difference_2017-2018,difference_2021-2023
+first 200 sets,200,0.0526,0.0420,0.0000,0.0100,0.0143,0.0037,0.0028,0.0223,-0.0178,0.0015,0.0511
+further sets,800,0.0503,0.0419,0.0000,0.0050,0.0156,0.0019,0.0098,0.0320,-0.0287,0.0067,0.0525
+all sets,1000,0.0508,0.0419,0.0000,0.0050,0.0142,0.0017,0.0084,0.0289,-0.0276,0.0045,0.0511

@@ -1,0 +1,21 @@
+panel,side,method,healthy_with_any_flag,caught
+19 blood tests,high,ordinary flags,0.4894,0.8988
+19 blood tests,high,Bonferroni,0.0372,0.5538
+19 blood tests,high,BH,0.0395,0.5605
+19 blood tests,high,borrowed correlations,0.0398,0.5634
+19 blood tests,high,conformal,0.0526,0.5659
+19 blood tests,low,ordinary flags,0.4617,0.8882
+19 blood tests,low,Bonferroni,0.0359,0.5312
+19 blood tests,low,BH,0.0376,0.5369
+19 blood tests,low,borrowed correlations,0.0382,0.5411
+19 blood tests,low,conformal,0.0496,0.5417
+204 brain measures,high,ordinary flags,0.9339,0.9046
+204 brain measures,high,Bonferroni,0.0311,0.2686
+204 brain measures,high,BH,0.0352,0.2751
+204 brain measures,high,borrowed correlations,0.0435,0.3096
+204 brain measures,high,conformal,0.0495,0.2957
+204 brain measures,low,ordinary flags,0.9204,0.9017
+204 brain measures,low,Bonferroni,0.0342,0.2686
+204 brain measures,low,BH,0.0385,0.2759
+204 brain measures,low,borrowed correlations,0.0479,0.3105
+204 brain measures,low,conformal,0.0481,0.2967

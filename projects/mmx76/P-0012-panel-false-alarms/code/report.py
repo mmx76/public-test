@@ -115,6 +115,78 @@ def verdicts(D, n=39, fam="BCT"):
     (D / f"verdicts_{fam}_{n}.json").write_text(json.dumps(out, indent=1, default=float))
 
 
+SIZES = Q.SIZES
+PANEL = dict(blood="19 blood tests", brain="204 brain measures")
+
+
+def runs(D):
+    """Every finished run: (kind, family, local people)."""
+    full = dict(blood=T.DRAWS["blood"] // 25, brain=T.DRAWS["brain"] // 25); out = []
+    for kind in ("blood", "brain"):
+        for fam in ("BCT", "GG"):
+            for n in SIZES:
+                f = list((D / f"run_{kind}_{fam}_{n}").glob("*.pkl"))
+                if f and len(f) % full[kind] == 0 and (kind == "brain" or len(list((D / f"everyone_{fam}_{n}").glob("*.pkl"))) == 40): out.append((kind, fam, n))
+    return out
+
+
+def tables(D, out):
+    out.mkdir(parents=True, exist_ok=True); write = lambda rows, name: pd.DataFrame(rows).to_csv(out / f"{name}.csv", index=False, float_format="%.4f"); R = runs(D); print("finished runs:", R)
+    alarms, caught, sev, tail = [], [], [], []
+    for kind, fam, n in R:
+        S = {str(k): v for k, v in T.load(D / f"sites_{kind}_{fam}.pkl").items()}; rate, dr = site_rates(D, kind, fam, n), draws(D, kind, fam, n); E = everyone(D, fam, n) if kind == "blood" else None
+        big = [s for s in rate if kind == "blood" or S[s]["n"] >= 85]; base = dict(panel=PANEL[kind], chart=fam, local_people=n)
+        for m in METHODS:
+            v = np.array([first(rate[s][m]) for s in rate]); r = base | dict(method=NAMES[m], sites=len(v), healthy_with_any_flag=v.mean(), lowest_site=v.min(), highest_site=v.max(), sites_above_10_percent=int((v > .1).sum()), same_9_sites=np.mean([first(rate[s][m]) for s in big]))
+            if E: q = np.array([[first(x[m]) for x in E[s]["rates"]] for s in E]); r |= dict(one_set_5th=np.quantile(q, .05), one_set_95th=np.quantile(q, .95), sets_above_10_percent=(q > .1).mean())
+            alarms.append(r)
+        for size in sorted({k[0] for k in next(iter(dr.values()))[0]["catch"]}):
+            c = site_catches(D, kind, fam, n, size)
+            for m in METHODS:
+                v = np.array([first(c[s][m]) for s in c]); caught.append(base | dict(pushed_by_sd=size, method=NAMES[m], sites=len(v), caught=v.mean(), lowest_site=v.min(), highest_site=v.max(), same_9_sites=np.mean([first(c[s][m]) for s in big])))
+        for share in T.SHARES:
+            for m in METHODS:
+                v = np.mean([np.mean([r["several"][share, m] for r in x], 0) for x in dr.values()], 0); sev.append(base | dict(share_pushed=share, tests_pushed=max(1, round(share * len(next(iter(S.values()))["tests"]))), method=NAMES[m], caught=v[0], flags_that_are_false=v[1], any_false_flag=v[2]))
+        tail.append(base | {f"beyond_{t}": np.mean([np.mean([r["tails"][i] for r in x]) for x in dr.values()]) for i, t in enumerate(T.TAILS)})
+    write(alarms, "false-alarms"); write(caught, "caught"); write(sev, "several-tests-off"); write(tail, "far-tails")
+    side, plain, rule, eff, site = [], [], [], [], []
+    for kind in ("blood", "brain"):
+        S, dr = {str(k): v for k, v in T.load(D / f"sites_{kind}_BCT.pkl").items()}, draws(D, kind, "BCT", 39)
+        for d in ("high", "low"):
+            for m in METHODS[:5]:
+                v = np.mean([np.mean([r[d][m] for r in x], 0) for x in dr.values()], 0); side.append(dict(panel=PANEL[kind], side=d, method=NAMES[m], healthy_with_any_flag=v[0], caught=v[1]))
+        for s in dr:
+            p, w, c, J = S[s]["plain"], S[s]["w"], S[s]["cut"]["c"], len(S[s]["tests"]); w = np.ones(len(p)) if w is None else w
+            plain.append(dict(panel=PANEL[kind], site=s, people=len(p), one_test_flagged=np.average((p < .05).mean(1), weights=w), any_ordinary_flag=np.average((p < .05).any(1), weights=w), bonferroni=np.average((p <= .05 / J).any(1), weights=w), borrowed_correlations=np.average((p <= c).any(1), weights=w)))
+        for part, x in {v["part"]: v for v in S.values()}.items():
+            eff.append(dict(panel=PANEL[kind], reference_without=part, tests=len(x["tests"]), **{k: x["cut"][k] for k in ("effective", "nyholt", "li_ji", "galwey")}))
+        rate, got = site_rates(D, kind, "BCT", 39), site_catches(D, kind, "BCT", 39)
+        for n in [n for k, f, n in R if k == kind and f == "BCT"]:
+            u, v = (rate, got) if n == 39 else (site_rates(D, kind, "BCT", n), site_catches(D, kind, "BCT", n))
+            for s in v: site.append(dict(panel=PANEL[kind], local_people=n, site=s, people=S[s]["n"], group=S[s]["group"], **{f"any_flag_{NAMES[m]}": first(u[s][m]) for m in METHODS}, **{f"caught_{NAMES[m]}": first(v[s][m]) for m in METHODS}))
+        share = np.mean([v["cut"]["effective"] for v in S.values()]) / len(next(iter(S.values()))["tests"]); d = np.mean([first(got[s]["conformal"]) - first(got[s]["bonferroni"]) for s in got])
+        rule.append(dict(panels="all " + PANEL[kind], share_of_separate_tests=share, conformal_minus_bonferroni=d))
+        if kind == "blood":
+            for s in dr:
+                d = np.mean([r["sixes"]["conformal"][1] - r["sixes"]["bonferroni"][1] for r in dr[s]], 0); rule += [dict(panels=f"6 blood tests, {s}", share_of_separate_tests=e / 6, conformal_minus_bonferroni=float(x)) for e, x in zip(S[s]["sixes_effective"], d)]
+    K = h3_panels(D, "BCT"); S = T.load(D / "sites_brain_BCT.pkl"); e = Q.edge(np.concatenate([s["z"] for s in S.values()]), K["related"] + K["unrelated"])
+    rule += [dict(panels="6 brain measures, all people pooled", share_of_separate_tests=float(a), conformal_minus_bonferroni=float(b)) for a, b in zip(np.concatenate([K["share_related"], K["share_unrelated"]]), e)]
+    for r in rule: r["rule_says"] = X.rule(r["share_of_separate_tests"], 39); r["caught_more"] = "conformal" if r["conformal_minus_bonferroni"] > 0 else "bonferroni"
+    for kind in ("blood", "brain"):             # the correlations a reference site would share, averaged over the reference sets
+        S = T.load(D / f"sites_{kind}_BCT.pkl"); x = next(iter(S.values())); C = np.mean(list({v["part"]: v["C"] for v in S.values()}.values()), 0)
+        pd.DataFrame(C, index=x["tests"], columns=x["tests"]).round(2).to_csv(out / f"correlations-{kind}.csv", index_label="test")
+    write(side, "one-sided"); write(plain, "before-adjusting"); write(eff, "effective-tests"); write(rule, "rule"); write(site, "by-site")
+    v = [json.loads(f.read_text()) | dict(chart=f.stem.split("_")[1], local_people=int(f.stem.split("_")[2])) for f in sorted(D.glob("verdicts_*.json"))]
+    rows = []
+    for x in v:
+        for h, k in (("H1", ""), ("H2", "blood"), ("H2", "brain"), ("H3", "")):
+            y = x[h][k] if k else x[h]; few = k == "brain" and y["groups"] < 8           # the plan gives no interval below 8 groups of sites
+            rows.append(dict(chart=x["chart"], local_people=x["local_people"], hypothesis=h, panel=k or ("blood" if h == "H1" else "brain"), estimate=y["estimate"], low=None if few else y["interval"][0], high=None if few else y["interval"][1]))
+    write(rows, "hypotheses")
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "verdicts":
         verdicts(Path(sys.argv[2]), *[int(a) if a.isdigit() else a for a in sys.argv[3:]])
+    else:
+        tables(Path(sys.argv[2]), Path(sys.argv[3]))

@@ -1,5 +1,5 @@
 """Simulated panels: which method catches more, from unrelated to tightly related tests. Written by AI (Claude).
-    python3 simulate.py [sites per case] [output.tsv]
+    python3 simulate.py [sites per case] [output.tsv] [seed]
 Made-up z-scores only. Each simulated site moves the chart by a random amount, as in P-0008, and is adjusted with n local people."""
 import sys
 from multiprocessing import Pool
@@ -8,6 +8,7 @@ import panel as P
 
 TA, TB = .6, .11            # spread between sites, in SDs between people and in log spread (P-0008, section 6)
 NEW = 20                    # healthy new people per site
+SEED = int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[0].endswith("simulate.py") else 20261223
 METHODS = ("usual", "bonferroni", "bh", "shared", "conformal")
 
 
@@ -47,7 +48,7 @@ def site(g, A, n, shifts, ks, c_shared):
 def case(job):
     name, R, n, sites, shifts, ks = job
     w, v = np.linalg.eigh(R); A = v * np.sqrt(np.clip(w, 0, None)); me = P.effective_tests(R)
-    g = np.random.default_rng(20261223)
+    g = np.random.default_rng(SEED)
     r = np.array([site(g, A, n, shifts, ks, P.ALPHA / me) for _ in range(sites)])
     return name, len(R), n, me, P.nyholt(R), P.li_ji(R), P.galwey(R), r.mean(0), r.std(0) / sites ** .5, \
         [((r[:, i + 4] - r[:, i + 1]).mean(), (r[:, i + 4] - r[:, i + 1]).std() / sites ** .5) for i in range(5, r.shape[1], 10)]

@@ -1,0 +1,257 @@
+panels,share_of_separate_tests,conformal_minus_bonferroni,rule_says,caught_more
+all 19 blood tests,0.9306,0.0057,bonferroni,conformal
+"6 blood tests, 2013-2014",0.9172,-0.0119,bonferroni,bonferroni
+"6 blood tests, 2013-2014",0.9409,0.0248,bonferroni,conformal
+"6 blood tests, 2013-2014",0.9449,-0.0225,bonferroni,bonferroni
+"6 blood tests, 2013-2014",0.9175,0.0073,bonferroni,conformal
+"6 blood tests, 2013-2014",0.9674,0.0192,bonferroni,conformal
+"6 blood tests, 2013-2014",0.9864,-0.0397,bonferroni,bonferroni
+"6 blood tests, 2013-2014",0.9457,0.0138,bonferroni,conformal
+"6 blood tests, 2013-2014",0.9078,0.0323,bonferroni,conformal
+"6 blood tests, 2013-2014",0.9285,-0.0009,bonferroni,bonferroni
+"6 blood tests, 2013-2014",0.9514,-0.0248,bonferroni,bonferroni
+"6 blood tests, 2013-2014",0.9384,0.0162,bonferroni,conformal
+"6 blood tests, 2013-2014",0.9825,0.0231,bonferroni,conformal
+"6 blood tests, 2013-2014",0.9082,-0.0061,bonferroni,bonferroni
+"6 blood tests, 2013-2014",0.9696,-0.0309,bonferroni,bonferroni
+"6 blood tests, 2013-2014",0.9782,-0.0076,bonferroni,bonferroni
+"6 blood tests, 2013-2014",0.9710,0.0267,bonferroni,conformal
+"6 blood tests, 2013-2014",0.9825,0.0231,bonferroni,conformal
+"6 blood tests, 2013-2014",0.9488,0.0058,bonferroni,conformal
+"6 blood tests, 2013-2014",0.9209,-0.0073,bonferroni,bonferroni
+"6 blood tests, 2013-2014",0.9820,0.0219,bonferroni,conformal
+"6 blood tests, 2013-2014",0.9900,-0.0458,bonferroni,bonferroni
+"6 blood tests, 2013-2014",1.0005,-0.0239,bonferroni,bonferroni
+"6 blood tests, 2013-2014",0.9674,0.0048,bonferroni,conformal
+"6 blood tests, 2013-2014",0.9715,-0.0154,bonferroni,bonferroni
+"6 blood tests, 2013-2014",0.9872,-0.0406,bonferroni,bonferroni
+"6 blood tests, 2013-2014",1.0005,-0.0239,bonferroni,bonferroni
+"6 blood tests, 2013-2014",0.9862,-0.0444,bonferroni,bonferroni
+"6 blood tests, 2013-2014",0.9862,-0.0444,bonferroni,bonferroni
+"6 blood tests, 2013-2014",0.9820,0.0219,bonferroni,conformal
+"6 blood tests, 2013-2014",0.9835,0.0010,bonferroni,conformal
+"6 blood tests, 2013-2014",0.9700,-0.0462,bonferroni,bonferroni
+"6 blood tests, 2013-2014",0.9929,-0.0133,bonferroni,bonferroni
+"6 blood tests, 2013-2014",0.9630,-0.0321,bonferroni,bonferroni
+"6 blood tests, 2013-2014",0.9835,0.0010,bonferroni,conformal
+"6 blood tests, 2013-2014",0.9700,-0.0462,bonferroni,bonferroni
+"6 blood tests, 2013-2014",0.9929,-0.0133,bonferroni,bonferroni
+"6 blood tests, 2013-2014",0.9715,-0.0154,bonferroni,bonferroni
+"6 blood tests, 2013-2014",0.9700,-0.0462,bonferroni,bonferroni
+"6 blood tests, 2015-2016",0.9018,0.0723,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9385,-0.0007,bonferroni,bonferroni
+"6 blood tests, 2015-2016",0.9576,0.0100,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9205,0.0513,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9512,0.1004,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9743,0.0199,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9430,0.0513,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9170,0.0790,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9162,0.0361,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9799,0.0545,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9413,0.0691,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9791,0.0098,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9030,0.0730,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9690,0.0424,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9588,0.0906,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9479,0.0735,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9791,0.0098,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9575,0.0718,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9200,0.0443,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9845,-0.0026,bonferroni,bonferroni
+"6 blood tests, 2015-2016",0.9781,0.0478,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9806,0.0077,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9816,0.0713,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9730,0.0154,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9805,0.0517,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9646,0.0362,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9965,-0.0170,bonferroni,bonferroni
+"6 blood tests, 2015-2016",0.9806,0.0077,bonferroni,conformal
+"6 blood tests, 2015-2016",1.0011,0.0139,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9707,0.0136,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9805,0.0517,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9965,-0.0170,bonferroni,bonferroni
+"6 blood tests, 2015-2016",0.9806,0.0077,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9853,0.0108,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9805,0.0517,bonferroni,conformal
+"6 blood tests, 2015-2016",1.0078,0.0473,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9917,0.0338,bonferroni,conformal
+"6 blood tests, 2015-2016",0.9853,0.0108,bonferroni,conformal
+"6 blood tests, 2017-2018",0.9221,-0.0059,bonferroni,bonferroni
+"6 blood tests, 2017-2018",0.9382,0.0641,bonferroni,conformal
+"6 blood tests, 2017-2018",0.9519,-0.0163,bonferroni,bonferroni
+"6 blood tests, 2017-2018",0.9182,-0.0007,bonferroni,bonferroni
+"6 blood tests, 2017-2018",0.9912,-0.0128,bonferroni,bonferroni
+"6 blood tests, 2017-2018",0.9822,0.0182,bonferroni,conformal
+"6 blood tests, 2017-2018",0.9441,0.0273,bonferroni,conformal
+"6 blood tests, 2017-2018",0.9222,0.0092,bonferroni,conformal
+"6 blood tests, 2017-2018",0.9181,0.0051,bonferroni,conformal
+"6 blood tests, 2017-2018",0.9941,-0.0024,bonferroni,bonferroni
+"6 blood tests, 2017-2018",0.9449,-0.0201,bonferroni,bonferroni
+"6 blood tests, 2017-2018",0.9781,0.0397,bonferroni,conformal
+"6 blood tests, 2017-2018",0.9078,-0.0182,bonferroni,bonferroni
+"6 blood tests, 2017-2018",0.9476,0.0529,bonferroni,conformal
+"6 blood tests, 2017-2018",0.9560,0.0370,bonferroni,conformal
+"6 blood tests, 2017-2018",0.9736,-0.0132,bonferroni,bonferroni
+"6 blood tests, 2017-2018",0.9782,0.0116,bonferroni,conformal
+"6 blood tests, 2017-2018",0.9559,0.0297,bonferroni,conformal
+"6 blood tests, 2017-2018",0.9241,-0.0022,bonferroni,bonferroni
+"6 blood tests, 2017-2018",0.9577,0.0276,bonferroni,conformal
+"6 blood tests, 2017-2018",0.9918,0.0178,bonferroni,conformal
+"6 blood tests, 2017-2018",0.9831,-0.0099,bonferroni,bonferroni
+"6 blood tests, 2017-2018",0.9762,0.0219,bonferroni,conformal
+"6 blood tests, 2017-2018",0.9763,0.0107,bonferroni,conformal
+"6 blood tests, 2017-2018",0.9915,0.0432,bonferroni,conformal
+"6 blood tests, 2017-2018",0.9915,0.0432,bonferroni,conformal
+"6 blood tests, 2017-2018",0.9817,0.0064,bonferroni,conformal
+"6 blood tests, 2017-2018",0.9759,0.0009,bonferroni,conformal
+"6 blood tests, 2017-2018",0.9577,0.0276,bonferroni,conformal
+"6 blood tests, 2017-2018",0.9812,0.0300,bonferroni,conformal
+"6 blood tests, 2017-2018",0.9759,0.0009,bonferroni,conformal
+"6 blood tests, 2017-2018",0.9915,0.0432,bonferroni,conformal
+"6 blood tests, 2017-2018",0.9577,0.0276,bonferroni,conformal
+"6 blood tests, 2017-2018",0.9577,0.0276,bonferroni,conformal
+"6 blood tests, 2017-2018",0.9759,0.0009,bonferroni,conformal
+"6 blood tests, 2017-2018",0.9915,0.0432,bonferroni,conformal
+"6 blood tests, 2017-2018",0.9763,0.0107,bonferroni,conformal
+"6 blood tests, 2017-2018",0.9759,0.0009,bonferroni,conformal
+"6 blood tests, 2021-2023",0.9138,-0.0378,bonferroni,bonferroni
+"6 blood tests, 2021-2023",0.9514,0.0020,bonferroni,conformal
+"6 blood tests, 2021-2023",0.9567,-0.0270,bonferroni,bonferroni
+"6 blood tests, 2021-2023",0.9175,-0.0345,bonferroni,bonferroni
+"6 blood tests, 2021-2023",0.9701,0.0218,bonferroni,conformal
+"6 blood tests, 2021-2023",0.9835,0.0056,bonferroni,conformal
+"6 blood tests, 2021-2023",0.9418,-0.0026,bonferroni,bonferroni
+"6 blood tests, 2021-2023",0.9164,0.0019,bonferroni,conformal
+"6 blood tests, 2021-2023",0.9154,-0.0519,bonferroni,bonferroni
+"6 blood tests, 2021-2023",0.9725,-0.0355,bonferroni,bonferroni
+"6 blood tests, 2021-2023",0.9305,-0.0404,bonferroni,bonferroni
+"6 blood tests, 2021-2023",0.9860,-0.0357,bonferroni,bonferroni
+"6 blood tests, 2021-2023",0.9086,-0.0259,bonferroni,bonferroni
+"6 blood tests, 2021-2023",0.9604,0.0035,bonferroni,conformal
+"6 blood tests, 2021-2023",0.9566,0.0310,bonferroni,conformal
+"6 blood tests, 2021-2023",0.9652,0.0314,bonferroni,conformal
+"6 blood tests, 2021-2023",0.9544,-0.0021,bonferroni,bonferroni
+"6 blood tests, 2021-2023",0.9532,-0.0100,bonferroni,bonferroni
+"6 blood tests, 2021-2023",0.9418,-0.0358,bonferroni,bonferroni
+"6 blood tests, 2021-2023",0.9775,-0.0232,bonferroni,bonferroni
+"6 blood tests, 2021-2023",0.9877,-0.0408,bonferroni,bonferroni
+"6 blood tests, 2021-2023",0.9867,-0.0306,bonferroni,bonferroni
+"6 blood tests, 2021-2023",0.9912,-0.0118,bonferroni,bonferroni
+"6 blood tests, 2021-2023",0.9912,-0.0118,bonferroni,bonferroni
+"6 blood tests, 2021-2023",0.9584,0.0174,bonferroni,conformal
+"6 blood tests, 2021-2023",0.9617,-0.0186,bonferroni,bonferroni
+"6 blood tests, 2021-2023",0.9851,-0.0165,bonferroni,bonferroni
+"6 blood tests, 2021-2023",0.9867,-0.0306,bonferroni,bonferroni
+"6 blood tests, 2021-2023",0.9912,-0.0118,bonferroni,bonferroni
+"6 blood tests, 2021-2023",0.9728,0.0029,bonferroni,conformal
+"6 blood tests, 2021-2023",0.9584,0.0174,bonferroni,conformal
+"6 blood tests, 2021-2023",0.9617,-0.0186,bonferroni,bonferroni
+"6 blood tests, 2021-2023",0.9912,-0.0118,bonferroni,bonferroni
+"6 blood tests, 2021-2023",0.9687,-0.0192,bonferroni,bonferroni
+"6 blood tests, 2021-2023",0.9877,-0.0408,bonferroni,bonferroni
+"6 blood tests, 2021-2023",0.9617,-0.0186,bonferroni,bonferroni
+"6 blood tests, 2021-2023",0.9610,-0.0069,bonferroni,bonferroni
+"6 blood tests, 2021-2023",0.9877,-0.0408,bonferroni,bonferroni
+all 204 brain measures,0.7021,0.0072,conformal,conformal
+"6 brain measures, all people pooled",0.5722,0.0411,conformal,conformal
+"6 brain measures, all people pooled",0.5722,0.0411,conformal,conformal
+"6 brain measures, all people pooled",0.5736,0.0543,conformal,conformal
+"6 brain measures, all people pooled",0.5736,0.0581,conformal,conformal
+"6 brain measures, all people pooled",0.5755,0.0506,conformal,conformal
+"6 brain measures, all people pooled",0.5790,0.0539,conformal,conformal
+"6 brain measures, all people pooled",0.5801,0.0507,conformal,conformal
+"6 brain measures, all people pooled",0.5825,0.0438,conformal,conformal
+"6 brain measures, all people pooled",0.5871,0.0451,conformal,conformal
+"6 brain measures, all people pooled",0.5880,0.0455,conformal,conformal
+"6 brain measures, all people pooled",0.5881,0.0544,conformal,conformal
+"6 brain measures, all people pooled",0.5882,0.0463,conformal,conformal
+"6 brain measures, all people pooled",0.5889,0.0487,conformal,conformal
+"6 brain measures, all people pooled",0.5929,0.0383,conformal,conformal
+"6 brain measures, all people pooled",0.5929,0.0383,conformal,conformal
+"6 brain measures, all people pooled",0.5938,0.0530,conformal,conformal
+"6 brain measures, all people pooled",0.5938,0.0441,conformal,conformal
+"6 brain measures, all people pooled",0.6062,0.0317,conformal,conformal
+"6 brain measures, all people pooled",0.6111,0.0344,conformal,conformal
+"6 brain measures, all people pooled",0.6114,0.0338,conformal,conformal
+"6 brain measures, all people pooled",0.6161,0.0358,conformal,conformal
+"6 brain measures, all people pooled",0.6184,0.0268,conformal,conformal
+"6 brain measures, all people pooled",0.6205,0.0296,conformal,conformal
+"6 brain measures, all people pooled",0.6217,0.0300,conformal,conformal
+"6 brain measures, all people pooled",0.6217,0.0300,conformal,conformal
+"6 brain measures, all people pooled",0.6291,0.0314,conformal,conformal
+"6 brain measures, all people pooled",0.6291,0.0314,conformal,conformal
+"6 brain measures, all people pooled",0.6391,0.0176,conformal,conformal
+"6 brain measures, all people pooled",0.6410,0.0348,conformal,conformal
+"6 brain measures, all people pooled",0.6410,0.0348,conformal,conformal
+"6 brain measures, all people pooled",0.6437,0.0364,conformal,conformal
+"6 brain measures, all people pooled",0.6453,0.0143,conformal,conformal
+"6 brain measures, all people pooled",0.6453,0.0143,conformal,conformal
+"6 brain measures, all people pooled",0.6463,0.0317,conformal,conformal
+"6 brain measures, all people pooled",0.6463,0.0317,conformal,conformal
+"6 brain measures, all people pooled",0.6479,0.0121,conformal,conformal
+"6 brain measures, all people pooled",0.6485,0.0310,conformal,conformal
+"6 brain measures, all people pooled",0.6500,0.0272,conformal,conformal
+"6 brain measures, all people pooled",0.6506,0.0172,conformal,conformal
+"6 brain measures, all people pooled",0.6515,0.0370,conformal,conformal
+"6 brain measures, all people pooled",0.6515,0.0370,conformal,conformal
+"6 brain measures, all people pooled",0.6515,0.0114,conformal,conformal
+"6 brain measures, all people pooled",0.6526,0.0260,conformal,conformal
+"6 brain measures, all people pooled",0.6537,0.0350,conformal,conformal
+"6 brain measures, all people pooled",0.6542,0.0305,conformal,conformal
+"6 brain measures, all people pooled",0.6547,0.0303,conformal,conformal
+"6 brain measures, all people pooled",0.6554,0.0330,conformal,conformal
+"6 brain measures, all people pooled",0.6556,0.0265,conformal,conformal
+"6 brain measures, all people pooled",0.6561,0.0254,conformal,conformal
+"6 brain measures, all people pooled",0.6561,0.0254,conformal,conformal
+"6 brain measures, all people pooled",0.6584,0.0162,conformal,conformal
+"6 brain measures, all people pooled",0.9702,-0.0165,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9702,-0.0207,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9702,-0.0351,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9703,-0.0188,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9703,-0.0164,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9703,-0.0164,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9703,-0.0234,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9704,-0.0309,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9704,-0.0172,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9705,-0.0389,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9707,-0.0248,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9707,-0.0285,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9707,-0.0228,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9707,-0.0200,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9709,-0.0364,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9709,-0.0256,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9714,-0.0258,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9714,-0.0250,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9714,-0.0250,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9715,-0.0073,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9715,-0.0073,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9716,-0.0250,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9716,-0.0280,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9716,-0.0280,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9717,-0.0254,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9717,-0.0345,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9719,-0.0222,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9720,-0.0268,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9720,-0.0268,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9720,-0.0254,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9721,-0.0273,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9721,-0.0273,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9722,-0.0318,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9723,-0.0236,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9724,-0.0246,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9729,-0.0341,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9729,-0.0341,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9730,-0.0335,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9731,-0.0210,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9734,-0.0255,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9740,-0.0281,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9745,-0.0252,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9745,-0.0249,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9749,-0.0237,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9749,-0.0237,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9750,-0.0346,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9750,-0.0225,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9752,-0.0162,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9755,-0.0165,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9755,-0.0269,bonferroni,bonferroni
+"6 brain measures, all people pooled",0.9783,-0.0214,bonferroni,bonferroni

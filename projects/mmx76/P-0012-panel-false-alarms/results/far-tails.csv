@@ -1,0 +1,11 @@
+panel,chart,local_people,beyond_0.05,beyond_0.01,beyond_0.0026,beyond_0.00025
+19 blood tests,BCT,19,0.0400,0.0080,0.0025,0.0005
+19 blood tests,BCT,39,0.0399,0.0082,0.0024,0.0005
+19 blood tests,BCT,59,0.0391,0.0080,0.0023,0.0004
+19 blood tests,BCT,79,0.0405,0.0087,0.0024,0.0005
+19 blood tests,GG,39,0.0419,0.0120,0.0053,0.0018
+204 brain measures,BCT,19,0.0492,0.0099,0.0028,0.0006
+204 brain measures,BCT,39,0.0492,0.0101,0.0029,0.0006
+204 brain measures,BCT,59,0.0488,0.0098,0.0029,0.0006
+204 brain measures,BCT,79,0.0499,0.0102,0.0031,0.0007
+204 brain measures,GG,39,0.0503,0.0123,0.0042,0.0009

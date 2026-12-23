@@ -16,6 +16,8 @@ Written by: AI (Claude). Written and tested on made-up data before the plan was 
 | `real.py` | Reads the real files and scores the people of one site |
 | `study.py` | Runs every method on the real data |
 | `report.py` | The three verdicts and the summary tables |
+| `recheck.R`, `same_people.py` | The main numbers again by a second route in R, on the same people |
+| `more_draws.py`, `rounding.py` | Two checks added after seeing results: more sets of local people for H2, and the rounding rule in H1 |
 | `made_up.py` | Writes made-up people in the form of the real tables, to try the whole run |
 
 ```
@@ -32,3 +34,20 @@ The tests take about a minute and the simulations about 25 minutes on four cores
 In `which_method_wins.tsv`, `alarm_` columns give the share of healthy people with any flag, `catch_` columns the share of pushed tests that were flagged, and `share` the effective number of tests divided by the real one. `shared` is Bonferroni with the effective number of tests.
 
 `charts.R`, `real.py`, `study.py`, `report.py` and `made_up.py` were added after the plan was locked, and tried on made-up people first.
+
+## Running it on the real data
+
+`D` is a private folder outside the repository. It needs `brain_people.csv` (P-0008's `load_openbhb.py` writes it as `people.csv`) and `m204.txt` (the names of the 204 measures).
+
+```
+export OMP_NUM_THREADS=1 NHANES_DIR=...
+python3 study.py people $D
+Rscript charts.R blood $D/blood_people.csv $D/blood_tests.txt $D/charts_blood
+Rscript charts.R brain $D/brain_people.csv $D/m204.txt $D/charts_brain
+for k in blood brain; do python3 study.py prepare $D BCT $k; python3 study.py run $D BCT $k 39; done
+python3 study.py everyone $D BCT 39
+python3 report.py verdicts $D 39
+python3 report.py tables $D ../results
+```
+
+Charts take about 45 minutes and each number of local people about an hour on four cores. The other sizes (19, 59, 79) and GG charts run the same way. R packages: gamlss2 at commit f34c742, gamlss.dist 6.1-11, gamlss 5.5-5, mgcv 1.9-1, survey 4.2-1, mvtnorm.

@@ -1,0 +1,13 @@
+round,rule,any_ordinary_flag,one_test_flagged
+2013-2014,the plan's rule,0.4511,0.0381
+2013-2014,face value,0.5278,0.0473
+2013-2014,random within the step,0.5333,0.0480
+2015-2016,the plan's rule,0.4535,0.0363
+2015-2016,face value,0.5251,0.0445
+2015-2016,random within the step,0.5311,0.0451
+2017-2018,the plan's rule,0.5062,0.0429
+2017-2018,face value,0.5977,0.0551
+2017-2018,random within the step,0.6003,0.0559
+2021-2023,the plan's rule,0.4663,0.0412
+2021-2023,face value,0.5333,0.0503
+2021-2023,random within the step,0.5397,0.0510

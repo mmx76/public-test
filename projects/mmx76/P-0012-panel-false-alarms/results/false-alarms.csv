@@ -1,0 +1,71 @@
+panel,chart,local_people,method,sites,healthy_with_any_flag,lowest_site,highest_site,sites_above_10_percent,same_9_sites,one_set_5th,one_set_95th,sets_above_10_percent
+19 blood tests,BCT,19,ordinary flags,4,0.4748,0.4508,0.5117,4,0.4748,0.4359,0.5288,1.0000
+19 blood tests,BCT,19,Bonferroni,4,0.0397,0.0253,0.0488,0,0.0397,0.0228,0.0534,0.0000
+19 blood tests,BCT,19,BH,4,0.0414,0.0263,0.0514,0,0.0414,0.0238,0.0557,0.0000
+19 blood tests,BCT,19,borrowed correlations,4,0.0421,0.0269,0.0515,0,0.0421,0.0243,0.0563,0.0000
+19 blood tests,BCT,19,conformal,4,0.0484,0.0469,0.0498,0,0.0484,0.0018,0.1507,0.1363
+19 blood tests,BCT,19,nudged correlations,4,0.0431,0.0284,0.0521,0,0.0431,0.0253,0.0573,0.0000
+19 blood tests,BCT,19,nudged scores,4,0.0485,0.0396,0.0533,0,0.0485,0.0178,0.0892,0.0075
+19 blood tests,BCT,39,ordinary flags,4,0.4715,0.4525,0.5104,4,0.4715,0.4350,0.5235,1.0000
+19 blood tests,BCT,39,Bonferroni,4,0.0397,0.0252,0.0492,0,0.0397,0.0227,0.0527,0.0000
+19 blood tests,BCT,39,BH,4,0.0414,0.0261,0.0519,0,0.0414,0.0238,0.0555,0.0000
+19 blood tests,BCT,39,borrowed correlations,4,0.0420,0.0269,0.0518,0,0.0420,0.0241,0.0556,0.0000
+19 blood tests,BCT,39,conformal,4,0.0526,0.0495,0.0549,0,0.0526,0.0095,0.1216,0.0988
+19 blood tests,BCT,39,nudged correlations,4,0.0433,0.0278,0.0532,0,0.0433,0.0245,0.0573,0.0000
+19 blood tests,BCT,39,nudged scores,4,0.0485,0.0383,0.0545,0,0.0485,0.0227,0.0756,0.0025
+19 blood tests,BCT,59,ordinary flags,4,0.4721,0.4544,0.5084,4,0.4721,0.4336,0.5231,1.0000
+19 blood tests,BCT,59,Bonferroni,4,0.0398,0.0254,0.0498,0,0.0398,0.0227,0.0536,0.0000
+19 blood tests,BCT,59,BH,4,0.0415,0.0263,0.0523,0,0.0415,0.0235,0.0560,0.0000
+19 blood tests,BCT,59,borrowed correlations,4,0.0421,0.0272,0.0521,0,0.0421,0.0243,0.0564,0.0000
+19 blood tests,BCT,59,conformal,4,0.0500,0.0476,0.0514,0,0.0500,0.0117,0.0992,0.0500
+19 blood tests,BCT,59,nudged correlations,4,0.0424,0.0276,0.0524,0,0.0424,0.0246,0.0568,0.0000
+19 blood tests,BCT,59,nudged scores,4,0.0472,0.0380,0.0522,0,0.0472,0.0245,0.0745,0.0000
+19 blood tests,BCT,79,ordinary flags,4,0.4712,0.4538,0.5044,4,0.4712,0.4339,0.5177,1.0000
+19 blood tests,BCT,79,Bonferroni,4,0.0398,0.0254,0.0502,0,0.0398,0.0225,0.0542,0.0000
+19 blood tests,BCT,79,BH,4,0.0414,0.0263,0.0526,0,0.0414,0.0231,0.0566,0.0000
+19 blood tests,BCT,79,borrowed correlations,4,0.0422,0.0271,0.0528,0,0.0422,0.0240,0.0569,0.0000
+19 blood tests,BCT,79,conformal,4,0.0503,0.0497,0.0513,0,0.0503,0.0159,0.0959,0.0450
+19 blood tests,BCT,79,nudged correlations,4,0.0419,0.0272,0.0523,0,0.0419,0.0237,0.0563,0.0000
+19 blood tests,BCT,79,nudged scores,4,0.0464,0.0367,0.0526,0,0.0464,0.0249,0.0687,0.0000
+19 blood tests,GG,39,ordinary flags,4,0.4868,0.4704,0.5219,4,0.4868,0.4468,0.5370,1.0000
+19 blood tests,GG,39,Bonferroni,4,0.0802,0.0595,0.0914,0,0.0802,0.0546,0.0986,0.0387
+19 blood tests,GG,39,BH,4,0.0822,0.0608,0.0938,0,0.0822,0.0560,0.1021,0.0712
+19 blood tests,GG,39,borrowed correlations,4,0.0832,0.0624,0.0940,0,0.0832,0.0572,0.1014,0.0825
+19 blood tests,GG,39,conformal,4,0.0518,0.0497,0.0557,0,0.0518,0.0097,0.1188,0.0950
+19 blood tests,GG,39,nudged correlations,4,0.0850,0.0634,0.0968,0,0.0850,0.0577,0.1052,0.1375
+19 blood tests,GG,39,nudged scores,4,0.0709,0.0613,0.0765,0,0.0709,0.0341,0.1082,0.1075
+204 brain measures,BCT,19,ordinary flags,18,0.9711,0.9320,0.9965,18,0.9779,,,
+204 brain measures,BCT,19,Bonferroni,18,0.0376,0.0000,0.1245,1,0.0397,,,
+204 brain measures,BCT,19,BH,18,0.0414,0.0000,0.1370,1,0.0433,,,
+204 brain measures,BCT,19,borrowed correlations,18,0.0480,0.0005,0.1630,1,0.0493,,,
+204 brain measures,BCT,19,conformal,18,0.0542,0.0465,0.0640,0,0.0546,,,
+204 brain measures,BCT,19,nudged correlations,18,0.0505,0.0010,0.1720,1,0.0521,,,
+204 brain measures,BCT,19,nudged scores,18,0.0525,0.0085,0.0905,0,0.0552,,,
+204 brain measures,BCT,39,ordinary flags,18,0.9711,0.9150,0.9930,18,0.9788,,,
+204 brain measures,BCT,39,Bonferroni,18,0.0352,0.0008,0.0946,0,0.0389,,,
+204 brain measures,BCT,39,BH,18,0.0396,0.0008,0.1046,1,0.0424,,,
+204 brain measures,BCT,39,borrowed correlations,18,0.0461,0.0069,0.1138,1,0.0496,,,
+204 brain measures,BCT,39,conformal,18,0.0481,0.0355,0.0575,0,0.0480,,,
+204 brain measures,BCT,39,nudged correlations,18,0.0485,0.0069,0.1208,1,0.0523,,,
+204 brain measures,BCT,39,nudged scores,18,0.0489,0.0269,0.0777,0,0.0507,,,
+204 brain measures,BCT,59,ordinary flags,10,0.9785,0.9600,0.9930,10,0.9791,,,
+204 brain measures,BCT,59,Bonferroni,10,0.0393,0.0214,0.0555,0,0.0413,,,
+204 brain measures,BCT,59,BH,10,0.0436,0.0225,0.0605,0,0.0448,,,
+204 brain measures,BCT,59,borrowed correlations,10,0.0515,0.0250,0.0690,0,0.0525,,,
+204 brain measures,BCT,59,conformal,10,0.0490,0.0415,0.0575,0,0.0493,,,
+204 brain measures,BCT,59,nudged correlations,10,0.0528,0.0260,0.0705,0,0.0542,,,
+204 brain measures,BCT,59,nudged scores,10,0.0517,0.0345,0.0605,0,0.0524,,,
+204 brain measures,BCT,79,ordinary flags,9,0.9777,0.9500,0.9945,9,0.9777,,,
+204 brain measures,BCT,79,Bonferroni,9,0.0452,0.0250,0.0645,0,0.0452,,,
+204 brain measures,BCT,79,BH,9,0.0496,0.0250,0.0675,0,0.0496,,,
+204 brain measures,BCT,79,borrowed correlations,9,0.0564,0.0275,0.0770,0,0.0564,,,
+204 brain measures,BCT,79,conformal,9,0.0552,0.0485,0.0633,0,0.0552,,,
+204 brain measures,BCT,79,nudged correlations,9,0.0572,0.0275,0.0790,0,0.0572,,,
+204 brain measures,BCT,79,nudged scores,9,0.0579,0.0425,0.0685,0,0.0579,,,
+204 brain measures,GG,39,ordinary flags,18,0.9745,0.9367,0.9925,18,0.9809,,,
+204 brain measures,GG,39,Bonferroni,18,0.0741,0.0054,0.1831,4,0.0749,,,
+204 brain measures,GG,39,BH,18,0.0804,0.0054,0.1946,5,0.0818,,,
+204 brain measures,GG,39,borrowed correlations,18,0.0896,0.0138,0.2185,5,0.0918,,,
+204 brain measures,GG,39,conformal,18,0.0480,0.0365,0.0582,0,0.0477,,,
+204 brain measures,GG,39,nudged correlations,18,0.0926,0.0146,0.2277,6,0.0945,,,
+204 brain measures,GG,39,nudged scores,18,0.0683,0.0392,0.0908,0,0.0705,,,
