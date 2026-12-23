@@ -112,9 +112,11 @@ For shrinkage, the prediction cutoff is the value $c$ at which a new healthy per
 We computed it by numerical integration.
 
 **ReForm** moves each end of the uncalibrated interval by a conformal correction, an order statistic of the controls' own residuals [@chen2026].
-It assumes nothing about the chart's shape, but a 95% interval needs at least 39 controls for its guarantee.
-With fewer, its package uses the most extreme residual, and the average FPR is then $2/(n+1)$ for any continuous measure.
-Our results for ReForm below 39 controls therefore describe its use outside the range its authors recommend.
+It assumes nothing about the chart's shape, but it is rank-based, so it is expected to break down in small samples.
+Each end of the interval is set by the rank of a single control, and a new healthy person falls beyond the most extreme of $n$ controls with probability $1/(n+1)$.
+With fewer than 39 controls this exceeds 2.5%, so no rank is extreme enough for a 95% interval.
+The package then uses the most extreme residual, and the average FPR is $2/(n+1)$ for any continuous measure.
+The authors of ReForm recommend 80 controls for a 95% interval, so our results with fewer describe its use outside the range it was meant for.
 
 Appendix A compares how existing software calibrates a chart to a new site.
 
@@ -158,9 +160,10 @@ Theory predicts these averages at any site if the chart's shape fits, so the new
 
 Shrinkage with the usual cutoff, as in the code released with the first lifespan charts, also did well, at 6.8% with 5 controls and 6.4% with 10.
 Adding the prediction cutoff brought these to 4.8% and 4.9%.
-ReForm fell to 10% at 20 controls and to 4.9% at 40, as its construction implies.
+ReForm broke down in small samples, as expected of a rank-based method: its average FPR was 33.3% with 5 controls and 18.2% with 10, which are the values $2/(n+1)$ predicts for any chart and any site.
+It fell below 10% at 20 controls and to 4.9% at 40, once there were enough controls for its ranks to reach 2.5% at each end.
 
-![**Figure 2. False positive rate by number of local controls.** Lines are averages over 204 measures and 10 sites, and shaded bands hold 90% of single calibration samples, for GG charts calibrated by (a) maximum likelihood (MLE) with the usual cutoff, (b) MLE with the prediction cutoff, (c) shrinkage with the usual cutoff, (d) shrinkage with the prediction cutoff and (e) ReForm. The solid line is the 5% target and the dotted line is double the target. Bands use the 7 to 10 sites with at least 60 people left to test. ReForm's guarantee starts at 39 controls.](figures/fig2-calibration-size.png)
+![**Figure 2. False positive rate by number of local controls.** Lines are averages over 204 measures and 10 sites, and shaded bands hold 90% of single calibration samples, for GG charts calibrated by (a) maximum likelihood (MLE) with the usual cutoff, (b) MLE with the prediction cutoff, (c) shrinkage with the usual cutoff, (d) shrinkage with the prediction cutoff and (e) ReForm. The solid line is the 5% target and the dotted line is double the target. Bands use the 7 to 10 sites with at least 60 people left to test. ReForm is rank-based and expected to break down in small samples: with fewer than 39 controls, no rank is extreme enough for a 95% interval.](figures/fig2-calibration-size.png)
 
 **Table 1. Calibration methods compared.** False positive rates (FPR) in GG charts. Ranges in brackets hold 90% of single calibration samples. Where BCT charts gave a different number of controls, it follows a slash.
 
@@ -221,6 +224,8 @@ The companion package *chartcal* applies both corrections by default.
 
 ReForm answers a different need.
 Its guarantee does not depend on the chart having the right shape or on knowing how sites differ, and from about 40 controls its average FPR was at or below the target.
+The price is that it cannot work in small samples, because ranks among a few controls say little about the extremes.
+This is a known limit of rank-based intervals and not a fault in ReForm, whose authors recommend 80 controls.
 Our charts fitted these healthy samples fairly well, which favors the methods that rely on the chart's shape.
 For a measure or population where that is in doubt, and with enough controls, ReForm remains the safer choice.
 
@@ -307,6 +312,7 @@ First, tools that share a purpose differ in their estimator, and this matters mo
 By 30 controls the three methods we could compare lie within 1 percentage point of each other on average, although single samples still vary less with the prior.
 Second, tools differ in how they protect users from small samples.
 The BrainChart scoring app does not score a site with fewer than 100 reference people unless the user lowers the minimum, and ReForm warns when its guarantee does not hold.
+ReForm's rates of 33.3%, 18.2% and 6.5% are what its design predicts, $2/(n+1)$, because it is rank-based and fewer than 39 controls offer no rank extreme enough for a 95% interval.
 Third, apart from ReForm, none of the released versions widens its cutoff when there are few controls.
 The development version of PCNtoolkit (commit 2aa1bcf) multiplies the standard deviation by $\sqrt{1+1/n}$, which covers the error in the mean and not in the spread.
 Its documentation reports that about 8% of healthy people exceed 1.96 with 10 controls, against 11% before the change, for a normal model.
@@ -316,7 +322,7 @@ BCT charts gave rates within 1 percentage point of those in Table A1.
 We did not include our own companion package, *chartcal*, which was written alongside this article and applies the combined method.
 Software changes quickly, and these descriptions hold only for the versions named, which were read in December 2026.
 
-![**Figure A1. False positive rates of existing calibration methods with few local controls.** (a) Average false positive rate and (b) range that holds 90% of single calibration samples, in GG charts. The lifespan charts' code is shrinkage with the usual cutoff, gamlss2charts is maximum likelihood with the usual cutoff, and the combined method of this study is shrinkage with the prediction cutoff. The solid line is the 5% target and the dotted line is double the target.](figures/figA1-existing-tools.png)
+![**Figure A1. False positive rates of existing calibration methods with few local controls.** (a) Average false positive rate and (b) range that holds 90% of single calibration samples, in GG charts. The lifespan charts' code is shrinkage with the usual cutoff, gamlss2charts is maximum likelihood with the usual cutoff, and the combined method of this study is shrinkage with the prediction cutoff. ReForm is rank-based and expected to break down with fewer than 39 controls. The solid line is the 5% target and the dotted line is double the target.](figures/figA1-existing-tools.png)
 
 ## Supplementary Material
 
