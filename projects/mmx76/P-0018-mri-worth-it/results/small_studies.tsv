@@ -1,0 +1,6 @@
+design	method	people	measures	r2_new_people	low	high	gain_over_cheap	draws_where_scan_wins	formula
+cheap	ordinary	222	12	0.288766	0.229694	0.330968	0		0.293822
+cheap	ridge	222	12	0.291166	0.243721	0.324836	0		
+simple scan	ordinary	129	16	0.261125	0.167402	0.326464	-0.0276415	0.298	0.268592
+simple scan	ridge	129	16	0.279961	0.214838	0.329898	-0.0112047	0.381	
+rich scan	ridge	129	155	0.157703	0.0702398	0.216438	-0.133463	0.001	
