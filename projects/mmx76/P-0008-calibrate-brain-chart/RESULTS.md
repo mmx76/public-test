@@ -93,7 +93,7 @@ With few local people, shifting alone lands closer to 5% than the adjusted refit
 
 ## Other questions the plan asked
 
-None of these had a prediction attached. They were computed once, without the second calculation described below. Where they overlap with the main run, they agree with it.
+None of these had a prediction attached. They were first computed once. A separate calculation was added on 23 December 2026 (see Checks). Where they overlap with the main run, they agree with it.
 
 **Do 90% and 99% ranges need more people?** The 99% range does. The limit is again double the target: 20% for a 90% range, and 2% for a 99% range.
 
@@ -136,10 +136,11 @@ Nothing else changed. All 2,070 chart fits converged.
 
 ## Checks
 
-We computed the main numbers, but not the other questions, a second time in R, with separate code and separate random draws.
+We computed the main numbers a second time in R, with separate code and separate random draws. The other questions got the same check on 23 December 2026.
 
 - **Uncalibrated charts:** the two agreed exactly for every site and region.
 - **Adjusted charts:** we repeated 24 of the 204 measures. From 10 local people up, the averages agreed to within 0.2 points for every method. With 5 people, the largest gap was 0.8 points. That looks like chance in the smaller second run: it was the same size for ReForm, whose right answer there is known (33.3%), and the main run gave it.
+- **The other questions:** we repeated 16 measures ([table](results/third-calculation.csv)). The 90%, 95% and 99% ranges and the age test agreed to within 0.5 points for every method we repeated, which was all but shift only. Refits of the chart's shape agreed to within 0.5 points from 20 local people up. With 5 or 10 people and GG charts, they didn't: refitting skewness flagged 20.5% and 12.5% in the main run, against 29.2% and 14.9% in the check. Our code limits how far skewness can move, and small samples often hit that limit. Its answers above don't change, but its rates with 5 or 10 people would be higher without the limit.
 - **The gamlss2 offset bug** named in the plan can't affect these numbers. The scripts stop if they find a version that has it.
 
 ## Data, code and tables

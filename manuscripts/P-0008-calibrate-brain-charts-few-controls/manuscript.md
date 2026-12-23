@@ -217,6 +217,7 @@ More than 100 scans were recommended for stable centile scores, a stricter aim t
 Our results do suggest that the estimator in their released code already suits small samples much better than plain maximum likelihood, at 6.8% against 18.6% with 5 controls.
 Studies that calibrated by maximum likelihood with fewer than about 20 controls may have flagged more healthy people than intended.
 Apart from ReForm, no released tool we examined adjusts its cutoff for the number of controls, so this is a small change that existing software could adopt (Appendix A).
+The companion package *chartcal* applies both corrections by default.
 
 ReForm answers a different need.
 Its guarantee does not depend on the chart having the right shape or on knowing how sites differ, and from about 40 controls its average FPR was at or below the target.
@@ -244,6 +245,8 @@ Altogether, a site with 10 healthy controls need not wait for 100 to use a brain
 
 OpenBHB is openly available at https://huggingface.co/datasets/benoit-dufumier/openBHB under CC BY-NC-SA 3.0 and the terms of its source studies.
 The registered plan, all code, summary tables and a record of changes are in the folder projects/mmx76/P-0008-calibrate-brain-chart at https://github.com/sci-commons/public-test.
+The four calibrations based on maximum likelihood and shrinkage are also available in *chartcal*, a companion package for Python and R in the folder projects/mmx76/chartcal of the same repository.
+[Add its version and address once it is released.]
 No data from individual people are shared.
 Figures and tables here derive from OpenBHB and carry its license, and the Open Access Data Use Terms of the Brain Genomics Superstruct Project also apply to them.
 
@@ -279,6 +282,7 @@ This comparison was not in the registered plan and is exploratory.
 We read the code of six implementations and recorded which offsets each one estimates, whether it uses a prior, and whether its scores allow for having few local controls (Table A1).
 We took false positive rates (FPR) from the main analysis for tools whose method can be applied to our charts.
 These are rates for the method each tool uses, computed with our code on the same charts, sites and calibration samples, and not runs of the packages themselves.
+On 200 simulated samples, our maximum likelihood scores matched those of gamlss2charts to within 0.0001 of a z-score, and our ReForm corrections matched those of its package.
 PCNtoolkit fits its own kinds of model, so its rates would reflect the model as well as the calibration, and we describe it without a rate.
 
 **Table A1. How existing software calibrates a chart to a new site.** FPRs are for 95% intervals in GG charts with 5, 10 and 30 local controls. The BrainChart app would give the rates of gamlss2charts if its minimum were lowered.
@@ -309,6 +313,7 @@ Its documentation reports that about 8% of healthy people exceed 1.96 with 10 co
 The second number matches our 11.1% for maximum likelihood.
 
 BCT charts gave rates within 1 percentage point of those in Table A1.
+We did not include our own companion package, *chartcal*, which was written alongside this article and applies the combined method.
 Software changes quickly, and these descriptions hold only for the versions named, which were read in December 2026.
 
 ![**Figure A1. False positive rates of existing calibration methods with few local controls.** (a) Average false positive rate and (b) range that holds 90% of single calibration samples, in GG charts. The lifespan charts' code is shrinkage with the usual cutoff, gamlss2charts is maximum likelihood with the usual cutoff, and the combined method of this study is shrinkage with the prediction cutoff. The solid line is the 5% target and the dotted line is double the target.](figures/figA1-existing-tools.png)
@@ -318,8 +323,9 @@ Software changes quickly, and these descriptions hold only for the versions name
 ### S1. Agreement of the shrinkage estimate with the released code
 
 The code released with the first lifespan charts estimates a new study's offsets by maximizing the log-likelihood of its controls plus the log density of a normal distribution with mean zero and the chart's random-effect standard deviation.
-We wrote that objective separately in R, with the same optimizer and starting values as the released code, and applied it to [number pending] calibration samples of 5 to 50 controls.
-The offsets differed from our shrinkage estimates by at most [number pending] of the random effect's standard deviation.
+We wrote that objective separately in R, with the same optimizer and starting values as the released code, and applied it to 60,032 calibration samples of 5 to 50 controls.
+In 99.9% of them, both offsets were within 1% of the random effect's standard deviation of our shrinkage estimates.
+The other 55 samples, 53 of them from one chart, differed by up to 71% in scale, most likely because one of the two optimizers stopped early.
 The released code can also shrink an offset in skewness when the chart has a random effect there, which ours did not.
 
 ### S2. Checks of the numbers
@@ -327,7 +333,11 @@ The released code can also shrink an offset in skewness when the chart has a ran
 The averages for the registered hypotheses were recomputed in R for 24 of the 204 measures, with separate code and separate random draws.
 From 10 controls up they agreed to within 0.2 percentage points for every method, and to within 0.8 with 5 controls.
 The secondary results used here were recomputed in the same way for 16 measures.
-[Result pending: this check is still running.]
+Averages of 90%, 95% and 99% intervals, and those for controls of a different age, agreed to within 0.5 percentage points for the methods in Table 1.
+Refits of three or four parameters agreed to within 0.5 points with 20 or more controls, and to within 1.2 points with fewer in BCT charts.
+In GG charts with 5 and 10 controls they did not agree: 20.5% and 12.5% in the main analysis against 29.2% and 14.9% in the check.
+The cause is a limit that our code sets on the skewness offset, which small samples often push to extreme values; with the same limit, the check gave rates within 0.4 points of the main analysis on four of the measures.
+The rates for three parameters with 5 to 10 controls therefore depend on that limit, and would be higher without it.
 
 ### S3. Supplementary tables and figures
 
@@ -385,6 +395,6 @@ The secondary results used here were recomputed in the same way for 16 measures.
 
 ![**Figure S2. What shrinkage gains and what it costs in BCT charts.** As Figure 3, for Box-Cox t (BCT) charts.](figures/figS2-one-sample-bct.png)
 
-![**Figure S3. False positive rate by number of chart parameters re-estimated.** Maximum likelihood with the usual cutoff, for (a) GG and (b) BCT charts. Tail weight is a parameter of BCT charts only.](figures/figS3-parameters.png)
+![**Figure S3. False positive rate by number of chart parameters re-estimated.** Maximum likelihood with the usual cutoff, for (a) GG and (b) BCT charts. Tail weight is a parameter of BCT charts only. In GG charts with 10 or fewer controls, the rate for three parameters depends on a limit set on skewness (Supplementary Section S2).](figures/figS3-parameters.png)
 
 ## References
