@@ -114,6 +114,19 @@ People needed in each group, with the best check of a fixed size (Box-Cox t for 
 
 An interval with almost exactly 5% outside has nothing to catch, so no number of people is enough.
 
+**One person at a time or a fixed number.** For the intervals that had clearly doubled, medians:
+
+| | Blood tests | Brain charts, Box-Cox t (main) | Brain charts, generalized gamma |
+|---|---|---|---|
+| Rate named: fixed number | 40 | 61 | 60 |
+| Rate named: one at a time, average | 24 | 34 | 34 |
+| Rate named: runs that take longer than the fixed number | 13% | 14% | 14% |
+| Rate not named: fixed number | 55 | 79 | 78 |
+| Rate not named: one at a time, average | 63 | 88 | 86 |
+| Rate not named: one at a time, 80% of runs are done by | 92 | 129 | 127 |
+
+The fixed checks and the one-at-a-time check with the rate named catch 80% of bad intervals. The one-at-a-time check with no rate named caught 98% to nearly 100%, depending on the interval. To tell 5% from 10%, 15% of runs with the rate named take longer than 164 people. The comparison and the share of longer runs were put together after the results were in. The checks themselves were planned.
+
 **One side only.** In 9 of the 114 blood test intervals and 5 of the 21 brain charts (8 with the generalized gamma), one side had clearly doubled from 2.5% to 5% or more, though the total had not clearly doubled. The plan's mathematics says that telling 2.5% from 5% on one side takes at least 336 people, or 423 if both sides are checked.
 
 People needed treats the measured percentage as the truth. In small samples that percentage is itself uncertain.
@@ -172,6 +185,7 @@ Blood tests:
 Both:
 
 - `one_tail.tsv`: the exploratory numbers for one side.
+- `sequential.tsv`: testing one person at a time against testing a fixed number, for each interval that had clearly doubled.
 
 Brain charts:
 

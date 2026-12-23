@@ -7,6 +7,7 @@ No data are kept here. The scripts read from and write to folders you name, outs
 - verify_bounds.py: exact bounds and operating characteristics. Tested.
 - transfers.py, nhanes_data.py, run_nhanes.py: NHANES analysis. Also tested on made-up data.
 - nhanes_extra.py: the plan's secondary tables for NHANES, the sequential test with the rate named, and the planned variations of H1 and H2.
+- sequential.py: testing one person at a time against testing a fixed number, for the intervals that had clearly doubled (both datasets).
 - one_tail.py: people needed when one side of an interval is checked on its own (exploratory; both datasets).
 - check_nhanes.R: the same results by a second route, with the foreign and survey packages and no shared code.
 - openbhb_load.py: loads OpenBHB's tables. Written before they were seen, and run on them unchanged.
@@ -29,7 +30,7 @@ python nhanes_extra.py out/
 Rscript check_nhanes.R <NHANES_DIR> out/nhanes_check_r.tsv
 ```
 
-`python one_tail.py out/` comes last, once out/ also holds openbhb_transfers.tsv.
+`python one_tail.py out/` and `python sequential.py out/` come last, once out/ also holds openbhb_transfers.tsv.
 
 Downloaded and run on 2026-12-22, after the plan was locked. The second route was run later the same day, with R 4.3.3 and survey 4.2-1.
 

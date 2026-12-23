@@ -24,6 +24,8 @@ We borrowed intervals in two settings, counted how many healthy people really fe
 - **Brain charts were wrong more often.** At a new site, 9 of 21 had clearly doubled the share of people outside.
 - **The usual check misses many of these.** It would pass the bad blood test intervals 48% of the time on average, and the bad brain charts 60% of the time.
 - **For blood tests, the best check needs about 40 people. For brain charts, it needs about 60.** The usual check stops at 40. These are medians, for an 80% chance of noticing. The range was 22 to 105 people for blood tests and 17 to 135 for brain charts.
+- **Testing one person at a time takes fewer people, if you know what you're looking for.** You check the count after every person and stop as soon as the answer is clear. If you know beforehand how bad the interval is, this takes about 40% fewer people on average: 24 instead of 40 for blood tests, 34 instead of 61 for brain charts, and 96 instead of 164 to tell 5% from 10%. These are averages, and about 1 run in 7 takes longer than the fixed check.
+- **If you don't know, it finds more bad intervals for a few more people.** It takes 63 people instead of 55 for blood tests, and 88 instead of 79 for brain charts. But it has at least a 97% chance of catching each bad interval, where the fixed check has 80%.
 - **Converting the interval fixed most of the bad blood test intervals.** NHANES publishes formulas that turn the old machine's values into the new one's. Eight of the 11 bad intervals had a formula. After using it, 6 were close enough, one was still clearly bad and one couldn't be settled.
 
 ## Our predictions, one by one
