@@ -3,7 +3,8 @@
 
 The website (docs/index.html) holds two blocks copied from README.md, each between markers:
 - README TOP: the opening paragraphs and the Rules;
-- README CONTRIBUTE: the "Tell your agent" box, then the steps from the README's "Contribute" section.
+- README CONTRIBUTE: the "Tell your agent" box, the first paragraph of the README's "Contribute" section,
+  and a link to that section for the rest.
 They are turned from Markdown into plain HTML, and links to files in the repository point at GitHub.
 
 Usage:
@@ -96,12 +97,16 @@ AGENT_BOX = """<div class="agent">
 </div>"""
 
 
+MORE = ('<p>Every way to take part, step by step, is in the '
+        '<a class="repo" data-path="/blob/main/README.md#contribute" href="#">README</a>.</p>')
+
+
 def render(readme):
     """{block: html} for each block of the page."""
     opening, found = sections(readme)
     return {
         "TOP": blocks(opening) + "\n\n<h2>Rules</h2>\n" + blocks(found.get("Rules", "")),
-        "CONTRIBUTE": AGENT_BOX + "\n\n" + blocks(found.get("Contribute", "")),
+        "CONTRIBUTE": AGENT_BOX + "\n\n" + blocks(found.get("Contribute", "").strip().split("\n\n")[0]) + "\n" + MORE,
     }
 
 
