@@ -1,0 +1,37 @@
+site	measure	family	n	n_train	below	above	total	total_lo	total_hi	cls	tail_doubled
+13_study4	cortical_gmv	BCT	957	2642	0.15361	0.0010449	0.15465	0.13231	0.17914	doubled	True
+30_study2	cortical_gmv	BCT	119	3522	0.0084034	0.16807	0.17647	0.11268	0.25702	doubled	True
+36_study5	cortical_gmv	BCT	444	3500	0.063063	0.02027	0.083333	0.059352	0.11304	undecided	True
+38_study7	cortical_gmv	BCT	235	3747	0.0042553	0.080851	0.085106	0.05276	0.12838	undecided	True
+3_study4	cortical_gmv	BCT	277	2642	0.10469	0	0.10469	0.071243	0.14689	doubled	True
+55_study8	cortical_gmv	BCT	166	3733	0.0060241	0.15663	0.16265	0.11001	0.22775	doubled	True
+13_study4	mean_thickness	BCT	957	2642	0.12853	0	0.12853	0.10797	0.1514	doubled	True
+30_study2	mean_thickness	BCT	119	3522	0.0084034	0.042017	0.05042	0.018726	0.10652	undecided	False
+36_study5	mean_thickness	BCT	444	3500	0.024775	0.085586	0.11036	0.082768	0.14327	doubled	True
+38_study7	mean_thickness	BCT	235	3747	0.0042553	0.021277	0.025532	0.0094261	0.054741	close enough	False
+3_study4	mean_thickness	BCT	277	2642	0.12635	0	0.12635	0.089611	0.17133	doubled	True
+55_study8	mean_thickness	BCT	166	3733	0	0.18072	0.18072	0.12538	0.24783	doubled	True
+13_study4	rh_entorhinal_thickness	BCT	957	2642	0.0094044	0.047022	0.056426	0.04267	0.072986	close enough	False
+30_study2	rh_entorhinal_thickness	BCT	119	3522	0.07563	0	0.07563	0.035165	0.13872	undecided	True
+36_study5	rh_entorhinal_thickness	BCT	444	3500	0.045045	0.029279	0.074324	0.051711	0.1028	undecided	False
+38_study7	rh_entorhinal_thickness	BCT	235	3747	0.093617	0	0.093617	0.059602	0.1383	undecided	True
+3_study4	rh_entorhinal_thickness	BCT	277	2642	0.0036101	0.025271	0.028881	0.012549	0.056112	close enough	False
+55_study8	rh_entorhinal_thickness	BCT	166	3733	0.012048	0.060241	0.072289	0.037909	0.12287	undecided	True
+13_study4	cortical_gmv	GG	957	2642	0.16301	0.0010449	0.16405	0.14113	0.18907	doubled	True
+30_study2	cortical_gmv	GG	119	3522	0.0084034	0.16807	0.17647	0.11268	0.25702	doubled	True
+36_study5	cortical_gmv	GG	444	3500	0.065315	0.027027	0.092342	0.067082	0.12319	undecided	True
+38_study7	cortical_gmv	GG	235	3747	0.0042553	0.085106	0.089362	0.056169	0.13335	undecided	True
+3_study4	cortical_gmv	GG	277	2642	0.12274	0	0.12274	0.086521	0.16728	doubled	True
+55_study8	cortical_gmv	GG	166	3733	0.0060241	0.1988	0.20482	0.14621	0.27428	doubled	True
+13_study4	mean_thickness	GG	957	2642	0.14525	0.0020899	0.14734	0.12547	0.1714	doubled	True
+30_study2	mean_thickness	GG	119	3522	0.0084034	0.07563	0.084034	0.041034	0.14911	undecided	True
+36_study5	mean_thickness	GG	444	3500	0.015766	0.096847	0.11261	0.084748	0.14576	doubled	True
+38_study7	mean_thickness	GG	235	3747	0.0042553	0.034043	0.038298	0.017659	0.071454	close enough	False
+3_study4	mean_thickness	GG	277	2642	0.14801	0	0.14801	0.10836	0.1954	doubled	True
+55_study8	mean_thickness	GG	166	3733	0	0.27711	0.27711	0.21056	0.3518	doubled	True
+13_study4	rh_entorhinal_thickness	GG	957	2642	0.0094044	0.050157	0.059561	0.04542	0.076483	close enough	True
+30_study2	rh_entorhinal_thickness	GG	119	3522	0.084034	0	0.084034	0.041034	0.14911	undecided	True
+36_study5	rh_entorhinal_thickness	GG	444	3500	0.063063	0.027027	0.09009	0.065142	0.12066	undecided	True
+38_study7	rh_entorhinal_thickness	GG	235	3747	0.093617	0	0.093617	0.059602	0.1383	undecided	True
+3_study4	rh_entorhinal_thickness	GG	277	2642	0.0036101	0.032491	0.036101	0.017445	0.065387	close enough	False
+55_study8	rh_entorhinal_thickness	GG	166	3733	0.012048	0.066265	0.078313	0.042357	0.13019	undecided	True

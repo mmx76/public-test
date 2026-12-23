@@ -1,0 +1,12 @@
+transfer	analyte	sex	total	fixed_named_0.2	sequential_named_mean_0.2	sequential_floor_named_0.2	fixed_named_0.05	sequential_named_mean_0.05	sequential_floor_named_0.05	sequential_floor_not_named
+T2	ALT	female	0.11446	105	60.848	58.526	188	83.213	81.353	91.967
+T2	ALT	male	0.14384	54	31.872	30.286	103	43.02	42.098	47.591
+T2	Albumin	female	0.15888	44	24.371	23.45	79	33.49	32.596	36.849
+T2	Albumin	male	0.16997	38	21.005	19.875	67	28.306	27.627	31.231
+T2	AST	female	0.224	22	11.202	10.655	38	15.31	14.811	16.743
+T2	AST	male	0.15964	44	24.242	23.173	79	33.241	32.211	36.413
+T2	Bicarbonate	male	0.16214	40	23.856	22.297	77	31.845	30.993	35.037
+T2	LDH	female	0.18276	33	17.695	16.743	59	23.869	23.273	26.309
+T2	LDH	male	0.13762	63	35.884	34.112	114	49.032	47.417	53.603
+T2	Sodium	female	0.18749	29	16.574	15.784	54	22.703	21.94	24.803
+T2	Sodium	male	0.21018	24	13.222	12.224	44	17.505	16.991	19.208

@@ -1,0 +1,21 @@
+check	family	result	median	lo	hi	units
+as registered	BCT	supported	61	46	124	5
+every resample counted	BCT			46	124	
+without site 13, needing 4 sites	BCT	inconclusive	61	40	135	4
+without site 3, needing 4 sites	BCT	inconclusive	47	40	135	4
+without site 30, needing 4 sites	BCT	supported	84	46	135	4
+without site 36, needing 4 sites	BCT	inconclusive	54	40	93	4
+without site 38, needing 4 sites	BCT	supported	61	46	124	5
+without site 41, needing 4 sites	BCT	supported	61	46	124	5
+without site 55, needing 4 sites	BCT	supported	84	54	135	4
+as registered	GG	inconclusive	60	30	86	5
+every resample counted	GG			30	86	
+without site 13, needing 4 sites	GG	inconclusive	61	23.5	124	4
+without site 3, needing 4 sites	GG	inconclusive	40	23.5	124	4
+without site 30, needing 4 sites	GG	inconclusive	60	30	124	4
+without site 36, needing 4 sites	GG	inconclusive	50	23.5	63	4
+without site 38, needing 4 sites	GG	inconclusive	60	30	86	5
+without site 41, needing 4 sites	GG	inconclusive	60	30	86	5
+without site 55, needing 4 sites	GG	supported	61	50	124	4
+a site in two studies counted as two	BCT	inconclusive	62	35	118	5
+a site in two studies counted as two	GG	inconclusive	46	25	86	5

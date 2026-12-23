@@ -1,0 +1,8 @@
+hypothesis	version	result	median	lo	hi	units	analytes	median_T1	median_T2	p
+H1	as registered	inconclusive	40	29	54	6				
+H2	as registered	supported					19	0.0082795	0.02577	0.0014191
+H1	no prescription medicines	inconclusive	47	28	56	8				
+H2	no prescription medicines	supported					19	0.010024	0.037234	1.9073e-05
+H1	unweighted	inconclusive	70	40	112.5	7				
+H2	unweighted	supported					19	0.010916	0.024997	0.00084686
+H1	limits converted with the NHANES equations	can't be tested				2				

@@ -1,0 +1,22 @@
+site	measure	n	below	above	converged	total	class	people_needed
+3	cortical_gmv	277	31	0	TRUE	0.111913357400722	doubled	110
+13	cortical_gmv	957	154	1	TRUE	0.1619644723093	doubled	40
+30	cortical_gmv	50	0	9	TRUE	0.18	doubled	34
+36	cortical_gmv	444	40	6	TRUE	0.103603603603604	doubled	144
+38	cortical_gmv	235	2	9	TRUE	0.0468085106382979	close enough	NA
+41	cortical_gmv	66	3	1	TRUE	0.0606060606060606	undecided	NA
+55	cortical_gmv	166	1	16	TRUE	0.102409638554217	doubled	150
+3	mean_thickness	277	36	0	TRUE	0.129963898916967	doubled	74
+13	mean_thickness	957	125	2	TRUE	0.132706374085684	doubled	67
+30	mean_thickness	50	1	6	TRUE	0.14	doubled	61
+36	mean_thickness	444	11	40	TRUE	0.114864864864865	doubled	105
+38	mean_thickness	235	2	5	TRUE	0.0297872340425532	close enough	NA
+41	mean_thickness	66	2	2	TRUE	0.0606060606060606	undecided	NA
+55	mean_thickness	166	0	26	TRUE	0.156626506024096	doubled	46
+3	rh_entorhinal_thickness	277	1	8	TRUE	0.0324909747292419	close enough	NA
+13	rh_entorhinal_thickness	957	9	50	TRUE	0.0616509926854754	close enough	NA
+30	rh_entorhinal_thickness	50	8	0	TRUE	0.16	doubled	43
+36	rh_entorhinal_thickness	444	18	15	TRUE	0.0743243243243243	undecided	NA
+38	rh_entorhinal_thickness	235	16	0	TRUE	0.0680851063829787	undecided	NA
+41	rh_entorhinal_thickness	66	1	0	TRUE	0.0151515151515152	close enough	NA
+55	rh_entorhinal_thickness	166	1	13	TRUE	0.0843373493975904	undecided	NA

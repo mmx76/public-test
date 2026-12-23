@@ -1,0 +1,11 @@
+family	BCT	GG
+transfers	21	21
+doubled	9	9
+halved	0	0
+close_enough	4	4
+undecided	8	8
+one_tail_doubled_but_not_total	5	8
+one_step_accepts_doubled	0.4413855555555555	0.36741
+two_step_accepts_doubled	0.603388888888889	0.5078588888888889
+one_step_rejects_close	0.034004525	0.048519525
+two_step_rejects_close	0.0037037575000000004	0.0057676975
