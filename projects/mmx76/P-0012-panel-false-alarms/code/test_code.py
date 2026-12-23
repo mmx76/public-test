@@ -69,7 +69,7 @@ def test_one_push_at_a_time():
     """panels.py pushes all tests in one pass. The answer must equal pushing each alone and applying the plain rules."""
     g = np.random.default_rng(4); x = g.standard_normal((49, 6)) @ np.linalg.cholesky(S.equal(6, .6)).T
     adj = Q.Normal(x, .6, .11); new, local = np.arange(39, 49), np.arange(39); sets = [np.arange(6), np.array([1, 3, 4])]; c = [.01, .02]
-    _, got = Q.one_draw(adj, new, local, sets, c)
+    refs = [P.Reference(S.equal(len(T), .6)) for T in sets]; _, got = Q.one_draw(adj, new, local, sets, c, refs=refs)
     for i, T in enumerate(sets):
         hit = dict.fromkeys(Q.METHODS, 0.)
         for sign in (-1, 1):
@@ -96,6 +96,35 @@ def test_borrowed_against_learned():
     tight = g.standard_normal((3000, 8)) @ np.linalg.cholesky(S.equal(8, .95)).T
     assert Q.borrowed_minus_learned([tight], [c])[0] < -.05
     mixed = [z, z * 1.4]; assert np.mean(Q.borrowed_minus_learned(mixed, [c, c])) < -.02
+
+
+def test_left_out():
+    g = np.random.default_rng(12); x = g.standard_normal((9, 3)) + .4; z = P.left_out(x, .6, .11)
+    p = P.chart_p(x[[4]], np.delete(x, 4, 0), .6, .11)[0]
+    assert np.allclose(2 * norm.sf(np.abs(z[4])), p) and (np.sign(z[:, 0])[np.argsort(x[:, 0])[[0, -1]]] == [-1, 1]).all()
+
+
+def test_middle_options():
+    g = np.random.default_rng(13); R = S.equal(6, .3); ref = P.Reference(R, draws=200_000); c = np.quantile(ref.top, .95)
+    x = g.standard_normal((39, 6))
+    assert abs(P.nudged_correlations(ref, x, share=0, draws=200_000) - c) < .01                      # no nudge gives the borrowed cutoff
+    big = g.standard_normal((4000, 6)) @ np.linalg.cholesky(S.equal(6, .9)).T                        # a full nudge gives the site's own
+    assert abs(P.nudged_correlations(ref, big, share=1, draws=100_000) - np.quantile(P.Reference(S.equal(6, .9), 200_000).top, .95)) < .03
+    s = np.zeros((39, 6)); s[:, 0] = np.arange(39) / 39                                              # no local score near the cutoff
+    got = P.nudged_scores(ref, s); assert abs((ref.top > got).mean() - .05 * 78 / 39) < .001
+    s[:4, 1] = 9; got = P.nudged_scores(ref, s); assert got == 9                                     # 4 of 39 far out is more than the 3.9 allowed
+    s[0, 1] = 0; got = P.nudged_scores(ref, s); assert 9 > got and abs(39 * (ref.top > got).mean() + 3 - 3.9) < .02
+    assert abs(P.nudged_scores(ref, s, weight=1e7) - c) < .01
+    assert P.nudged_scores(ref, x, weight=0) == np.sort(np.abs(x).max(1))[-2]                        # conformal's rank
+
+
+def test_real_chart_left_out():
+    """With a chart that is normal in all but name, the real-chart version must agree with the normal one."""
+    from site_bct import Chart
+    g = np.random.default_rng(14); y = 100 * np.exp(g.normal(0, .01, 2)) * (1 + .02 * g.standard_normal((39, 2)))
+    n = np.full(39, 1.); c = Chart(y, [(100 * n, .02 * n, n, 1e5 * n)] * 2, np.tile([.01, .1], (2, 1)), "BCT")
+    a = c.local_z(np.arange(39)); b = P.left_out((y / 100 - 1) / .02, .5, .1)
+    assert np.abs(a - b).max() < .04, np.abs(a - b).max()
 
 
 def test_strict_steps():

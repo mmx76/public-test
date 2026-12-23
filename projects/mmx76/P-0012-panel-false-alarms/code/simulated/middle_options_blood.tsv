@@ -1,0 +1,25 @@
+panel	case	sites	method	false_alarms	sites_above_10_percent	caught	se_caught
+blood	The new site is like the reference	1000	shared	0.050	0.01	0.452	0.0007
+blood	The new site is like the reference	1000	conformal	0.052	0.11	0.431	0.0030
+blood	The new site is like the reference	1000	nudged correlations	0.051	0.01	0.453	0.0007
+blood	The new site is like the reference	1000	nudged scores	0.054	0.05	0.454	0.0016
+blood	The chart's tails are too light everywhere	1000	shared	0.121	0.74	0.450	0.0008
+blood	The chart's tails are too light everywhere	1000	conformal	0.052	0.11	0.242	0.0037
+blood	The chart's tails are too light everywhere	1000	nudged correlations	0.122	0.75	0.451	0.0008
+blood	The chart's tails are too light everywhere	1000	nudged scores	0.082	0.27	0.347	0.0026
+blood	The tails are heavier at every second site	1000	shared	0.110	0.50	0.450	0.0008
+blood	The tails are heavier at every second site	1000	conformal	0.052	0.10	0.282	0.0056
+blood	The tails are heavier at every second site	1000	nudged correlations	0.110	0.50	0.451	0.0008
+blood	The tails are heavier at every second site	1000	nudged scores	0.074	0.24	0.358	0.0040
+blood	Spread is off by 8% at some sites	1000	shared	0.052	0.03	0.450	0.0012
+blood	Spread is off by 8% at some sites	1000	conformal	0.052	0.11	0.430	0.0030
+blood	Spread is off by 8% at some sites	1000	nudged correlations	0.052	0.04	0.451	0.0012
+blood	Spread is off by 8% at some sites	1000	nudged scores	0.054	0.05	0.453	0.0016
+blood	Tests move together more at the new sites	1000	shared	0.040	0.00	0.452	0.0011
+blood	Tests move together more at the new sites	1000	conformal	0.051	0.11	0.451	0.0033
+blood	Tests move together more at the new sites	1000	nudged correlations	0.043	0.00	0.463	0.0011
+blood	Tests move together more at the new sites	1000	nudged scores	0.046	0.02	0.467	0.0018
+blood	Correlations differ from site to site	1000	shared	0.044	0.00	0.452	0.0009
+blood	Correlations differ from site to site	1000	conformal	0.051	0.11	0.442	0.0032
+blood	Correlations differ from site to site	1000	nudged correlations	0.046	0.00	0.458	0.0009
+blood	Correlations differ from site to site	1000	nudged scores	0.048	0.03	0.461	0.0018

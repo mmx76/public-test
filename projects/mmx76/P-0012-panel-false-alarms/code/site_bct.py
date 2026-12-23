@@ -41,6 +41,18 @@ class Chart:
             out[:, j] = 2 * np.minimum((w[0] * up).sum(1), (w[0] * lo).sum(1))
         return np.clip(out, 0, 1)
 
+    def local_z(self, local):
+        """Signed z-score of each local person when the chart is adjusted with the others. (n, tests)"""
+        n, m = len(local), self.x.shape[1]; out = np.empty((n, m))
+        rest = np.array([np.delete(np.arange(n), i) for i in range(n)])
+        for j in range(m):
+            v = self.x[local, j]; q = tuple(np.asarray(a, float)[local] for a in self.par[j])
+            _, nodes, w = eb_fit(v[rest], tuple(a[rest] for a in q), self.fam, self.sd[j])
+            up = (w * (1 - cdf(np.maximum(v[:, None] - self.half[j], 1e-9), tuple(a[:, None] for a in q), nodes, self.fam))).sum(1)
+            lo = (w * cdf(v[:, None] + self.half[j], tuple(a[:, None] for a in q), nodes, self.fam)).sum(1)
+            out[:, j] = -ndtri(np.clip(np.minimum(np.minimum(up, lo), .5), TINY, .5)) * np.where(up < lo, 1, -1)
+        return out
+
     def z(self, y, new, local):
         """Full conformal: each new person joins the local people before the chart is adjusted."""
         P, n, m = len(new), len(local), y.shape[1]

@@ -45,6 +45,32 @@ def effective_tests(R, q=ALPHA, draws=400_000, seed=1):
     return q / (2 * ndtr(-c))
 
 
+class Reference:
+    """Made-up panels with the correlations a reference site shared, for the methods that use them."""
+    def __init__(self, R, draws=20_000, seed=1):
+        w, v = np.linalg.eigh(np.asarray(R, float)); self.g = np.random.default_rng(seed)
+        self.Z = self.g.standard_normal((draws, len(w))) @ (v * np.sqrt(np.clip(w, 0, None))).T
+        self.top = np.sort(np.abs(self.Z).max(1))
+
+
+def nudged_correlations(ref, local, share=.5, q=ALPHA, draws=8000):
+    """Panel cutoff in SDs from a correlation table part of the way (share) from the reference's to that of the local people.
+    local: signed z-scores (n, tests). The table is never written out: its draws are a mix of both."""
+    x = local - local.mean(0); x = x / np.maximum(x.std(0), 1e-12)
+    near = ref.g.standard_normal((draws, len(x))) @ x / np.sqrt(len(x))
+    return np.quantile(np.abs(np.sqrt(1 - share) * ref.Z[:draws] + np.sqrt(share) * near).max(1), 1 - q)
+
+
+def nudged_scores(ref, local, weight=None, q=ALPHA):
+    """Panel cutoff in SDs where the share of scores beyond it is q, counting the reference's scores as `weight` people (as
+    many as the local ones unless given) next to the local people's own. No weight gives conformal's cutoff with 39 local people,
+    and a very large one the borrowed cutoff."""
+    s = np.sort(np.abs(local).max(1)); n = len(s); weight = n if weight is None else weight
+    c = np.concatenate([ref.top, s]); c.sort()
+    beyond = weight * (1 - np.searchsorted(ref.top, c, "right") / len(ref.top)) + n - np.searchsorted(s, c, "right")
+    return c[np.argmax(beyond <= q * (weight + n) + 1e-9)]
+
+
 def nyholt(R):
     e = np.linalg.eigvalsh(R); m = len(e)
     return 1 + (m - 1) * (1 - e.var(ddof=1) / m)
@@ -91,6 +117,15 @@ def chart_p(y, local, ta, tb, points=33):
     q = (y[None] - (pv * mean * n / s2)[:, None]) / np.sqrt(s2 + pv)[:, None]
     up = (w[:, None] * ndtr(-q)).sum(0)
     return 2 * np.minimum(up, (w[:, None] * ndtr(q)).sum(0))
+
+
+def left_out(local, ta, tb):
+    """Signed z-score of each local person when the site is adjusted with the others. (n, tests)"""
+    out = np.empty_like(local)
+    for i in range(len(local)):
+        rest = np.delete(local, i, 0); out[i] = z_of(chart_p(local[[i]], rest, ta, tb))[0]
+        a, _ = mode(rest.mean(0), rest.var(0), len(rest), ta, tb); out[i] *= np.sign(local[i] - a)
+    return out
 
 
 def with_new_person(y, local, ta, tb):

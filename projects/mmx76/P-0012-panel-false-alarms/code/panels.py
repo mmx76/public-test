@@ -4,6 +4,7 @@ import numpy as np
 import panel as P
 
 METHODS = ("usual", "bonferroni", "bh", "shared", "conformal")
+MIDDLE = ("nudged correlations", "nudged scores")          # use both sets, run when reference panels are given
 
 
 class Normal:
@@ -18,6 +19,9 @@ class Normal:
 
     def p(self, y, new, local):
         return P.chart_p(y, self.x[local], self.ta, self.tb)
+
+    def local_z(self, local):
+        return P.left_out(self.x[local], self.ta, self.tb)
 
     def z(self, y, new, local):
         return P.with_new_person(y, self.x[local], self.ta, self.tb)
@@ -48,28 +52,36 @@ def bh_one(p, q):
     return own
 
 
-def one_draw(adj, new, local, sets, shared, sizes=(3.,), bonf_q=(P.ALPHA,), strict=(1.,)):
+def one_draw(adj, new, local, sets, shared, sizes=(3.,), bonf_q=(P.ALPHA,), strict=(1.,), refs=None):
     """new, local: row numbers. sets: list of test numbers for each panel. shared: p-value cutoff for each panel.
     Returns alarms {method: (panels, people)} and catches {(size, method): (panels,)}, averaged over people, tests and both
     directions. 'bonferroni' has one entry per level in bonf_q. 'shared' and 'conformal' have one per step in strict, for the
-    fair comparison: a step of 1.02 makes every cutoff 2% higher in SDs."""
+    fair comparison: a step of 1.02 makes every cutoff 2% higher in SDs. refs: a panel.Reference for each panel, for MIDDLE."""
     x = adj.x[new]
     p, (zn, zl) = adj.p(x, new, local), adj.z(x, new, local)
     k, strict = P.rank_needed(len(local)), np.asarray(strict, float)
     tighter = lambda c: 2 * P.ndtr(-P.z_of(np.float64(c)) * strict)          # p-value cutoffs of the borrowed correlations
-    alarm = {m: [] for m in METHODS}
+    methods = METHODS + (MIDDLE if refs else ())
+    middle = {}
+    if refs:
+        own = adj.local_z(local)
+        for m, f in zip(MIDDLE, (P.nudged_correlations, P.nudged_scores)):
+            middle[m] = [2 * P.ndtr(-f(r, own[:, S])) for r, S in zip(refs, sets)]
+    alarm = {m: [] for m in methods}
     for S, c in zip(sets, shared):
         q = p[:, S]; low = q.min(1)
         alarm["usual"].append(low < P.ALPHA)
         alarm["bonferroni"].append(np.stack([low <= a / len(S) for a in bonf_q]))
         alarm["bh"].append(P.benjamini_hochberg(q).any(1))
         alarm["shared"].append(np.stack([low <= a for a in tighter(c)]))
+        for m in middle:
+            alarm[m].append(low <= middle[m][len(alarm[m])])
         cut = kth(zl[:, :, S].max(2), k) if k else np.full(len(new), np.inf)
         alarm["conformal"].append(np.stack([zn[:, S].max(1) > cut * a for a in strict]))
-    catch = {(s, m): [] for s in sizes for m in METHODS}
+    catch = {(s, m): [] for s in sizes for m in methods}
     rest = [without_each(zl[:, :, S]) for S in sets] if k else None
     for s in sizes:
-        got = {m: [0.] * len(sets) for m in METHODS}
+        got = {m: [0.] * len(sets) for m in methods}
         for sign in (-1, 1):
             y = adj.pushed(new, sign * s)
             q, (wn, wl) = adj.p(y, new, local), adj.z(y, new, local)
@@ -79,10 +91,12 @@ def one_draw(adj, new, local, sets, shared, sizes=(3.,), bonf_q=(P.ALPHA,), stri
                 got["bonferroni"][i] += np.array([(a <= b / len(S)).mean() for b in bonf_q]) / 2
                 got["bh"][i] += bh_one(p[:, S], a).mean() / 2
                 got["shared"][i] += np.array([(a <= b).mean() for b in tighter(c)]) / 2
+                for m in middle:
+                    got[m][i] += (a <= middle[m][i]).mean() / 2
                 if k:
                     top = np.maximum(rest[i], wl[:, :, S])
                     got["conformal"][i] += np.array([(wn[:, S] > kth(top, k) * b).mean() for b in strict]) / 2
-        for m in METHODS:
+        for m in methods:
             catch[s, m] = np.array(got[m])
     return {m: np.array(v) for m, v in alarm.items()}, catch
 

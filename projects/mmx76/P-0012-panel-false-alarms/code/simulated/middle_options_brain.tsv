@@ -1,0 +1,25 @@
+panel	case	sites	method	false_alarms	sites_above_10_percent	caught	se_caught
+brain	The new site is like the reference	120	shared	0.052	0.02	0.238	0.0017
+brain	The new site is like the reference	120	conformal	0.048	0.07	0.215	0.0056
+brain	The new site is like the reference	120	nudged correlations	0.053	0.01	0.240	0.0016
+brain	The new site is like the reference	120	nudged scores	0.052	0.06	0.235	0.0036
+brain	The chart's tails are too light everywhere	120	shared	0.212	1.00	0.226	0.0020
+brain	The chart's tails are too light everywhere	120	conformal	0.052	0.09	0.045	0.0032
+brain	The chart's tails are too light everywhere	120	nudged correlations	0.214	1.00	0.229	0.0018
+brain	The chart's tails are too light everywhere	120	nudged scores	0.095	0.39	0.094	0.0040
+brain	The tails are heavier at every second site	120	shared	0.190	0.51	0.229	0.0021
+brain	The tails are heavier at every second site	120	conformal	0.050	0.08	0.110	0.0099
+brain	The tails are heavier at every second site	120	nudged correlations	0.192	0.50	0.231	0.0020
+brain	The tails are heavier at every second site	120	nudged scores	0.074	0.23	0.132	0.0097
+brain	Spread is off by 8% at some sites	120	shared	0.054	0.03	0.236	0.0034
+brain	Spread is off by 8% at some sites	120	conformal	0.047	0.05	0.209	0.0061
+brain	Spread is off by 8% at some sites	120	nudged correlations	0.055	0.04	0.239	0.0033
+brain	Spread is off by 8% at some sites	120	nudged scores	0.051	0.05	0.232	0.0038
+brain	Tests move together more at the new sites	120	shared	0.027	0.00	0.240	0.0031
+brain	Tests move together more at the new sites	120	conformal	0.050	0.10	0.282	0.0088
+brain	Tests move together more at the new sites	120	nudged correlations	0.037	0.00	0.276	0.0028
+brain	Tests move together more at the new sites	120	nudged scores	0.036	0.00	0.268	0.0048
+brain	Correlations differ from site to site	120	shared	0.033	0.01	0.239	0.0028
+brain	Correlations differ from site to site	120	conformal	0.050	0.08	0.262	0.0088
+brain	Correlations differ from site to site	120	nudged correlations	0.041	0.00	0.267	0.0029
+brain	Correlations differ from site to site	120	nudged scores	0.040	0.03	0.257	0.0049
