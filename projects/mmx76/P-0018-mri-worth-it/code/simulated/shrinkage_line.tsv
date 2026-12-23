@@ -1,0 +1,15 @@
+budget	cheap_r2	pattern	method	line
+100000	0.1	even	ridge	0.0416
+100000	0.1	few strong	ridge	0.0413
+100000	0.25	even	ridge	0.0576
+100000	0.25	few strong	ridge	0.0578
+100000	0.4	even	ridge	0.0657
+100000	0.4	few strong	ridge	0.0657
+1000000	0.1	even	ridge	0.0066
+1000000	0.1	few strong	ridge	0.0066
+1000000	0.25	even	ridge	0.0071
+1000000	0.25	few strong	ridge	0.0073
+1000000	0.4	even	ridge	0.0075
+1000000	0.4	few strong	ridge	0.0072
+100000	0.25	even	ordinary	0.0784
+1000000	0.25	even	ordinary	0.0074
