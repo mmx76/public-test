@@ -7,7 +7,7 @@ Written by: AI (Claude). Run on 23 December 2026. The scripts are in [`checks/`]
 | Do Python and R give the same numbers? | 112 made-up cases with 2,672 people (all families, methods, links and three sizes of range), which both test suites have to reproduce | Same to 8 decimals |
 | And on real charts? | 544 local samples from 20 of P-0008's charts | Same to 10 decimals in the offsets, cutoffs and z-scores |
 | Do the distributions match gamlss.dist? | GG, BCT and BCCG, with positive and negative skew | Same to 9 significant digits or better |
-| Does it match P-0008's own code? | P-0008's charts for 68 of its 204 measures, its 10 sites and the first 5 of its 1,000 draws: 108,800 local samples | The same average rate to 0.01 points for all 32 combinations of method, size and family |
+| Does it match P-0008's own code? | P-0008's charts for 68 of its 204 measures, its 10 sites and the first 5 of its 1,000 draws: 27,200 local samples, each adjusted four ways | The same average rate to 0.01 points for all 32 combinations of method, size and family |
 | Does `"plain"` match gamlss2charts? | 24 made-up local samples for each of 4 kinds of chart, fitted with gamlss2 and with gamlss | Within 0.000001 in z-score |
 | Is a site's shift counted once? | A made-up site 10% above the chart with 25% more spread | Both recovered, and 5% of new people flagged |
 | Do the rates come out right? | 400 made-up sites with 10 local people each | About 5% for `"eb"` and `"adjusted"`, 11% for `"plain"` |
