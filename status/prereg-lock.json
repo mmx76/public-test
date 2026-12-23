@@ -74,6 +74,11 @@
   "locked_at": "2026-12-22T17:59:19+00:00",
   "sha256": "4397c9bec2cee3d275d47d2e37c86ba3fec746cd23632dd9e498fab637e2eb2b"
  },
+ "projects/mmx76/P-0017-stop-imaging-early/AMENDMENT-2026-12-23.md": {
+  "commit": "49e812ce5fd6d72b85cc8b15bad6ccb130787efa",
+  "locked_at": "2026-12-23T18:45:09+00:00",
+  "sha256": "d0883c6efe33aa756b517bc1c98fa273e19e126373e6231710794d13e57ea7e1"
+ },
  "projects/mmx76/P-0017-stop-imaging-early/PREREGISTRATION.md": {
   "commit": "093bca802fd43d43b30ba926510732f22e2a796a",
   "locked_at": "2026-12-23T16:02:19+00:00",
