@@ -3,6 +3,8 @@
 *Written by AI (Claude); see Use of AI.*
 *Items in square brackets are left for the people who submit it.*
 
+*Pre-registration: [P-0008](https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0008-calibrate-brain-chart/PREREGISTRATION.md). Related: [P-0007](https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0007-verify-reference-interval/PREREGISTRATION.md), [P-0016](https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0016-update-lab-limits/PREREGISTRATION.md). (Temporary note, to move into its own section before submission.)*
+
 ## Abstract
 
 Brain charts give the range of a brain measure expected for a person's age and sex, so that a new scan can be compared with a large reference.
