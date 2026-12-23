@@ -63,7 +63,7 @@ The brackets are 95% intervals. "Balanced" and "strongest" are the first and las
 | **H1** | Real measures, protected diagnosis: under 10% when balanced, over 10% at the strongest imbalance | 4.6% (4.1 to 5.1), then 14.7% (13.7 to 15.6) | **Supported** |
 | **H2** | Real measures, controls only: under 10% at every imbalance | Up to 19.0% (17.9 to 20.1), and over the line at the two strongest levels | **Not supported** |
 | **H3** | Simulated measures, protected diagnosis: same as H1 | 4.5% (4.2 to 4.8), then 14.1% (13.6 to 14.6) | **Supported** |
-| **H4** | Simulated measures, controls only: same as H2 | Up to 18.1% (17.5 to 18.7), and over the line at the two strongest levels | **Not supported** |
+| **H4** | Simulated measures, controls only: same as H2 | Up to 18.1% (17.6 to 18.7), and over the line at the two strongest levels | **Not supported** |
 | **H5** | Real measures, protected score: under 10% when balanced, over 10% at the strongest imbalance | 4.7% (4.1 to 5.2), then 30.5% (29.3 to 31.6) | **Supported** |
 | **H6** | Simulated measures, protected score: same as H5 | 5.1% (4.7 to 5.4), then 31.6% (30.9 to 32.3) | **Supported** |
 | **Q7** | A real symptom score, shuffled inside each site: no prediction | 6.3% (5.7 to 6.9), against 5.2% without ComBat | **Under 10%** |
@@ -126,6 +126,7 @@ In the real brain measures, the formula was within 1.6 points for a diagnosis an
 - **The first predictions weren't blind.** The person behind this study had already seen false positives in a similar analysis of other data, as the plan says. The result for controls only went against what we predicted.
 - **The strong imbalance is made up.** It shows what can happen, not how often it does. In ABIDE, real imbalance caused little.
 - **We tested one common version of ComBat** on 20 large brain measures in children and young adults. Other versions, or maps with thousands of measures, may behave differently.
+- **One measure was wrong at one site.** In RBC, total gray matter volume is about 22% too high for everyone at one of the nine sites and a few people at two others. We found this after the results were known. Leaving the measure out, or fixing it, [changes no verdict](CHECK-2026-12-23-total-gray.md), and moves the rates in real brain measures by at most 0.2 points. The tables on this page still include it.
 - **We didn't test the extreme,** such as all patients coming from one site.
 - **Earlier checks were more reassuring.** In [a study of 33 schizophrenia sites](https://doi.org/10.1016/j.neuroimage.2020.116956), shuffling the diagnosis inside each site gave no extra false alarms after protected ComBat, and its authors advised leaving site out of the final test. That is what our formula expects if patients were spread fairly evenly, as in ABIDE. It doesn't cover uneven studies.
 
@@ -141,6 +142,7 @@ In the real brain measures, the formula was within 1.6 points for a diagnosis an
 - **Rerun for this page:** on 2026-12-23 we downloaded RBC and ABIDE again and ran the whole analysis from the start. Every table came out the same.
 - **Verdicts:** [`results/decisions.md`](results/decisions.md) and [`results/abide_decisions.md`](results/abide_decisions.md) are made by code from the tables.
 - **Tables:** [real measures](results/permutation_fpr.tsv), [each measure](results/permutation_fpr_by_feature.tsv), [simulated measures](results/simulation_fpr.tsv), [true effects added](results/simulation_power.tsv), [the formula](results/formula_check.tsv) and [ABIDE](results/abide_fpr.tsv). In them, A0 is no ComBat, A1 protected, A2 controls only and A3 ComBat without the diagnosis. An "s" means that site was kept in the test. B0, B1 and B3 are the same for a score.
+- **Total gray matter check:** [every rate in the three versions](results/total_gray_check.tsv).
 - **Code:** the [README](README.md) has the steps from download to figures. Our ComBat matches neuroCombat and ComBatFamily.
 - **Manuscript:** [manuscripts/P-0001-protected-covariate-false-positives](../../../manuscripts/P-0001-protected-covariate-false-positives/manuscript.md).
 - **Data:** RBC and ABIDE I and II are open, under CC BY-NC-SA, and so are these results. No one's individual data are here.

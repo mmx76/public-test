@@ -2,7 +2,7 @@
 
 Results in plain words: [`RESULTS.md`](RESULTS.md).
 
-Question: [P-0001](../../../priorities/P-0001.md). Plan: [`PREREGISTRATION.md`](PREREGISTRATION.md) (locked) and [`AMENDMENT-2026-12-21.md`](AMENDMENT-2026-12-21.md). Correction to the sample: [`CORRECTION-2026-12-21.md`](CORRECTION-2026-12-21.md).
+Question: [P-0001](../../../priorities/P-0001.md). Plan: [`PREREGISTRATION.md`](PREREGISTRATION.md) (locked) and [`AMENDMENT-2026-12-21.md`](AMENDMENT-2026-12-21.md). Correction to the sample: [`CORRECTION-2026-12-21.md`](CORRECTION-2026-12-21.md). Check of one brain measure: [`CHECK-2026-12-23-total-gray.md`](CHECK-2026-12-23-total-gray.md).
 
 Written by: AI (code and summaries by Claude for the account that opened the pull request).
 
@@ -39,7 +39,13 @@ python decisions.py ../results
 # 5. Exploratory check of the closed-form prediction (about 6 minutes)
 python formula_check.py ~/rbc-p0001/sample.csv ../results/formula_check.tsv 1000 4
 
-# 6. Figures
+# 6. Exploratory check of total gray matter volume (about 25 minutes)
+python total_gray_check.py sites ~/rbc-p0001/brainmeasures ~/rbc-p0001/sample.csv ~/rbc-p0001/rebuilt.csv ../results/total_gray_sites.tsv
+python total_gray_check.py run left-out ~/rbc-p0001/sample.csv ~/rbc-p0001/left-out 1000 4
+python total_gray_check.py run rebuilt ~/rbc-p0001/rebuilt.csv ~/rbc-p0001/rebuilt 1000 4
+python total_gray_check.py compare ../results ~/rbc-p0001/left-out ~/rbc-p0001/rebuilt ../results/total_gray_check.tsv
+
+# 7. Figures
 Rscript figures.R ../results ../../../../manuscripts/P-0001-protected-covariate-false-positives/figures
 ```
 
