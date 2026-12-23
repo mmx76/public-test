@@ -15,15 +15,24 @@ ATTACHMENT = re.compile(r"https://github\.com/user-attachments/|https://(user-im
                         re.I)
 
 
+# Every field the forms have or once had, in the order they ask for them.
+FIELDS = ("question", "manuscript", "name", "email (optional)", "email", "draft", "version", "scope", "review")
+
+
 def parse(body):
-    """{heading in lower case: answer} from an issue form's body ('### Heading' then the answer)."""
-    out, key, lines = {}, None, []
+    """{field in lower case: answer} from an issue form's body ('### Field' then the answer).
+
+    Only a field that comes later in FIELDS starts a new answer, so any other heading stays in the
+    answer it was typed in. The review comes last, so it can hold any heading.
+    """
+    out, key, lines, left = {}, None, [], FIELDS
     for line in (body or "").replace("\r\n", "\n").split("\n"):
         m = re.match(r"^### (.+?)\s*$", line)
-        if m:
+        field = m.group(1).strip().lower() if m else ""
+        if field in left:
             if key is not None:
                 out[key] = "\n".join(lines).strip()
-            key, lines = m.group(1).strip().lower(), []
+            key, lines, left = field, [], left[left.index(field) + 1:]
         elif key is not None:
             lines.append(line)
     if key is not None:

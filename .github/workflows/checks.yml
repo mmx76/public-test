@@ -62,6 +62,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: python3 -m pip install -q pyyaml   # the tests read the issue forms with it
       - run: python3 -m unittest discover -s tools/tests -v
       - run: python3 tools/build_priorities.py --validate
       - run: node relay/idea-box/test.mjs

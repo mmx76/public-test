@@ -219,6 +219,10 @@ class ToolTests(unittest.TestCase):
         self.assertEqual(parse(body), {"manuscript": "m", "draft": "", "review": "Line one.\n\nLine two."})
         relayed = "### Question\n\nDoes sleep matter?\n\n<!-- Shared through the website's idea box. -->\n"
         self.assertEqual(parse(relayed), {"question": "Does sleep matter?"})
+        # headings typed in the review stay in it, even ones named like a field
+        review = "### Major points\n\nOne.\n\n### Scope\n\nToo wide.\n\n### Review\n\n### Name\n\nTwo."
+        self.assertEqual(parse(f"### Manuscript\n\nm\n\n### Scope\n\nTable 1\n\n### Review\n\n{review}\n"),
+                         {"manuscript": "m", "scope": "Table 1", "review": review})
 
     def test_prereg_lock_detects_change(self):
         self.r.write("projects/ada/P-0001-x/PREREGISTRATION.md", "plan\n")
@@ -1015,6 +1019,35 @@ class Authorship(unittest.TestCase):
                     ".github/ISSUE_TEMPLATE/review.yml", "tools/import_reviews.py", "tools/build_manuscript.py"):
             text = (TOOLS.parent / rel).read_text(encoding="utf-8").lower()
             self.assertNotIn("counts toward authorship", text, rel)
+
+
+class IssueForms(unittest.TestCase):
+    """GitHub shows a blank issue in place of a form it can't read, and the importers skip an issue with no label."""
+
+    READ = {"idea": ["question"], "review": ["manuscript", "name", "email", "version", "scope", "review"]}
+
+    def test_forms_are_valid_and_hold_what_the_importers_read(self):
+        try:
+            import yaml
+        except ImportError:
+            if os.environ.get("CI"):
+                raise  # never skipped in the checks
+            self.skipTest("needs PyYAML: python3 -m pip install pyyaml")
+        from issue_forms import parse
+        folder = TOOLS.parent / ".github/ISSUE_TEMPLATE"
+        forms = {p.stem: yaml.safe_load(p.read_text(encoding="utf-8")) for p in sorted(folder.glob("*.yml"))}
+        self.assertIs(forms.pop("config")["blank_issues_enabled"], False)  # a blank issue gets no reply
+        self.assertEqual(sorted(forms), sorted(self.READ))
+        for name, form in forms.items():
+            for key in ("name", "description"):
+                self.assertIsInstance(form[key], str, name)
+            self.assertIn(name, form["labels"])
+            fields = [f for f in form["body"] if f["type"] != "markdown"]
+            # an issue as GitHub writes it from the form, read back the way the importers do
+            body = "\n\n".join(f"### {f['attributes']['label']}\n\nanswer {i}" for i, f in enumerate(fields))
+            self.assertEqual(parse(body), {field: f"answer {i}" for i, field in enumerate(self.READ[name])}, name)
+        # the manuscript pages' links fill in this field by its id
+        self.assertIn("manuscript", [f.get("id") for f in forms["review"]["body"]])
 
 
 class ReviewAttachments(unittest.TestCase):
