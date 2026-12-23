@@ -662,6 +662,7 @@ class ToolTests(unittest.TestCase):
         self.assertIn('id="agent-prompt"', part)  # the agent box stays
         self.assertIn("Everyone can help.", part)
         self.assertNotIn("Vote.", part)  # the rest is left to the README
+        self.assertIn("In your browser, you can ask a question without an account.", part)
         self.assertIn('data-path="/blob/main/README.md#contribute"', part)
 
     def test_vote_counter_never_checks_out_pull_request_code(self):
