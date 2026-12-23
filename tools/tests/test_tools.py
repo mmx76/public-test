@@ -658,6 +658,12 @@ class ToolTests(unittest.TestCase):
         self.assertIn("<code>a&lt;b</code>", out)
         self.assertIn('<ol>\n  <li><b>One:</b> <a href="https://e.org">site</a></li>\n  <li>Two</li>\n</ol>', out)
         self.assertIn('data-path="/tree/main/datasets/"', build_site.blocks("[d](datasets/)"))
+        part = build_site.render("# T\n\nHi.\n\n## Contribute\n\nEveryone can help.\n\n**More steps**\n\n- Vote.\n")["CONTRIBUTE"]
+        self.assertIn('id="agent-prompt"', part)  # the agent box stays
+        self.assertIn("Everyone can help.", part)
+        self.assertNotIn("Vote.", part)  # the rest is left to the README
+        self.assertIn("In your browser, you can ask a question without an account.", part)
+        self.assertIn('data-path="/blob/main/README.md#contribute"', part)
 
     def test_vote_counter_never_checks_out_pull_request_code(self):
         flow = (TOOLS.parent / ".github/workflows/automerge.yml").read_text()
