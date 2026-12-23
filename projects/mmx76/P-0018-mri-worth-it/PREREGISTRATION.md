@@ -215,7 +215,7 @@ Anything else is exploratory and labelled so.
 
 ## 8. Code, checks, and what had been seen
 
-**Code.** `code/breakeven.py` holds the formulas and `code/test_code.py` checks them. The error formula matched brute-force simulation in four settings, and the distribution of $R^2$ matched a separate calculation from Fisher's 1928 formula. The script that reads the real files is written after this plan locks. After the results, the main numbers are computed again with separate code. Only summary tables are shared. Any change goes in a dated `AMENDMENT-YYYY-MM-DD.md` before the affected analysis is run.
+**Code.** `code/breakeven.py` holds the formulas and `code/test_code.py` checks them. The error formula matched brute-force simulation in four settings, and the distribution of $R^2$ matched a separate calculation from Fisher's 1928 formula. The script that reads the real files is written and tested on made-up people, and first run on the real ones after this plan locks. After the results, the main numbers are computed again with separate code. Only summary tables are shared. Any change goes in a dated `AMENDMENT-YYYY-MM-DD.md` before the affected analysis is run.
 
 **What had been seen before registration.**
 
