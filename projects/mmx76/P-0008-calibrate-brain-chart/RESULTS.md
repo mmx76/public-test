@@ -80,9 +80,33 @@ How far a single attempt lands from exactly 5%, on average, in percentage points
 
 With few local people, shifting alone lands closer to 5% than the adjusted refit, even though its average is a little higher.
 
-## Still running
+## Other questions the plan asked
 
-The planned secondary analyses aren't here yet: 90% and 99% ranges, refits that change the shape of the chart too, and local people of a different age from the people tested. They can't change the four verdicts above.
+None of these had a prediction attached. They were computed once, without the second calculation described below. Where they overlap with the main run, they agree with it.
+
+**Do 90% and 99% ranges need more people?** The 99% range does. The limit is again double the target: 20% for a 90% range, and 2% for a 99% range.
+
+| Range | Shift only | Plain refit | Adjusted refit | Empirical Bayes | ReForm |
+|---|---|---|---|---|---|
+| 90% | 5 | 8 | 5 | 5 | 10 |
+| 95%, the main result | 5 | 12 | 5 | 5 | 20 |
+| 99% | 5 to 8 | 25 to 40 | 5 | 5 | about 100 |
+
+Where two numbers are given, BCT charts gave the first and GG charts the second. Few sites can test a 99% range with many local people, so ReForm's 100 also rests on data simulated from the charts. With GG charts, the adjusted refit flagged about 1.2% instead of 1%, even with 120 local people. That suggests the real tails are a little heavier than the chart's.
+
+**Does it help to refit the chart's shape too?** No. A refit that also changes skewness needed 15 people with BCT charts and 20 with GG. Changing tail weight as well (BCT only) needed 15. The plain refit needed 12. The simpler refit was also closer to 5% at every size up to 120.
+
+**What if the local people are a different age?** It made little difference here. At 9 sites we adjusted the chart to 30 people from the younger half and tested it on the older half, then the reverse. Every method flagged 0.2 to 0.4 points more than when the halves were random. ReForm went from 6.5% to 6.9%. This is a mild test: at six of the nine sites, the two halves differed by less than 10 years on average.
+
+**Is one end of the range worse than the other?** Hardly. The two ends differed by at most 0.4 points for every method except shifting alone, where the gap was 0.8 points with 5 people.
+
+**How wide do the ranges get?** With 50 people, ReForm's range was 13% to 14% wider than the adjusted refit's. With 10 people, the adjusted refit's range was 18% to 23% wider than the original chart's, and empirical Bayes' was 5% wider.
+
+**Did any single site stay above 10%?** All 10 sites were at or below 10% from 5 people for the adjusted refit and empirical Bayes, from 8 for shifting alone, from 15 for the plain refit and from 20 for ReForm.
+
+**Does empirical Bayes need its wider cutoff?** It helps. With the usual cutoff it flagged 6.8% with 5 people and 5.6% with 50, against 4.8% and 5.0%.
+
+**Does theory predict these averages?** Yes, closely. For the plain and adjusted refits with GG charts, and for ReForm, every average was within 0.3 points of the plan's prediction. With BCT charts the two refits flagged 0.8 to 1 point less than theory says with 5 people. The plan's simulations had suggested this for the adjusted refit.
 
 ## What differed from the plan
 
@@ -101,7 +125,7 @@ Nothing else changed. All 2,070 chart fits converged.
 
 ## Checks
 
-We computed the main numbers a second time in R, with separate code and separate random draws.
+We computed the main numbers, but not the other questions, a second time in R, with separate code and separate random draws.
 
 - **Uncalibrated charts:** the two agreed exactly for every site and region.
 - **Adjusted charts:** we repeated 24 of the 204 measures. From 10 local people up, the averages agreed to within 0.2 points for every method. With 5 people, the largest gap was 0.8 points. That looks like chance in the smaller second run: it was the same size for ReForm, whose right answer there is known (33.3%), and the main run gave it.

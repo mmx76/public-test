@@ -1,0 +1,37 @@
+interval,data,family,method,limit,answer
+90%,level_0.90,BCT,adjusted,0.2,5
+90%,level_0.90,BCT,eb,0.2,5
+90%,level_0.90,BCT,ebplain,0.2,5
+90%,level_0.90,BCT,loc,0.2,5
+90%,level_0.90,BCT,plain,0.2,8
+90%,level_0.90,BCT,reform,0.2,10
+90%,level_0.90,GG,adjusted,0.2,5
+90%,level_0.90,GG,eb,0.2,5
+90%,level_0.90,GG,ebplain,0.2,5
+90%,level_0.90,GG,loc,0.2,5
+90%,level_0.90,GG,plain,0.2,8
+90%,level_0.90,GG,reform,0.2,10
+99%,level_0.99,BCT,adjusted,0.02,5
+99%,level_0.99,BCT,eb,0.02,5
+99%,level_0.99,BCT,ebplain,0.02,5
+99%,level_0.99,BCT,loc,0.02,5
+99%,level_0.99,BCT,plain,0.02,25
+99%,level_0.99,BCT,reform,0.02,more than 50
+99%,level_0.99,GG,adjusted,0.02,5
+99%,level_0.99,GG,eb,0.02,5
+99%,level_0.99,GG,ebplain,0.02,5
+99%,level_0.99,GG,loc,0.02,8
+99%,level_0.99,GG,plain,0.02,40
+99%,level_0.99,GG,reform,0.02,more than 50
+99%,simulated_0.99,BCT,adjusted,0.02,50
+99%,simulated_0.99,BCT,eb,0.02,50
+99%,simulated_0.99,BCT,ebplain,0.02,50
+99%,simulated_0.99,BCT,loc,0.02,50
+99%,simulated_0.99,BCT,plain,0.02,50
+99%,simulated_0.99,BCT,reform,0.02,100
+99%,simulated_0.99,GG,adjusted,0.02,50
+99%,simulated_0.99,GG,eb,0.02,50
+99%,simulated_0.99,GG,ebplain,0.02,50
+99%,simulated_0.99,GG,loc,0.02,50
+99%,simulated_0.99,GG,plain,0.02,50
+99%,simulated_0.99,GG,reform,0.02,100
