@@ -1,0 +1,19 @@
+Package: chartcal
+Type: Package
+Title: Adjust a Brain Chart to a New Site
+Version: 0.1.0
+Author: To be named at release
+Maintainer: To be named at release <maintainer@example.org>
+Description: Adjusts a brain chart fitted with generalized additive models for
+    location, scale and shape (GAMLSS) to a new site, with a few local healthy
+    people. Offers an empirical Bayes refit and a refit with a prediction
+    adjustment, both of which allow for having few local people. The same
+    functions exist in Python, with the same results.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 3.6)
+Imports: stats
+Suggests: gamlss, gamlss.dist, gamlss2, testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.1
