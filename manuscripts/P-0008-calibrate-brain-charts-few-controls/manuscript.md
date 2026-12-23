@@ -250,7 +250,7 @@ Figures and tables here derive from OpenBHB and carry its license, and the Open 
 ## Use of AI
 
 An AI system (Claude) wrote the plan, code, analyses, figures and this text at the direction of a person.
-That person chose the question, the data, the chart types, the 10% limit and the methods to compare, suggested shrinkage, and approved the plan before the data were opened.
+That person chose the question, the data, the chart types, the 10% limit and the methods to compare, suggested shrinkage, approved the plan before the data were opened, and asked for the comparison of existing software.
 The main averages were recomputed in R with separate code and separate random draws, and the secondary results were checked the same way (Supplementary Section S2).
 No person has yet checked the numbers.
 [To be updated by the authors before submission, here and in the cover letter.]
@@ -281,16 +281,22 @@ We took false positive rates (FPR) from the main analysis for tools whose method
 These are rates for the method each tool uses, computed with our code on the same charts, sites and calibration samples, and not runs of the packages themselves.
 PCNtoolkit fits its own kinds of model, so its rates would reflect the model as well as the calibration, and we describe it without a rate.
 
-**Table A1. How existing software calibrates a chart to a new site.** FPRs are for 95% intervals in GG charts with 5, 10 and 30 local controls.
+**Table A1. How existing software calibrates a chart to a new site.** FPRs are for 95% intervals in GG charts with 5, 10 and 30 local controls. The BrainChart app would give the rates of gamlss2charts if its minimum were lowered.
 
-| Software | What its documents say | What the code estimates | Prior | Allows for few controls | FPR with 5, 10, 30 controls |
+| Software | Described as | Estimates | Prior | Allows for few controls | FPR |
 |---|---|---|---|---|---|
-| Lifespan brain charts, code of February 2022 [@lifespancode] | Maximum likelihood estimates of a new study's random effects; more than 100 scans | Offsets in each parameter that has a random effect of study (301.functions.r, line 836) | Yes, the chart's random effects | No | 6.8%, 6.4%, 5.9% |
-| gamlss2charts 0.1.1 [@gamlss2charts] | Out-of-sample centile scoring based on earlier work | Offsets in location and scale by default (gamlss2charts.R, line 382) | No | No | 18.6%, 11.1%, 6.9% |
-| BrainChart scoring app 0.0.1 [@brainchartoos] | Offsets estimated from a reference group; at least 100 by default | Calls gamlss2charts for each parameter with a site effect (scoring.R, line 188) | No | Leaves smaller sites unscored by default | As gamlss2charts, if the minimum is lowered |
-| ReForm 0.1.0 [@chen2026] | Conformal calibration of an interval; 80 controls recommended for 95% | One correction for each end of the interval (reform.R, lines 60-64) | No | Yes, by the choice of order statistic, from 39 controls; warns below that | 33.3%, 18.2%, 6.5% |
-| PCNtoolkit 1.4.1, Bayesian linear regression [@pcntoolkit] | Transfer to new sites | Mean and standard deviation of the controls' residuals (blr.py, lines 535-544) | No | No; a correction for the mean is in the development version | Not computed |
-| PCNtoolkit 1.4.1, hierarchical Bayesian regression [@pcntoolkit; @kia2022] | "Perform transfer learning using existing model as prior" | All model parameters, refitted to the controls (hbr.py, line 420) | Yes, the fitted model's posterior | No explicit step; z-scores are averaged over posterior samples | Not computed |
+| Lifespan brain charts, 2022 code [@lifespancode] | Maximum likelihood, over 100 scans | Each parameter with a study effect | Yes | No | 6.8%, 6.4%, 5.9% |
+| gamlss2charts 0.1.1 [@gamlss2charts] | Out-of-sample scoring | Location and scale | No | No | 18.6%, 11.1%, 6.9% |
+| BrainChart app 0.0.1 [@brainchartoos] | Offsets from a reference group | As gamlss2charts, each parameter with a site effect | No | Leaves sites under 100 unscored by default | As gamlss2charts |
+| ReForm 0.1.0 [@chen2026] | Conformal, 80 controls | Each end of the interval | No | Yes, from 39; warns below | 33.3%, 18.2%, 6.5% |
+| PCNtoolkit 1.4.1, linear [@pcntoolkit] | Transfer to new sites | Mean and standard deviation | No | No | Not computed |
+| PCNtoolkit 1.4.1, hierarchical [@pcntoolkit; @kia2022] | Transfer with the model as prior | All parameters | Yes | No explicit step | Not computed |
+
+The steps are in these places in the code.
+The lifespan charts' prior is in 301.functions.r, line 836, in the version of February 2022 (commit cdd869e).
+The *gamlss2charts* refit is in gamlss2charts.R, line 382, and the BrainChart app calls it in scoring.R, line 188.
+ReForm chooses its order statistic in reform.R, lines 60-64.
+PCNtoolkit's linear model rescales in blr.py, lines 535-544, and its hierarchical model is refitted in hbr.py, line 420, with z-scores averaged over posterior samples.
 
 Three points stand out.
 First, tools that share a purpose differ in their estimator, and this matters most in small samples: with 5 controls the prior in the lifespan charts' code separates an average FPR of 6.8% from one of 18.6% (Figure A1).
