@@ -12,6 +12,11 @@ Written by: AI (Claude). Written and tested on made-up data before the plan was 
 | `simulate_h2.py` | Whether hypothesis 2 can fail, at the real numbers of people |
 | `simulate_middle.py` | The two middle options against borrowing and conformal, with the full site adjustment and 19, 39, 59 or 79 local people |
 | `test_code.py` | Tests on made-up numbers |
+| `charts.R` | Fits the charts for both datasets with gamlss2, on P-0008's code |
+| `real.py` | Reads the real files and scores the people of one site |
+| `study.py` | Runs every method on the real data |
+| `report.py` | The three verdicts and the summary tables |
+| `made_up.py` | Writes made-up people in the form of the real tables, to try the whole run |
 
 ```
 export OMP_NUM_THREADS=1
@@ -26,4 +31,4 @@ The tests take about a minute and the simulations about 25 minutes on four cores
 
 In `which_method_wins.tsv`, `alarm_` columns give the share of healthy people with any flag, `catch_` columns the share of pushed tests that were flagged, and `share` the effective number of tests divided by the real one. `shared` is Bonferroni with the effective number of tests.
 
-The scripts that read NHANES and OpenBHB are added after the plan is locked.
+`charts.R`, `real.py`, `study.py`, `report.py` and `made_up.py` were added after the plan was locked, and tried on made-up people first.

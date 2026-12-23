@@ -214,6 +214,30 @@ def test_recorded_steps():
     assert (b.p(r[new], new, local) >= a.p(y[new], new, local) - 1e-9).all()
 
 
+def test_fast_scoring_is_the_registered_one():
+    """real.py solves all tests of a draw together. It must give the p-values and scores of site_bct.Chart."""
+    from real import Fast, Scored
+    from site_bct import Chart
+    g = np.random.default_rng(3); half = np.array([0, .05, 0, .5]); local, new = np.arange(39), np.arange(39, 49)
+    for fam in ("BCT", "GG"):
+        y, par, sd = made_up_site(g, 60, 4, S.equal(4, .4), fam); st = np.where(half > 0, 2 * half, 1); y = np.where(half > 0, np.round(y / st) * st, y)
+        a, b = Chart(y, par, sd, fam, half), Fast(y, par, sd, fam, half); f = Scored(b, new, local, b.offsets([local])[0], b.left_out([local])[0])
+        assert np.allclose(a.local_z(local), f.lz, atol=1e-7)
+        for s, v in zip(f.push, f.Y):
+            assert s == 0 or np.allclose(a.pushed(new, s), v)
+            assert np.allclose(a.p(v, new, local), f.p(v, new, local), atol=1e-10)
+            assert all(np.allclose(p, q, atol=1e-7) for p, q in zip(a.z(v, new, local), f.z(v, new, local)))
+
+
+def test_several_tests_off():
+    """One in ten tests pushed: only those count as caught, and only the others as false."""
+    import study as T
+    m = 20; f = type("F", (), {})(); f.push = [0., -3., 3.]; one = np.ones((5, m)); f.tail = [(one * .5, one * .5), (one, one * 1e-9), (one * 1e-9, one)]
+    f.zn = np.stack([0 * one, -9 * one, 9 * one]); f.zl = np.random.default_rng(0).standard_normal((3, 5, 39, m))
+    for k, v in T.several(f, .01, (.01, .01), np.random.default_rng(1)).items():
+        assert v == [1, 0, 0], (k, v)
+
+
 if __name__ == "__main__":
     only = sys.argv[1:]
     for name, f in list(globals().items()):
