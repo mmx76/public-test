@@ -15,6 +15,7 @@ jobs:
   build:
     if: startsWith(github.event.comment.body, '/build ') && !github.event.issue.pull_request
     runs-on: ubuntu-latest
+    timeout-minutes: 30   # normal runs take a few minutes; a stuck one stops here
     permissions:
       contents: read
       issues: read
@@ -40,6 +41,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 tools/build_request.py check
       - name: Install pandoc and LaTeX
+        timeout-minutes: 15
         if: steps.check.outputs.error == ''
         run: |
           sudo apt-get update -q
@@ -61,6 +63,7 @@ jobs:
     needs: build
     if: always() && needs.build.result != 'skipped'
     runs-on: ubuntu-latest
+    timeout-minutes: 10   # normal runs take a few minutes; a stuck one stops here
     permissions:
       issues: write
     steps:

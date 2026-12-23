@@ -61,7 +61,8 @@ built on request (a "/build" comment; see tools/build_request.py).
 
 Other files in a manuscript folder (a to-do list, say) are up to the people
 working on it. Nothing in a manuscript is executed: pandoc reads Markdown with
-raw LaTeX and raw blocks turned off, in its sandbox where it can, and DOCX and
+raw HTML, raw LaTeX and raw blocks turned off (so a script shows as text, and HTML
+comments are dropped), in its sandbox where it can, and DOCX and
 PDF take only real images from the manuscript's own figures/ folder, so no other
 file is read. Formulas ($...$ and $$...$$) become MathML on the page, which
 browsers show with no script, and native equations in the DOCX and PDF.
@@ -99,7 +100,19 @@ CROSSREF = re.compile(r"^(fig|tbl|sec|eq|lst|thm|lem|cor|prp|cnj|def|exm|exr)-")
 BIB = "references.bib"
 CITE = re.compile(r"(?:^|(?<=[\s\[;-]))@([A-Za-z0-9_][\w:.#$%&\-+?<>~/]*)")
 BIB_KEY = re.compile(r"^\s*@(?!comment|string|preamble)\w+\s*\{\s*([^,\s]+)\s*,", re.M | re.I)
-READER = "markdown-raw_tex-raw_attribute"
+READER = "markdown-raw_tex-raw_attribute-raw_html"  # raw HTML and LaTeX show as text, so nothing in a page runs
+COMMENT = re.compile(r"<!--.*?-->", re.S)  # notes for editors, dropped before pandoc reads the text
+SCRIPT_LINK = re.compile(r'\b(href|src|xlink:href)="\s*(?:javascript|vbscript|data)\s*:[^"]*"', re.I)
+
+
+def defang(page):
+    """A built page with any link to a javascript:, vbscript: or data: address made harmless (a Markdown link
+    can carry one even with raw HTML off)."""
+    p = pathlib.Path(page)
+    text = p.read_text(encoding="utf-8")
+    fixed = SCRIPT_LINK.sub(r'\1="#"', text)
+    if fixed != text:
+        p.write_text(fixed, encoding="utf-8")
 SUBS = ("reviews", "verifications", "notes")
 KINDS = {"human": "human", "ai": "AI-written", "mixed": "mixed"}
 LIST_START = "<!-- MANUSCRIPTS LIST START -->"  # the same markers as commons.MANUSCRIPTS_START and _END
@@ -506,15 +519,19 @@ def render(md, out, stem, title, top_html, html_name=None, bib="", doc_md=None, 
     top.write_text(top_html, encoding="utf-8")
     head = out / f"{stem}-style.html"
     head.write_text(PAGE_CSS, encoding="utf-8")
+    # HTML comments are notes for editors: drop them, since with raw HTML off they would show as text.
+    page = out / f"{stem}-page.md"
+    page.write_text(COMMENT.sub("", md.read_text(encoding="utf-8")), encoding="utf-8")
     # The DOCX and PDF embed only the manuscript's own figures, staged in out/figures/ and read from out/.
-    source = (doc_md or md).read_text(encoding="utf-8")
+    source = COMMENT.sub("", (doc_md or md).read_text(encoding="utf-8"))
     bare = out / f"{stem}-doc.md"
     bare.write_text(safe(source, figures), encoding="utf-8")
     bare_pdf = out / f"{stem}-pdf.md"
     bare_pdf.write_text(safe(source, [f for f in figures if f.lower().endswith(PDF_FIGURES)]), encoding="utf-8")
     meta = ["--metadata", f"title={title}", "-f", READER, *cite]
-    subprocess.run(["pandoc", "--sandbox", str(md), "--standalone", "--mathml", *meta, "--include-before-body",
+    subprocess.run(["pandoc", "--sandbox", str(page), "--standalone", "--mathml", *meta, "--include-before-body",
                     str(top), "--include-in-header", str(head), "-o", str(out / (html_name or f"{stem}.html"))], check=True)
+    defang(out / (html_name or f"{stem}.html"))
     where = ["--resource-path", str(out)]
     subprocess.run(["pandoc", str(bare), *meta, *where, "-o", str(out / f"{stem}.docx")], check=True, cwd=out)
     engine = next((e for e in ("xelatex", "pdflatex") if shutil.which(e)), None)
@@ -526,6 +543,7 @@ def render(md, out, stem, title, top_html, html_name=None, bib="", doc_md=None, 
     top.unlink()
     head.unlink()
     bare.unlink()
+    page.unlink()
     bare_pdf.unlink()
     if cite:
         refs.unlink()

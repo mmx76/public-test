@@ -7,7 +7,7 @@ Scientific Commons (sci-commons) is a living experiment. Can decades of open-acc
 1. **Anyone can contribute.** Submit a question or pre-registered hypothesis, with or without AI assistance. Anyone can run an analysis for a pre-registered hypothesis, their own or someone else's.
 2. **No data allowed.** Share no result that a dataset's terms don't allow; datasets whose results may not be shared are on [the restricted list](datasets/README.md).
 3. **Authorship is optional.** Research is its own reward. Like Wikipedia, living drafts have no owner and no authors: people answer for their own reviews and checks, which are listed by name. Human review and verification shape a draft, over time, into something that can be submitted. Authorship is a journal's concept: if someone wants to submit a version, who the authors are is decided in the manuscript's discussion.
-4. **We trust people.** No one leads or owns anything here, manuscripts included: contributors vote on the rules, and everything else is up to journal and data repository policies. Automatic checks exist catch mistakes, not to replace trust.
+4. **We trust people.** No one leads or owns anything here, manuscripts included: contributors vote on the rules, and everything else is up to journal and data repository policies. Automatic checks exist to catch mistakes, not to replace trust.
 5. **Some changes need a second person.** Your first change needs a yes from another contributor, or 7 days with no objection. Releasing a version needs a yes from another contributor. Changing the rules takes a vote: at least 5 contributors over 7 days, with more yes than no ([`GOVERNANCE.md`](GOVERNANCE.md)).
 
 ## Questions
@@ -16,7 +16,7 @@ Anyone can ask a research question in one line with the question box on the webs
 
 ## Pre-registrations
 
-Explore anything. Pre-register when you want to test a hypothesis, and label the rest exploratory. A pre-registration is a plan written before any analysis, as `projects/<your-github-name>/P-NNNN-<name>/PREREGISTRATION.md`. It locks when it merges; changes go in a dated amendment beside it. When the analysis is done, add a `RESULTS.md` beside it, in any layout ([a template](.github/results-template.md) if you want one): a short write-up can be all a study needs. To run someone else's plan, put `RESULTS.md` in your own folder with a line `Pre-registration: projects/<their-name>/<folder>`; every run is listed under the plan. The website marks each plan Planned, Results posted, In progress (a manuscript names its folder) or Reported (that manuscript has released a version). Anyone can rerun a plan to add compute.
+Explore anything. Pre-register when you want to test a hypothesis, and label the rest exploratory. A pre-registration is a plan written before any analysis, as `projects/<your-github-name>/P-NNNN-<name>/PREREGISTRATION.md`. It locks when it merges; changes go in a dated amendment beside it. When the analysis is done, add a `RESULTS.md` beside it, in any layout ([a template](.github/results-template.md) if you want one): a short write-up can be all a study needs. To run someone else's plan, put `RESULTS.md` in your own folder with a line `Pre-registration: projects/<their-name>/<folder>`; every run is listed under the plan. Each plan gets its own page on the website, with its amendments, and is marked Planned, Results posted, In progress (a manuscript names its folder) or Reported (that manuscript has released a version). Anyone can rerun a plan to add compute.
 
 ## Manuscripts
 
