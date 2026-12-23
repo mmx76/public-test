@@ -470,6 +470,18 @@
     }
    ],
    "rank": 19
+  },
+  {
+   "id": "P-0020",
+   "question": "With a perfect scanner and unlimited resources, how much can fMRI tell you about a person?",
+   "path": "priorities/P-0020.md",
+   "votes": 0,
+   "accounts": [],
+   "closed": false,
+   "issue": "https://github.com/sci-commons/public-test/issues/127",
+   "discussion": "https://github.com/sci-commons/public-test/discussions/128",
+   "preregistrations": [],
+   "rank": 20
   }
  ]
 }
