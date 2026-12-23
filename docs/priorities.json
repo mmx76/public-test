@@ -447,11 +447,28 @@
    "question": "How should brain charts be used in new studies?",
    "path": "priorities/P-0019.md",
    "votes": 0,
-   "accounts": [],
+   "accounts": [
+    {
+     "user": "mmx76",
+     "folders": [
+      "projects/mmx76/P-0019-brain-charts-new-studies"
+     ]
+    }
+   ],
    "closed": false,
    "issue": "https://github.com/sci-commons/public-test/issues/117",
    "discussion": "https://github.com/sci-commons/public-test/discussions/118",
-   "preregistrations": [],
+   "preregistrations": [
+    {
+     "path": "projects/mmx76/P-0019-brain-charts-new-studies",
+     "user": "mmx76",
+     "folder": "P-0019-brain-charts-new-studies",
+     "status": "Planned",
+     "results": [],
+     "manuscripts": [],
+     "locked": "2026-12-23T16:04:52+00:00"
+    }
+   ],
    "rank": 19
   }
  ]

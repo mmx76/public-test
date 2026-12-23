@@ -78,5 +78,10 @@
   "commit": "093bca802fd43d43b30ba926510732f22e2a796a",
   "locked_at": "2026-12-23T16:02:19+00:00",
   "sha256": "0d1072eedac822eabe323f3830b7340340cd07091646b70674ece390dc88db28"
+ },
+ "projects/mmx76/P-0019-brain-charts-new-studies/PREREGISTRATION.md": {
+  "commit": "1047d4b6e9fed1d87e7df7ea339cb81edac022a1",
+  "locked_at": "2026-12-23T16:04:52+00:00",
+  "sha256": "d7c360aacac4f6298a8408beed10ac8f4ec278cc4191ed96348feb3600f8159c"
  }
 }
