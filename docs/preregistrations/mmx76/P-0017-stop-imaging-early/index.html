@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>P-0017-stop-imaging-early: pre-registration</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    :root { color-scheme: light dark; --muted: #6b7280; --line: #d1d5db; --accent: #2563eb; --soft: rgba(37,99,235,.07); }
+    html { color: CanvasText; background: Canvas; }
+    body { font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 42rem; margin: 2rem auto;
+           padding: 0 1.1rem 4rem; hyphens: auto; overflow-wrap: break-word; }
+    header#title-block-header h1.title { font-size: 1.9rem; line-height: 1.25; margin: .6rem 0 1rem; }
+    h1, h2, h3, h4 { line-height: 1.3; }
+    h1 { font-size: 1.55rem; margin-top: 2.6rem; }
+    h2 { font-size: 1.3rem; margin-top: 2.4rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+    h3 { font-size: 1.08rem; margin-top: 1.8rem; }
+    a { color: var(--accent); }
+    a:visited { color: var(--accent); }
+    blockquote { margin: 1.2rem 0; padding: .6rem 1rem; border-left: 3px solid var(--accent); background: var(--soft); color: inherit; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; display: block; overflow-x: auto; }
+    th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-weight: 600; color: var(--muted); }
+    img { max-width: 100%; height: auto; }
+    figure { margin: 1.5rem 0; } figcaption { color: var(--muted); font-size: .92rem; margin-top: .4rem; }
+    code { font-size: .9em; } pre { overflow-x: auto; padding: .8rem; border: 1px solid var(--line); border-radius: .4rem; }
+    .csl-entry { margin: .5rem 0; padding-left: 1.5em; text-indent: -1.5em; }
+    nav.ms { border: 1px solid var(--line); border-radius: .6rem; padding: .9rem 1rem; margin: 0 0 2rem; font-size: .95rem; line-height: 1.5; }
+    nav.ms p { margin: .45rem 0; }
+    nav.ms .crumb { color: var(--muted); font-size: .9rem; margin-top: 0; }
+    nav.ms .tags span { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                        background: var(--soft); font-size: .88rem; }
+    nav.ms .actions a { display: inline-block; margin: .2rem .35rem .2rem 0; padding: .5rem .8rem; min-height: 2.6rem;
+                        box-sizing: border-box; border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; }
+    nav.ms .actions a:hover, nav.ms .actions a:focus { background: var(--accent); color: #fff; }
+    nav.ms .tags a.badge { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                          border: 1px solid var(--accent); font-size: .88rem; text-decoration: none; }
+    nav.ms .how { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: .6rem 0; padding: .4rem 0; }
+    nav.ms .how-title { font-weight: 600; margin: .3rem 0; }
+    nav.ms .step { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .7rem; margin: .45rem 0; }
+    nav.ms .step a { display: inline-block; padding: .5rem .8rem; min-height: 2.6rem; box-sizing: border-box;
+                     border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; white-space: nowrap; }
+    nav.ms .step a:hover, nav.ms .step a:focus { background: var(--accent); color: #fff; }
+    nav.ms .step span { flex: 1 1 16rem; font-size: .9rem; }
+    nav.ms .meta, nav.ms details { color: var(--muted); font-size: .9rem; }
+    nav.ms details p { color: CanvasText; }
+    nav.ms summary { cursor: pointer; }
+    @media (max-width: 600px) { body { font-size: 16px; margin-top: 1rem; } header#title-block-header h1.title { font-size: 1.55rem; } }
+    @media print { nav.ms { display: none; } body { max-width: none; font-size: 11pt; } }
+  </style>
+</head>
+<body>
+<nav class="ms"><p class="crumb"><a href="../../../">Scientific Commons</a> · pre-registration by mmx76</p>
+<p><b>P-0017:</b> How early can you determine if a study/trial is doomed to fail?</p>
+<p class="tags"><span>Planned</span><span>not locked yet</span></p>
+<p class="meta"><a href="https://github.com/sci-commons/public-test/tree/main/projects/mmx76/P-0017-stop-imaging-early">All files on GitHub</a> · <a href="https://github.com/sci-commons/public-test/commits/main/projects/mmx76/P-0017-stop-imaging-early/PREREGISTRATION.md">history</a>. The plan locked when it merged; changes come as dated amendments below it.</p></nav>
+<h1
+id="pre-registration-how-early-can-you-determine-if-a-studytrial-is-doomed-to-fail">Pre-registration:
+How early can you determine if a study/trial is doomed to fail?</h1>
+<p>Question: <a
+href="https://github.com/sci-commons/public-test/blob/main/priorities/P-0017.md">P-0017</a>,
+“How early can you determine if a study/trial is doomed to fail?”</p>
+<p>Written by: AI (drafted by Claude for the account that opens the pull
+request). A person chose the direction, and section 9 says who decided
+what. No person has run any part of this plan yet.</p>
+<p>Status of the data: no brain measure has been opened or computed for
+this plan. Section 8 lists what was looked at. The numbers in section 4
+come from made-up people.</p>
+<h2 id="in-short">In short</h2>
+<p><strong>Brain scans are expensive. Could a study look at its evidence
+after every scan, and stop as soon as it has an answer?</strong></p>
+<p>E-values make that possible. An e-value is a running score of the
+evidence against a claim. It can be checked after every scan, and
+stopping whenever it is high enough keeps the error rate where it was
+set.</p>
+<p>We replay finished MRI studies one person at a time and keep two
+scores:</p>
+<ul>
+<li><strong>Evidence that there is a difference</strong> between the two
+groups.</li>
+<li><strong>Evidence that there is no difference big enough to
+matter,</strong> meaning half a standard deviation or more.</li>
+</ul>
+<p>The study stops as soon as either is strong. A study is
+<strong>doomed</strong> if there is no difference big enough to matter
+to be found.</p>
+<p>Two predictions:</p>
+<ol type="1">
+<li><strong>Doomed studies get caught.</strong> More than half are
+stopped for nothing before all their planned scans are done.</li>
+<li><strong>It still works when people arrive in a real order.</strong>
+Real order, or one site after another, adds fewer than 5 wrong calls per
+100 studies, compared with the same people shuffled.</li>
+</ol>
+<p>Two other ways to stop early are run beside it: Wald’s sequential
+test, and a single simple check halfway. How many scans and dollars each
+one saves is reported as an estimate.</p>
+<h2 id="what-is-already-known">1. What is already known</h2>
+<ul>
+<li><strong>PET.</strong> One study has been replayed in its real order,
+with 40 patients with depression and 40 healthy people. It could have
+stopped at 54 people instead of 80, saving about 130,000 dollars or
+euros (Svensson et al. 2021).</li>
+<li><strong>Clinical trials.</strong> Of seven surgical trials replayed
+in order, two would very likely have stopped early for futility (Parsons
+et al. 2022). In ten cancer trials, a halfway check would have caught
+some that ended with no benefit, but also stopped two that ended up
+looking helpful (Jitlal et al. 2012). So wrong stops are a real
+risk.</li>
+<li><strong>EEG and fMRI.</strong> Planned early looks saved up to about
+30% in simulations built from EEG data, with one worked fMRI example in
+healthy people (Veillette, Ho and Nusbaum 2023).</li>
+<li><strong>The tools exist.</strong> E-values for a group difference
+with unknown variance and covariates are published (Pérez-Ortiz et
+al. 2024, Lindon et al. 2022), and so is Wald’s test in t-test form
+(Schnuerch and Erdfelder 2020). This study applies them. It proposes no
+new theory.</li>
+</ul>
+<p><strong>What is still open.</strong> We found no one who has replayed
+finished MRI group comparisons to see whether stopping early gives the
+right answer, with e-values or anything else. This rests on a targeted
+search, not a systematic review. The papers were read with a tool that
+answers questions about the full text, not line by line.</p>
+<h2 id="data">2. Data</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>People</th>
+<th>Real order?</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Precision Aging Network</strong> (OpenNeuro ds007522)</td>
+<td>1,143 adults aged 49 to 79, four US sites</td>
+<td>Yes, date and time of each scan</td>
+<td>Both predictions</td>
+</tr>
+<tr>
+<td><strong>Seven small group studies</strong> (OpenNeuro)</td>
+<td>51 to 139 each</td>
+<td>Yes</td>
+<td>Prediction 2</td>
+</tr>
+<tr>
+<td><strong>ABIDE I and II</strong></td>
+<td>1,276 people, 563 with autism, 24 sites</td>
+<td>No dates</td>
+<td>Both, with shuffled orders and site by site</td>
+</tr>
+</tbody>
+</table>
+<p>The seven small studies, with the groups compared:</p>
+<ul>
+<li>ds003653: depression (39) and healthy (47)</li>
+<li>ds007694: low (72) and high (67) schizotypy</li>
+<li>ds004466: synaesthesia (102) and controls (25)</li>
+<li>ds005234: autism (35) and typically developing children (39)</li>
+<li>ds003568: depression (29) and healthy teenagers (22)</li>
+<li>ds002862: reading or spelling difficulty (45) and typical readers
+(26)</li>
+<li>ds004837: first-episode psychosis and healthy, 60 in all</li>
+</ul>
+<p>They were found by going through the file lists of 2,636 OpenNeuro
+datasets for kept scan times. Some 2026 datasets were not listed by the
+search, so there may be more.</p>
+<p><strong>Terms.</strong> The OpenNeuro datasets are CC0. OpenNeuro
+asks people who download to accept a statement, and a person does that.
+ABIDE is CC BY-NC-SA, and results made from it carry those terms. None
+is on this repository’s restricted or no-AI list. No data are
+committed.</p>
+<p><strong>Shifted dates.</strong> Some datasets move all dates by a
+fixed amount for privacy. That keeps the order. A dataset is left out if
+its dates turn out to be shifted person by person.</p>
+<h2 id="methods">3. Methods</h2>
+<p><strong>Brain measures.</strong> Ten volumes, left and right added:
+hippocampus, amygdala, thalamus, caudate, putamen, pallidum, accumbens,
+lateral ventricle (on a log scale), cerebral cortex and cerebral white
+matter. For the OpenNeuro scans they come from SynthSeg 2.0 in its
+robust mode, on the first T1-weighted scan. ABIDE already has FreeSurfer
+results, prepared as in <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0001-protected-covariate-false-positives/AMENDMENT-2026-12-21-abide.md">P-0001</a>.
+The two programs are never mixed in one comparison.</p>
+<p><strong>Who is left out,</strong> decided without looking at groups:
+failed scans, any SynthSeg quality score below 0.65, and values more
+than 5 scaled median absolute deviations from the site median. A small
+study with fewer than 15 people left in a group is dropped.</p>
+<p><strong>One comparison</strong> is one group difference in one
+measure, from a linear model with age, sex, head size and scanning site.
+(Age or sex is left out when it is the group.) Each of the ten measures
+counts as its own study with one measure chosen beforehand. Differences
+are in standard deviations (SD) of what the model leaves over.</p>
+<h3 id="the-main-check-e-values-after-every-scan">The main check:
+e-values after every scan</h3>
+<p>After each person the model is refitted, which gives a t statistic
+for the group difference. Both scores are ratios: how well one
+explanation predicts the t values seen so far, divided by how well
+another does.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Score</th>
+<th>Claim it counts against</th>
+<th>Explanation it favors</th>
+<th>Stop when</th>
+<th>Promise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>There is a difference</strong></td>
+<td>The groups don’t differ</td>
+<td>Some difference, typically around 0.5 SD, either way</td>
+<td>it reaches <strong>20</strong></td>
+<td>At most 5% of studies with no difference ever get here</td>
+</tr>
+<tr>
+<td><strong>Nothing that matters</strong></td>
+<td>The difference is 0.5 SD or more</td>
+<td>No difference</td>
+<td>it reaches <strong>5</strong> in both directions, up and down</td>
+<td>At most 20% of studies with a difference of 0.5 SD or more ever get
+here</td>
+</tr>
+</tbody>
+</table>
+<p>If neither gets there, the study ends with <strong>no
+answer</strong>.</p>
+<ul>
+<li><strong>Why 0.5 SD.</strong> It is the usual “medium” difference. A
+standard study planned to find it, with 80% power, scans 128 people.
+That makes 128 the planned size here.</li>
+<li><strong>Why 20 and 5.</strong> They match the usual 5% false
+positive rate and 80% power.</li>
+<li><strong>Why the promise holds at any time.</strong> The t statistic
+doesn’t change if a measure is shifted, rescaled, or moved by age, sex,
+head size or site. So the unknown variance and covariate effects drop
+out, and the score is a fair game when the claim is true: on average it
+doesn’t grow, whenever you stop. The chance that it ever reaches 1/a is
+then at most a (Ville’s inequality). Pérez-Ortiz et al. (2024) prove
+this for t-tests and linear regression, and Lindon et al. (2022) give
+the formula used for the first score. The decision to stop looks at
+these scores and nothing else.</li>
+<li><strong>Differences larger than 0.5 SD</strong> only make a false
+“nothing” less likely. With the same noise, a larger difference moves
+every t value further away from “nothing”.</li>
+<li><strong>What it needs.</strong> Roughly normal noise, the same
+spread in both groups, no drift over time that the model leaves out,
+people who don’t influence each other, and the same true difference at
+every site and all through the study. The promise is also about the
+claim in the table. A real difference of 0.3 SD may end either way, and
+neither answer is wrong.</li>
+</ul>
+<h3 id="two-others-on-the-same-scans">Two others, on the same scans</h3>
+<ul>
+<li><strong>Wald’s sequential test,</strong> in t-test form. It also
+checks after every scan and stops both ways, but uses one score: a
+difference of exactly 0.5 SD against none. It stops at 16 for a
+difference and at 0.21 for nothing. It is closely related to the
+e-values and a little quicker, because it names one size of difference
+and its limits are slightly looser. Its limits are Wald’s
+approximations.</li>
+<li><strong>The halfway check,</strong> the simple alternative. Look
+once, after 64 of 128 people, and stop if p is above 0.33. If the trend
+so far went on, the full study would have less than a 20% chance of p
+below 0.05.</li>
+</ul>
+<h3 id="what-counts-as-doomed-and-as-a-wrong-call">What counts as
+doomed, and as a wrong call</h3>
+<p>The full study’s p-value can no longer be the only judge, because a
+study that stops never gets one.</p>
+<ul>
+<li><strong>Doomed:</strong> the difference in the <em>whole</em>
+dataset, over a thousand people, is below 0.5 SD. This is for studies
+drawn from the large datasets.</li>
+<li><strong>A wrong call:</strong> the check stops with an answer that
+the full study contradicts. It says “difference” and the full study has
+p of 0.05 or more. Or it says “nothing that matters” and the full study
+estimates 0.5 SD or more. “No answer” is counted apart and is not
+wrong.</li>
+</ul>
+<h3 id="three-ways-to-get-another-study">Three ways to get “another
+study”</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>People</th>
+<th>Ending</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Shuffle the order</strong></td>
+<td>The same</td>
+<td>The same</td>
+<td>How the check would go if order didn’t matter</td>
+</tr>
+<tr>
+<td><strong>Draw smaller studies</strong> from a large dataset</td>
+<td>Different</td>
+<td>Different</td>
+<td>Closer to new studies of the same kind</td>
+</tr>
+<tr>
+<td><strong>The seven small studies</strong></td>
+<td>Different</td>
+<td>Different</td>
+<td>Other questions, scanners and patients</td>
+</tr>
+</tbody>
+</table>
+<p>Shuffling is a cheap way to make many versions of a study, and it
+works like a permutation test: the real order is one of all the orders
+that could have happened. If order doesn’t matter, the real one should
+look like the rest.</p>
+<p>But shuffles vary less than new studies would, because they share the
+same people and always reach the same ending. By theory, the result
+halfway varies half as much (in variance) between shuffles as between
+new studies. So prediction 1 uses drawn studies, and prediction 2, which
+is about order, uses shuffles.</p>
+<h2 id="what-theory-settles-and-what-made-up-people-showed">4. What
+theory settles, and what made-up people showed</h2>
+<p><strong>Scans saved are close to arithmetic.</strong> With 128
+planned scans and 4,000 made-up studies for each size of difference:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr>
+<th>True difference (SD)</th>
+<th>0</th>
+<th>0.1</th>
+<th>0.2</th>
+<th>0.3</th>
+<th>0.4</th>
+<th>0.5</th>
+<th>0.65</th>
+<th>0.8</th>
+<th>1.2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>E-values:</strong> scans used</td>
+<td>78</td>
+<td>81</td>
+<td>86</td>
+<td>92</td>
+<td>94</td>
+<td>92</td>
+<td>77</td>
+<td>63</td>
+<td>38</td>
+</tr>
+<tr>
+<td>says “nothing that matters”</td>
+<td>81%</td>
+<td>75%</td>
+<td>61%</td>
+<td>43%</td>
+<td>27%</td>
+<td>15%</td>
+<td>6%</td>
+<td>3%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>says “difference”</td>
+<td>2%</td>
+<td>3%</td>
+<td>7%</td>
+<td>16%</td>
+<td>30%</td>
+<td>49%</td>
+<td>78%</td>
+<td>93%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td><strong>Wald:</strong> scans used</td>
+<td>75</td>
+<td>77</td>
+<td>82</td>
+<td>86</td>
+<td>86</td>
+<td>83</td>
+<td>69</td>
+<td>57</td>
+<td>37</td>
+</tr>
+<tr>
+<td>says “nothing that matters”</td>
+<td>86%</td>
+<td>82%</td>
+<td>67%</td>
+<td>48%</td>
+<td>31%</td>
+<td>17%</td>
+<td>5%</td>
+<td>2%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>says “difference”</td>
+<td>4%</td>
+<td>6%</td>
+<td>14%</td>
+<td>28%</td>
+<td>46%</td>
+<td>65%</td>
+<td>88%</td>
+<td>97%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td><strong>Halfway:</strong> scans used</td>
+<td>85</td>
+<td>87</td>
+<td>94</td>
+<td>103</td>
+<td>111</td>
+<td>118</td>
+<td>125</td>
+<td>127</td>
+<td>128</td>
+</tr>
+<tr>
+<td>stops for nothing</td>
+<td>67%</td>
+<td>63%</td>
+<td>52%</td>
+<td>39%</td>
+<td>26%</td>
+<td>16%</td>
+<td>5%</td>
+<td>2%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>finds a difference</td>
+<td>4%</td>
+<td>7%</td>
+<td>18%</td>
+<td>34%</td>
+<td>55%</td>
+<td>73%</td>
+<td>92%</td>
+<td>98%</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>E-values use at least a quarter fewer scans</strong> on
+average, whatever is true. So saving scans is an estimate here, not a
+prediction.</li>
+<li><strong>The price is missed answers.</strong> With a true difference
+of 0.5 SD, e-values find it in 49% of studies by 128 scans, Wald’s test
+in 65% and the halfway check in 73%. A study with e-values can simply go
+on scanning. At 200 scans they found 71%.</li>
+<li><strong>Wald’s test is a little faster than e-values</strong> at
+every size.</li>
+<li><strong>How many doomed studies are caught isn’t settled.</strong>
+It runs from 81% down to about 27%, depending on how large the real
+leftover differences are. That is prediction 1.</li>
+</ul>
+<p><strong>Errors at any time.</strong> Made-up studies ran to 400
+scans, checked after each one (3,000 each):</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>False “difference” at any point (limit 5%)</th>
+<th>False “nothing” at any point, 0.5 SD (limit 20%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Everything as assumed</td>
+<td>3%</td>
+<td>18%</td>
+</tr>
+<tr>
+<td>Skewed measures</td>
+<td>2%</td>
+<td>17%</td>
+</tr>
+<tr>
+<td>Scanner drifts, groups arrive evenly</td>
+<td>4%</td>
+<td>17%</td>
+</tr>
+<tr>
+<td>One group in five, with twice the spread</td>
+<td><strong>22%</strong></td>
+<td><strong>38%</strong></td>
+</tr>
+<tr>
+<td>Scanner drifts, and patients mostly come first</td>
+<td><strong>72%</strong></td>
+<td><strong>88%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>So the promise can break when groups differ in spread and size, or
+when a drift lines up with who comes first. That is a reason to test
+real orders.</p>
+<p><strong>Can the predictions fail?</strong> We simulated both large
+datasets and the seven small studies, 40 times for each world
+(<code>code/simulated/can_it_fail.tsv</code>):</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Made-up world</th>
+<th>Doomed studies caught</th>
+<th>Prediction 1 supported / contradicted</th>
+<th>Extra wrong calls, real order</th>
+<th>Extra, site by site</th>
+<th>Prediction 2 supported / contradicted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tiny differences</td>
+<td>72%</td>
+<td>100% / 0%</td>
+<td>0</td>
+<td>0</td>
+<td>100% / 0%</td>
+</tr>
+<tr>
+<td>Medium differences</td>
+<td>63%</td>
+<td>93% / 0%</td>
+<td>0</td>
+<td>0</td>
+<td>100% / 0%</td>
+</tr>
+<tr>
+<td>Larger differences</td>
+<td>60%</td>
+<td>53% / 0%</td>
+<td>0</td>
+<td>0</td>
+<td>100% / 0%</td>
+</tr>
+<tr>
+<td>Differences just too small to matter (0.35 SD)</td>
+<td>35%</td>
+<td>0% / 85%</td>
+<td>0</td>
+<td>0</td>
+<td>100% / 0%</td>
+</tr>
+<tr>
+<td>Sites differ a little</td>
+<td>61%</td>
+<td>80% / 0%</td>
+<td>0</td>
+<td>+1</td>
+<td>100% / 0%</td>
+</tr>
+<tr>
+<td>Sites differ a lot</td>
+<td>55%</td>
+<td>20% / 0%</td>
+<td>0</td>
+<td>+13</td>
+<td>0% / 82%</td>
+</tr>
+<tr>
+<td>Patients first, scanner drifts a lot</td>
+<td>64%</td>
+<td>90% / 0%</td>
+<td>+2</td>
+<td>0</td>
+<td>95% / 0%</td>
+</tr>
+<tr>
+<td>The effect fades over the study</td>
+<td>68%</td>
+<td>100% / 0%</td>
+<td>+1</td>
+<td>0</td>
+<td>100% / 0%</td>
+</tr>
+</tbody>
+</table>
+<p>The rest were inconclusive. Extra wrong calls are per 100
+studies.</p>
+<ul>
+<li><strong>Prediction 1</strong> fails if real differences are often a
+bit below 0.5 SD, because those studies drag on without an answer.</li>
+<li><strong>Prediction 2</strong> fails if sites disagree. The
+real-order half never came near failing.</li>
+</ul>
+<h2 id="hypotheses">5. Hypotheses</h2>
+<p>Both are about the e-value check. Each result has a 95% interval.
+Both are reported, with no correction across them.</p>
+<p><strong>H1. Doomed studies get caught.</strong> The e-value check
+stops more than <strong>50%</strong> of doomed studies for “nothing that
+matters” before the 128 planned scans are done.</p>
+<ul>
+<li><em>Studies:</em> 128 people each, 64 against 64, in a shuffled
+order. There are three group comparisons with 1,000 drawn studies each:
+autism (ABIDE, from as few randomly chosen sites as give 64 people a
+group), and older against younger (65 and over) and men against women
+(both Precision Aging Network). With ten measures that makes 30
+comparisons.</li>
+<li><em>Measure:</em> the share of studies caught in each doomed
+comparison, averaged with equal weight.</li>
+<li><em>Interval:</em> 500 bootstrap samples of people, and of sites for
+ABIDE, each with new drawn studies.</li>
+<li><em>Verdict:</em> <strong>supported</strong> if the whole interval
+is above 50%, <strong>contradicted</strong> if it is all below, and
+otherwise <strong>inconclusive</strong>.</li>
+<li><em>What to expect:</em> we expect it to hold. It would fail if most
+real differences sit around 0.3 SD or above but short of 0.5. The three
+comparisons affect the answer, so they are fixed here and also reported
+alone.</li>
+</ul>
+<p><strong>H2. Order does little harm.</strong> Compared with shuffled
+orders of the same people, the e-value check’s wrong calls go up by
+fewer than <strong>5 per 100 studies</strong>, both in real order and
+site by site.</p>
+<ul>
+<li><em>Real order:</em> the Precision Aging Network is dealt like cards
+into 9 studies of 127. Each keeps its real order and lasts as long as
+the whole study did. Each is used twice, for age and for sex. With the
+seven small studies that makes 25 comparisons, counted equally. The
+interval comes from 1,000 shuffles of each study.</li>
+<li><em>Site by site:</em> in drawn studies, each site finishes before
+the next starts, in a random order of sites. Precision Aging Network:
+100 people from each of the four sites, for age and for sex. ABIDE:
+everyone at 6 randomly chosen sites, for autism. The three count
+equally, with 300 drawn studies each and 20 shuffles of each. The
+interval comes from 500 bootstrap samples, as in H1.</li>
+<li><em>Verdict:</em> <strong>supported</strong> if both intervals are
+below 5, <strong>contradicted</strong> if either is all above, and
+otherwise <strong>inconclusive</strong>.</li>
+<li><em>Also reported:</em> the permutation p-value for “the real order
+gives more wrong calls than shuffled ones”. It can show that order
+matters even when the harm is small.</li>
+</ul>
+<p><strong>What H2 can’t show.</strong></p>
+<ul>
+<li><em>Few real orders.</em> There are 16, from one aging study and
+seven small ones. Wrong calls are rare in them, about 1 per 100, partly
+because small studies often end with no answer. In every made-up world
+the real-order half passed, so passing is weak evidence.</li>
+<li><em>Harm that shuffling keeps.</em> If patients were scanned early
+on a drifting scanner, the drift is in their scans and stays there
+however people are shuffled. Section 6 looks at that by adding the scan
+date to the model.</li>
+<li><em>Sites.</em> ABIDE has no dates, so its site order is made up.
+Four Precision Aging Network sites are too few to speak for sites in
+general.</li>
+</ul>
+<h2 id="reported-as-estimates-without-a-test">6. Reported as estimates,
+without a test</h2>
+<ol type="1">
+<li><strong>Scans and money saved by all three methods,</strong> next to
+the differences each one misses. An hour of 3T scanning is taken as 500
+to 650 dollars, the range on the public pages of three US universities
+(Utah, Kentucky and Wayne State). Recruitment and staff cost extra and
+aren’t counted.</li>
+<li><strong>How early?</strong> The number of scans at which doomed
+studies are caught, and the share caught by 32, 64 and 96 scans. This is
+the closest answer to the question itself.</li>
+<li><strong>Real error rates.</strong> How often each method says
+“nothing that matters” when the whole dataset shows 0.5 SD or more, and
+“difference” when group labels are shuffled. The promises are 20% and
+5%.</li>
+<li><strong>Both predictions for Wald’s test,</strong> and H1 for the
+halfway check.</li>
+<li><strong>Scan date in the model,</strong> and the spread of each
+group, to see whether drift or unequal spread bends the e-values.</li>
+<li><strong>Going on to 200 scans</strong> when there is no answer at
+128.</li>
+<li><strong>Overstated differences</strong> in studies that stop early
+for a difference.</li>
+<li><strong>Whole-brain maps.</strong> The volumes of 68 cortical
+regions in the Precision Aging Network: how many scans are saved if a
+study waits until every region has an answer, and how many regions are
+missed if it stops at the first one.</li>
+<li><strong>Other settings:</strong> smallest differences of 0.3 and 0.8
+SD, a limit of 10 in place of 5 for “nothing that matters”, left-
+against right-handed people, and each dataset and measure alone.</li>
+</ol>
+<p>Anything else is exploratory and labelled so.</p>
+<h2 id="code-checks-and-what-is-shared">7. Code, checks and what is
+shared</h2>
+<p>The code is in <code>code/</code>, with tests on made-up people
+(<code>code/test_code.py</code>). The scripts that read real files are
+written after this plan locks. After the results, the main numbers are
+computed again with separate code. Only summary tables are shared.</p>
+<p>Any change goes in a dated <code>AMENDMENT-YYYY-MM-DD.md</code>
+beside this file before the affected analysis is run.</p>
+<h2 id="what-had-been-seen-before-registration">8. What had been seen
+before registration</h2>
+<ul>
+<li><strong>OpenNeuro.</strong> File lists, scan times, dataset
+descriptions, and participant tables (age, sex, site and group). No
+image and no brain measure. For ds004837, the group table wasn’t
+opened.</li>
+<li><strong>What the scan times showed.</strong> Groups often don’t
+arrive evenly. In ds007694, the first quarter of scans had 26 people
+with low schizotypy and 8 with high. In ds003568, the first quarter had
+11 patients and 1 healthy person. The Precision Aging Network began at
+one site in 2022, and almost all scans at the other three date from 2023
+on.</li>
+<li><strong>ABIDE is not a blind test.</strong> P-0001 already compared
+autism with typical development on similar measures in the same people,
+as an exploratory result. The session that wrote this plan read P-0001’s
+amendment, not those results.</li>
+<li><strong>Simulations.</strong> Those in section 4 set the lines. They
+are made up, and showed beforehand that the e-value check is slower than
+Wald’s test and misses more than the halfway check by 128 scans.</li>
+<li><strong>An earlier version,</strong> public on this branch for a
+short time, had the halfway check as the main method. It was replaced
+before any real data were used.</li>
+<li><strong>An aim held beforehand.</strong> This plan comes from a wish
+to save scans and human effort. The lines and verdict rules are fixed
+here, and the result is reported whichever way it comes out.</li>
+</ul>
+<h2 id="who-decided-what">9. Who decided what</h2>
+<p><strong>A person:</strong></p>
+<ul>
+<li>asked whether sequential testing could end imaging studies early and
+save money, where scans are expensive, and chose this question for
+it;</li>
+<li><strong>chose e-values as the method, with a check after every scan
+as the main analysis</strong>, the halfway check as the alternative, and
+Wald’s test where it is relevant;</li>
+<li>questioned a first version with three predictions, pointed out that
+replaying against shuffled orders is like a permutation test, and agreed
+to merge order and sites into one;</li>
+<li>saw shuffling the order as a way to emulate many new studies.</li>
+</ul>
+<p><strong>AI:</strong></p>
+<ul>
+<li>suggested the replay, a second score for “nothing that matters”, and
+the merge into two predictions;</li>
+<li>noted that shuffles vary less than new studies, and added the drawn
+studies;</li>
+<li>chose the e-value formulas, 0.5 SD, the limits of 20 and 5, 128
+scans, what counts as doomed and as a wrong call, the datasets, the
+measures, both lines, the intervals and the estimates in section 6;</li>
+<li>searched the literature, ran the simulations, and wrote the code and
+this text.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Billot B et al. (2023). SynthSeg: segmentation of brain MRI scans of
+any contrast and resolution without retraining. <em>Medical Image
+Analysis</em>. arXiv 2107.09559. Code: github.com/BBillot/SynthSeg.</li>
+<li>Jitlal M et al. (2012). Stopping clinical trials early for futility:
+retrospective analysis of several randomised clinical studies.
+<em>British Journal of Cancer</em>, doi 10.1038/bjc.2012.344.</li>
+<li>Lindon M, Ham DW, Tingley M, Bojinov I (2022). Anytime-valid linear
+models and regression adjusted causal inference in randomized
+experiments. arXiv 2210.08589.</li>
+<li>Parsons N et al. (2022). Group sequential designs in pragmatic
+trials: feasibility and assessment of utility using data from a number
+of recent surgical RCTs. <em>BMC Medical Research Methodology</em>, doi
+10.1186/s12874-022-01734-2.</li>
+<li>Pérez-Ortiz MF, Lardy T, de Heide R, Grünwald P (2024).
+E-statistics, group invariance and anytime-valid testing. <em>Annals of
+Statistics</em> 52(4), doi 10.1214/24-AOS2394.</li>
+<li>Schnuerch M, Erdfelder E (2020). Controlling decision errors with
+minimal costs: the sequential probability ratio t test.
+<em>Psychological Methods</em>.</li>
+<li>Svensson JE, Schain M, Knudsen GM, Ogden RT, Plavén-Sigray P (2021).
+Early stopping in clinical PET studies: how to reduce expense and
+exposure. <em>Journal of Cerebral Blood Flow and Metabolism</em>, doi
+10.1177/0271678X211017796.</li>
+<li>Veillette JP, Ho L, Nusbaum HC (2023). Permutation-based group
+sequential analyses for cognitive neuroscience. <em>NeuroImage</em>, doi
+10.1016/j.neuroimage.2023.120232.</li>
+<li>Scan prices, read on 23 December 2026: mrc.wayne.edu/pricing,
+medicine.utah.edu/radiology/research/ucair/mri-recharge,
+research.uky.edu/mrisc/rates-policies.</li>
+</ul>
+</body>
+</html>
