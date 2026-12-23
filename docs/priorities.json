@@ -435,11 +435,28 @@
    "question": "For a given budget and fixed outcome, what data should be collected to maximally explain the outcome?",
    "path": "priorities/P-0018.md",
    "votes": 0,
-   "accounts": [],
+   "accounts": [
+    {
+     "user": "mmx76",
+     "folders": [
+      "projects/mmx76/P-0018-mri-worth-it"
+     ]
+    }
+   ],
    "closed": false,
    "issue": "https://github.com/sci-commons/public-test/issues/109",
    "discussion": "https://github.com/sci-commons/public-test/discussions/110",
-   "preregistrations": [],
+   "preregistrations": [
+    {
+     "path": "projects/mmx76/P-0018-mri-worth-it",
+     "user": "mmx76",
+     "folder": "P-0018-mri-worth-it",
+     "status": "Planned",
+     "results": [],
+     "manuscripts": [],
+     "locked": "2026-12-23T17:55:24+00:00"
+    }
+   ],
    "rank": 18
   },
   {

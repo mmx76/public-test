@@ -79,6 +79,11 @@
   "locked_at": "2026-12-23T16:02:19+00:00",
   "sha256": "0d1072eedac822eabe323f3830b7340340cd07091646b70674ece390dc88db28"
  },
+ "projects/mmx76/P-0018-mri-worth-it/PREREGISTRATION.md": {
+  "commit": "19adb8c5c1e5eb7f57d3d429b0b71a954e4c4e1a",
+  "locked_at": "2026-12-23T17:55:24+00:00",
+  "sha256": "f6a6f800f2bc7167330c92a46753a5afdbc5400578493fb0d5e2ef9e1b843d29"
+ },
  "projects/mmx76/P-0019-brain-charts-new-studies/PREREGISTRATION.md": {
   "commit": "1047d4b6e9fed1d87e7df7ea339cb81edac022a1",
   "locked_at": "2026-12-23T16:04:52+00:00",
