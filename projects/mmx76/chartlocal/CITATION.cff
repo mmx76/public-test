@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it."
+title: "chartlocal: adjust a GAMLSS-based brain chart to a new site with a few local healthy people"
+version: 0.1.0
+license: MIT
+type: software
+authors: []   # blank on purpose, to be filled in at release
