@@ -30,7 +30,7 @@ This study asks whether that is safe when the chart was built elsewhere, and wha
 - Rutherford S et al. (2023). Evidence for embracing normative modeling. *eLife* 12:e85082. Compares patients and controls with two-sample t-tests on chart scores. "Across all benchmarks, we show the advantage of using normative modeling features".
 - Bethlehem RAI et al. (2022). Brain charts for the human lifespan. *Nature* 604:525-533. Compares patients with controls, and relates birth measures to the brain, using centiles.
 
-**The advice is more careful than a slogan.** The guide also says to check whether controls' scores still change with age or sex, and prefers representative controls. Rutherford et al. write "we do not claim the superiority of normative modeling over case-control methods", and they removed age, sex and site from the raw data before comparing. And some studies do keep age and sex in the model with chart scores. One gives the reason: "to account for any residual biases not fully captured by normative modeling" (Charting brain structure in 22q11.2 deletion syndrome with clinical neuroimaging, medRxiv 2025.11.25.25339898).
+**The advice is more careful than a slogan.** None of these papers says in so many words to drop age and sex. The guide says that "covariate effects are reliably adjusted via the normative model", and the group comparisons in the first two don't add them again. The guide also says to check whether controls' scores still change with age or sex, and prefers representative controls. Rutherford et al. write "we do not claim the superiority of normative modeling over case-control methods", and they removed age, sex and site from the raw data before comparing. And some studies do keep age and sex in the model with chart scores. One gives the reason: "to account for any residual biases not fully captured by normative modeling" (Charting brain structure in 22q11.2 deletion syndrome with clinical neuroimaging, medRxiv 2025.11.25.25339898).
 
 **The statistics are old.** Regressing on residuals is not the same as putting the covariate in the model, and can mislead (Freckleton RP 2002, *J Anim Ecol* 71:542-545).
 
@@ -66,7 +66,7 @@ A bigger study makes it worse, not better.
 
 So centiles can win when data have outliers. They lose when a few patients are far from normal, because a centile can't go below 0.
 
-**The offset adds little to a study's own age curve.** With 10 to 100 people per group, the offset and no chart found the same share of effects to within one point, once both had the same terms. We therefore expect the chart to be harmless as an offset, but not much help. This is a prediction we would be glad to see fail.
+**The offset adds little to a study's own age curve.** With 10 to 100 people per group, the offset and no chart found the same share of effects to within about one point, once both had the same terms. We therefore expect the chart to be harmless as an offset, but not much help. This is a prediction we would be glad to see fail.
 
 **The chart alone should win in one place:** very few controls, of a very different age. With 35 controls and 15 patients two SDs apart in age, a correct chart gives a typical error of 0.31 SD in the patients' effect, against about 0.5 with the study's own age terms. By a slope error of 0.2 SD per SD of age, that advantage is gone.
 
@@ -176,7 +176,7 @@ Anything else is inconclusive.
 | 1% | 7% | 0 / 81 / 19 | 14% | 43 / 57 / 0 |
 | 2% | 10% | 6 / 93 / 0 | 21% | 90 / 10 / 0 |
 | 4% | 13% | 44 / 56 / 0 | 29% | 99 / 1 / 0 |
-| 9% | 20% | 92 / 8 / 0 | 41% | 100 / 0 / 0 |
+| 9% | 21% | 92 / 8 / 0 | 41% | 100 / 0 / 0 |
 
 H1 may well be inconclusive. H3 should favor the offset by about 5 to 10 points overall, but the "everyone a little" half can go the other way if brain measures have outliers. Both halves are shown.
 
@@ -223,7 +223,7 @@ Reported without a verdict:
 | Fixing the chart and varying the test site; building it in OpenBHB and applying it to these four studies | A person. The AI found and checked the four |
 | Using the 2022 charts too, and making both charts main tests | A person |
 | Made-up case effects, with real schizophrenia cases if open | A person |
-| Three hypotheses at most | A person |
+| Three hypotheses at most | A person, for earlier plans, kept here |
 | The wording of H1 to H3, the 7.5% line, the half-SD age gap, the quarter of variation, the two kinds of case effect, equal weight per cohort, and the verdict rules | AI |
 | The theory, the simulations, the literature search, the measures and the sample rules | AI |
 | What would show the field is right (section 7) | AI |
