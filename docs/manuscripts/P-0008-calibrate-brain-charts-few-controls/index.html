@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Brain charts can be calibrated to a new site with few local controls</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+      margin-bottom: 0em;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <style>
+    :root { color-scheme: light dark; --muted: #6b7280; --line: #d1d5db; --accent: #2563eb; --soft: rgba(37,99,235,.07); }
+    html { color: CanvasText; background: Canvas; }
+    body { font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 42rem; margin: 2rem auto;
+           padding: 0 1.1rem 4rem; hyphens: auto; overflow-wrap: break-word; }
+    header#title-block-header h1.title { font-size: 1.9rem; line-height: 1.25; margin: .6rem 0 1rem; }
+    h1, h2, h3, h4 { line-height: 1.3; }
+    h1 { font-size: 1.55rem; margin-top: 2.6rem; }
+    h2 { font-size: 1.3rem; margin-top: 2.4rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+    h3 { font-size: 1.08rem; margin-top: 1.8rem; }
+    a { color: var(--accent); }
+    a:visited { color: var(--accent); }
+    blockquote { margin: 1.2rem 0; padding: .6rem 1rem; border-left: 3px solid var(--accent); background: var(--soft); color: inherit; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; display: block; overflow-x: auto; }
+    th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-weight: 600; color: var(--muted); }
+    img { max-width: 100%; height: auto; }
+    figure { margin: 1.5rem 0; } figcaption { color: var(--muted); font-size: .92rem; margin-top: .4rem; }
+    code { font-size: .9em; } pre { overflow-x: auto; padding: .8rem; border: 1px solid var(--line); border-radius: .4rem; }
+    .csl-entry { margin: .5rem 0; padding-left: 1.5em; text-indent: -1.5em; }
+    nav.ms { border: 1px solid var(--line); border-radius: .6rem; padding: .9rem 1rem; margin: 0 0 2rem; font-size: .95rem; line-height: 1.5; }
+    nav.ms p { margin: .45rem 0; }
+    nav.ms .crumb { color: var(--muted); font-size: .9rem; margin-top: 0; }
+    nav.ms .tags span { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                        background: var(--soft); font-size: .88rem; }
+    nav.ms .actions a { display: inline-block; margin: .2rem .35rem .2rem 0; padding: .5rem .8rem; min-height: 2.6rem;
+                        box-sizing: border-box; border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; }
+    nav.ms .actions a:hover, nav.ms .actions a:focus { background: var(--accent); color: #fff; }
+    nav.ms .tags a.badge { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                          border: 1px solid var(--accent); font-size: .88rem; text-decoration: none; }
+    nav.ms .how { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: .6rem 0; padding: .4rem 0; }
+    nav.ms .how-title { font-weight: 600; margin: .3rem 0; }
+    nav.ms .step { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .7rem; margin: .45rem 0; }
+    nav.ms .step a { display: inline-block; padding: .5rem .8rem; min-height: 2.6rem; box-sizing: border-box;
+                     border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; white-space: nowrap; }
+    nav.ms .step a:hover, nav.ms .step a:focus { background: var(--accent); color: #fff; }
+    nav.ms .step span { flex: 1 1 16rem; font-size: .9rem; }
+    nav.ms .meta, nav.ms details { color: var(--muted); font-size: .9rem; }
+    nav.ms details p { color: CanvasText; }
+    nav.ms summary { cursor: pointer; }
+    @media (max-width: 600px) { body { font-size: 16px; margin-top: 1rem; } header#title-block-header h1.title { font-size: 1.55rem; } }
+    @media print { nav.ms { display: none; } body { max-width: none; font-size: 11pt; } }
+  </style>
+</head>
+<body>
+<nav class="ms">
+<p class="crumb"><a href="../../">Scientific Commons</a> · Question P-0008</p>
+<p class="tags"><span>Living draft, rebuilt on every merge</span><span>AI-written</span><span>Pending human review</span></p>
+<div class="how"><p class="how-title">How this manuscript works</p>
+<div class="step"><a href="https://github.com/sci-commons/public-test/edit/main/manuscripts/P-0008-calibrate-brain-charts-few-controls/manuscript.md">Suggest an edit</a><span><b>Edit:</b> Anyone can suggest an edit. It merges once the checks pass, and anyone can undo a merged change with /revert.</span></div>
+<div class="step"><a href="https://github.com/sci-commons/public-test/new/main/manuscripts/P-0008-calibrate-brain-charts-few-controls/versions?filename=v1.md&amp;value=What%20v1%20holds%2C%20in%20a%20sentence%20or%20two%2C%20and%20what%20changed%20since%20the%20version%20before.%0A">Release this draft as v1</a><span><b>Release:</b> Anyone can propose a version; it&#x27;s released once another contributor says yes.</span></div>
+</div>
+<p class="actions"><a href="manuscript.docx" download="P-0008-calibrate-brain-charts-few-controls.docx">DOCX</a> <a href="manuscript.pdf">PDF</a> <a href="https://github.com/sci-commons/public-test/issues/new?template=review.yml&amp;manuscript=P-0008-calibrate-brain-charts-few-controls">Add a review</a></p>
+<p class="meta">Versions: <a href="">living draft</a> · <a href="https://github.com/sci-commons/public-test/commits/main/manuscripts/P-0008-calibrate-brain-charts-few-controls/manuscript.md">every edit</a> · <a href="https://github.com/sci-commons/public-test/discussions/120">discussion</a></p>
+<details><summary>How editing and reviews work</summary><p>Suggest an edit opens the text in GitHub's editor: keep one sentence per line, press Propose changes, and fill in the Written by line. Edits merge once the checks pass; a person's very first change to the repository waits for a yes from another contributor, or 7 days with no objection. Anyone can undo a merged change by commenting /revert on its pull request. Cite as [@key] with the entry in references.bib. Nobody owns a manuscript: a version is released once another contributor says yes. Reviews are suggestions: nobody has to act on one. A review is filed with your name, GitHub account and email, all public, as text or a DOCX or PDF with comments. Disagree with a passage? Say so on the discussion board. To build any past state, comment <code>/build P-0008-calibrate-brain-charts-few-controls &lt;commit, tag or date&gt;</code> on any issue.</p></details>
+</nav>
+<header id="title-block-header">
+<h1 class="title">Brain charts can be calibrated to a new site with few
+local controls</h1>
+</header>
+<h2 id="signed-human-reviews-and-checks">Signed human reviews and
+checks</h2>
+<p>Reviews are suggestions: nobody has to act on them, and they never
+block a change. A name is optional; each person below signed a review or
+a check of the numbers with theirs.</p>
+<p>None yet.</p>
+<h2 id="reviews-and-verifications">Reviews and verifications</h2>
+<p>None yet.</p>
+<blockquote>
+<p>Living draft (AI-written), rebuilt on every merge. Anyone can edit it
+by pull request; every edit is in the git history.</p>
+</blockquote>
+<h1
+id="brain-charts-can-be-calibrated-to-a-new-site-with-few-local-controls">Brain
+charts can be calibrated to a new site with few local controls</h1>
+<p><em>Written by AI (Claude); see Use of AI.</em> <em>Items in square
+brackets are left for the people who submit it.</em></p>
+<h2 id="abstract">Abstract</h2>
+<p>Brain charts give the range of a brain measure expected for a
+person’s age and sex, so that a new scan can be compared with a large
+reference. However, differences between scanners and samples mean that a
+chart must first be calibrated to each new site with healthy local
+controls. Current advice asks for 25 to 100 or more of them, which many
+sites do not have. Here, we asked how many local controls keep the false
+positive rate (FPR) of a 95% interval from doubling its 5% target, and
+whether two established corrections for small samples lower that number.
+We used charts of 204 regional cortical measures from 3,984 healthy
+people at 64 sites, and tested each chart at sites it had not seen.
+Without calibration, the FPR averaged 9.7% and reached 20.0%.
+Re-estimating a site’s location and scale by maximum likelihood needed
+12 local controls to bring the average FPR to 10% or less. Widening the
+cutoff to allow for the small calibration sample brought it to 5.2% with
+only 5 controls. Also shrinking the site’s estimates toward the chart,
+using the spread between sites that the chart already contains, made
+single calibration samples far more consistent: with 10 controls, 90% of
+them gave an FPR between 1.7% and 9.1%, against 1.2% and 28.1% for
+maximum likelihood. Neither correction needs extra data. We recommend
+using both when a site has fewer than about 50 controls, and checking
+sites whose measures are unusually variable.</p>
+<p><strong>Keywords:</strong> brain charts; normative modeling;
+calibration; site effects; false positive rate; reference intervals</p>
+<h2 id="introduction">1 Introduction</h2>
+<p>Brain charts describe how a brain measure varies across people of a
+given age and sex, much as growth charts do for height <span
+class="citation" data-cites="bethlehem2022">(Bethlehem et al.
+2022)</span>. Scientists can use them to score a new scan against tens
+of thousands of others, which promises individual-level comparisons for
+studies and clinics that could never collect such a reference.</p>
+<p>However, a chart rarely fits a new site as it stands. Scanners,
+acquisition protocols and samples differ, and these site effects shift
+and stretch the distribution of most brain measures. A 95% reference
+interval should flag 5% of healthy people, but at a new site it can flag
+many more <span class="citation" data-cites="chen2026">(Chen et al.
+2026)</span>. The remedy is to scan healthy local controls and calibrate
+the chart to them.</p>
+<p>How many controls are needed is a practical question, because many
+sites have few. The authors of the first lifespan charts reported that
+more than 100 scans were “sufficient for stable and unbiased estimation
+of out-of-sample centile scores” <span class="citation"
+data-cites="bethlehem2022">(Bethlehem et al. 2022)</span>. Later studies
+of other charts found that fit or log-score changed little beyond about
+20 to 50 local controls <span class="citation"
+data-cites="gaiser2024 elleaume2026 sharma2026">(Gaiser et al. 2024;
+Elleaume et al. 2026; Sharma et al. 2026)</span>, and that offsets
+estimated from 100 or fewer can be unstable <span class="citation"
+data-cites="adamson2026">(Adamson et al. 2026)</span>. ReForm, which
+calibrates an interval by conformal prediction, was recommended with 80
+controls for a 95% interval <span class="citation"
+data-cites="chen2026">(Chen et al. 2026)</span>. These numbers answer
+different questions. Apart from the last, none was chosen by how many
+healthy people would be wrongly flagged.</p>
+<p>A small calibration sample causes false positives for a simple
+reason. The site’s shift and spread are estimated with error, and the
+usual cutoff treats them as known. Statistics has two standard answers.
+The first is to widen the cutoff, as a prediction interval does;
+neuropsychology has compared single patients with small control groups
+in this way for decades <span class="citation"
+data-cites="crawford1998">(Crawford and Howell 1998)</span>. The second
+is to borrow strength from other sites. ComBat shrinks each site’s
+estimates with empirical Bayes <span class="citation"
+data-cites="johnson2007">(Johnson, Li, and Rabinovic 2007)</span>,
+hierarchical Bayesian normative models use the sites they were trained
+on as a prior for a new one <span class="citation"
+data-cites="kia2020 kia2022">(Kia et al. 2020, 2022)</span>, and the
+public code of the lifespan charts adds the same kind of prior when it
+estimates a new study’s offsets <span class="citation"
+data-cites="lifespancode">(Lifespan Brain Chart Consortium,
+n.d.)</span>. PCNtoolkit’s development version widens its intervals for
+part of this error (Appendix A). To our knowledge, no published study
+has measured what either correction does to the FPR of a brain chart, or
+combined the two for charts built with generalized additive models for
+location, scale and shape (GAMLSS) <span class="citation"
+data-cites="rigby2005">(Rigby and Stasinopoulos 2005)</span>.</p>
+<p>Here, we calibrated GAMLSS brain charts to unseen sites with 5 to 50
+local controls and counted how many of the remaining healthy people were
+flagged. We crossed two ways to estimate a site’s offsets, maximum
+likelihood and shrinkage, with two cutoffs, the usual one and one that
+allows for a small sample, and compared all four with ReForm. We found
+that the wider cutoff kept the average FPR near 5% with as few as 5
+controls, and that adding shrinkage made the result of a single small
+sample much more dependable. Shrinkage has a cost, which falls on sites
+whose measures are unusually variable.</p>
+<h2 id="methods">2 Methods</h2>
+<h3 id="data-and-ethics">2.1 Data and ethics</h3>
+<p>We used the public training and validation parts of OpenBHB, which
+combine T1-weighted scans of healthy people from ten studies, one scan
+per person, processed with one FreeSurfer pipeline <span
+class="citation" data-cites="dufumier2022">(Dufumier et al.
+2022)</span>. This gave n=3,984 people at 64 sites (2,087 male, 1,897
+female, aged 6-88, mean age 25), where a site is an acquisition site and
+scanner setting. The measures were cortical thickness, surface area and
+gray matter volume in each of the 68 regions of the Desikan atlas <span
+class="citation" data-cites="desikan2006">(Desikan et al. 2006)</span>,
+204 in all. This study analyzed only de-identified data that are already
+public. The source studies obtained consent and ethical approval, as
+described by OpenBHB and in their own publications. [Ethics statement
+for the submitting institution.]</p>
+<h3 id="brain-charts">2.2 Brain charts</h3>
+<p>For each measure we fitted GAMLSS charts with two distributions used
+in earlier brain charts: the generalized gamma (GG) <span
+class="citation" data-cites="bethlehem2022">(Bethlehem et al.
+2022)</span> and the Box-Cox t (BCT) <span class="citation"
+data-cites="chen2026">(Chen et al. 2026)</span>. Location and scale each
+had a smooth effect of age, a fixed effect of sex and a random effect of
+site, on a log scale. Models were fitted with the R package
+<em>gamlss2</em> <span class="citation" data-cites="gamlss2">(Umlauf et
+al. 2026)</span>.</p>
+<p>Every site was new to its chart. We grouped sites by institution, or
+by study where a study’s sites are not shared, divided the 37 groups
+into five folds, fitted each chart on four folds and tested it on the
+fifth. People outside the 1st to 99th percentile of the chart’s training
+ages were not scored, which left n=3,882. We report GG charts in the
+main text and BCT charts in the Supplementary Material, and give both
+wherever they differ.</p>
+<h3 id="calibration-methods">2.3 Calibration methods</h3>
+<p>A site’s offsets are a shift
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+in log location and a shift
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+in log scale. Once they are estimated from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+local controls, a new person’s centile under the shifted chart is turned
+into a z-score,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>,
+and the person is flagged when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>z</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|z|</annotation></semantics></math>
+exceeds a cutoff.</p>
+<p><strong>Two ways to estimate the offsets.</strong> Maximum likelihood
+(MLE) uses only the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+controls, as in the R package <em>gamlss2charts</em> <span
+class="citation" data-cites="gamlss2charts">(<span>“Gamlss2charts:
+<span>R</span> Package”</span> 2026)</span>. Shrinkage also uses the
+chart’s random effects, which say how much sites usually differ:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mover><mi>a</mi><mo accent="true">̂</mo></mover><mo>,</mo><mover><mi>b</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi>arg</mi><mo>&#8289;</mo></mrow><munder><mi>max</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></munder><mspace width="0.278em"></mspace><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>∣</mo><msub><mi>x</mi><mi>i</mi></msub><mo>,</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>;</mo><mn>0</mn><mo>,</mo><msubsup><mi>τ</mi><mi>a</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>;</mo><mn>0</mn><mo>,</mo><msubsup><mi>τ</mi><mi>b</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+(\hat a, \hat b) = \arg\max_{a,b} \; \sum_{i=1}^{n} \log f(y_i \mid x_i, a, b) + \log N(a; 0, \tau_a^2) + \log N(b; 0, \tau_b^2)
+</annotation></semantics></math></p>
+<p>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+is the chart’s density for control
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>,
+with age and sex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>i</mi></msub><annotation encoding="application/x-tex">x_i</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mi>a</mi></msub><annotation encoding="application/x-tex">\tau_a</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mi>b</mi></msub><annotation encoding="application/x-tex">\tau_b</annotation></semantics></math>
+are the standard deviations of the chart’s random effects of site. The
+prior pulls a small sample toward the chart and leaves a large one
+almost unchanged.</p>
+<p>The first lifespan charts are an example of how close the two are.
+Their supplement describes a conditional maximum likelihood estimate of
+a new study’s random effects, based on “the likelihood as defined by the
+main model fit” (Supplementary Information 1.8 of <span class="citation"
+data-cites="bethlehem2022">(Bethlehem et al. 2022)</span>). That wording
+leaves open whether the density of the random effects is included. The
+code released with the article includes it, which gives the shrinkage
+estimate above (file 301.functions.r, line 836, in the version public
+when the article appeared) <span class="citation"
+data-cites="lifespancode">(Lifespan Brain Chart Consortium,
+n.d.)</span>. We confirmed that our shrinkage estimates match that
+formula (Supplementary Section S1). People who used the released code
+have therefore had the more dependable of the two estimates in small
+samples (Section 3.2). The supplement assesses uncertainty in these
+estimates by refitting the chart to bootstrap samples, which reflects
+uncertainty in the chart and not in having few local controls.</p>
+<p><strong>Two cutoffs.</strong> The usual cutoff for a 95% interval is
+1.96. It is right when the offsets are known, and too small when they
+are estimated from few people. For MLE, the prediction cutoff is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>n</mi></msub><mo>=</mo><msub><mi>t</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn><mo>,</mo><mspace width="0.167em"></mspace><mn>0.975</mn></mrow></msub><msqrt><mfrac><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac></msqrt></mrow><annotation encoding="application/x-tex">
+c_n = t_{n-1,\,0.975} \sqrt{\frac{n+1}{n-1}}
+</annotation></semantics></math></p>
+<p>which is exact if the z-scores are normal apart from their shift and
+spread. This is the interval of Crawford and Howell <span
+class="citation" data-cites="crawford1998">(Crawford and Howell
+1998)</span>, written for a standard deviation that divides by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>,
+as maximum likelihood does. It equals 3.40 for 5 controls, 2.50 for 10
+and 2.20 for 20, and depends on nothing but
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.
+For shrinkage, the prediction cutoff is the value
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+at which a new healthy person is flagged with probability 5%, averaged
+over what the controls and the prior leave unknown about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>.
+We computed it by numerical integration.</p>
+<p><strong>ReForm</strong> moves each end of the uncalibrated interval
+by a conformal correction, an order statistic of the controls’ own
+residuals <span class="citation" data-cites="chen2026">(Chen et al.
+2026)</span>. It assumes nothing about the chart’s shape, but it is
+rank-based, so it is expected to break down in small samples. Each end
+of the interval is set by the rank of a single control, and a new
+healthy person falls beyond the most extreme of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+controls with probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">1/(n+1)</annotation></semantics></math>.
+With fewer than 39 controls this exceeds 2.5%, so no rank is extreme
+enough for a 95% interval. The package then uses the most extreme
+residual, and the average FPR is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2/(n+1)</annotation></semantics></math>
+for any continuous measure. The authors of ReForm recommend 80 controls
+for a 95% interval, so our results with fewer describe its use outside
+the range it was meant for.</p>
+<p>Appendix A compares how existing software calibrates a chart to a new
+site.</p>
+<h3 id="evaluation">2.4 Evaluation</h3>
+<p>We first counted the share of healthy people outside the uncalibrated
+interval at the 44 sites with at least 20 people. We then took the 10
+sites with at least 70 people, drew
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+controls at random 1,000 times for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+from 5 to 50, calibrated the chart, and computed the FPR among the
+site’s other people. Averages are over measures and then over sites with
+equal weight. Confidence intervals (CI) are 95% percentile intervals
+from resampling the groups of sites.</p>
+<p>The target FPR was 5%, counting both tails, and the limit was double
+the target, 10%. Doubling is a judgment and not a standard, although
+laboratories use a similar limit when they check a borrowed reference
+interval <span class="citation" data-cites="ozarda2019">(Ozarda,
+Higgins, and Adeli 2019)</span>.</p>
+<p>An average can hide luck, because a real site draws only one
+calibration sample. We therefore estimated the range that holds 90% of
+single calibration samples, pooled over measures and sites, after
+removing the noise from testing on a finite number of people with a
+beta-binomial model. We also report the average distance of a single
+sample’s FPR from 5%.</p>
+<p>The plan was registered before any OpenBHB file was opened. The
+person directing the study had already seen results of an earlier,
+unshared analysis on restricted data, which may include some of the same
+people, so the hypotheses were not blind predictions. It had four
+hypotheses, one on uncalibrated charts and three on the calibration
+methods, each judged on both chart types. Shrinkage with the usual
+cutoff was a planned secondary analysis. The number of controls at which
+95% of single samples stay at or below 10% was not planned and is
+exploratory.</p>
+<h2 id="results">3 Results</h2>
+<h3
+id="uncalibrated-charts-flag-about-twice-as-many-healthy-people-as-they-should">3.1
+Uncalibrated charts flag about twice as many healthy people as they
+should</h3>
+<p>The uncalibrated FPR averaged 9.7% over 44 sites (CI 8.4-11.1%),
+ranged from 4.1% to 20.0%, and exceeded 10% at 14 of them (Figure 1).
+BCT charts gave 9.5% (CI 8.3-10.9%). Whether the average exceeds double
+the target, our first hypothesis, was therefore inconclusive. Cortical
+thickness was affected most, at 13.0%, against 7.3% for surface area and
+8.7% for volume.</p>
+<figure>
+<img src="figures/fig1-unadjusted.png"
+alt="Figure 1. False positive rates of uncalibrated brain charts at new sites. Each point is one of 44 sites, averaged over all 204 measures or over the 68 measures of one type, for (a) generalized gamma (GG) and (b) Box-Cox t (BCT) charts. Bars and numbers are averages over sites. The solid line is the 5% target and the dotted line is double the target." />
+<figcaption aria-hidden="true"><strong>Figure 1. False positive rates of
+uncalibrated brain charts at new sites.</strong> Each point is one of 44
+sites, averaged over all 204 measures or over the 68 measures of one
+type, for (a) generalized gamma (GG) and (b) Box-Cox t (BCT) charts.
+Bars and numbers are averages over sites. The solid line is the 5%
+target and the dotted line is double the target.</figcaption>
+</figure>
+<h3
+id="a-prediction-cutoff-keeps-the-average-rate-near-5-with-5-controls">3.2
+A prediction cutoff keeps the average rate near 5% with 5 controls</h3>
+<p>With MLE and the usual cutoff, the average FPR was 18.6% with 5 local
+controls and 11.1% with 10, and it needed 12 to fall to 10% (Figure 2,
+Table 1). The prediction cutoff alone brought it to 5.2% with 5 controls
+(CI 5.2-5.3%), and it stayed between 5.1% and 5.3% up to 50 controls
+(4.0% to 4.8% in BCT charts). Both hypotheses about these two methods
+were supported. Theory predicts these averages at any site if the
+chart’s shape fits, so the new information is that the shape fitted well
+enough across 204 measures.</p>
+<p>Shrinkage with the usual cutoff, as in the code released with the
+first lifespan charts, also did well, at 6.8% with 5 controls and 6.4%
+with 10. Adding the prediction cutoff brought these to 4.8% and 4.9%.
+ReForm broke down in small samples, as expected of a rank-based method:
+its average FPR was 33.3% with 5 controls and 18.2% with 10, which are
+the values
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2/(n+1)</annotation></semantics></math>
+predicts for any chart and any site. It fell below 10% at 20 controls
+and to 4.9% at 40, once there were enough controls for its ranks to
+reach 2.5% at each end.</p>
+<figure>
+<img src="figures/fig2-calibration-size.png"
+alt="Figure 2. False positive rate by number of local controls. Lines are averages over 204 measures and 10 sites, and shaded bands hold 90% of single calibration samples, for GG charts calibrated by (a) maximum likelihood (MLE) with the usual cutoff, (b) MLE with the prediction cutoff, (c) shrinkage with the usual cutoff, (d) shrinkage with the prediction cutoff and (e) ReForm. The solid line is the 5% target and the dotted line is double the target. Bands use the 7 to 10 sites with at least 60 people left to test. ReForm is rank-based and expected to break down in small samples: with fewer than 39 controls, no rank is extreme enough for a 95% interval." />
+<figcaption aria-hidden="true"><strong>Figure 2. False positive rate by
+number of local controls.</strong> Lines are averages over 204 measures
+and 10 sites, and shaded bands hold 90% of single calibration samples,
+for GG charts calibrated by (a) maximum likelihood (MLE) with the usual
+cutoff, (b) MLE with the prediction cutoff, (c) shrinkage with the usual
+cutoff, (d) shrinkage with the prediction cutoff and (e) ReForm. The
+solid line is the 5% target and the dotted line is double the target.
+Bands use the 7 to 10 sites with at least 60 people left to test. ReForm
+is rank-based and expected to break down in small samples: with fewer
+than 39 controls, no rank is extreme enough for a 95%
+interval.</figcaption>
+</figure>
+<p><strong>Table 1. Calibration methods compared.</strong> False
+positive rates (FPR) in GG charts. Ranges in brackets hold 90% of single
+calibration samples. Where BCT charts gave a different number of
+controls, it follows a slash.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>MLE</th>
+<th>MLE + prediction</th>
+<th>Shrinkage</th>
+<th>Shrinkage + prediction</th>
+<th>ReForm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FPR with 5 controls</td>
+<td>18.6% (1.0-50.6)</td>
+<td>5.2% (0.0-24.0)</td>
+<td>6.8% (2.6-12.9)</td>
+<td>4.8% (1.4-9.3)</td>
+<td>33.3% (7.7-65.7)</td>
+</tr>
+<tr>
+<td>FPR with 10 controls</td>
+<td>11.1% (1.2-28.1)</td>
+<td>5.2% (0.1-16.8)</td>
+<td>6.4% (2.7-11.6)</td>
+<td>4.9% (1.7-9.1)</td>
+<td>18.2% (3.7-39.4)</td>
+</tr>
+<tr>
+<td>FPR with 20 controls</td>
+<td>7.9% (1.6-17.3)</td>
+<td>5.2% (0.7-12.6)</td>
+<td>6.1% (2.8-10.5)</td>
+<td>5.0% (2.1-8.9)</td>
+<td>9.5% (1.8-21.7)</td>
+</tr>
+<tr>
+<td>FPR with 50 controls</td>
+<td>6.1% (2.3-10.9)</td>
+<td>5.1% (1.8-9.5)</td>
+<td>5.6% (2.9-9.0)</td>
+<td>5.0% (2.5-8.3)</td>
+<td>3.9% (0.7-9.1)</td>
+</tr>
+<tr>
+<td>Controls for an average of at most 10%</td>
+<td>12</td>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Controls for 95% of single samples at most 10% (exploratory)</td>
+<td>80 / 60</td>
+<td>50 / 40</td>
+<td>30</td>
+<td>5</td>
+<td>50</td>
+</tr>
+</tbody>
+</table>
+<p>Five was the smallest number tested.</p>
+<h3 id="shrinkage-makes-a-single-small-sample-dependable">3.3 Shrinkage
+makes a single small sample dependable</h3>
+<p>The prediction cutoff fixes the average and not the luck of the draw.
+With 10 controls and MLE, 90% of single calibration samples gave an FPR
+between 0.1% and 16.8% even with the prediction cutoff. Adding shrinkage
+narrowed this to 1.7-9.1%. A single sample then landed 1.8 percentage
+points from 5% on average, against 4.1 for MLE with the same kind of
+cutoff (difference 2.4, CI 2.2-2.5; Figure 3a), which supported our
+fourth hypothesis. By the exploratory criterion, 95% of single samples
+stayed at or below 10% from 5 controls with shrinkage and the prediction
+cutoff, from 30 with shrinkage alone, and from 50 or more with MLE or
+ReForm.</p>
+<p>It also cost less precision. With 10 controls, intervals were 5%
+wider than the uncalibrated ones with shrinkage and the prediction
+cutoff, and 18% wider with MLE and the prediction cutoff (23% in BCT
+charts).</p>
+<h3 id="shrinkage-does-worse-at-unusually-variable-sites">3.4 Shrinkage
+does worse at unusually variable sites</h3>
+<p>Shrinkage pulls every site toward the chart, including those that
+truly differ. Where a site’s spread was more than 2 standard deviations
+above that of the chart’s training sites, 10 controls gave an FPR of
+9.1% with shrinkage and the prediction cutoff, against 5.4% with MLE and
+the prediction cutoff (7.8% and 4.6% in BCT charts; Figure 3b). Where
+the spread was unusually small, shrinkage flagged too few, at about 3%.
+These sites were uncommon: 3% of site and measure pairs in GG charts
+were more than 2 standard deviations above, and 3% were as far
+below.</p>
+<figure>
+<img src="figures/fig3-one-sample.png"
+alt="Figure 3. What shrinkage gains and what it costs. (a) Average distance of a single calibration sample’s false positive rate from 5%, by number of local controls. (b) False positive rate with 10 local controls by how far a site’s spread lies from that of the chart’s training sites, in standard deviations of the chart’s random effect. GG charts. MLE, maximum likelihood." />
+<figcaption aria-hidden="true"><strong>Figure 3. What shrinkage gains
+and what it costs.</strong> (a) Average distance of a single calibration
+sample’s false positive rate from 5%, by number of local controls. (b)
+False positive rate with 10 local controls by how far a site’s spread
+lies from that of the chart’s training sites, in standard deviations of
+the chart’s random effect. GG charts. MLE, maximum
+likelihood.</figcaption>
+</figure>
+<h3 id="the-ranking-holds-in-secondary-analyses">3.5 The ranking holds
+in secondary analyses</h3>
+<p>BCT charts gave the same ranking and the same answers for the average
+(Supplementary Figures S1 and S2). Among existing tools that can
+calibrate our charts, average FPRs with 5 controls ranged from 6.8% to
+33.3% (Appendix A, Figure A1). Re-estimating skewness or tail weight as
+well needed 15 to 20 controls instead of 12, and never brought the FPR
+closer to 5% (Supplementary Figure S3). Shifting location alone did
+better than MLE with the usual cutoff, at 7.5% with 5 controls, but
+levelled off at a rate set by the sites. For 90% intervals every method
+needed fewer controls, and for 99% intervals the methods with a
+prediction cutoff still needed 5 while MLE needed 25 to 40
+(Supplementary Table S2). When the controls came from the younger half
+of a site and the people tested from the older half, or the reverse, the
+FPR rose by at most 0.4 percentage points for every method
+(Supplementary Table S3).</p>
+<h2 id="discussion">4 Discussion</h2>
+<p>We found that brain charts can be calibrated to a new site with far
+fewer local controls than is usually advised, if the calibration allows
+for how small the sample is. A wider cutoff was enough to keep the
+average FPR near its target with 5 controls. Adding shrinkage, which
+uses information that a chart with random effects of site already holds,
+made the result of any one sample dependable. Neither idea is new in
+statistics. Their use together in brain charts, and the evidence on
+false positives, are what we add.</p>
+<p>Our results do not contradict earlier advice. More than 100 scans
+were recommended for stable centile scores, a stricter aim than ours,
+and one that also serves comparisons between groups <span
+class="citation" data-cites="bethlehem2022">(Bethlehem et al.
+2022)</span>. Our results do suggest that the estimator in their
+released code already suits small samples much better than plain maximum
+likelihood, at 6.8% against 18.6% with 5 controls. Studies that
+calibrated by maximum likelihood with fewer than about 20 controls may
+have flagged more healthy people than intended. Apart from ReForm, no
+released tool we examined adjusts its cutoff for the number of controls,
+so this is a small change that existing software could adopt (Appendix
+A). The companion package <em>chartcal</em> applies both corrections by
+default.</p>
+<p>ReForm answers a different need. Its guarantee does not depend on the
+chart having the right shape or on knowing how sites differ, and from
+about 40 controls its average FPR was at or below the target. The price
+is that it cannot work in small samples, because ranks among a few
+controls say little about the extremes. This limit applies to any
+rank-based interval, and the authors of ReForm recommend 80 controls for
+a 95% interval. Our charts fitted these healthy samples fairly well,
+which favors the methods that rely on the chart’s shape. For a measure
+or population where that is in doubt, and with enough controls, ReForm
+remains the safer choice.</p>
+<p>We suggest the following for a 95% interval.</p>
+<ul>
+<li><strong>With fewer than about 50 controls,</strong> use shrinkage
+with a prediction cutoff. We suggest at least 10, although 5 met our
+limit.</li>
+<li><strong>Without access to the chart’s random effects,</strong> keep
+the maximum likelihood estimates and replace 1.96 with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>n</mi></msub><annotation encoding="application/x-tex">c_n</annotation></semantics></math>,
+which needs only the number of controls.</li>
+<li><strong>If the local spread looks unusual</strong> against the
+chart’s training sites, prefer maximum likelihood with the prediction
+cutoff, or collect more controls.</li>
+<li><strong>With 80 or more controls,</strong> the choice matters
+little, and ReForm needs the fewest assumptions.</li>
+</ul>
+<p>There are several limitations. First, only 10 sites from 7 groups
+were large enough to test calibration, so confidence intervals for those
+results may be too narrow, although leaving out any one group moved no
+average by more than 0.4 percentage points. Second, local controls were
+drawn at random from the people tested, and real controls may differ
+from patients in more than age. Third, the sample was young, covered
+only the cortex and went through one processing pipeline, and sites that
+also differ in software may fit worse before calibration. Fourth, we
+studied healthy people only. A wider cutoff also flags fewer patients,
+and we did not measure that loss. Fifth, shrinkage relies on the chart’s
+estimate of how much sites differ, which here came from 45 to 59 sites
+and would be less certain in a chart built from few.</p>
+<p>Altogether, a site with 10 healthy controls need not wait for 100 to
+use a brain chart, provided its intervals allow for how little those 10
+can tell us.</p>
+<h2 id="data-and-code-availability">Data and Code Availability</h2>
+<p>OpenBHB is openly available at
+https://huggingface.co/datasets/benoit-dufumier/openBHB under CC
+BY-NC-SA 3.0 and the terms of its source studies. The registered plan,
+all code, summary tables and a record of changes are in the folder
+projects/mmx76/P-0008-calibrate-brain-chart at
+https://github.com/sci-commons/public-test. The four calibrations based
+on maximum likelihood and shrinkage are also available in
+<em>chartcal</em>, a companion package for Python and R in the folder
+projects/mmx76/chartcal of the same repository. [Add its version and
+address once it is released.] No data from individual people are shared.
+Figures and tables here derive from OpenBHB and carry its license, and
+the Open Access Data Use Terms of the Brain Genomics Superstruct Project
+also apply to them.</p>
+<h2 id="use-of-ai">Use of AI</h2>
+<p>An AI system (Claude) wrote the plan, code, analyses, figures and
+this text at the direction of a person. That person chose the question,
+the data, the chart types, the 10% limit and the methods to compare,
+suggested shrinkage, approved the plan before the data were opened, and
+asked for the comparison of existing software. The main averages were
+recomputed in R with separate code and separate random draws, and the
+secondary results were checked the same way (Supplementary Section S2).
+No person has yet checked the numbers. [To be updated by the authors
+before submission, here and in the cover letter.]</p>
+<h2 id="author-contributions">Author Contributions</h2>
+<p>[To be completed before submission.]</p>
+<h2 id="declaration-of-competing-interests">Declaration of Competing
+Interests</h2>
+<p>[To be completed before submission.]</p>
+<h2 id="funding">Funding</h2>
+<p>[To be completed before submission.]</p>
+<h2 id="acknowledgements">Acknowledgements</h2>
+<p>Data were provided in part by the Brain Genomics Superstruct Project
+of Harvard University and the Massachusetts General Hospital, (Principal
+Investigators: Randy Buckner, Joshua Roffman, and Jordan Smoller), with
+support from the Center for Brain Science Neuroinformatics Research
+Group, the Athinoula A. Martinos Center for Biomedical Imaging, and the
+Center for Human Genetic Research. 20 individual investigators at
+Harvard and MGH generously contributed data to the overall project <span
+class="citation" data-cites="holmes2015">(Holmes et al. 2015)</span>.
+[Other acknowledgements.]</p>
+<h2
+id="appendix-a.-existing-software-for-scoring-people-at-a-new-site">Appendix
+A. Existing software for scoring people at a new site</h2>
+<p>This comparison was not in the registered plan and is exploratory. We
+read the code of six implementations and recorded which offsets each one
+estimates, whether it uses a prior, and whether its scores allow for
+having few local controls (Table A1). We took false positive rates (FPR)
+from the main analysis for tools whose method can be applied to our
+charts. These are rates for the method each tool uses, computed with our
+code on the same charts, sites and calibration samples, and not runs of
+the packages themselves. On 200 simulated samples, our maximum
+likelihood scores matched those of gamlss2charts to within 0.0001 of a
+z-score, and our ReForm corrections matched those of its package.
+PCNtoolkit fits its own kinds of model, so its rates would reflect the
+model as well as the calibration, and we describe it without a rate.</p>
+<p><strong>Table A1. How existing software calibrates a chart to a new
+site.</strong> FPRs are for 95% intervals in GG charts with 5, 10 and 30
+local controls. The BrainChart app would give the rates of gamlss2charts
+if its minimum were lowered.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Software</th>
+<th>Described as</th>
+<th>Estimates</th>
+<th>Prior</th>
+<th>Allows for few controls</th>
+<th>FPR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lifespan brain charts, 2022 code <span class="citation"
+data-cites="lifespancode">(Lifespan Brain Chart Consortium,
+n.d.)</span></td>
+<td>Maximum likelihood, over 100 scans</td>
+<td>Each parameter with a study effect</td>
+<td>Yes</td>
+<td>No</td>
+<td>6.8%, 6.4%, 5.9%</td>
+</tr>
+<tr>
+<td>gamlss2charts 0.1.1 <span class="citation"
+data-cites="gamlss2charts">(<span>“Gamlss2charts: <span>R</span>
+Package”</span> 2026)</span></td>
+<td>Out-of-sample scoring</td>
+<td>Location and scale</td>
+<td>No</td>
+<td>No</td>
+<td>18.6%, 11.1%, 6.9%</td>
+</tr>
+<tr>
+<td>BrainChart app 0.0.1 <span class="citation"
+data-cites="brainchartoos">(Gardner et al. 2026)</span></td>
+<td>Offsets from a reference group</td>
+<td>As gamlss2charts, each parameter with a site effect</td>
+<td>No</td>
+<td>Leaves sites under 100 unscored by default</td>
+<td>As gamlss2charts</td>
+</tr>
+<tr>
+<td>ReForm 0.1.0 <span class="citation" data-cites="chen2026">(Chen et
+al. 2026)</span></td>
+<td>Conformal, 80 controls</td>
+<td>Each end of the interval</td>
+<td>No</td>
+<td>Yes, from 39; warns below</td>
+<td>33.3%, 18.2%, 6.5%</td>
+</tr>
+<tr>
+<td>PCNtoolkit 1.4.1, linear <span class="citation"
+data-cites="pcntoolkit">(Boer et al. 2026)</span></td>
+<td>Transfer to new sites</td>
+<td>Mean and standard deviation</td>
+<td>No</td>
+<td>No</td>
+<td>Not computed</td>
+</tr>
+<tr>
+<td>PCNtoolkit 1.4.1, hierarchical <span class="citation"
+data-cites="pcntoolkit kia2022">(Boer et al. 2026; Kia et al.
+2022)</span></td>
+<td>Transfer with the model as prior</td>
+<td>All parameters</td>
+<td>Yes</td>
+<td>No explicit step</td>
+<td>Not computed</td>
+</tr>
+</tbody>
+</table>
+<p>The steps are in these places in the code. The lifespan charts’ prior
+is in 301.functions.r, line 836, in the version of February 2022 (commit
+cdd869e). The <em>gamlss2charts</em> refit is in gamlss2charts.R, line
+382, and the BrainChart app calls it in scoring.R, line 188. ReForm
+chooses its order statistic in reform.R, lines 60-64. PCNtoolkit’s
+linear model rescales in blr.py, lines 535-544, and its hierarchical
+model is refitted in hbr.py, line 420, with z-scores averaged over
+posterior samples.</p>
+<p>Three points stand out. First, tools that share a purpose differ in
+their estimator, and this matters most in small samples: with 5 controls
+the prior in the lifespan charts’ code separates an average FPR of 6.8%
+from one of 18.6% (Figure A1). By 30 controls the three methods we could
+compare lie within 1 percentage point of each other on average, although
+single samples still vary less with the prior. Second, tools differ in
+how they protect users from small samples. The BrainChart scoring app
+does not score a site with fewer than 100 reference people unless the
+user lowers the minimum, and ReForm warns when its guarantee does not
+hold. ReForm’s rates of 33.3%, 18.2% and 6.5% are what its design
+predicts,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2/(n+1)</annotation></semantics></math>,
+because it is rank-based and fewer than 39 controls offer no rank
+extreme enough for a 95% interval. Third, apart from ReForm, none of the
+released versions widens its cutoff when there are few controls. The
+development version of PCNtoolkit (commit 2aa1bcf) multiplies the
+standard deviation by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mn>1</mn><mo>+</mo><mn>1</mn><mi>/</mi><mi>n</mi></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{1+1/n}</annotation></semantics></math>,
+which covers the error in the mean and not in the spread. Its
+documentation reports that about 8% of healthy people exceed 1.96 with
+10 controls, against 11% before the change, for a normal model. The
+second number matches our 11.1% for maximum likelihood.</p>
+<p>BCT charts gave rates within 1 percentage point of those in Table A1.
+We did not include our own companion package, <em>chartcal</em>, which
+was written alongside this article and applies the combined method.
+Software changes quickly, and these descriptions hold only for the
+versions named, which were read in December 2026.</p>
+<figure>
+<img src="figures/figA1-existing-tools.png"
+alt="Figure A1. False positive rates of existing calibration methods with few local controls. (a) Average false positive rate and (b) range that holds 90% of single calibration samples, in GG charts. The lifespan charts’ code is shrinkage with the usual cutoff, gamlss2charts is maximum likelihood with the usual cutoff, and the combined method of this study is shrinkage with the prediction cutoff. ReForm is rank-based and expected to break down with fewer than 39 controls. The solid line is the 5% target and the dotted line is double the target." />
+<figcaption aria-hidden="true"><strong>Figure A1. False positive rates
+of existing calibration methods with few local controls.</strong> (a)
+Average false positive rate and (b) range that holds 90% of single
+calibration samples, in GG charts. The lifespan charts’ code is
+shrinkage with the usual cutoff, gamlss2charts is maximum likelihood
+with the usual cutoff, and the combined method of this study is
+shrinkage with the prediction cutoff. ReForm is rank-based and expected
+to break down with fewer than 39 controls. The solid line is the 5%
+target and the dotted line is double the target.</figcaption>
+</figure>
+<h2 id="supplementary-material">Supplementary Material</h2>
+<h3
+id="s1.-agreement-of-the-shrinkage-estimate-with-the-released-code">S1.
+Agreement of the shrinkage estimate with the released code</h3>
+<p>The code released with the first lifespan charts estimates a new
+study’s offsets by maximizing the log-likelihood of its controls plus
+the log density of a normal distribution with mean zero and the chart’s
+random-effect standard deviation. We wrote that objective separately in
+R, with the same optimizer and starting values as the released code, and
+applied it to 60,032 calibration samples of 5 to 50 controls. In 99.9%
+of them, both offsets were within 1% of the random effect’s standard
+deviation of our shrinkage estimates. The other 55 samples, 53 of them
+from one chart, differed by up to 71% in scale, most likely because one
+of the two optimizers stopped early. The released code can also shrink
+an offset in skewness when the chart has a random effect there, which
+ours did not.</p>
+<h3 id="s2.-checks-of-the-numbers">S2. Checks of the numbers</h3>
+<p>The averages for the registered hypotheses were recomputed in R for
+24 of the 204 measures, with separate code and separate random draws.
+From 10 controls up they agreed to within 0.2 percentage points for
+every method, and to within 0.8 with 5 controls. The secondary results
+used here were recomputed in the same way for 16 measures. Averages of
+90%, 95% and 99% intervals, and those for controls of a different age,
+agreed to within 0.5 percentage points for the methods in Table 1.
+Refits of three or four parameters agreed to within 0.5 points with 20
+or more controls, and to within 1.2 points with fewer in BCT charts. In
+GG charts with 5 and 10 controls they did not agree: 20.5% and 12.5% in
+the main analysis against 29.2% and 14.9% in the check. The cause is a
+limit that our code sets on the skewness offset, which small samples
+often push to extreme values; with the same limit, the check gave rates
+within 0.4 points of the main analysis on four of the measures. The
+rates for three parameters with 5 to 10 controls therefore depend on
+that limit, and would be higher without it.</p>
+<h3 id="s3.-supplementary-tables-and-figures">S3. Supplementary tables
+and figures</h3>
+<p><strong>Table S1. False positive rates in BCT charts.</strong>
+Averages over 204 measures and 10 sites, with the range that holds 90%
+of single calibration samples.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Local controls</th>
+<th>MLE</th>
+<th>MLE + prediction</th>
+<th>Shrinkage</th>
+<th>Shrinkage + prediction</th>
+<th>ReForm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>17.7% (0.8-49.4)</td>
+<td>4.0% (0.0-20.0)</td>
+<td>6.7% (2.5-12.7)</td>
+<td>4.7% (1.4-9.2)</td>
+<td>33.3% (7.7-65.7)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>10.6% (1.1-27.2)</td>
+<td>4.5% (0.0-15.1)</td>
+<td>6.3% (2.6-11.3)</td>
+<td>4.8% (1.6-9.0)</td>
+<td>18.2% (3.7-39.4)</td>
+</tr>
+<tr>
+<td>20</td>
+<td>7.5% (1.5-16.7)</td>
+<td>4.7% (0.6-11.8)</td>
+<td>5.9% (2.6-10.3)</td>
+<td>4.9% (2.0-8.7)</td>
+<td>9.5% (1.8-21.7)</td>
+</tr>
+<tr>
+<td>50</td>
+<td>5.8% (2.2-10.6)</td>
+<td>4.8% (1.7-9.0)</td>
+<td>5.5% (2.8-8.9)</td>
+<td>4.9% (2.4-8.0)</td>
+<td>3.9% (0.7-9.1)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table S2. False positive rates of 90% and 99% intervals in GG
+charts.</strong> The targets are 10% and 1%, and the limits are 20% and
+2%. Few sites can support large samples for a 99% interval, so those
+rows use sites simulated from the charts.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Interval, local controls</th>
+<th>MLE</th>
+<th>MLE + prediction</th>
+<th>Shrinkage</th>
+<th>Shrinkage + prediction</th>
+<th>ReForm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>90%, 5</td>
+<td>25.0%</td>
+<td>10.2%</td>
+<td>12.2%</td>
+<td>9.6%</td>
+<td>33.3%</td>
+</tr>
+<tr>
+<td>90%, 8</td>
+<td>19.0%</td>
+<td>10.2%</td>
+<td>11.8%</td>
+<td>9.7%</td>
+<td>22.3%</td>
+</tr>
+<tr>
+<td>90%, 10</td>
+<td>17.0%</td>
+<td>10.1%</td>
+<td>11.6%</td>
+<td>9.7%</td>
+<td>18.2%</td>
+</tr>
+<tr>
+<td>90%, 20</td>
+<td>13.3%</td>
+<td>10.0%</td>
+<td>11.1%</td>
+<td>9.8%</td>
+<td>9.5%</td>
+</tr>
+<tr>
+<td>99%, 5</td>
+<td>10.5%</td>
+<td>1.1%</td>
+<td>1.9%</td>
+<td>1.0%</td>
+<td>33.3%</td>
+</tr>
+<tr>
+<td>99%, 10</td>
+<td>4.7%</td>
+<td>1.2%</td>
+<td>1.8%</td>
+<td>1.1%</td>
+<td>18.2%</td>
+</tr>
+<tr>
+<td>99%, 20</td>
+<td>2.7%</td>
+<td>1.2%</td>
+<td>1.7%</td>
+<td>1.1%</td>
+<td>9.5%</td>
+</tr>
+<tr>
+<td>99%, 30</td>
+<td>2.1%</td>
+<td>1.2%</td>
+<td>1.6%</td>
+<td>1.2%</td>
+<td>6.5%</td>
+</tr>
+<tr>
+<td>99%, 40</td>
+<td>1.9%</td>
+<td>1.2%</td>
+<td>1.5%</td>
+<td>1.2%</td>
+<td>4.9%</td>
+</tr>
+<tr>
+<td>99%, 50</td>
+<td>1.7%</td>
+<td>1.2%</td>
+<td>1.5%</td>
+<td>1.2%</td>
+<td>3.9%</td>
+</tr>
+<tr>
+<td>99%, 100 (simulated)</td>
+<td>1.2%</td>
+<td>1.0%</td>
+<td>1.1%</td>
+<td>1.0%</td>
+<td>2.0%</td>
+</tr>
+<tr>
+<td>99%, 199 (simulated)</td>
+<td>1.1%</td>
+<td>1.0%</td>
+<td>1.1%</td>
+<td>1.0%</td>
+<td>1.0%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table S3. Local controls of a different age.</strong> GG
+charts, 30 controls, 9 sites with at least 80 people. Each site was
+split at its median age or at random. At six of the nine sites the two
+halves differed by less than 10 years on average, so this is a mild
+test.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>MLE</th>
+<th>MLE + prediction</th>
+<th>Shrinkage</th>
+<th>Shrinkage + prediction</th>
+<th>ReForm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Random halves</td>
+<td>6.9%</td>
+<td>5.2%</td>
+<td>5.9%</td>
+<td>5.1%</td>
+<td>6.5%</td>
+</tr>
+<tr>
+<td>Younger controls, older people tested</td>
+<td>7.1%</td>
+<td>5.3%</td>
+<td>6.0%</td>
+<td>5.2%</td>
+<td>6.9%</td>
+</tr>
+<tr>
+<td>Older controls, younger people tested</td>
+<td>7.5%</td>
+<td>5.7%</td>
+<td>6.3%</td>
+<td>5.5%</td>
+<td>6.8%</td>
+</tr>
+<tr>
+<td>Average rise, points (95% CI)</td>
+<td>0.4 (0.2 to 0.7)</td>
+<td>0.3 (0.1 to 0.6)</td>
+<td>0.3 (0.1 to 0.5)</td>
+<td>0.2 (0.1 to 0.4)</td>
+<td>0.4 (0.2 to 0.6)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table S4. The 10 sites used to test calibration.</strong>
+Sites in the same group were always left out of a chart together.</p>
+<table>
+<thead>
+<tr>
+<th>Study</th>
+<th>People</th>
+<th>Group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GSP</td>
+<td>957</td>
+<td>1</td>
+</tr>
+<tr>
+<td>GSP</td>
+<td>277</td>
+<td>1</td>
+</tr>
+<tr>
+<td>IXI</td>
+<td>244</td>
+<td>2</td>
+</tr>
+<tr>
+<td>MPI-Leipzig</td>
+<td>235</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Narratives</td>
+<td>166</td>
+<td>4</td>
+</tr>
+<tr>
+<td>ABIDE I and ABIDE II</td>
+<td>153</td>
+<td>5</td>
+</tr>
+<tr>
+<td>IXI</td>
+<td>150</td>
+<td>2</td>
+</tr>
+<tr>
+<td>CoRR</td>
+<td>91</td>
+<td>6</td>
+</tr>
+<tr>
+<td>ABIDE I and ABIDE II</td>
+<td>90</td>
+<td>7</td>
+</tr>
+<tr>
+<td>GSP</td>
+<td>73</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<img src="figures/figS1-calibration-size-bct.png"
+alt="Figure S1. False positive rate by number of local controls in BCT charts. As Figure 2, for Box-Cox t (BCT) charts." />
+<figcaption aria-hidden="true"><strong>Figure S1. False positive rate by
+number of local controls in BCT charts.</strong> As Figure 2, for
+Box-Cox t (BCT) charts.</figcaption>
+</figure>
+<figure>
+<img src="figures/figS2-one-sample-bct.png"
+alt="Figure S2. What shrinkage gains and what it costs in BCT charts. As Figure 3, for Box-Cox t (BCT) charts." />
+<figcaption aria-hidden="true"><strong>Figure S2. What shrinkage gains
+and what it costs in BCT charts.</strong> As Figure 3, for Box-Cox t
+(BCT) charts.</figcaption>
+</figure>
+<figure>
+<img src="figures/figS3-parameters.png"
+alt="Figure S3. False positive rate by number of chart parameters re-estimated. Maximum likelihood with the usual cutoff, for (a) GG and (b) BCT charts. Tail weight is a parameter of BCT charts only. In GG charts with 10 or fewer controls, the rate for three parameters depends on a limit set on skewness (Supplementary Section S2)." />
+<figcaption aria-hidden="true"><strong>Figure S3. False positive rate by
+number of chart parameters re-estimated.</strong> Maximum likelihood
+with the usual cutoff, for (a) GG and (b) BCT charts. Tail weight is a
+parameter of BCT charts only. In GG charts with 10 or fewer controls,
+the rate for three parameters depends on a limit set on skewness
+(Supplementary Section S2).</figcaption>
+</figure>
+<h2 id="references">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent"
+data-entry-spacing="0" role="list">
+<div id="ref-adamson2026" class="csl-entry" role="listitem">
+Adamson, C., C. Moran, A. Brown, T. A. Collyer, S. A. Sakowski, V.
+Srikanth, E. A. Northam, E. L. Feldman, F. J. Cameron, and R. Beare.
+2026. <span>“Leveraging Longitudinal Data to Improve
+<span>BrainChart</span> Calibration for Small Study Sample
+Sizes.”</span> <em>Human Brain Mapping</em> 47 (3): e70476. <a
+href="https://doi.org/10.1002/hbm.70476">https://doi.org/10.1002/hbm.70476</a>.
+</div>
+<div id="ref-bethlehem2022" class="csl-entry" role="listitem">
+Bethlehem, R. A. I., J. Seidlitz, S. R. White, et al. 2022. <span>“Brain
+Charts for the Human Lifespan.”</span> <em>Nature</em> 604: 525–33. <a
+href="https://doi.org/10.1038/s41586-022-04554-y">https://doi.org/10.1038/s41586-022-04554-y</a>.
+</div>
+<div id="ref-pcntoolkit" class="csl-entry" role="listitem">
+Boer, Stijn de, Saige Rutherford, Konstantinos Tsilimparis, Andre
+Marquand, Seyed Mostafa Kia, et al. 2026.
+<span>“<span>PCNtoolkit</span>.”</span> Zenodo. <a
+href="https://doi.org/10.5281/zenodo.7498917">https://doi.org/10.5281/zenodo.7498917</a>.
+</div>
+<div id="ref-chen2026" class="csl-entry" role="listitem">
+Chen, Andrew A., Jakob Seidlitz, Margaret Gardner, Richard A. I.
+Bethlehem, Lena Dorfschmidt, Eren Kafadar, Andreana Benitez, et al.
+2026. <span>“Calibration of <span>MRI</span>-Based Reference Intervals
+to New Samples.”</span> <em>Imaging Neuroscience</em> 4: IMAG.a.1290. <a
+href="https://doi.org/10.1162/IMAG.a.1290">https://doi.org/10.1162/IMAG.a.1290</a>.
+</div>
+<div id="ref-crawford1998" class="csl-entry" role="listitem">
+Crawford, John R., and David C. Howell. 1998. <span>“Comparing an
+Individual’s Test Score Against Norms Derived from Small
+Samples.”</span> <em>The Clinical Neuropsychologist</em> 12 (4): 482–86.
+</div>
+<div id="ref-desikan2006" class="csl-entry" role="listitem">
+Desikan, Rahul S., Florent Ségonne, Bruce Fischl, et al. 2006. <span>“An
+Automated Labeling System for Subdividing the Human Cerebral Cortex on
+<span>MRI</span> Scans into Gyral Based Regions of Interest.”</span>
+<em>NeuroImage</em> 31 (3): 968–80.
+</div>
+<div id="ref-dufumier2022" class="csl-entry" role="listitem">
+Dufumier, B., A. Grigis, J. Victor, C. Ambroise, V. Frouin, and E.
+Duchesnay. 2022. <span>“<span>OpenBHB</span>: A Large-Scale Multi-Site
+Brain <span>MRI</span> Data-Set for Age Prediction and
+Debiasing.”</span> <em>NeuroImage</em> 263: 119637.
+</div>
+<div id="ref-elleaume2026" class="csl-entry" role="listitem">
+Elleaume, C., B. Hebling Vieira, D. L. Floris, N. Langer, and A. F.
+Marquand. 2026. <span>“The Influence of Sample Size and Covariate
+Distributions on Neuroanatomical Normative Modeling.”</span>
+<em>eLife</em>. <a
+href="https://doi.org/10.7554/eLife.108952">https://doi.org/10.7554/eLife.108952</a>.
+</div>
+<div id="ref-gaiser2024" class="csl-entry" role="listitem">
+Gaiser, C., P. Berthet, S. M. Kia, M. A. Frens, C. F. Beckmann, R. L.
+Muetzel, and A. F. Marquand. 2024. <span>“Estimating Cortical Thickness
+Trajectories in Children Across Different Scanners Using Transfer
+Learning from Normative Models.”</span> <em>Human Brain Mapping</em> 45
+(2): e26565. <a
+href="https://doi.org/10.1002/hbm.26565">https://doi.org/10.1002/hbm.26565</a>.
+</div>
+<div id="ref-gamlss2charts" class="csl-entry" role="listitem">
+<span>“Gamlss2charts: <span>R</span> Package.”</span> 2026.
+https://github.com/andy1764/gamlss2charts.
+</div>
+<div id="ref-brainchartoos" class="csl-entry" role="listitem">
+Gardner, Margaret, Jakob Seidlitz, Andrew A. Chen, Aaron
+Alexander-Bloch, and Richard A. I. Bethlehem. 2026.
+<span>“<span>BrainChart</span>: Out-of-Sample Centile
+Estimation.”</span> Zenodo. <a
+href="https://doi.org/10.5281/zenodo.25380237">https://doi.org/10.5281/zenodo.25380237</a>.
+</div>
+<div id="ref-holmes2015" class="csl-entry" role="listitem">
+Holmes, Avram J. et al. 2015. <span>“<span>Brain Genomics Superstruct
+Project</span> Initial Data Release with Structural, Functional, and
+Behavioral Measures.”</span> <em>Scientific Data</em> 2: 150031. <a
+href="https://doi.org/10.1038/sdata.2015.31">https://doi.org/10.1038/sdata.2015.31</a>.
+</div>
+<div id="ref-johnson2007" class="csl-entry" role="listitem">
+Johnson, W. Evan, Cheng Li, and Ariel Rabinovic. 2007. <span>“Adjusting
+Batch Effects in Microarray Expression Data Using Empirical
+<span>Bayes</span> Methods.”</span> <em>Biostatistics</em> 8 (1):
+118–27.
+</div>
+<div id="ref-kia2020" class="csl-entry" role="listitem">
+Kia, S. M., H. Huijsdens, R. Dinga, T. Wolfers, M. Mennes, O. A.
+Andreassen, L. T. Westlye, C. F. Beckmann, and A. F. Marquand. 2020.
+<span>“Hierarchical <span>Bayesian</span> Regression for Multi-Site
+Normative Modeling of Neuroimaging Data.”</span> In <em>Medical Image
+Computing and Computer Assisted Intervention – MICCAI 2020</em>,
+12267:699–709. Springer. <a
+href="https://doi.org/10.1007/978-3-030-59728-3_68">https://doi.org/10.1007/978-3-030-59728-3_68</a>.
+</div>
+<div id="ref-kia2022" class="csl-entry" role="listitem">
+Kia, S. M., H. Huijsdens, S. Rutherford, A. de Boer, R. Dinga, T.
+Wolfers, P. Berthet, et al. 2022. <span>“Closing the Life-Cycle of
+Normative Modeling Using Federated Hierarchical <span>Bayesian</span>
+Regression.”</span> <em>PLoS ONE</em> 17 (12): e0278776. <a
+href="https://doi.org/10.1371/journal.pone.0278776">https://doi.org/10.1371/journal.pone.0278776</a>.
+</div>
+<div id="ref-lifespancode" class="csl-entry" role="listitem">
+Lifespan Brain Chart Consortium. n.d. <span>“Lifespan: Code for
+<span>Brain</span> Charts for the Human Lifespan.”</span>
+https://github.com/brainchart/Lifespan.
+</div>
+<div id="ref-ozarda2019" class="csl-entry" role="listitem">
+Ozarda, Yesim, Victoria Higgins, and Khosrow Adeli. 2019.
+<span>“Verification of Reference Intervals in Routine Clinical
+Laboratories: Practical Challenges and Recommendations.”</span>
+<em>Clinical Chemistry and Laboratory Medicine</em> 57 (1): 30–37. <a
+href="https://doi.org/10.1515/cclm-2018-0059">https://doi.org/10.1515/cclm-2018-0059</a>.
+</div>
+<div id="ref-rigby2005" class="csl-entry" role="listitem">
+Rigby, R. A., and D. M. Stasinopoulos. 2005. <span>“Generalized Additive
+Models for Location, Scale and Shape.”</span> <em>Journal of the Royal
+Statistical Society: Series C (Applied Statistics)</em> 54 (3): 507–54.
+</div>
+<div id="ref-sharma2026" class="csl-entry" role="listitem">
+Sharma, Nitin, Sicheng Dai, Francesco A. Mallus, et al. 2026.
+<span>“Transferable Conditional Brain Charts Link Cortico-Subcortical
+Structure to <span class="nocase">Alzheimer’s</span> Disease
+Progression.”</span> arXiv:2610.21660.
+</div>
+<div id="ref-gamlss2" class="csl-entry" role="listitem">
+Umlauf, Nikolaus, Mikis Stasinopoulos, Robert Rigby, Achim Zeileis, Reto
+Stauffer, Gillian Heller, Fernanda de Bastiani, Thomas Kneib, and
+Andreas Mayr. 2026. <span>“Gamlss2: Flexible Distributional Regression
+Using Generalized Additive Models for Location, Scale, and
+Shape.”</span> https://github.com/gamlss-dev/gamlss2, commit f34c742.
+</div>
+</div>
+<p><a
+href="https://github.com/sci-commons/public-test/commits/main/manuscripts/P-0008-calibrate-brain-charts-few-controls/manuscript.md">Recent
+changes to this text</a>: every edit, who made it and when.</p>
+</body>
+</html>

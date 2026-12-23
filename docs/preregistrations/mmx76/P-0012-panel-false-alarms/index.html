@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>P-0012-panel-false-alarms: pre-registration</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    :root { color-scheme: light dark; --muted: #6b7280; --line: #d1d5db; --accent: #2563eb; --soft: rgba(37,99,235,.07); }
+    html { color: CanvasText; background: Canvas; }
+    body { font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 42rem; margin: 2rem auto;
+           padding: 0 1.1rem 4rem; hyphens: auto; overflow-wrap: break-word; }
+    header#title-block-header h1.title { font-size: 1.9rem; line-height: 1.25; margin: .6rem 0 1rem; }
+    h1, h2, h3, h4 { line-height: 1.3; }
+    h1 { font-size: 1.55rem; margin-top: 2.6rem; }
+    h2 { font-size: 1.3rem; margin-top: 2.4rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+    h3 { font-size: 1.08rem; margin-top: 1.8rem; }
+    a { color: var(--accent); }
+    a:visited { color: var(--accent); }
+    blockquote { margin: 1.2rem 0; padding: .6rem 1rem; border-left: 3px solid var(--accent); background: var(--soft); color: inherit; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; display: block; overflow-x: auto; }
+    th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-weight: 600; color: var(--muted); }
+    img { max-width: 100%; height: auto; }
+    figure { margin: 1.5rem 0; } figcaption { color: var(--muted); font-size: .92rem; margin-top: .4rem; }
+    code { font-size: .9em; } pre { overflow-x: auto; padding: .8rem; border: 1px solid var(--line); border-radius: .4rem; }
+    .csl-entry { margin: .5rem 0; padding-left: 1.5em; text-indent: -1.5em; }
+    nav.ms { border: 1px solid var(--line); border-radius: .6rem; padding: .9rem 1rem; margin: 0 0 2rem; font-size: .95rem; line-height: 1.5; }
+    nav.ms p { margin: .45rem 0; }
+    nav.ms .crumb { color: var(--muted); font-size: .9rem; margin-top: 0; }
+    nav.ms .tags span { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                        background: var(--soft); font-size: .88rem; }
+    nav.ms .actions a { display: inline-block; margin: .2rem .35rem .2rem 0; padding: .5rem .8rem; min-height: 2.6rem;
+                        box-sizing: border-box; border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; }
+    nav.ms .actions a:hover, nav.ms .actions a:focus { background: var(--accent); color: #fff; }
+    nav.ms .tags a.badge { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                          border: 1px solid var(--accent); font-size: .88rem; text-decoration: none; }
+    nav.ms .how { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: .6rem 0; padding: .4rem 0; }
+    nav.ms .how-title { font-weight: 600; margin: .3rem 0; }
+    nav.ms .step { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .7rem; margin: .45rem 0; }
+    nav.ms .step a { display: inline-block; padding: .5rem .8rem; min-height: 2.6rem; box-sizing: border-box;
+                     border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; white-space: nowrap; }
+    nav.ms .step a:hover, nav.ms .step a:focus { background: var(--accent); color: #fff; }
+    nav.ms .step span { flex: 1 1 16rem; font-size: .9rem; }
+    nav.ms .meta, nav.ms details { color: var(--muted); font-size: .9rem; }
+    nav.ms details p { color: CanvasText; }
+    nav.ms summary { cursor: pointer; }
+    @media (max-width: 600px) { body { font-size: 16px; margin-top: 1rem; } header#title-block-header h1.title { font-size: 1.55rem; } }
+    @media print { nav.ms { display: none; } body { max-width: none; font-size: 11pt; } }
+  </style>
+</head>
+<body>
+<nav class="ms"><p class="crumb"><a href="../../../">Scientific Commons</a> · pre-registration by mmx76</p>
+<p><b>P-0012:</b> After a panel of tests, how do we synthesize multiple red flags?</p>
+<p class="tags"><span>Planned</span><span>locked 2026-12-23</span></p>
+<p class="meta"><a href="https://github.com/sci-commons/public-test/tree/main/projects/mmx76/P-0012-panel-false-alarms">All files on GitHub</a> · <a href="https://github.com/sci-commons/public-test/commits/main/projects/mmx76/P-0012-panel-false-alarms/PREREGISTRATION.md">history</a>. The plan locked when it merged; changes come as dated amendments below it.</p></nav>
+<h1
+id="pre-registration-after-a-panel-of-tests-how-do-we-synthesize-multiple-red-flags">Pre-registration:
+After a panel of tests, how do we synthesize multiple red flags?</h1>
+<p>Question: <a
+href="https://github.com/sci-commons/public-test/blob/main/priorities/P-0012.md">P-0012</a>,
+“After a panel of tests, how do we synthesize multiple red flags?”</p>
+<p>Written by: AI (drafted by Claude for the account that opens the pull
+request). A person chose the direction, and section 9 says who decided
+what. No person has run any part of this plan yet.</p>
+<p>Status of the data: nothing in this plan has been computed on real
+data. Both datasets were analysed before for other questions, and
+section 8 lists what is known from that. The numbers in section 4 come
+from made-up data.</p>
+<h2 id="in-short">In short</h2>
+<p><strong>What do we do with many tests, and how can we best leverage
+reference and calibration sets to do that?</strong></p>
+<p>A blood panel has about 20 tests, and a brain scan gives hundreds of
+measures. Each has its own normal range, which 5% of healthy people fall
+outside by design. So a healthy person tested many times will probably
+get a red flag somewhere.</p>
+<p>This study asks how to keep false alarms down across the whole panel
+and still catch a test that is really off. The recipe is: <strong>adjust
+the chart to your site, then correct for the number of
+tests.</strong></p>
+<p>Two groups of healthy people can help with the second step:</p>
+<ul>
+<li>The <strong>reference set</strong> is the large sample that the
+chart was built from.</li>
+<li>The <strong>calibration set</strong> is a few healthy people from
+your own site. Here it is 39, with 19, 59 and 79 as secondary
+results.</li>
+</ul>
+<p>We compare methods that use neither, one or both.</p>
+<p>It doesn’t say whether a person is healthy. It gives a doctor a
+shorter list of flags, and the doctor interprets them.</p>
+<p>Three predictions:</p>
+<ol type="1">
+<li><strong>Red flags as used now cry wolf.</strong> More than half of
+healthy people get at least one on a 19-test blood panel.</li>
+<li><strong>Borrow the correlations.</strong> When tests move together,
+a cutoff can be less strict. A cutoff built from correlations shared by
+the reference site catches more than one learned from 39 local
+people.</li>
+<li><strong>It matters when tests move together.</strong> Allowing for
+correlation gains more over Bonferroni, the usual fix, when the tests
+are more related.</li>
+</ol>
+<h2 id="what-is-already-known">1. What is already known</h2>
+<ul>
+<li><strong>The inflation is known.</strong> For 20 unrelated tests it
+is 64% (Doles et al. 2025). In a large study of brain scans, 72% of
+healthy controls had at least one unusually thin region, and 79% at
+least one region with unusually large area (Haas et al. 2024). Neither
+figure follows real blood panels at a laboratory that borrowed its
+ranges.</li>
+<li><strong>Joint ranges exist.</strong> Box-shaped ranges that hold a
+whole panel at once, and so allow for correlation, have been worked out
+for normal data (<em>Journal of Biopharmaceutical Statistics</em> 2023,
+33(2):191-209; Garcia and Lucagbo 2024) and without assuming a
+distribution (Young and Mathew 2020; Liu, Bretz and Cortina-Borja 2024).
+The examples we found have a few tests, and use one laboratory’s own
+large sample.</li>
+<li><strong>The tools are old.</strong> The largest result across a
+panel as the score (Westfall and Young 1993), Benjamini-Hochberg (1995),
+conformal p-values (Bates et al. 2023) and the largest conformal rank
+across many outcomes (Timans et al. 2025) are all established. This
+study applies them. It proposes no new theory.</li>
+<li><strong>Brain chart studies are divided.</strong> One corrected each
+person’s map with Benjamini-Hochberg as a check (Wolfers et al. 2020).
+Another chose not to, because the cutoff would differ between people
+(<em>Nature Neuroscience</em> 2023, s41593-023-01404-6).</li>
+<li><strong>An effective number of tests</strong> can be computed from
+correlations. The quick formulas (Nyholt 2004, Li and Ji 2005, Galwey
+2009) are often wrong: the last two let through too many false alarms
+(Halle et al. 2016).</li>
+</ul>
+<p><strong>What is still open.</strong> We found no study that compared
+these methods on real panels when the ranges are borrowed, adjusted to a
+new site with a few local people, and then corrected for the number of
+tests. Nor did we find one that says which method to use when. This
+rests on a targeted search, not a systematic review. Several works were
+read as abstracts or summaries only.</p>
+<h2 id="data">2. Data</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Blood tests</th>
+<th>Brain measures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source</td>
+<td>NHANES, four survey rounds: 2013-2014, 2015-2016, 2017-2018 and
+2021-2023</td>
+<td>OpenBHB, public training and validation parts</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>19 blood tests from the standard biochemistry profile</td>
+<td>204: thickness, area and volume of 68 cortical regions</td>
+</tr>
+<tr>
+<td>People</td>
+<td>Healthy adults aged 20 to 79, by the health rules of <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0007-verify-reference-interval/PREREGISTRATION.md">P-0007</a>,
+with all 19 results. Roughly 2,300 to 3,000 a round</td>
+<td>Healthy people, by the sample rules of <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0008-calibrate-brain-chart/PREREGISTRATION.md">P-0008</a>.
+3,882 in all</td>
+</tr>
+<tr>
+<td>A “site”</td>
+<td>One survey round. The laboratory changed between the second and
+third</td>
+<td>One of the 18 scanning sites with at least 45 people, in 12
+independent groups</td>
+</tr>
+<tr>
+<td>Terms</td>
+<td>Public files, for statistical reporting only. No one may be
+identified</td>
+<td>CC BY-NC-SA 3.0, plus the GSP Open Access Data Use Terms (22 April
+2014). No linking of people</td>
+</tr>
+</tbody>
+</table>
+<p>Neither source is on the restricted or no-AI list, and none of the
+terms read mentions AI tools. No data are committed, only code and
+summary tables.</p>
+<h2 id="methods">3. Methods</h2>
+<p><strong>The chart.</strong> For each test, a chart gives the
+distribution of values in healthy people of each age and sex. It is
+always built without the site being tested.</p>
+<ul>
+<li><em>Brain:</em> P-0008’s charts. BCT, with a random effect of site,
+fitted on the other groups’ sites.</li>
+<li><em>Blood:</em> the same kind of chart (BCT, a smooth age curve for
+each sex), fitted on the other three rounds with the survey weights.
+Each round has its own level and spread, and the chart uses their
+average.</li>
+</ul>
+<p><strong>Adjusting to the site.</strong> The chart is moved, and its
+spread changed, using <strong>39 healthy local people</strong>, by the
+empirical Bayes refit of P-0008. That method starts from how much sites
+usually differ, so a few people don’t move the chart too far. For blood
+tests, three rounds are too few to learn this for each test, so one
+typical difference is learned from all 19 together.</p>
+<p><strong>The p-value.</strong> The probability of a value as high as
+the one observed or higher, if the adjusted chart is right. Low values
+matter too, so the main analysis is two-sided: twice the smaller of the
+two tails. It averages over what is still uncertain about the site after
+only 39 people. A rounded value counts as anything it could have been
+rounded from.</p>
+<p><strong>Seven ways to flag, by what they learn from.</strong> Every
+method uses the 39 local people to adjust the chart. The grouping is
+about the next step only, correcting for the number of tests.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>The panel step uses</th>
+<th>Method</th>
+<th>A test is flagged when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Neither set</strong></td>
+<td>Ordinary flags</td>
+<td>its p-value is below 0.05. The number of tests is ignored</td>
+</tr>
+<tr>
+<td></td>
+<td>Bonferroni</td>
+<td>its p-value is at most 0.05 divided by the number of tests</td>
+</tr>
+<tr>
+<td></td>
+<td>Benjamini-Hochberg (BH)</td>
+<td>it passes the usual step-up rule at 5%</td>
+</tr>
+<tr>
+<td><strong>The reference set</strong></td>
+<td>Borrowed correlations</td>
+<td>its p-value is at most 0.05 divided by the <em>effective</em> number
+of tests</td>
+</tr>
+<tr>
+<td><strong>The calibration set</strong></td>
+<td>Conformal</td>
+<td>it is more extreme than a cutoff learned from the 39 local
+people</td>
+</tr>
+<tr>
+<td><strong>Both</strong></td>
+<td>Nudged correlations</td>
+<td>as with borrowed correlations, after moving them halfway to the
+local people’s own</td>
+</tr>
+<tr>
+<td></td>
+<td>Nudged scores</td>
+<td>it is beyond a cutoff set by both groups’ most extreme results,
+counted equally</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Borrowed correlations.</strong> Two tests that rise and fall
+together are almost one. The effective number of tests is how many
+unrelated tests would need the same cutoff as the panel. A reference
+site would share one table: the correlations between tests in its
+healthy people, after adjusting for age, sex and site. Anyone can then
+draw made-up panels with those correlations and read off the number
+(<code>effective_tests</code> in <code>code/panel.py</code>). It costs
+no extra local people. It relies on the correlations and the chart’s
+tails being the same at the new site.</p>
+<p>Here the table comes from the healthy people the chart was built
+from, never from the site being tested.</p>
+<p><strong>The conformal cutoff.</strong> Each local person gets one
+score: their most extreme result across the whole panel, in chart SDs.
+The cutoff is the second highest of the 39 scores. A new healthy person
+passes it in 2 of 40 cases, exactly 5%, whatever the correlations and
+even if the chart’s shape is wrong. It still names the tests that
+crossed the line.</p>
+<p>The same 39 people adjust the chart and set the cutoff. That is valid
+because the new person joins them before the chart is adjusted, so all
+40 are treated alike (full conformal prediction). The 5% is an average
+over possible sets of local people. One hospital’s own rate would be
+between 0.9% and 11.6% in 9 of 10 cases.</p>
+<p><strong>Two middle options.</strong> Both start from the reference
+set and let the 39 local people move the result. Both give the two sets
+equal weight, fixed here.</p>
+<ul>
+<li><em>Nudged correlations.</em> The correlation table is the average
+of the reference site’s and the local people’s. The effective number of
+tests is then read off as before. With 204 measures the local table
+alone would be mostly noise, since it has over 20,000 pairs from 39
+people.</li>
+<li><em>Nudged scores.</em> This skips the table. Each person has one
+score, their most extreme result. The reference set gives the scores
+expected from its correlations, and the local people add their own 39.
+The cutoff is where 5% of the two together lie beyond, with each set
+counting as 39 people. (With another number of local people, the
+reference set counts as that many too.) Counting only the local people
+would give conformal’s cutoff, and only the reference set the borrowed
+one. A local person’s own score comes from a chart adjusted with the
+other 38.</li>
+</ul>
+<p>Neither has conformal’s guarantee. We considered learning the weights
+from how much reference sites differ, but three survey rounds are too
+few for that.</p>
+<p><strong>Why 39 people, and not 19.</strong> Nineteen is the fewest
+that can give 5%, but then the cutoff is simply the highest score, which
+varies a lot. In made-up data it caught 4 to 5 points fewer of the off
+tests than Bonferroni did on unrelated tests, against 2 points with
+39.</p>
+<p><strong>Smaller and larger local sets.</strong> Every method, both
+middle options included, is also run with 19, 59 and 79 local people.
+The same people adjust the chart and set the cutoff, as with 39. These
+results are secondary: the three verdicts use 39 only.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Local people</th>
+<th>Conformal’s cutoff, from the top</th>
+<th>One hospital’s own false alarm rate with it, 9 times in 10</th>
+<th>Blood tests</th>
+<th>Brain measures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>19</td>
+<td>the highest score</td>
+<td>0.3% to 14.6%</td>
+<td>all 4 rounds</td>
+<td>18 sites in 12 groups</td>
+</tr>
+<tr>
+<td><strong>39</strong></td>
+<td>the 2nd highest</td>
+<td>0.9% to 11.6%</td>
+<td>all 4 rounds</td>
+<td>18 sites in 12 groups</td>
+</tr>
+<tr>
+<td>59</td>
+<td>the 3rd highest</td>
+<td>1.4% to 10.3%</td>
+<td>all 4 rounds</td>
+<td>10 sites in 7 groups</td>
+</tr>
+<tr>
+<td>79</td>
+<td>the 4th highest</td>
+<td>1.8% to 9.5%</td>
+<td>all 4 rounds</td>
+<td>9 sites in 7 groups</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><em>Same promise at every size.</em> Conformal gives exactly 5% on
+average with each of the four. What changes is how much one hospital can
+differ from that.</li>
+<li><em>Equal weight at every size.</em> Nudged correlations always go
+halfway. For nudged scores, the reference set counts as many people as
+there are local ones: 19 and 19, or 79 and 79.</li>
+<li><em>Brain sites.</em> A site needs 6 people left to score, as with
+39. So 59 needs a site of 65, and 79 one of 85. Sites that can support
+79 aren’t a random pick, so sizes are compared on the 9 sites that fit
+all four. Seven groups are fewer than the 8 we ask for in H2, so results
+for 59 and 79 are shown site by site, without an interval.</li>
+</ul>
+<p><strong>Left out.</strong></p>
+<ul>
+<li><em>Fisher, Stouffer and Mahalanobis distance.</em> Each gives one
+answer per person and doesn’t say which test is off.</li>
+<li><em>Counting flags.</em> It ignores how far off each test is.</li>
+<li><em>Conformal p-values test by test.</em> With n local people a
+two-sided one can’t go below 2/(n + 1), so Bonferroni on 19 tests would
+need at least 759 local people before it could flag anything. One score
+per person avoids that.</li>
+</ul>
+<p><strong>What the correction controls.</strong> In a person whose
+tests are all normal, every flag is false. There, BH and Bonferroni make
+the same promise: at most a 5% chance of any flag. (For BH this is
+proven for unrelated and some positively related tests.) They part ways
+once some tests are truly off. Bonferroni and conformal still hold the
+chance of any false flag at 5%, and so do borrowed correlations when
+they are right. BH holds the expected share of flags that are false at
+5%, so it catches more and lets more false ones through. The main target
+here is the chance of any false flag, and BH’s results show both.</p>
+<h2 id="which-method-should-win-when-made-up-data">4. Which method
+should win when: made-up data</h2>
+<p><strong>Pushed panels.</strong> To see what a method misses, we take
+a real healthy person’s panel and push one test up or down by a known
+amount, 3 SD. This is called a plasmode: real data with one part of the
+truth known (Schreck et al. 2023). The other tests keep their real
+values and correlations, and no one needs a health label.</p>
+<p><strong>The share of separate tests</strong> is the effective number
+of tests divided by the real number. Unrelated tests give 1. Identical
+tests give almost 0.</p>
+<p>We simulated 180 cases before registration, with panels of 6, 19 and
+204 tests and 19, 39, 59 or 79 local people
+(<code>code/simulate.py</code>, table in <code>code/simulated/</code>).
+With 39 local people:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Panel of 19 tests, all pairs correlated at</th>
+<th>Acts like</th>
+<th>Any ordinary flag in a healthy person</th>
+<th>Pushed test caught: Bonferroni</th>
+<th>BH</th>
+<th>Conformal</th>
+<th>Borrowed correlations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>19 tests</td>
+<td>62%</td>
+<td>45.0%</td>
+<td>45.9%</td>
+<td>42.7%</td>
+<td>45.2%</td>
+</tr>
+<tr>
+<td>0.4</td>
+<td>15 tests</td>
+<td>48%</td>
+<td>44.7%</td>
+<td>45.2%</td>
+<td>44.3%</td>
+<td>47.8%</td>
+</tr>
+<tr>
+<td>0.6</td>
+<td>11 tests</td>
+<td>36%</td>
+<td>44.8%</td>
+<td>45.0%</td>
+<td>47.5%</td>
+<td>52.3%</td>
+</tr>
+<tr>
+<td>0.8</td>
+<td>6 tests</td>
+<td>23%</td>
+<td>44.9%</td>
+<td>44.9%</td>
+<td>53.7%</td>
+<td>60.2%</td>
+</tr>
+</tbody>
+</table>
+<p>Borrowing had false alarms mostly of 5% to 6% here, and at most 7%,
+because the site adjustment is itself uncertain. Hypothesis 2 corrects
+for that.</p>
+<ul>
+<li><strong>The rule for conformal against Bonferroni.</strong> With 39
+local people, conformal catches more when the share of separate tests is
+<strong>below about three quarters</strong>, and Bonferroni catches more
+above it. That held for panels of 6, 19 and 204 tests (0.73, 0.76 and
+0.77). With 19 people the line is between 0.5 and 0.6, with 59 about
+0.85, and with 79 about 0.9. At 39 the rule picked the winner in 42 of
+45 cases, and the other three were ties.</li>
+<li><strong>Why.</strong> Bonferroni pays for tests that repeat each
+other. Conformal doesn’t, but it pays for learning its cutoff from few
+people. Borrowing pays for neither, as long as the reference site is
+like the new one.</li>
+<li><strong>Checking beforehand.</strong> The share comes from the large
+reference sample, never from the 39 local people. Choosing a method on
+the same people who then set the cutoff would break the 5% promise
+(Liang, Zhu and Barber 2024). It also needs correlations that reference
+studies rarely share.</li>
+</ul>
+<p><strong>The middle options.</strong> In made-up sites with the full
+site adjustment (<code>code/simulate_middle.py</code>), with 39 local
+people and one test pushed by 3 SD:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Panel</th>
+<th>At the new site</th>
+<th>Borrowed</th>
+<th>Conformal</th>
+<th>Nudged correlations</th>
+<th>Nudged scores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>19 blood tests</td>
+<td>Everything carries over</td>
+<td>5% / 45%</td>
+<td>5% / 43%</td>
+<td>5% / 45%</td>
+<td>5% / 45%</td>
+</tr>
+<tr>
+<td>19 blood tests</td>
+<td>The chart’s tails are too light everywhere</td>
+<td>12% / 45%</td>
+<td>5% / 24%</td>
+<td>12% / 45%</td>
+<td>8% / 35%</td>
+</tr>
+<tr>
+<td>19 blood tests</td>
+<td>Correlations differ from site to site</td>
+<td>4% / 45%</td>
+<td>5% / 44%</td>
+<td>5% / 46%</td>
+<td>5% / 46%</td>
+</tr>
+<tr>
+<td>19 blood tests</td>
+<td>Tests move together more at the new sites</td>
+<td>4% / 45%</td>
+<td>5% / 45%</td>
+<td>4% / 46%</td>
+<td>5% / 47%</td>
+</tr>
+<tr>
+<td>204 brain measures</td>
+<td>Everything carries over</td>
+<td>5% / 24%</td>
+<td>5% / 22%</td>
+<td>5% / 24%</td>
+<td>5% / 24%</td>
+</tr>
+<tr>
+<td>204 brain measures</td>
+<td>The chart’s tails are too light everywhere</td>
+<td>21% / 23%</td>
+<td>5% / 4%</td>
+<td>21% / 23%</td>
+<td>10% / 9%</td>
+</tr>
+<tr>
+<td>204 brain measures</td>
+<td>Correlations differ from site to site</td>
+<td>3% / 24%</td>
+<td>5% / 26%</td>
+<td>4% / 27%</td>
+<td>4% / 26%</td>
+</tr>
+<tr>
+<td>204 brain measures</td>
+<td>Tests move together more at the new sites</td>
+<td>3% / 24%</td>
+<td>5% / 28%</td>
+<td>4% / 28%</td>
+<td>4% / 27%</td>
+</tr>
+</tbody>
+</table>
+<p>Each cell gives the false alarms in healthy people, then the share of
+pushed tests caught. The full tables, with two more cases, are in
+<code>code/simulated/</code>.</p>
+<ul>
+<li><strong>Nudging the correlations</strong> changes little when the
+reference is right. It helps when tests move together more at the new
+site, by about 4 points on the brain panel and 1 on blood tests. It
+can’t fix a chart whose tails are wrong.</li>
+<li><strong>Nudging the scores</strong> did about as well as borrowing
+when everything carried over. When the tails were wrong it cut the extra
+false alarms by more than half, but didn’t remove them.</li>
+</ul>
+<p><strong>More or fewer local people.</strong> The same made-up sites,
+with the share of pushed tests caught at each size:</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>Panel</th>
+<th>Local people</th>
+<th>Borrowed</th>
+<th>Conformal</th>
+<th>Nudged correlations</th>
+<th>Nudged scores</th>
+<th>Borrowed, when tests move together more at the new sites</th>
+<th>Conformal, same sites</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>19 blood tests</td>
+<td>19</td>
+<td>43.0%</td>
+<td>38.9%</td>
+<td>43.2%</td>
+<td>43.6%</td>
+<td>42.9%</td>
+<td>40.0%</td>
+</tr>
+<tr>
+<td>19 blood tests</td>
+<td><strong>39</strong></td>
+<td>45.2%</td>
+<td>43.1%</td>
+<td>45.3%</td>
+<td>45.4%</td>
+<td>45.2%</td>
+<td>45.1%</td>
+</tr>
+<tr>
+<td>19 blood tests</td>
+<td>59</td>
+<td>46.3%</td>
+<td>44.6%</td>
+<td>46.4%</td>
+<td>46.3%</td>
+<td>46.2%</td>
+<td>47.5%</td>
+</tr>
+<tr>
+<td>19 blood tests</td>
+<td>79</td>
+<td>47.0%</td>
+<td>45.7%</td>
+<td>47.1%</td>
+<td>47.0%</td>
+<td>46.9%</td>
+<td>48.8%</td>
+</tr>
+<tr>
+<td>204 brain measures</td>
+<td>19</td>
+<td>21.8%</td>
+<td>17.7%</td>
+<td>22.3%</td>
+<td>21.6%</td>
+<td>22.0%</td>
+<td>23.6%</td>
+</tr>
+<tr>
+<td>204 brain measures</td>
+<td><strong>39</strong></td>
+<td>23.8%</td>
+<td>21.5%</td>
+<td>24.0%</td>
+<td>23.5%</td>
+<td>24.0%</td>
+<td>28.2%</td>
+</tr>
+<tr>
+<td>204 brain measures</td>
+<td>59</td>
+<td>24.8%</td>
+<td>23.5%</td>
+<td>25.1%</td>
+<td>24.8%</td>
+<td>24.7%</td>
+<td>30.0%</td>
+</tr>
+<tr>
+<td>204 brain measures</td>
+<td>79</td>
+<td>25.5%</td>
+<td>24.7%</td>
+<td>25.6%</td>
+<td>25.5%</td>
+<td>25.6%</td>
+<td>31.6%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><em>More local people help every method,</em> because the chart is
+adjusted better. They help conformal most, since it also learns its
+cutoff from them. When everything carries over, its gap to borrowing
+shrinks from about 4 points with 19 people to about 1 with 79.</li>
+<li><em>More local people don’t fix wrong tails.</em> When the chart’s
+tails are too light, borrowing flags about 12% of healthy people on
+blood tests and 20% to 22% on brain measures at every size. Nudged
+scores stay at 8% to 10%, and conformal at about 5%.</li>
+</ul>
+<h2 id="hypotheses">5. Hypotheses</h2>
+<p>Each result has a 95% interval. A prediction is
+<strong>supported</strong> if the whole interval is above its line,
+<strong>contradicted</strong> if it is all below, and otherwise
+<strong>inconclusive</strong>. All three are reported, with no
+correction across them.</p>
+<p><strong>H1. Ordinary red flags are inflated.</strong> After adjusting
+to the site, more than <strong>50%</strong> of healthy people get at
+least one ordinary flag on the 19 blood tests.</p>
+<ul>
+<li><em>Measure:</em> the weighted share of people with any flag,
+averaged over the four rounds.</li>
+<li><em>Interval:</em> 10,000 bootstrap samples of the survey’s sampling
+units.</li>
+<li><em>What to expect:</em> we expect this to hold, and the size is the
+finding. Unrelated tests would give 62%, and correlation pulls it down.
+The same number is reported for the brain panel, where it should be
+close to 100% and isn’t worth testing.</li>
+</ul>
+<p><strong>H2. Borrowed correlations beat learned ones.</strong> With
+one test pushed by 3 SD, the borrowed-correlations cutoff catches it
+more often than conformal does with 39 local people. The line is a
+difference of <strong>0</strong>.</p>
+<ul>
+<li><em>Measure:</em> the share caught with borrowed correlations minus
+the share caught by conformal, averaged over tests and both directions,
+then over sites with equal weight.</li>
+<li><em>Which panel decides:</em> the blood panel, where each round has
+thousands of people. The brain panel can only take a “supported” away:
+if its whole interval is below 0, the verdict is “inconclusive”.</li>
+<li><em>Fair comparison:</em> neither method may have a real false alarm
+rate above 5%, averaged over the panel’s sites. One that does gets a
+higher cutoff, in steps of 0.5%, until it is at 5%. Neither is ever
+loosened.</li>
+<li><em>Interval, blood:</em> 1,000 bootstrap samples of the survey’s
+sampling units, redrawing within strata. Repeating the site adjustment
+each time would take far too long, so the interval’s width comes from
+people already adjusted to their round, and it is placed around the full
+result.</li>
+<li><em>Interval, brain:</em> 10,000 bootstrap samples of the 12 groups
+of sites.</li>
+<li><em>What to expect:</em> it holds if correlations and tails carry
+over, and can fail if they don’t. In made-up studies of the real sizes
+(<code>code/simulate_h2.py</code>, with everyone already adjusted to
+their site):</li>
+</ul>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>At the new site</th>
+<th>Blood: difference</th>
+<th>Interval above 0</th>
+<th>Interval below 0</th>
+<th>Brain: difference</th>
+<th>Interval above 0</th>
+<th>Interval below 0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Everything carries over</td>
+<td>+2.2 points</td>
+<td>100%</td>
+<td>0%</td>
+<td>+1.1 points</td>
+<td>23%</td>
+<td>3%</td>
+</tr>
+<tr>
+<td>The chart’s tails are too light everywhere</td>
+<td>+2.3</td>
+<td>97%</td>
+<td>0%</td>
+<td>-0.1</td>
+<td>0%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>The spread is off by 8% at some sites</td>
+<td>+0.3</td>
+<td>5%</td>
+<td>3%</td>
+<td>-1.3</td>
+<td>0%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>Correlations differ from site to site</td>
+<td>+0.6</td>
+<td>12%</td>
+<td>3%</td>
+<td>-3.7</td>
+<td>0%</td>
+<td>68%</td>
+</tr>
+<tr>
+<td>Tests move together more at new sites</td>
+<td>-0.8</td>
+<td>0%</td>
+<td>23%</td>
+<td>-7.0</td>
+<td>0%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Tails are heavier at every second site</td>
+<td>-1.3</td>
+<td>0%</td>
+<td>30%</td>
+<td>-11.9</td>
+<td>0%</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What the fair comparison can hide.</strong> A hospital can’t
+see its real false alarm rate, so it couldn’t make that correction. In
+the second row, borrowing flagged 13% of healthy people on blood tests
+and 23% on brain measures before it. So the uncorrected rate is reported
+beside the verdict. If it is above 10%, double the target, borrowing
+isn’t recommended as it stands, whatever the verdict.</p>
+<p>So “supported”, with a rate of at most 10%, would mean that sharing
+correlations works in practice for blood tests, and the brain panel is
+the harder test of whether they carry over. Each row is 40 made-up
+studies, so the percentages are rough. We don’t know which row is
+closest to the truth.</p>
+<p><strong>H3. Correlation matters more when tests move
+together.</strong> Among panels of the same size, conformal’s edge over
+Bonferroni is larger when the tests are more related. The line is a
+difference of <strong>0</strong>.</p>
+<ul>
+<li><em>Why conformal:</em> the gain from borrowing grows with
+correlation by arithmetic, so testing it would prove nothing. Conformal
+has to find the gain in 39 people, and can miss it.</li>
+<li><em>Panels:</em> 6 brain measures each. For each of the 204, one
+panel holds it and its 5 most related measures, and another holds
+measures as unrelated as possible. The 51 panels with the lowest share
+of separate tests are compared with the 51 with the highest. They are
+chosen from correlations in the reference sample alone.</li>
+<li><em>Measure:</em> the mean edge in the related panels minus the mean
+edge in the unrelated ones. This uses all 3,882 people, each adjusted to
+their own site, as if they came from one large site. Real sites are too
+small to show it.</li>
+<li><em>Interval:</em> 1,000 bootstrap samples of the groups of
+sites.</li>
+<li><em>What to expect:</em> a difference of 2 to 3 points, with a
+standard error of about 1. The direction is likely from theory. What can
+go wrong is that real measures are too weakly related for it to show, or
+that the chart’s tails get in the way.</li>
+</ul>
+<h2 id="reported-as-estimates-without-a-test">6. Reported as estimates,
+without a test</h2>
+<ol type="1">
+<li><strong>False alarms for every method,</strong> on both panels, with
+39 local people. A rate above 10%, double the target, is called a
+problem. The range over single sets of local people is shown too.</li>
+<li><strong>Smaller and larger local sets.</strong> The same numbers for
+every method with 19, 59 and 79 local people, and the measures of H1, H2
+and H3 at each size. They change no verdict. H3’s measure uses all 3,882
+people at every size.</li>
+<li><strong>BH with several tests off.</strong> With 1, 3 and 10% of
+tests pushed: the share caught, the share of its flags that are false,
+and the chance of any false flag. This is where BH should pull
+ahead.</li>
+<li><strong>The two middle options,</strong> on both panels: false
+alarms, how often a site goes above 10%, and the share of pushed tests
+caught, next to borrowed correlations and conformal. They have no
+hypothesis, so nothing here changes the verdict on H2.</li>
+<li><strong>Conformal against Bonferroni</strong> on all 19 blood tests
+and all 204 brain measures, and what borrowing gains over Bonferroni. In
+made-up brain panels conformal’s edge was only 0.4 to 1.9 points, with a
+standard error of about 1, too close to a tie to be worth a
+hypothesis.</li>
+<li><strong>Does the rule pick the winner?</strong> For the two full
+panels, the panels in H3 and blood tests in sixes, the rule’s choice
+against the method that caught more.</li>
+<li><strong>When the range is wrong.</strong> False alarms before any
+adjustment, at new scanning sites and after the 2017-2018 laboratory
+change. H2’s difference is also shown round by round and site by
+site.</li>
+<li><strong>The far tails.</strong> Bonferroni on 204 measures needs
+p-values of 0.00025. The share of healthy people beyond 0.05, 0.01,
+0.0026 and 0.00025 is compared with those numbers. If the chart’s tails
+are too light, Bonferroni, BH and borrowed correlations give too many
+false alarms, and that is reported as a finding. Conformal’s rate isn’t
+affected. GG charts are run as a check.</li>
+<li><strong>High side only and low side only,</strong> pushes of 2 and 4
+SD, and the quick formulas for the effective number of tests.</li>
+<li><strong>The simulations again,</strong> with new random numbers,
+after this plan is locked.</li>
+</ol>
+<p>Anything else is exploratory and labelled so.</p>
+<h2 id="code-checks-and-what-is-shared">7. Code, checks and what is
+shared</h2>
+<p>The code is in <code>code/</code>, with tests on made-up data
+(<code>code/test_code.py</code>). They check each method against a slow,
+plain version, conformal’s 5% with a deliberately wrong chart, that H2
+comes out the other way when correlations or spread don’t carry over,
+and the decision rules on small examples. The site adjustment uses
+P-0008’s released code. The scripts that read the real files are written
+after the lock.</p>
+<p>For each number of local people, each site is drawn 100 times (the
+local people, and up to 20 others to score), and each survey round 200
+times. If a chart can’t be fitted, that test is left out and listed. If
+fewer than 8 groups of sites can be used, the brain panel has no say in
+H2. After the results, the main numbers are computed again with separate
+code.</p>
+<p><strong>Shared with the results:</strong> summary tables, and the
+correlations between tests in healthy people, pooled over sites, for
+both panels. The brain table carries the OpenBHB and GSP terms. If a
+term or a check of this repository stands in the way, only the effective
+numbers are shared.</p>
+<p>Any change goes in a dated <code>AMENDMENT-YYYY-MM-DD.md</code>
+beside this file before the affected analysis is run.</p>
+<h2 id="what-had-been-seen-before-registration">8. What had been seen
+before registration</h2>
+<ul>
+<li><strong>NHANES</strong> was analysed for P-0007, P-0011 and P-0016.
+The AI session that wrote this has read the P-0007 and P-0016 results.
+With a range borrowed from 2013-2014, single blood tests flagged 3% to
+9% of healthy people in 2015-2016, and up to 27% after the laboratory
+change. The number of people by test, sex and round is known. As far as
+we know, none of the three computed how often a person gets any flag, or
+the correlations between these tests.</li>
+<li><strong>OpenBHB</strong> was analysed for P-0007 and P-0008. After
+this adjustment, single measures flagged about 5% of healthy people. For
+a 99% range, with 40 local people, it was 1.2% with GG charts and 1.0%
+with BCT. That is why BCT is the main chart here. Nothing beyond the 99%
+range, nothing on whole panels and no correlation was looked at.</li>
+<li><strong>An earlier study with restricted brain data,</strong> not
+named here, is disclosed in P-0008. It looked at single measures.</li>
+<li><strong>Simulations.</strong> Those in section 4 set the rule and
+showed two things that changed the plan. With 19 brain measures the
+related and unrelated panels were too alike to tell apart, so H3 uses 6.
+And conformal with 19 local people usually lost to Bonferroni, so the
+main number is 39. The correlations in them are made up.</li>
+<li><strong>A view held beforehand.</strong> A person who directed this
+plan believes that reference sites should share more, such as the
+correlations between tests. H2 now bears directly on that view, and a
+“supported” would favor it. The line, the fair comparison and the
+verdict rule are fixed here, before any correlation is computed, and the
+result is reported whichever way it comes out.</li>
+<li><strong>Hypothesis 2 was changed before registration.</strong> An
+earlier version, public on this branch for a short time, predicted that
+conformal catches more than Bonferroni on the brain panel. Made-up data
+suggested a near tie, so it became an estimate. No real data were
+involved.</li>
+</ul>
+<h2 id="who-decided-what">9. Who decided what</h2>
+<p><strong>A person:</strong></p>
+<ul>
+<li>framed it as what to do with many tests, and how best to leverage
+reference and calibration sets;</li>
+<li>asked for this study, chose the two datasets, and set the aim as
+controlling false alarms across a whole panel, with no verdict on
+whether a person is healthy, because doctors can interpret the
+flags;</li>
+<li>proposed BH, Fisher and Stouffer, and doubted counting flags and
+Mahalanobis distance;</li>
+<li>defined the p-value from the brain chart, required the site
+adjustment, and asked for conformal p-values;</li>
+<li>agreed that the same local people can serve the whole panel;</li>
+<li>made ordinary, uncorrected flags the first hypothesis, and limited
+the plan to three;</li>
+<li>made the third about correlation and which method works best when,
+asked whether that can be checked beforehand, and chose simulations for
+it;</li>
+<li>raised that reference sites should share correlations, saw that a
+hypothesis on using them would overlap with the third, and chose the
+split: the second asks where the correlations should come from, and the
+third when they matter;</li>
+<li>reviewed the plan, and asked for 19, 59 and 79 local people as
+secondary results.</li>
+</ul>
+<p><strong>AI:</strong></p>
+<ul>
+<li>suggested pushing healthy panels by a known amount, the conformal
+score, the effective number of tests, the wording of the split, and a
+middle option that uses both sets. A person approved each;</li>
+<li>chose 39 local people, two-sided p-values, the 3 SD push, the fair
+comparison in H2 and letting the blood panel decide it, panels of 6 in
+H3, the design and equal weights of the two middle options, which sites
+are used at each number of local people, every line and interval, and
+the estimates in section 6;</li>
+<li>searched the literature, ran the simulations, and wrote the code and
+this text.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Bates S, Candès E, Lei L, Romano Y, Sesia M (2023). Testing for
+outliers with conformal p-values. <em>Annals of Statistics</em> 51(1),
+doi 10.1214/22-AOS2244.</li>
+<li>Benjamini Y, Hochberg Y (1995). Controlling the false discovery
+rate. <em>Journal of the Royal Statistical Society B</em>
+57:289-300.</li>
+<li>Doles N et al. (2025). Interpretating normal values and reference
+ranges for laboratory tests. <em>Journal of the American Board of Family
+Medicine</em> 38(1):174-179.</li>
+<li>Galwey NW (2009). A new measure of the effective number of tests.
+<em>Genetic Epidemiology</em> 33:559-568.</li>
+<li>Garcia IML, Lucagbo MDC (2024). Regression-based rectangular
+tolerance regions as reference regions in laboratory medicine.
+<em>Journal of Applied Statistics</em> 52(5):1040-1062.</li>
+<li>Haas SS et al. (2024). Normative modeling of brain morphometry in
+clinical high risk for psychosis. <em>JAMA Psychiatry</em>
+81(1):77-88.</li>
+<li>Halle KK, Djurovic S, Andreassen OA, Langaas M (2016). Is the
+familywise error rate in genomics controlled by methods based on the
+effective number of independent tests? arXiv 1612.04535.</li>
+<li>Li J, Ji L (2005). Adjusting multiple testing in multilocus analyses
+using the eigenvalues of a correlation matrix. <em>Heredity</em>
+95:221-227.</li>
+<li>Liang R, Zhu W, Barber RF (2024). Conformal prediction after
+data-dependent model selection. arXiv 2408.07066.</li>
+<li>Liu W, Bretz F, Cortina-Borja M (2024). Distribution-free
+hyperrectangular tolerance regions for setting multivariate reference
+regions in laboratory medicine. <em>Statistics in Medicine</em>, doi
+10.1002/sim.10019.</li>
+<li>Nyholt DR (2004). A simple correction for multiple testing for
+single-nucleotide polymorphisms in linkage disequilibrium with each
+other. <em>American Journal of Human Genetics</em> 74:765-769.</li>
+<li>Rectangular multivariate normal prediction regions for setting
+reference regions in laboratory medicine (2023). <em>Journal of
+Biopharmaceutical Statistics</em> 33(2):191-209.</li>
+<li>Regional, circuit and network heterogeneity of brain abnormalities
+in psychiatric disorders (2023). <em>Nature Neuroscience</em>,
+s41593-023-01404-6.</li>
+<li>Schreck N, Slynko A, Saadati M, Benner A (2023). Statistical
+plasmode simulations: potentials, challenges and recommendations. arXiv
+2305.06028.</li>
+<li>Timans A, Straehle CN, Sakmann K, Naesseth CA, Nalisnick E (2025).
+Max-Rank: efficient multiple testing for conformal prediction.
+<em>AISTATS</em>, PMLR 258.</li>
+<li>Westfall PH, Young SS (1993). <em>Resampling-Based Multiple
+Testing</em>. Wiley.</li>
+<li>Wolfers T et al. (2020). Individual differences v. the average
+patient: mapping the heterogeneity in ADHD using normative models.
+<em>Psychological Medicine</em>.</li>
+<li>Young DS, Mathew T (2020). Nonparametric hyperrectangular tolerance
+and prediction regions for setting multivariate reference regions in
+laboratory medicine. <em>Statistical Methods in Medical Research</em>
+29(12):3569-3585, doi 10.1177/0962280220933910.</li>
+</ul>
+</body>
+</html>

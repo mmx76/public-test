@@ -35,6 +35,31 @@
    "built": []
   },
   {
+   "name": "P-0008-calibrate-brain-charts-few-controls",
+   "title": "Brain charts can be calibrated to a new site with few local controls",
+   "category": "Pending human review",
+   "question": "P-0008",
+   "versions": [],
+   "written": "AI-written",
+   "discussion": "https://github.com/sci-commons/public-test/discussions/120",
+   "discussions": [
+    "https://github.com/sci-commons/public-test/discussions/120"
+   ],
+   "reviewers": [],
+   "date": "",
+   "venue": "",
+   "link": "",
+   "badges": [],
+   "started": "2026-12-23T15:50:31Z",
+   "updated": "2026-12-23T15:50:31Z",
+   "files": [
+    "index.html",
+    "manuscript.docx",
+    "manuscript.pdf"
+   ],
+   "built": []
+  },
+  {
    "name": "P-0005-trials-building-on-trials",
    "title": "Do new randomized trials build on earlier trials of the same treatment?",
    "category": "Pending human review",

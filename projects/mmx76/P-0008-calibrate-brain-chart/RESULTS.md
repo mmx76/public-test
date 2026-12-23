@@ -4,6 +4,17 @@ Question: [P-0008](../../../priorities/P-0008.md). Plan: [PREREGISTRATION.md](PR
 
 Written by: AI (Claude). No person has checked these numbers yet.
 
+## Correction, 23 December 2026
+
+The plan says that we found no earlier scoring method for GAMLSS brain charts that uses the chart's own spread between sites to steady a new site's estimates. That was wrong, and the plan is locked, so the correction is here.
+
+The code released with the first lifespan charts (Bethlehem et al. 2022) already does this. Their article and supplement describe a conditional maximum likelihood estimate. Their released code adds the chart's spread between sites to that likelihood ([301.functions.r, line 836](https://github.com/brainchart/Lifespan/blob/cdd869e84d06798669431e55b49c6ecf6d1461a4/301.functions.r#L836), in the version public when the article appeared).
+
+- **What it changes:** our "empirical Bayes" refit isn't new to brain charts in that respect. Its version with the usual cutoff is what the released code computes, and it flagged 6.8% with 5 local people and 6.4% with 10. The part we found nowhere for these charts is the wider cutoff that allows for having few local people.
+- **What it doesn't change:** no number, prediction or verdict on this page.
+
+This page also called the plain refit the usual way to score people from a new site. That line is corrected below.
+
 ## The question
 
 A brain chart says what range of a brain measure is normal for someone's age and sex. A 95% range should flag 5% of healthy people as unusual. At a hospital whose scanner wasn't used to build the chart, it can flag many more. The fix is to scan some healthy local people and adjust the chart to them. How many do you need?
@@ -19,7 +30,7 @@ We called a chart good enough if it flagged at most 10% on average, twice the 5%
 We compared five ways to adjust a chart:
 
 - **Shift only:** move the chart up or down.
-- **Plain refit:** move it, and make its range wider or narrower. This is the usual way to score people from a new site.
+- **Plain refit:** move it, and make its range wider or narrower. This is what the *gamlss2charts* package does. (Corrected on 23 December 2026: this line first called it the usual way to score people from a new site.)
 - **Adjusted refit:** the same, with a slightly wider cutoff that allows for having few local people.
 - **Empirical Bayes refit:** the same, but starting from how much sites usually differ. A few local people then move the chart less.
 - **ReForm:** move each end of the range by an amount read directly from the local people.
@@ -29,7 +40,7 @@ We compared five ways to adjust a chart:
 ## What we found
 
 - **Without local people, charts flag about twice as many as they should.** The average over 44 sites was 9.7%. Sites ranged from 4% to 20%, and 14 of the 44 were above 10%. Thickness was worst, at 13%, against 7% for area and 9% for volume.
-- **The usual refit needs about 12 local people.** ReForm needs about 20.
+- **The plain refit needs about 12 local people.** ReForm needs about 20.
 - **With the adjusted cutoff, 5 people were enough on average.** The same was true of empirical Bayes, and of shifting alone.
 - **An average hides luck.** With 10 people, the adjusted refit flagged 5% on average, but single attempts ran from 0% to 17%. Empirical Bayes ran from 2% to 9%, the steadiest of the five.
 - **Empirical Bayes has a weak spot.** Where a site's spread was far larger than usual for that measure, it still flagged 8% to 9% with 10 people. The adjusted refit stayed at 5%.
@@ -82,7 +93,7 @@ With few local people, shifting alone lands closer to 5% than the adjusted refit
 
 ## Other questions the plan asked
 
-None of these had a prediction attached. They were computed once, without the second calculation described below. Where they overlap with the main run, they agree with it.
+None of these had a prediction attached. They were first computed once. A separate calculation was added on 23 December 2026 (see Checks). Where they overlap with the main run, they agree with it.
 
 **Do 90% and 99% ranges need more people?** The 99% range does. The limit is again double the target: 20% for a 90% range, and 2% for a 99% range.
 
@@ -125,10 +136,11 @@ Nothing else changed. All 2,070 chart fits converged.
 
 ## Checks
 
-We computed the main numbers, but not the other questions, a second time in R, with separate code and separate random draws.
+We computed the main numbers a second time in R, with separate code and separate random draws. The other questions got the same check on 23 December 2026.
 
 - **Uncalibrated charts:** the two agreed exactly for every site and region.
 - **Adjusted charts:** we repeated 24 of the 204 measures. From 10 local people up, the averages agreed to within 0.2 points for every method. With 5 people, the largest gap was 0.8 points. That looks like chance in the smaller second run: it was the same size for ReForm, whose right answer there is known (33.3%), and the main run gave it.
+- **The other questions:** we repeated 16 measures ([table](results/third-calculation.csv)). The 90%, 95% and 99% ranges and the age test agreed to within 0.5 points for every method we repeated, which was all but shift only. Refits of the chart's shape agreed to within 0.5 points from 20 local people up. With 5 or 10 people and GG charts, they didn't: refitting skewness flagged 20.5% and 12.5% in the main run, against 29.2% and 14.9% in the check. Our code limits how far skewness can move, and small samples often hit that limit. Its answers above don't change, but its rates with 5 or 10 people would be higher without the limit.
 - **The gamlss2 offset bug** named in the plan can't affect these numbers. The scripts stop if they find a version that has it.
 
 ## Data, code and tables
