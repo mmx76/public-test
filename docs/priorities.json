@@ -482,6 +482,18 @@
    "discussion": "https://github.com/sci-commons/public-test/discussions/128",
    "preregistrations": [],
    "rank": 20
+  },
+  {
+   "id": "P-0021",
+   "question": "Can brain signals really be separated from blood vessel signals using fMRI?",
+   "path": "priorities/P-0021.md",
+   "votes": 0,
+   "accounts": [],
+   "closed": false,
+   "issue": "https://github.com/sci-commons/public-test/issues/129",
+   "discussion": "https://github.com/sci-commons/public-test/discussions/130",
+   "preregistrations": [],
+   "rank": 21
   }
  ]
 }
