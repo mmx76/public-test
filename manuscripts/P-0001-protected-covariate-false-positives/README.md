@@ -1,4 +1,4 @@
-# Protecting the outcome during ComBat causes false positives when it differs across sites
+# Controlling false positives after ComBat harmonization in multi-site neuroimaging studies
 
 Question: P-0001
 
