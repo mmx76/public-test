@@ -1,6 +1,6 @@
 """Second derivation of the numbers in manuscript.md. Shares no code with the P-0007 project.
 
-1. bounds:  sample sizes and acceptance rates of Table 1 from the binomial distribution (the unbiased test by linear programming).
+1. bounds:  sample sizes and rejection rates of Table S1 from the binomial distribution (the unbiased test by linear programming).
 2. nhanes:  the 114 blood test transfers and the planned variations, rebuilt from the public files, with the conversion
             equations read from the NHANES web pages.
 3. text:    every number in the manuscript that comes from a results table is formatted from that table and looked for in the
@@ -176,14 +176,16 @@ def expected(res):
     sq, conv, gam = read("sequential"), read("nhanes_converted"), read("openbhb_check_gamlss")
     B = b[b.family == "BCT"]; E = []; add = E.append
     A = a[a.cls == "doubled"]; C = B[B.cls == "doubled"]
-    # Table 1
+    # Table S1, and its short form, Table 1
     q1 = {.01: 80, .025: 243, .075: 338, .10: 96, .125: 46, .15: 28, .20: 15}                 # from verify_bounds.sprt_exact
     q2 = {.01: 160, .025: 498, .075: 837, .10: 233, .125: 118, .15: 75, .20: 42}              # verify_bounds.walk; 12.5% is 117.997
     for p in q1:
         two, single = accepts(p); s = "**" if p == .10 else ""
         cells = [f"{100 * p:g}%", f"{fixed(p):,}", f"{fixed(p, .95):,}", f"{unbiased(p):,}", str(q1[p]), str(q2[p]), pct(1 - two) + "%", pct(1 - single) + "%"]
         add("| " + " | ".join(s + c + s for c in cells) + " |")
-    # Table 2
+        if p in (.025, .075, .10, .15, .20):
+            add("| " + " | ".join(s + cells[k] + s for k in (0, 1, 4, 6)) + " |")
+    # Table S4
     med = lambda x, f="{:.0f}": f"{f.format(x.median())} ({f.format(x.min())}-{f.format(x.max())})"
     s1, s2 = sq[sq.data == "blood tests"], sq[(sq.data == "brain charts") & (sq.family == "BCT")]
     row = lambda name, x, y: add(f"| {name} | {x} | {y} |")
@@ -194,12 +196,12 @@ def expected(res):
     row("Average people needed, sequential, FPR specified", med(s1.one_by_one_named_mean), med(s2.one_by_one_named_mean))
     row("Average people needed, sequential, FPR not specified", med(A.any_rate_mean), med(C.any_rate_mean))
     for i, name in enumerate(("two rounds", "one round")):
-        row(f"Accepted by the 20-person procedure, {name}", *(f"{100 * np.mean([accepts(p)[i] for p in d.total]):.0f}%" for d in (A, C)))
-    # Tables S1 to S3
+        row(f"Rejected by the 20-person procedure, {name}", *(f"{100 * np.mean([1 - accepts(p)[i] for p in d.total]):.0f}%" for d in (A, C)))
+    # Tables S2, S3 and S5
     long = dict(ALT="Alanine aminotransferase", AST="Aspartate aminotransferase", LDH="Lactate dehydrogenase")
     ci = lambda r: f"{pct(r.total)}% ({pct(r.total_lo)}-{pct(r.total_hi)})"
     for r in A.itertuples():
-        add(f"| {long.get(r.analyte, r.analyte)} | {dict(female='Women', male='Men')[r.sex]} | {r.lower:g}-{r.upper:g} | {ci(r)} | {fixed5(r.total, r.best_fixed_n)} | {100 * accepts(r.total)[0]:.0f}% |")
+        add(f"| {long.get(r.analyte, r.analyte)} | {dict(female='Women', male='Men')[r.sex]} | {r.lower:g}-{r.upper:g} | {ci(r)} | {fixed5(r.total, r.best_fixed_n)} | {100 * (1 - accepts(r.total)[0]):.0f}% |")
     what = dict(cortical_gmv="Gray matter volume", mean_thickness="Mean thickness")
     for r in B.itertuples():
         add(f"| {r.site} | {what.get(r.measure, 'Entorhinal thickness')} | {r.n} | {ci(r)} | {r.cls.capitalize()} | {fixed(r.total) if r.cls == 'doubled' else ''} |")
@@ -219,17 +221,17 @@ def expected(res):
     first = next(n for n in range(100, 400) if can(n)); stays = max(n for n in range(100, 400) if not can(n)) + 1
     words = {4: "Four", 8: "8"}
     E += [f"at least {f10} are needed to detect an FPR of 10% with 80% power, and {fixed(.10, .95)} with 95% power", f"down to {fixed(.20)} people at an FPR of 20%",
-          f"fewer than {next(n for n in range(1, 99) if min(1, .05 / .95 ** n) >= .8)} people", f"{pct(accepts(.1)[0])}% of the time with two rounds and {pct(accepts(.1)[1])}% with one",
+          f"fewer than {next(n for n in range(1, 99) if min(1, .05 / .95 ** n) >= .8)} people", f"{pct(1 - accepts(.1)[0])}% of the time with two rounds and {pct(1 - accepts(.1)[1])}% with one",
           f"rejecting {pct(1 - accepts(.05)[1])}% of correct intervals against {pct(1 - accepts(.05)[0])}% with two rounds",
-          f"only {100 * best_power(20, .1):.0f}% of the time with 20 people and {100 * best_power(40, .1):.0f}% with 40", f"detects it {100 * (1 - accepts(.1)[0]):.0f}% of the time",
-          f"accepts {100 * accepts(.1)[0]:.0f}% of intervals", f"None of the {len(a) - len(T('T2'))} intervals", f"{(T('T2').cls == 'doubled').sum()} of {len(T('T2'))} had",
+          f"the same rejection rate of {100 * (1 - accepts(.2)[0]):.0f}%", f"only {100 * best_power(20, .1):.0f}% of the time with 20 people and {100 * best_power(40, .1):.0f}% with 40", f"detects it {100 * (1 - accepts(.1)[0]):.0f}% of the time",
+          f"rejects {100 * (1 - accepts(.1)[0]):.0f}% of intervals", f"None of the {len(a) - len(T('T2'))} intervals", f"{(T('T2').cls == 'doubled').sum()} of {len(T('T2'))} had",
           f"They covered {A.analyte.nunique()} of the {a.analyte.nunique()} analytes", f"Another {(a.cls == 'halved').sum()} of the {len(a)} had halved",
           f"a median of {pct(gap.T2.median())} percentage points against {pct(gap.T1.median())} in the step before (p = {wilcoxon(gap.T2, gap.T1, alternative='greater').pvalue:.3f})",
-          f"was {ldh.lower:g}-{ldh.upper:g} U/L", f"Afterward, {pct(ldh.total)}% of", f"accept this interval {100 * accepts(ldh.total)[0]:.0f}% of the time",
+          f"was {ldh.lower:g}-{ldh.upper:g} U/L", f"Afterward, {pct(ldh.total)}% of", f"reject this interval {100 * (1 - accepts(ldh.total)[0]):.0f}% of the time",
           f"{len(k)} of the {len(A)} doubled intervals, and after conversion {(k.cls_c == 'close enough').sum()} had an FPR shown to be below 10%, {(k.cls_c == 'doubled').sum()} was still doubled and {(k.cls_c == 'undecided').sum()} was undecided",
           f"The other {len(A) - len(k)}, for bicarbonate and sodium", f"from {pct(a[alt].total.iloc[0])}% to {pct(altc.total)}%", f"from {a[alt].lower.iloc[0]:g} to {altc.lower:.1f}",
           f"{len(C)} of {len(B)} brain chart intervals had doubled their FPR, at {C.site.nunique()} of the {B.site.nunique()} sites", f"{words[(B.cls == 'close enough').sum()]} had an FPR shown to be below 10%, and {(B.cls == 'undecided').sum()} were undecided",
-          f"{100 * np.mean([accepts(p)[0] for p in A.total]):.0f}% of the time on average, and the doubled brain charts {100 * np.mean([accepts(p)[0] for p in C.total]):.0f}%", f"it would accept {100 * np.mean([accepts(p)[1] for p in A.total]):.0f}% and {100 * np.mean([accepts(p)[1] for p in C.total]):.0f}%",
+          f"{100 * np.mean([1 - accepts(p)[0] for p in A.total]):.0f}% of the time on average, and the doubled brain charts {100 * np.mean([1 - accepts(p)[0] for p in C.total]):.0f}%", f"it would reject {100 * np.mean([1 - accepts(p)[1] for p in A.total]):.0f}% and {100 * np.mean([1 - accepts(p)[1] for p in C.total]):.0f}%",
           f"a median of {N('as registered')['median']:.0f} people (CI {N('as registered').lo:.0f}-{N('as registered').hi:.0f})",
           *(f"({N(v)['median']:.0f}, CI {N(v).lo:.0f}-{math.floor(N(v).hi + .5)})" for v in ("no prescription medicines", "unweighted")),
           f"the median was {H('as registered', 'BCT')['median']:.0f} people (CI {H('as registered', 'BCT').lo:.0f}-{H('as registered', 'BCT').hi:.0f})", f"the median was {H('as registered', 'GG')['median']:.0f} (CI {H('as registered', 'GG').lo:.0f}-{H('as registered', 'GG').hi:.0f})",
@@ -247,7 +249,7 @@ def expected(res):
     near = [[1 - accepts(p)[i] for p in x.total[x.cls == "close enough"]] for i in (0, 1) for x in (a, B)]
     E += ["{:.1f}% of the time for blood tests and {:.1f}% for brain charts with two rounds, and {:.0f}% and {:.0f}% with one".format(*(100 * np.mean(v) for v in near)),
           f"median of {pct(a.source_total.median())}% of healthy individuals outside in its own cycle (range {pct(a.source_total.min())}-{pct(a.source_total.max())}%)",
-          f"{((a.cls == 'halved') & (a.transfer != 'T2')).sum()} of them without a change of laboratory", f"({tail(b[b.family == 'GG'])} with generalized gamma charts)"]
+          f"{((a.cls == 'halved') & (a.transfer != 'T2')).sum()} of them without a change of laboratory", f"({tail(b[b.family == 'GG'])} with generalized gamma charts"]
     g = gam.merge(B, on=["site", "measure"], suffixes=("_g", "")); d = gam[gam["class"] == "doubled"]
     E += [f"people needed was {d.people_needed.median():.0f} (CI", f"{(g['class'] == g.cls).sum()} of the {len(g)} intervals fell in the same class"]
     return E

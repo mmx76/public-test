@@ -19,7 +19,7 @@ No data are kept here. The scripts read from and write to folders you name, outs
 - openbhb_extra.py: the plan's secondary tables, the sequential test with the rate named, and extra checks on H3.
 - check_openbhb.R: the same results by a second route, with the original gamlss package and no shared code (about 5 minutes).
 - sequential.py: testing one person at a time against a fixed number, for each interval that had doubled (exploratory; written after the results).
-- paper_figures.py: both figures of the manuscript, from the summary tables (about a minute).
+- paper_figures.py: the figures of the manuscript, from the summary tables (about a minute and a half).
 - check_numbers.py: a second derivation of the sample sizes and the blood test results, and a check of the manuscript's text against the tables. Shares no code with the other files.
 - test_simulated.py: run it to repeat the checks.
 
