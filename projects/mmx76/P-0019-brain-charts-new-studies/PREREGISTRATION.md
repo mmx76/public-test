@@ -8,7 +8,7 @@ Status of the data: no brain measure from the four test studies has been opened,
 
 ## 1. What the question means here
 
-A brain chart says what is usual for a brain measure at each age and sex, like a growth chart for height. It turns a person's measure into a **centile**: 50 is typical, 2 is unusually low.
+A brain chart says what is usual for a brain measure at each age and sex, like a growth chart for height. It turns a person's measure into a **centile**: 50 is typical, 2 is unusually low. The same information can be written as a **z-score** (also called a quantile residual), where 0 is typical and -2 is unusually low.
 
 New studies are often told to use those centiles in place of the measures themselves, for example to compare patients with controls, or to correlate the brain with a test score. The centile already accounts for age and sex, so age and sex are then often left out.
 
@@ -16,7 +16,7 @@ This study asks whether that is safe when the chart was built elsewhere, and wha
 
 | Use | How it works |
 |---|---|
-| **Centiles, as advised** | Turn each measure into a centile. Compare groups, or correlate, with no age or sex terms. |
+| **Centiles, as advised** | Turn each measure into a centile. Compare groups, or correlate, with no age or sex terms. Z-scores are shown beside them. |
 | **No chart** | Use the measure itself, with the study's own age and sex terms. |
 | **Chart as an offset** | Subtract what the chart expects from the measure, and still include the study's own age and sex terms. |
 
@@ -32,6 +32,8 @@ This study asks whether that is safe when the chart was built elsewhere, and wha
 
 **The advice is more careful than a slogan.** None of these papers says in so many words to drop age and sex. The guide says that "covariate effects are reliably adjusted via the normative model", and the group comparisons in the first two don't add them again. The guide also says to check whether controls' scores still change with age or sex, and prefers representative controls. Rutherford et al. write "we do not claim the superiority of normative modeling over case-control methods", and they removed age, sex and site from the raw data before comparing. And some studies do keep age and sex in the model with chart scores. One gives the reason: "to account for any residual biases not fully captured by normative modeling" (Charting brain structure in 22q11.2 deletion syndrome with clinical neuroimaging, medRxiv 2025.11.25.25339898).
 
+**Which tests they used.** Rutherford et al. used t-tests on z-scores. The 2022 paper used tests that don't assume a normal distribution, on centiles. The guide computes effect sizes from z-scores and names no test. So the pairing used here, rank tests for centiles and regular tests for z-scores, is close to what is already done.
+
 **The statistics are old.** Regressing on residuals is not the same as putting the covariate in the model, and can mislead (Freckleton RP 2002, *J Anim Ecol* 71:542-545).
 
 We found no study that measured false positives from chart scores in group comparisons or correlations. That comes from a few searches, not a systematic review.
@@ -42,29 +44,40 @@ These come from `code/`, with made-up people.
 
 **With a correct chart, centiles don't cause false positives.** This holds even if age is left in the outcome, because a correct centile carries no information about age. A correlation between a centile and an outcome is still not the same as the correlation given age. It is weaker, because the outcome keeps its age-related variation.
 
-**With a wrong chart, they can.** What matters is how much of the centile still changes with age. The table gives the false positive rate, which should be 5%:
+**With a wrong chart, they can.** What matters is how much of the centile still changes with age. The table gives the false positive rate of the rank tests, which should be 5%:
 
 | Share of the centile's variation left to age | Groups half an SD apart in age, 100 people | 200 | 400 | An outcome with a quarter of its variation from age, 100 people | 200 | 400 |
 |---|---|---|---|---|---|---|
 | 0% | 5% | 5% | 5% | 5% | 5% | 5% |
-| 1% | 6% | 6% | 8% | 8% | 11% | 17% |
-| 5% | 8% | 12% | 19% | 20% | 35% | 61% |
-| 10% | 12% | 19% | 33% | 35% | 61% | 89% |
+| 1% | 6% | 6% | 8% | 8% | 10% | 16% |
+| 5% | 8% | 12% | 18% | 18% | 32% | 57% |
+| 10% | 12% | 18% | 32% | 32% | 57% | 86% |
 
 A bigger study makes it worse, not better.
 
-**Which mistake matters.** With 400 people, a wrong age slope gave 16% (groups) and 48% (outcome). A wrong spread or skew alone gave 5% to 9%. Adding the study's own age term brought every case back to about 5%, for centiles too.
+**Changing the test doesn't fix it.** The false positives come from the age left in the score, not from the choice of correlation or t-test. With 400 people and a wrong age slope:
 
-**Finding real effects,** when every method has the same age and sex terms and there are 100 people per group:
+| | Centiles, rank test | Z-scores, regular test |
+|---|---|---|
+| Groups that differ in age | 16% | 16% |
+| An outcome that changes with age | 47% | 49% |
 
-| | Centiles | Offset | No chart |
-|---|---|---|---|
-| Everyone affected a little, normal data | 77% | 79% | 79% |
-| Everyone affected a little, data with outliers | 87% | 80% | 80% |
-| A fifth of patients affected a lot, normal data | 48% | 67% | 67% |
-| A fifth of patients affected a lot, data with outliers | 49% | 67% | 67% |
+Adding the study's own age term brought every case back to about 5%, for centiles and z-scores too.
 
-So centiles can win when data have outliers. They lose when a few patients are far from normal, because a centile can't go below 0.
+**Which mistake matters.** Mostly the average. A wrong spread or skew alone gave 5% to 9% for centiles with rank tests. Z-scores can do worse: with a wrong spread and skewed values, they gave 9% for groups and 22% for an outcome.
+
+**Finding real effects,** when every method has the same age terms and there are 100 people per group:
+
+| | Centiles | Centile ranks | Z-scores | Offset | No chart |
+|---|---|---|---|---|---|
+| Everyone affected a little, normal data | 77% | 77% | 79% | 79% | 79% |
+| Everyone affected a little, data with outliers | 87% | 87% | 84% | 80% | 80% |
+| A fifth of patients affected a lot, normal data | 47% | 52% | 67% | 67% | 67% |
+| A fifth of patients affected a lot, data with outliers | 49% | 54% | 62% | 67% | 67% |
+
+So centiles can win when data have outliers. They lose when a few patients are far from normal, because a centile can't go below 0. Ranks don't solve that.
+
+**Z-scores and the offset nearly tie.** With normal data they are the same. With outliers, each wins by about 4 points on one kind of effect. When the spread changes with age and the chart has that right, z-scores win by up to 4 points. When the chart has it wrong, the offset wins by up to 4. So the offset's advantage over centiles comes from not squashing the tails, and z-scores share it.
 
 **The offset adds little to a study's own age curve.** With 10 to 100 people per group, the offset and no chart found the same share of effects to within about one point, once both had the same terms. We therefore expect the chart to be harmless as an offset, but not much help. This is a prediction we would be glad to see fail.
 
@@ -120,8 +133,12 @@ The number of people per site is posted in an amendment before any rate is compu
 
 **Centiles.** The chart's site effect is unknown for a new study, so the average and spread are first adjusted to the study's controls, or to everyone when there are no groups, by maximum likelihood, as the 2022 paper describes. This is the main version. We also report centiles with no adjustment, and with the penalty that the 2022 code adds, which pulls the adjustment toward zero.
 
-- Groups: Welch's two-sample t-test on centiles.
-- Outcome: Pearson correlation between the centile and the outcome.
+| | Centiles (these decide H1 and H2) | Z-scores (shown beside them) |
+|---|---|---|
+| Groups | Wilcoxon rank-sum test | Welch's t-test |
+| Outcome | Spearman correlation | Pearson correlation |
+
+Centiles are spread evenly between 0 and 100 and stop at both ends, so they get rank tests. Z-scores follow a normal curve if the chart is right, so they get the regular tests. A rank test gives the same answer on centiles and on z-scores, so it is run once. Z-scores are computed from the logarithm of the tail probability, so that a very extreme person still gets a finite score. A t-test or Pearson correlation on raw centiles is reported only because people do it.
 
 **Offset.** With y the measure, M the chart's expected value for that age and sex, and x the group or the outcome:
 
@@ -133,7 +150,7 @@ Here s is a natural cubic spline with 3 degrees of freedom, and the test is on t
 
 **No chart.** The same model with log y alone.
 
-**Centiles with age and sex.** The same model with the centile on the left.
+**Centiles and z-scores with age and sex.** The same model with the centile on the left. The same is also run with the ranks of the centiles, and with z-scores.
 
 ### Made-up groups and outcomes in real people
 
@@ -159,6 +176,11 @@ The same groups, with the patients' measures lowered. There are two kinds, each 
 - **H2. Correlating.** Centiles, used as advised, give more than 7.5% false positives when the outcome changes with age.
 - **H3. The fix.** With the same age and sex terms in both, the chart as an offset finds more of the made-up case effects than centiles do.
 
+**Centiles and z-scores.** H1 and H2 are decided by the rank tests on centiles. The z-score versions are scored by the same rule, for both charts, and shown beside them. They can't change the verdict. If they disagree, we say so in the same sentence as the verdict:
+
+- *Centiles fail and z-scores don't:* the problem is shown for centiles only, and we don't extend it to z-scores.
+- *Z-scores fail and centiles don't:* the advice is safer with centiles and rank tests, and we say that z-scores are the risk.
+
 **The line** is one and a half times the 5% that a test promises. It is the outer limit of Bradley's "liberal" criterion for a robust test (Bradley JV 1978, *Br J Math Stat Psychol* 31:144-152).
 
 **Averaging.** Rates are averaged over the 101 measures within a site, over the sites of a cohort, and then over the 8 cohorts (BHRC, CCNP, HBN, NKI, PNC, CNP, DLBS, IDEAS) with equal weight. So a large study doesn't outvote a small one, and RBC's five cohorts count as five. The 95% interval is a t interval over the cohorts.
@@ -177,12 +199,12 @@ Anything else is inconclusive.
 | Share of the centile's variation left to age | H1 average | H1 supported / inconclusive / contradicted | H2 average | H2 supported / inconclusive / contradicted |
 |---|---|---|---|---|
 | 0% | 5% | 0 / 0 / 100 | 5% | 0 / 0 / 100 |
-| 1% | 7% | 0 / 81 / 19 | 14% | 43 / 57 / 0 |
-| 2% | 10% | 6 / 93 / 0 | 21% | 90 / 10 / 0 |
-| 4% | 13% | 44 / 56 / 0 | 29% | 99 / 1 / 0 |
-| 9% | 21% | 92 / 8 / 0 | 41% | 100 / 0 / 0 |
+| 1% | 7% | 0 / 78 / 22 | 13% | 36 / 64 / 0 |
+| 2% | 10% | 5 / 95 / 0 | 20% | 87 / 13 / 0 |
+| 4% | 13% | 40 / 60 / 0 | 28% | 99 / 1 / 0 |
+| 9% | 20% | 91 / 9 / 0 | 40% | 100 / 0 / 0 |
 
-H1 may well be inconclusive. H3 should favor the offset by about 5 to 10 points overall, but the "everyone a little" half can go the other way if brain measures have outliers. Both halves are shown.
+H1 may well be inconclusive. H3 should favor the offset by about 5 to 10 points overall, but the "everyone a little" half can go the other way if brain measures have outliers. Both halves are shown, and so is the same difference against centile ranks and against z-scores. Against z-scores we expect about zero.
 
 ## 7. What the field could say, and what would show it is right
 
@@ -190,8 +212,8 @@ H1 may well be inconclusive. H3 should favor the offset by about 5 to 10 points 
 |---|---|---|
 | Charts also model how the spread changes with age and sex, which a plain model ignores. | Offset for the average only, against two others: the same with robust standard errors, and one that also divides by the chart's spread. | Using the spread finds at least 5 points more real effects, or the plain offset passes 7.5% false positives and the version with the spread doesn't. |
 | Good charts need tens of thousands of people, and a small study can't learn the age curve itself. | The OpenBHB chart fitted to a tenth, a quarter, a half and all of its people, beside the 2022 charts. Offset against no chart with 10, 15, 25, 50 and 100 people per group, over narrow and wide ages. | False positives from centiles fall steadily with chart size and the 2022 charts end at 7.5% or below, or the offset finds at least 5 points more than no chart in small studies. |
-| Centiles rescue studies with badly matched controls. | 35 controls and 15 made-up patients, with ages 0, 1 and 2 SDs apart: how far each method's estimate is from the truth. | Centiles have the smallest error. |
-| Users check the chart first. | H1 and H2 again, only where controls' centiles show no link with age (p above 0.05). | The rates drop to 7.5% or below. |
+| Centiles rescue studies with badly matched controls. | 35 controls and 15 made-up patients, with ages 0, 1 and 2 SDs apart: how far each method's estimate is from the truth, in SDs. The chart alone is scored with z-scores, which have a scale in SDs. | The chart alone has the smallest error. |
+| Users check the chart first. | H1 and H2 again, only where controls' centiles show no link with age (Spearman, p above 0.05). | The rates drop to 7.5% or below. |
 
 These are estimates with intervals. They have no hypothesis attached.
 
@@ -199,18 +221,18 @@ These are estimates with intervals. They have no hypothesis attached.
 
 Reported without a verdict:
 
-1. **False positive rates for all methods,** including the offset, no chart, z-scores in place of centiles, and centiles with age and sex added. All of those with age and sex should be near 5%.
-2. **Study size and mismatch:** 50, 100, 200 and 400 people; ages 0, 0.25, 0.5 and 1 SD apart; groups that differ in sex; a straight age term in place of the spline; a rank test in place of the t-test.
+1. **False positive rates for all methods,** including the offset, no chart, a t-test and Pearson correlation on raw centiles, and centiles, their ranks and z-scores with age and sex added. All of those with age and sex should be near 5%.
+2. **Study size and mismatch:** 50, 100, 200 and 400 people; ages 0, 0.25, 0.5 and 1 SD apart; groups that differ in sex; a straight age term in place of the spline.
 3. **Which part of the chart is wrong.** A simulation breaks the average, the spread and the skew one at a time. It explains the result and doesn't test it.
 4. **By study, age group, type of measure and FreeSurfer version,** and with each cohort left out in turn.
 5. **A Box-Cox t chart** in place of the generalized gamma one, from OpenBHB.
 6. **Regional volume with the original 2022 release** in place of the refitted one.
 7. **A real outcome,** as an illustration: RBC's p-factor (below).
-8. **Real patients,** as an illustration: 50 people with schizophrenia against CNP's healthy people, and left temporal lobe epilepsy (122 people) against IDEAS controls. We show the effect in each region under every method, and how many regions pass a 5% false discovery rate.
+8. **Real patients,** as an illustration: 50 people with schizophrenia against CNP's healthy people, and left temporal lobe epilepsy (122 people) against IDEAS controls. We show the effect in each region under every method (Wilcoxon for centiles, Welch for z-scores), and how many regions pass a 5% false discovery rate.
 
 **The real outcome.** The p-factor is a score for overall mental health symptoms. RBC built it from 22 questionnaire items matched across its five cohorts. "Harmonized" in its name refers to that matching. The RBC documents we read don't mention any adjustment for age or sex. P-0001 counted about 3,550 people aged 5 to 22 with a score and a usable scan. We haven't checked whether older people have one.
 
-- **What is run:** each method within each site, then sites are combined by inverse-variance weights. We show the association for every measure, and how many of the 101 pass a 5% false discovery rate, by cohort and combined. The p-factor's own link with age and sex is shown first.
+- **What is run:** each method within each site (Spearman for centiles, Pearson for z-scores), then sites are combined by inverse-variance weights. We show the association for every measure, and how many of the 101 pass a 5% false discovery rate, by cohort and combined. The p-factor's own link with age and sex is shown first.
 - **What to expect:** centiles can only give false alarms here if the p-factor changes with age or sex in these cohorts and the centiles do too. If the p-factor doesn't, the methods should agree, and that is informative as well.
 - **How it is read:** a region found with centiles and not by the methods with age and sex terms is probably a false alarm. We can't be sure, because the truth isn't known.
 - **It is not a clean null.** The person who chose this outcome expects it to have little real link with the brain. RBC's own paper supports that for thickness, where links largely disappeared after site differences were removed. But it still found less surface area and gray matter volume in people with higher scores (Reproducible Brain Charts, PMC11888297). So thickness, area and volume are shown separately, and only thickness is read as close to a null.
@@ -231,6 +253,7 @@ Reported without a verdict:
 | The idea that a wrong chart inflates false positives | A person, from earlier work (section 10) |
 | The point that a test given age only equals a correlation of residuals, and that the outcome is not being adjusted | A colleague of that person |
 | The offset with age and sex terms kept, and natural splines for age | A person |
+| Rank tests for centiles and regular tests for z-scores | A person. Letting the centiles decide the verdict, and what to conclude if the two disagree: AI |
 | The objections about extra parameters and tens of thousands of people, and that charts also put age and sex in the spread | A person |
 | The spread as part of the main test, and the skew as secondary | A person |
 | Fixing the chart and varying the test site; building it in OpenBHB and applying it to these four studies | A person. The AI found and checked the four |

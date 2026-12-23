@@ -1,6 +1,7 @@
 """Theory and made-up data for the plan. No brain data are read.
 Usage: python3 theory.py [replicates, default 4000] [formula | mistakes | power | helps, default all]
-Every test is a linear model: does group (or an outcome) relate to a brain score, given the terms in the model?"""
+Centiles get rank tests (Wilcoxon for two groups, Spearman for an outcome) and z-scores get the regular ones (Welch, Pearson). A z-score here is the
+normal quantile of the centile, also called a quantile residual. Tests with age terms are linear models."""
 import sys
 import numpy as np
 from scipy import stats
@@ -29,6 +30,17 @@ def p_value(y, x, Z=None, robust=False):
     return 2 * stats.t.sf(abs(b / se), df)
 
 
+def plain_p(v, x, rank):
+    """No age terms. rank: Wilcoxon (x is a 0/1 group) or Spearman. Otherwise Welch's t-test or Pearson."""
+    if len(np.unique(x)) == 2:
+        a, b = v[x == 0], v[x == 1]
+        return stats.mannwhitneyu(a, b, method="asymptotic").pvalue if rank else stats.ttest_ind(a, b, equal_var=False).pvalue
+    return p_value(stats.rankdata(v), stats.rankdata(x)) if rank else p_value(v, x)
+
+
+def quantile_z(c): return stats.norm.ppf(np.clip(c, 1e-15, 1 - 1e-15))
+
+
 def people(n, gap):
     """n per group; cases are older by `gap` standard deviations of age (ages from a scaled beta, which stays inside the range)."""
     sd = 0.2236; mk = lambda m: rng.beta(*(np.array([m, 1 - m]) * (m * (1 - m) / sd ** 2 - 1)), n)
@@ -36,9 +48,10 @@ def people(n, gap):
     return LO + (HI - LO) * a, np.r_[np.zeros(n), np.ones(n)]
 
 
-def fpr_formula(r, assoc, n):
-    """False positive rate when a share r^2 of the score is leftover age and the grouping (or outcome) has correlation `assoc` with age."""
-    l = np.arctanh(r * assoc) * np.sqrt(n - 3); return stats.norm.sf(1.96 - l) + stats.norm.cdf(-1.96 - l)
+def fpr_formula(r, assoc, n, eff=1.0):
+    """False positive rate when a share r^2 of the score is leftover age and the grouping (or outcome) has correlation `assoc` with age.
+    eff: the share of a regular test's signal that a rank test keeps with normal scores (Wilcoxon sqrt(3/pi), Spearman 3/pi)."""
+    l = np.arctanh(eff * r * assoc) * np.sqrt(n - 3); return stats.norm.sf(1.96 - l) + stats.norm.cdf(-1.96 - l)
 
 
 def show(title, head, rows):
@@ -53,9 +66,9 @@ def table_formula():
     rows = []
     for r2 in (0, .01, .02, .05, .10):
         g = .5; rd = g / np.sqrt(4 + g * g)          # correlation of a 50/50 group with age when means differ by g SD
-        rows.append([f"{100 * r2:.0f}%"] + [pc(fpr_formula(np.sqrt(r2), rd, n)) for n in (100, 200, 400)]
-                    + [pc(fpr_formula(np.sqrt(r2), .5, n)) for n in (100, 200, 400)])
-    show("1. False positive rate by how much of the score's variance is leftover (linear) age", ["leftover age", "groups 100", "200", "400", "outcome 100", "200", "400"], rows)
+        rows.append([f"{100 * r2:.0f}%"] + [pc(fpr_formula(np.sqrt(r2), rd, n, np.sqrt(3 / np.pi))) for n in (100, 200, 400)]
+                    + [pc(fpr_formula(np.sqrt(r2), .5, n, 3 / np.pi)) for n in (100, 200, 400)])
+    show("1. False positive rate of the rank tests by how much of the score's variance is leftover (linear) age", ["leftover age", "groups 100", "200", "400", "outcome 100", "200", "400"], rows)
 
 
 def draw(n, gap, chart, resid="normal"):
@@ -77,10 +90,12 @@ def draw(n, gap, chart, resid="normal"):
 
 
 METHODS = {
-    "centile": lambda a, x, y, m0, s0, c, z: p_value(c, x),
-    "z-score": lambda a, x, y, m0, s0, c, z: p_value(z, x),
-    "centile + straight age": lambda a, x, y, m0, s0, c, z: p_value(c, x, a[:, None]),
-    "centile + spline age": lambda a, x, y, m0, s0, c, z: p_value(c, x, ns(a)),
+    "centile, rank test": lambda a, x, y, m0, s0, c, z: plain_p(c, x, True),
+    "z-score, regular test": lambda a, x, y, m0, s0, c, z: plain_p(quantile_z(c), x, False),
+    "centile, regular test": lambda a, x, y, m0, s0, c, z: plain_p(c, x, False),
+    "centile ranks + straight age": lambda a, x, y, m0, s0, c, z: p_value(stats.rankdata(c), x, a[:, None]),
+    "z-score + straight age": lambda a, x, y, m0, s0, c, z: p_value(quantile_z(c), x, a[:, None]),
+    "z-score + spline age": lambda a, x, y, m0, s0, c, z: p_value(quantile_z(c), x, ns(a)),
     "raw + spline age": lambda a, x, y, m0, s0, c, z: p_value(y, x, ns(a)),
     "offset + straight age": lambda a, x, y, m0, s0, c, z: p_value(y - m0, x, a[:, None]),
     "offset + spline age": lambda a, x, y, m0, s0, c, z: p_value(y - m0, x, ns(a)),
@@ -102,19 +117,20 @@ def table_mistakes(n=200):
 
 
 def table_power(ns_=(50, 100, 200)):
-    use = ["centile + spline age", "raw + spline age", "offset + spline age"]
+    """Every method has the same spline of age. The chart is right unless the row says otherwise."""
+    cols = ["raw centile", "centile ranks", "z-score", "offset", "no chart"]
     rows = []
-    for resid in ("normal", "t5"):
+    for lab, resid, knows in (("normal", "normal", True), ("outliers, chart knows", "t5", True), ("outliers, chart doesn't know", "t5", False)):
         for eff in ("everyone a little", "a fifth of cases a lot"):
             for n in ns_:
-                delta = 2.9 * np.sqrt(2 / n); hit = np.zeros(4)
+                delta = 2.9 * np.sqrt(2 / n); hit = np.zeros(5)
                 for _ in range(R):
                     a, g, y, m0, s0, c, z = draw(n, .5, "right", resid)
                     sh = delta * g if eff[0] == "e" else 5 * delta * g * (rng.random(2 * n) < .2)
-                    y, z = y - sh, z - sh; c = stats.norm.cdf(z) if resid == "normal" else stats.t.cdf(z * np.sqrt(5 / 3), 5)
-                    hit += [METHODS[k](a, g, y, m0, s0, c, z) < .05 for k in use] + [p_value(y - m0, g, ns(a), robust=True) < .05]
-                rows.append([resid, eff, n] + [pc(h / R) for h in hit])
-    show("3. Real effects found when the chart is right (groups differ in age by half an SD)", ["tails", "effect", "per group"] + use + ["offset + spline, robust SE"], rows)
+                    y, z = y - sh, z - sh; c = stats.t.cdf(z * np.sqrt(5 / 3), 5) if resid == "t5" and knows else stats.norm.cdf(z)
+                    Z = ns(a); hit += [p_value(v, g, Z) < .05 for v in (c, stats.rankdata(c), quantile_z(c), y - m0, y)]
+                rows.append([lab, eff, n] + [pc(h / R) for h in hit])
+    show("3. Real effects found with the same spline of age in every method (groups differ in age by half an SD)", ["values", "effect", "per group"] + cols, rows)
 
 
 def lifespan(a):

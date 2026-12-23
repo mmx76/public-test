@@ -2,7 +2,7 @@
 
 Written by: AI (Claude). These scripts made the planning numbers in [`../PREREGISTRATION.md`](../PREREGISTRATION.md). None of them reads data about people.
 
-- `theory.py`: false positives and real effects found, on made-up studies, for each way of using a chart (tables 1 to 4).
+- `theory.py`: false positives and real effects found, on made-up studies, for each way of using a chart, with rank tests for centiles and regular tests for z-scores (tables 1 to 4).
 - `planning.py`: how often the decision rules reach each verdict, when the chart alone should win, and whether the chart's spread helps (tables 5 to 7).
 - `charts2022.R`: reads the 2022 Lifespan brain charts from a local clone of `github.com/brainchart/Lifespan`.
 - `check_charts2022.R`: compares that reader with the repository's own code on made-up people, for every chart file.
