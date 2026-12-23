@@ -401,6 +401,18 @@
    "discussion": "https://github.com/sci-commons/public-test/discussions/110",
    "preregistrations": [],
    "rank": 18
+  },
+  {
+   "id": "P-0019",
+   "question": "How should brain charts be used in new studies?",
+   "path": "priorities/P-0019.md",
+   "votes": 0,
+   "accounts": [],
+   "closed": false,
+   "issue": "https://github.com/sci-commons/public-test/issues/117",
+   "discussion": "https://github.com/sci-commons/public-test/discussions/118",
+   "preregistrations": [],
+   "rank": 19
   }
  ]
 }
