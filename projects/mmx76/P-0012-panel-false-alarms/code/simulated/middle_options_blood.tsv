@@ -1,25 +1,97 @@
-panel	case	sites	method	false_alarms	sites_above_10_percent	caught	se_caught
-blood	The new site is like the reference	1000	shared	0.050	0.01	0.452	0.0007
-blood	The new site is like the reference	1000	conformal	0.052	0.11	0.431	0.0030
-blood	The new site is like the reference	1000	nudged correlations	0.051	0.01	0.453	0.0007
-blood	The new site is like the reference	1000	nudged scores	0.054	0.05	0.454	0.0016
-blood	The chart's tails are too light everywhere	1000	shared	0.121	0.74	0.450	0.0008
-blood	The chart's tails are too light everywhere	1000	conformal	0.052	0.11	0.242	0.0037
-blood	The chart's tails are too light everywhere	1000	nudged correlations	0.122	0.75	0.451	0.0008
-blood	The chart's tails are too light everywhere	1000	nudged scores	0.082	0.27	0.347	0.0026
-blood	The tails are heavier at every second site	1000	shared	0.110	0.50	0.450	0.0008
-blood	The tails are heavier at every second site	1000	conformal	0.052	0.10	0.282	0.0056
-blood	The tails are heavier at every second site	1000	nudged correlations	0.110	0.50	0.451	0.0008
-blood	The tails are heavier at every second site	1000	nudged scores	0.074	0.24	0.358	0.0040
-blood	Spread is off by 8% at some sites	1000	shared	0.052	0.03	0.450	0.0012
-blood	Spread is off by 8% at some sites	1000	conformal	0.052	0.11	0.430	0.0030
-blood	Spread is off by 8% at some sites	1000	nudged correlations	0.052	0.04	0.451	0.0012
-blood	Spread is off by 8% at some sites	1000	nudged scores	0.054	0.05	0.453	0.0016
-blood	Tests move together more at the new sites	1000	shared	0.040	0.00	0.452	0.0011
-blood	Tests move together more at the new sites	1000	conformal	0.051	0.11	0.451	0.0033
-blood	Tests move together more at the new sites	1000	nudged correlations	0.043	0.00	0.463	0.0011
-blood	Tests move together more at the new sites	1000	nudged scores	0.046	0.02	0.467	0.0018
-blood	Correlations differ from site to site	1000	shared	0.044	0.00	0.452	0.0009
-blood	Correlations differ from site to site	1000	conformal	0.051	0.11	0.442	0.0032
-blood	Correlations differ from site to site	1000	nudged correlations	0.046	0.00	0.458	0.0009
-blood	Correlations differ from site to site	1000	nudged scores	0.048	0.03	0.461	0.0018
+panel	local	case	sites	method	false_alarms	sites_above_10_percent	caught	se_caught
+blood	19	The new site is like the reference	1000	shared	0.051	0.01	0.430	0.0008
+blood	19	The new site is like the reference	1000	conformal	0.053	0.14	0.389	0.0040
+blood	19	The new site is like the reference	1000	nudged correlations	0.052	0.01	0.432	0.0008
+blood	19	The new site is like the reference	1000	nudged scores	0.058	0.10	0.436	0.0021
+blood	19	The chart's tails are too light everywhere	1000	shared	0.118	0.68	0.427	0.0009
+blood	19	The chart's tails are too light everywhere	1000	conformal	0.053	0.14	0.222	0.0045
+blood	19	The chart's tails are too light everywhere	1000	nudged correlations	0.119	0.70	0.429	0.0009
+blood	19	The chart's tails are too light everywhere	1000	nudged scores	0.085	0.35	0.331	0.0036
+blood	19	The tails are heavier at every second site	1000	shared	0.107	0.49	0.427	0.0009
+blood	19	The tails are heavier at every second site	1000	conformal	0.053	0.14	0.261	0.0057
+blood	19	The tails are heavier at every second site	1000	nudged correlations	0.108	0.49	0.430	0.0009
+blood	19	The tails are heavier at every second site	1000	nudged scores	0.076	0.25	0.341	0.0045
+blood	19	Spread is off by 8% at some sites	1000	shared	0.053	0.07	0.427	0.0016
+blood	19	Spread is off by 8% at some sites	1000	conformal	0.052	0.14	0.388	0.0041
+blood	19	Spread is off by 8% at some sites	1000	nudged correlations	0.054	0.09	0.429	0.0016
+blood	19	Spread is off by 8% at some sites	1000	nudged scores	0.057	0.11	0.433	0.0022
+blood	19	Tests move together more at the new sites	1000	shared	0.040	0.00	0.429	0.0012
+blood	19	Tests move together more at the new sites	1000	conformal	0.051	0.13	0.400	0.0047
+blood	19	Tests move together more at the new sites	1000	nudged correlations	0.043	0.00	0.441	0.0011
+blood	19	Tests move together more at the new sites	1000	nudged scores	0.048	0.06	0.443	0.0025
+blood	19	Correlations differ from site to site	1000	shared	0.044	0.00	0.429	0.0010
+blood	19	Correlations differ from site to site	1000	conformal	0.052	0.14	0.395	0.0045
+blood	19	Correlations differ from site to site	1000	nudged correlations	0.046	0.01	0.438	0.0010
+blood	19	Correlations differ from site to site	1000	nudged scores	0.052	0.07	0.440	0.0024
+blood	39	The new site is like the reference	1000	shared	0.050	0.01	0.452	0.0007
+blood	39	The new site is like the reference	1000	conformal	0.052	0.11	0.431	0.0030
+blood	39	The new site is like the reference	1000	nudged correlations	0.051	0.01	0.453	0.0007
+blood	39	The new site is like the reference	1000	nudged scores	0.054	0.05	0.454	0.0016
+blood	39	The chart's tails are too light everywhere	1000	shared	0.121	0.74	0.450	0.0008
+blood	39	The chart's tails are too light everywhere	1000	conformal	0.052	0.11	0.242	0.0037
+blood	39	The chart's tails are too light everywhere	1000	nudged correlations	0.122	0.75	0.451	0.0008
+blood	39	The chart's tails are too light everywhere	1000	nudged scores	0.082	0.27	0.347	0.0026
+blood	39	The tails are heavier at every second site	1000	shared	0.110	0.50	0.450	0.0008
+blood	39	The tails are heavier at every second site	1000	conformal	0.052	0.10	0.282	0.0056
+blood	39	The tails are heavier at every second site	1000	nudged correlations	0.110	0.50	0.451	0.0008
+blood	39	The tails are heavier at every second site	1000	nudged scores	0.074	0.24	0.358	0.0040
+blood	39	Spread is off by 8% at some sites	1000	shared	0.052	0.03	0.450	0.0012
+blood	39	Spread is off by 8% at some sites	1000	conformal	0.052	0.11	0.430	0.0030
+blood	39	Spread is off by 8% at some sites	1000	nudged correlations	0.052	0.04	0.451	0.0012
+blood	39	Spread is off by 8% at some sites	1000	nudged scores	0.054	0.05	0.453	0.0016
+blood	39	Tests move together more at the new sites	1000	shared	0.040	0.00	0.452	0.0011
+blood	39	Tests move together more at the new sites	1000	conformal	0.051	0.11	0.451	0.0033
+blood	39	Tests move together more at the new sites	1000	nudged correlations	0.043	0.00	0.463	0.0011
+blood	39	Tests move together more at the new sites	1000	nudged scores	0.046	0.02	0.467	0.0018
+blood	39	Correlations differ from site to site	1000	shared	0.044	0.00	0.452	0.0009
+blood	39	Correlations differ from site to site	1000	conformal	0.051	0.11	0.442	0.0032
+blood	39	Correlations differ from site to site	1000	nudged correlations	0.046	0.00	0.458	0.0009
+blood	39	Correlations differ from site to site	1000	nudged scores	0.048	0.03	0.461	0.0018
+blood	59	The new site is like the reference	1000	shared	0.050	0.01	0.463	0.0006
+blood	59	The new site is like the reference	1000	conformal	0.050	0.07	0.446	0.0024
+blood	59	The new site is like the reference	1000	nudged correlations	0.051	0.00	0.464	0.0006
+blood	59	The new site is like the reference	1000	nudged scores	0.052	0.02	0.463	0.0013
+blood	59	The chart's tails are too light everywhere	1000	shared	0.123	0.78	0.461	0.0007
+blood	59	The chart's tails are too light everywhere	1000	conformal	0.050	0.07	0.245	0.0032
+blood	59	The chart's tails are too light everywhere	1000	nudged correlations	0.124	0.78	0.462	0.0007
+blood	59	The chart's tails are too light everywhere	1000	nudged scores	0.081	0.24	0.355	0.0021
+blood	59	The tails are heavier at every second site	1000	shared	0.112	0.50	0.462	0.0007
+blood	59	The tails are heavier at every second site	1000	conformal	0.050	0.07	0.288	0.0055
+blood	59	The tails are heavier at every second site	1000	nudged correlations	0.112	0.50	0.463	0.0007
+blood	59	The tails are heavier at every second site	1000	nudged scores	0.072	0.21	0.362	0.0038
+blood	59	Spread is off by 8% at some sites	1000	shared	0.051	0.02	0.461	0.0009
+blood	59	Spread is off by 8% at some sites	1000	conformal	0.050	0.07	0.446	0.0024
+blood	59	Spread is off by 8% at some sites	1000	nudged correlations	0.051	0.03	0.462	0.0010
+blood	59	Spread is off by 8% at some sites	1000	nudged scores	0.052	0.03	0.462	0.0013
+blood	59	Tests move together more at the new sites	1000	shared	0.038	0.00	0.462	0.0010
+blood	59	Tests move together more at the new sites	1000	conformal	0.049	0.06	0.475	0.0026
+blood	59	Tests move together more at the new sites	1000	nudged correlations	0.042	0.00	0.473	0.0010
+blood	59	Tests move together more at the new sites	1000	nudged scores	0.044	0.01	0.478	0.0014
+blood	59	Correlations differ from site to site	1000	shared	0.043	0.00	0.462	0.0009
+blood	59	Correlations differ from site to site	1000	conformal	0.049	0.06	0.464	0.0026
+blood	59	Correlations differ from site to site	1000	nudged correlations	0.045	0.01	0.469	0.0009
+blood	59	Correlations differ from site to site	1000	nudged scores	0.047	0.02	0.473	0.0014
+blood	79	The new site is like the reference	1000	shared	0.050	0.00	0.470	0.0005
+blood	79	The new site is like the reference	1000	conformal	0.050	0.05	0.457	0.0020
+blood	79	The new site is like the reference	1000	nudged correlations	0.050	0.00	0.471	0.0006
+blood	79	The new site is like the reference	1000	nudged scores	0.051	0.02	0.470	0.0011
+blood	79	The chart's tails are too light everywhere	1000	shared	0.125	0.80	0.468	0.0007
+blood	79	The chart's tails are too light everywhere	1000	conformal	0.050	0.05	0.251	0.0028
+blood	79	The chart's tails are too light everywhere	1000	nudged correlations	0.125	0.80	0.469	0.0007
+blood	79	The chart's tails are too light everywhere	1000	nudged scores	0.081	0.21	0.359	0.0019
+blood	79	The tails are heavier at every second site	1000	shared	0.112	0.50	0.469	0.0007
+blood	79	The tails are heavier at every second site	1000	conformal	0.050	0.06	0.294	0.0056
+blood	79	The tails are heavier at every second site	1000	nudged correlations	0.112	0.50	0.470	0.0007
+blood	79	The tails are heavier at every second site	1000	nudged scores	0.072	0.20	0.367	0.0037
+blood	79	Spread is off by 8% at some sites	1000	shared	0.051	0.01	0.469	0.0008
+blood	79	Spread is off by 8% at some sites	1000	conformal	0.050	0.05	0.459	0.0020
+blood	79	Spread is off by 8% at some sites	1000	nudged correlations	0.051	0.01	0.470	0.0008
+blood	79	Spread is off by 8% at some sites	1000	nudged scores	0.051	0.02	0.469	0.0011
+blood	79	Tests move together more at the new sites	1000	shared	0.040	0.00	0.469	0.0009
+blood	79	Tests move together more at the new sites	1000	conformal	0.051	0.06	0.488	0.0023
+blood	79	Tests move together more at the new sites	1000	nudged correlations	0.042	0.00	0.479	0.0009
+blood	79	Tests move together more at the new sites	1000	nudged scores	0.045	0.01	0.485	0.0013
+blood	79	Correlations differ from site to site	1000	shared	0.044	0.00	0.470	0.0008
+blood	79	Correlations differ from site to site	1000	conformal	0.051	0.07	0.476	0.0023
+blood	79	Correlations differ from site to site	1000	nudged correlations	0.046	0.00	0.476	0.0008
+blood	79	Correlations differ from site to site	1000	nudged scores	0.048	0.01	0.480	0.0013

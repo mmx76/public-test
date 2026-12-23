@@ -4,6 +4,7 @@ import numpy as np
 import panel as P
 
 METHODS = ("usual", "bonferroni", "bh", "shared", "conformal")
+SIZES = (19, 39, 59, 79)                                    # local people. 39 is the main size, the others are secondary
 MIDDLE = ("nudged correlations", "nudged scores")          # use both sets, run when reference panels are given
 
 
@@ -118,6 +119,12 @@ def run_site(adj, sets, shared, n=39, draws=50, new=20, seed=0, weight=None, **k
         alarms.append({m: v.mean(-1) for m, v in a.items()}); catches.append(c)
     mean = lambda d: {k: np.mean([x[k] for x in d], 0) for k in d[0]}
     return mean(alarms), mean(catches), any_flag
+
+
+def sites_for(people, n, main=39, spare=6):
+    """Which sites can be used with n local people. people: healthy people at each site. The main size needs 6 others to score, and
+    no site is added for a smaller size, so 19 and 39 use the same sites."""
+    return np.flatnonzero(np.asarray(people) >= max(n, main) + spare)
 
 
 def related_sets(R, size=19):

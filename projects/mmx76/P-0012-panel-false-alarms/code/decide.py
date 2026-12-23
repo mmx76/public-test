@@ -62,7 +62,7 @@ def matched_level(alarms, levels, target=.05):
 
 # Conformal against Bonferroni: share of separate tests at which they catch equally many, in the
 # simulations made before registration (one test pushed by 3 SD, panels of 6, 19 and 204).
-TIE = {19: .50, 39: .75, 79: .88}
+TIE = {19: .50, 39: .75, 59: .85, 79: .88}
 
 
 def rule(share, n):

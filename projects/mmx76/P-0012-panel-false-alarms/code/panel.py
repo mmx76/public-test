@@ -63,8 +63,8 @@ def nudged_correlations(ref, local, share=.5, q=ALPHA, draws=8000):
 
 def nudged_scores(ref, local, weight=None, q=ALPHA):
     """Panel cutoff in SDs where the share of scores beyond it is q, counting the reference's scores as `weight` people (as
-    many as the local ones unless given) next to the local people's own. No weight gives conformal's cutoff with 39 local people,
-    and a very large one the borrowed cutoff."""
+    many as the local ones unless given) next to the local people's own. So both sets count the same at every size.
+    A weight of 0 gives conformal's cutoff, and a very large one the borrowed cutoff."""
     s = np.sort(np.abs(local).max(1)); n = len(s); weight = n if weight is None else weight
     c = np.concatenate([ref.top, s]); c.sort()
     beyond = weight * (1 - np.searchsorted(ref.top, c, "right") / len(ref.top)) + n - np.searchsorted(s, c, "right")

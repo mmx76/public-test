@@ -127,6 +127,23 @@ def test_real_chart_left_out():
     assert np.abs(a - b).max() < .04, np.abs(a - b).max()
 
 
+def test_every_size():
+    """All methods at each planned number of local people: conformal keeps 5%, and the two middle options stay near it."""
+    R = S.equal(5, .5); L = np.linalg.cholesky(R); ref = P.Reference(R); c = 2 * P.ndtr(-np.quantile(ref.top, .95))
+    for n in Q.SIZES:
+        g, got = np.random.default_rng(n), []
+        for _ in range(250):
+            adj = Q.Normal(g.normal(0, .6, 5) + np.exp(g.normal(0, .11, 5)) * (g.standard_normal((n + 60, 5)) @ L.T), .6, .11)
+            a, k = Q.one_draw(adj, np.arange(n, n + 60), np.arange(n), [np.arange(5)], [c], refs=[ref])
+            got.append([a[m].mean() for m in ("conformal",) + Q.MIDDLE])
+        got = np.mean(got, 0); assert abs(got[0] - .05) < .011 and (np.abs(got[1:] - .055) < .015).all(), (n, got)
+
+
+def test_sites_for_each_size():
+    people = [100, 85, 84, 65, 64, 45, 44, 25]
+    assert [len(Q.sites_for(people, n)) for n in Q.SIZES] == [6, 6, 4, 2]
+
+
 def test_strict_steps():
     g = np.random.default_rng(11); adj = Q.Normal(g.standard_normal((59, 5)), .6, .11)
     a, c = Q.one_draw(adj, np.arange(39, 59), np.arange(39), [np.arange(5)], [.01], strict=(1., 1.2, 1.5))

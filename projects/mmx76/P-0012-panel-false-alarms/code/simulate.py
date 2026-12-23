@@ -55,7 +55,7 @@ def case(job):
 
 def cases(sites):
     for m, S in ((6, sites), (19, sites), (204, max(sites // 8, 50))):
-        for n in (19, 39, 79):
+        for n in (19, 39, 59, 79):
             for r in (0, .2, .4, .5, .6, .7, .8, .9):
                 yield f"equal {r}", equal(m, r), n, S, (3,), (1,)
             for size in (3, 6) if m > 6 else (3,):
