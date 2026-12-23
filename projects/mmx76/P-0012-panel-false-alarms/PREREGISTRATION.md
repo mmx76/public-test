@@ -82,7 +82,7 @@ The same 39 people adjust the chart and set the cutoff. That is valid because th
 
 **The effective number of tests.** Two tests that rise and fall together are almost one. We count how many unrelated tests would need the same cutoff as the panel, by drawing panels with the reference sample's correlations. Dividing by the real number gives the panel's **share of separate tests**. Unrelated tests give 1. Identical tests give almost 0.
 
-We simulated 125 cases before registration, with panels of 6, 19 and 204 tests and 19, 39 or 79 local people (`code/simulate.py`, table in `code/simulated/`). With 39 local people:
+We simulated 135 cases before registration, with panels of 6, 19 and 204 tests and 19, 39 or 79 local people (`code/simulate.py`, table in `code/simulated/`). With 39 local people:
 
 | Panel of 19 tests, all pairs correlated at | Acts like | Any ordinary flag in a healthy person | Pushed test caught: Bonferroni | BH | Conformal | Conformal's edge over Bonferroni |
 |---|---|---|---|---|---|---|
@@ -91,7 +91,7 @@ We simulated 125 cases before registration, with panels of 6, 19 and 204 tests a
 | 0.6 | 11 tests | 36% | 44.8% | 45.0% | 47.5% | +2.7 points |
 | 0.8 | 6 tests | 23% | 44.9% | 44.9% | 53.7% | +8.8 points |
 
-- **The rule.** With 39 local people, conformal catches more when the share of separate tests is **below about three quarters**, and Bonferroni catches more above it. That held for panels of 6, 19 and 204 tests (0.73, 0.76 and 0.77). With 19 people the line is about one half, and with 79 about 0.88.
+- **The rule.** With 39 local people, conformal catches more when the share of separate tests is **below about three quarters**, and Bonferroni catches more above it. That held for panels of 6, 19 and 204 tests (0.73, 0.76 and 0.77). With 19 people the line is between 0.5 and 0.6, and with 79 about 0.9. At 39 the rule picked the winner in 42 of 45 cases, and the other three were ties.
 - **Why.** Bonferroni pays for tests that repeat each other. Conformal doesn't, but it pays for learning its cutoff from few people.
 - **Checking beforehand.** The share comes from the large reference sample, never from the 39 local people. Choosing a method on the same people who then set the cutoff would break the 5% promise (Liang, Zhu and Barber 2024). It also needs correlations that reference studies rarely share.
 
@@ -123,7 +123,7 @@ Each result has a 95% interval. A prediction is **supported** if the whole inter
 
 1. **False alarms for every method,** on both panels, with 19, 39 and 79 local people where the site allows. A rate above 10%, double the target, is called a problem. The range over single sets of local people is shown too.
 2. **BH with several tests off.** With 1, 3 and 10% of tests pushed: the share caught, the share of its flags that are false, and the chance of any false flag. This is where BH should pull ahead.
-3. **Borrowing the correlations.** A fifth method keeps the chart's p-values but replaces the number of tests in Bonferroni by the effective number from the reference sample. It needs no extra local people. In made-up data it caught more than both others, with false alarms of 5% to 6%. It relies on the chart's tails and on correlations being the same everywhere.
+3. **Borrowing the correlations.** A fifth method keeps the chart's p-values but replaces the number of tests in Bonferroni by the effective number from the reference sample. It needs no extra local people. In made-up data it caught more than both others, with false alarms mostly of 5% to 6% and at most 7%. It relies on the chart's tails and on correlations being the same everywhere.
 4. **Does the rule pick the winner?** For each panel in H2 and H3, for the blood panel and for blood tests in sixes, the rule's choice against the method that caught more.
 5. **When the range is wrong.** False alarms before any adjustment, at new scanning sites and after the 2017-2018 laboratory change.
 6. **The far tails.** Bonferroni on 204 measures needs p-values of 0.00025. The share of healthy people beyond 0.05, 0.01, 0.0026 and 0.00025 is compared with those numbers. If the chart's tails are too light, Bonferroni and BH give too many false alarms, and that is reported as a finding. Conformal's rate isn't affected. GG charts are run as a check.
