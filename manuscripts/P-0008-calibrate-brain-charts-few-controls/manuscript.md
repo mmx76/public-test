@@ -12,10 +12,11 @@ However, differences between scanners and samples mean that a chart must first b
 Current advice asks for 25 to 100 or more of them, which many sites do not have.
 Here, we asked how many local controls keep the false positive rate (FPR) of a 95% interval from doubling its 5% target, and whether two established corrections for small samples lower that number.
 We used charts of 204 regional cortical measures from 3,984 healthy people at 64 sites, and tested each chart at sites it had not seen.
-Without calibration, the FPR averaged 9.7% and reached 20.0%.
+Without calibration, the FPR averaged 9.7%, and 21.1% in the worst region.
 Re-estimating a site's location and scale by maximum likelihood needed 12 local controls to bring the average FPR to 10% or less.
 Widening the cutoff to allow for the small calibration sample brought it to 5.2% with only 5 controls.
 Also shrinking the site's estimates toward the chart, using the spread between sites that the chart already contains, made single calibration samples far more consistent: with 10 controls, 90% of them gave an FPR between 1.7% and 9.1%, against 1.2% and 28.1% for maximum likelihood.
+The average did not hide regions where this failed: with both corrections and 10 controls, the FPR was 6.9% in the worst of the 204 regions.
 Neither correction needs extra data.
 We recommend using both when a site has fewer than about 50 controls, and checking sites whose measures are unusually variable.
 
@@ -142,6 +143,14 @@ It had four hypotheses, one on uncalibrated charts and three on the calibration 
 Shrinkage with the usual cutoff was a planned secondary analysis.
 The number of controls at which 95% of single samples stay at or below 10% was not planned and is exploratory.
 
+A researcher who studies one region needs the chart to work in that region, and an average over 204 can hide one where it does not.
+After seeing the averages, we therefore added two exploratory targets: the FPR of the worst of the 204 regions and the mean of the worst 10 (5%), each averaged over sites.
+The highest of many estimates is biased upward, so we compared each target with its value by luck alone.
+That value comes from 200 simulated datasets in which the chart was right in every region, with the real site sizes and the observed correlation between regions.
+We also picked the worst regions in all groups of sites but one and measured them in the group left out.
+Finally, we report two structures of interest in Alzheimer's disease by name: the entorhinal cortex, which is among the 204, and the hippocampus, which is not.
+Its volumes in OpenBHB come from other software (CAT12) [@gaser2024], and we ran them through the same charts, sites and calibration samples.
+
 ## 3 Results
 
 ### 3.1 Uncalibrated charts flag about twice as many healthy people as they should
@@ -150,6 +159,9 @@ The uncalibrated FPR averaged 9.7% over 44 sites (CI 8.4-11.1%), ranged from 4.1
 BCT charts gave 9.5% (CI 8.3-10.9%).
 Whether the average exceeds double the target, our first hypothesis, was therefore inconclusive.
 Cortical thickness was affected most, at 13.0%, against 7.3% for surface area and 8.7% for volume.
+The average hid large differences between regions.
+Averaged over sites, single regions ran from 5.4% to 21.1% (BCT 5.3% to 20.4%), and the thickness of the right pericalcarine cortex was the worst.
+Of the 204 measures, 59 exceeded 10% (BCT 63), and 51 of those were thickness (BCT 48).
 
 ![**Figure 1. False positive rates of uncalibrated brain charts at new sites.** Each point is one of 44 sites, averaged over all 204 measures or over the 68 measures of one type, for (a) generalized gamma (GG) and (b) Box-Cox t (BCT) charts. Bars and numbers are averages over sites. The solid line is the 5% target and the dotted line is double the target.](figures/fig1-unadjusted.png)
 
@@ -200,7 +212,34 @@ These sites were uncommon: 3% of site and measure pairs in GG charts were more t
 
 ![**Figure 3. What shrinkage gains and what it costs.** (a) Average distance of a single calibration sample's false positive rate from 5%, by number of local controls. (b) False positive rate with 10 local controls by how far a site's spread lies from that of the chart's training sites, in standard deviations of the chart's random effect. GG charts. MLE, maximum likelihood.](figures/fig3-one-sample.png)
 
-### 3.5 The ranking holds in secondary analyses
+### 3.5 Calibration also holds in the worst regions
+
+With shrinkage and the prediction cutoff, every one of the 204 regions stayed well below 10% at every sample size (Figure 4, Supplementary Table S5).
+The worst region averaged 7.0% with 5 controls (CI 6.7-9.2%) and 6.9% with 10 (CI 6.6-8.8%), against 6.1% and 6.1% expected by luck alone (90% of simulations 5.8-6.6% and 5.8-6.5%).
+Some regions therefore did slightly worse than others, but none came near the limit.
+The worst 10 averaged 6.6% and 6.4%.
+At the same 10 sites before calibration, the worst region averaged 27.0% and the worst 10 21.6%.
+MLE with the prediction cutoff did as well, at 6.8% in the worst region with 10 controls.
+With MLE and the usual cutoff, the worst region needed 20 controls to come down to 10%, instead of 12 for the average (15 in BCT charts).
+
+![**Figure 4. The worst regions after calibration.** False positive rate by number of local controls for the worst of 204 regions, the worst 5% of regions and the average region, each averaged over 10 sites, for GG charts calibrated by (a) maximum likelihood (MLE) with the usual cutoff, (b) MLE with the prediction cutoff, (c) shrinkage with the usual cutoff, (d) shrinkage with the prediction cutoff and (e) ReForm. The gray band holds 90% of simulated worst regions when the chart is right in every region. ReForm lies above the top of the panel with 5 and 8 controls (33.8% and 22.7% for the worst region). The solid line is the 5% target and the dotted line is double the target. This analysis is exploratory.](figures/fig4-worst-region.png)
+
+Which regions were worst depended on the site.
+With shrinkage and the prediction cutoff, the region that was worst at some sites averaged 5.9% at the others with 10 controls, and the worst 10 averaged 4.9%, the same as all 204.
+The failures that remained belonged to sites.
+Of 2,040 pairs of a region and a site, 27 exceeded 10%, the highest at 14.0%, against 10.9% by luck.
+In all 27, the site's spread in that region was more than 1 standard deviation above that of the chart's training sites, and 18 came from a single site.
+No pair exceeded 10% with MLE and the prediction cutoff, although its single samples varied far more (Section 3.3).
+With MLE, the thickness of the right precentral cortex was the worst region at most sample sizes, where about 2% more people than expected fell outside the interval even after both offsets were fitted to everyone at the site, a sign of heavier tails than the chart's.
+
+With 10 controls, shrinkage and the prediction cutoff, the six entorhinal measures averaged 4.3% to 5.2%, and the left and right hippocampal volumes 4.9% and 4.7% (Figure 5, Supplementary Table S6).
+The highest rate at any site was 10.7%, for the area of the right entorhinal cortex.
+These sites already averaged 5.0% to 7.3% for the eight measures before calibration, although single sites reached 21.3%, and MLE with 10 controls and the usual cutoff raised them to about 11%.
+The sites where uncalibrated charts did worst in these regions, flagging up to 85% of healthy people, had too few people to test calibration.
+
+![**Figure 5. The entorhinal cortex and hippocampus before and after calibration.** False positive rate at the same 10 sites (a) without calibration, (b) with maximum likelihood (MLE) and the usual cutoff and (c) with shrinkage and the prediction cutoff, each with 10 local controls. Dots are averages over sites and lines end at the highest site. The solid line is the 5% target and the dotted line is double the target. Hippocampal volumes come from CAT12 and the other measures from FreeSurfer. GG charts. This analysis is exploratory.](figures/fig5-named-regions.png)
+
+### 3.6 The ranking holds in secondary analyses
 
 BCT charts gave the same ranking and the same answers for the average (Supplementary Figures S1 and S2).
 Among existing tools that can calibrate our charts, average FPRs with 5 controls ranged from 6.8% to 33.3% (Appendix A, Figure A1).
@@ -216,6 +255,11 @@ A wider cutoff was enough to keep the average FPR near its target with 5 control
 Adding shrinkage, which uses information that a chart with random effects of site already holds, made the result of any one sample dependable.
 Neither idea is new in statistics.
 Their use together in brain charts, and the evidence on false positives, are what we add.
+
+Calibration held in the worst region as well as on average.
+It matters to a researcher with one region in mind, such as the entorhinal cortex in Alzheimer's disease, for whom an average over 204 says little.
+With both corrections and 10 controls, about 7% of healthy people were flagged in the worst region, instead of 27% without calibration.
+The risk that remained lay in sites that vary more than usual, not in particular regions, so checking the local spread in the region under study is a better safeguard than avoiding certain regions.
 
 Our results do not contradict earlier advice.
 More than 100 scans were recommended for stable centile scores, a stricter aim than ours, and one that also serves comparisons between groups [@bethlehem2022].
@@ -235,13 +279,13 @@ We suggest the following for a 95% interval.
 
 - **With fewer than about 50 controls,** use shrinkage with a prediction cutoff. We suggest at least 10, although 5 met our limit.
 - **Without access to the chart's random effects,** keep the maximum likelihood estimates and replace 1.96 with $c_n$, which needs only the number of controls.
-- **If the local spread looks unusual** against the chart's training sites, prefer maximum likelihood with the prediction cutoff, or collect more controls.
+- **If the local spread looks unusual** against the chart's training sites, prefer maximum likelihood with the prediction cutoff, or collect more controls. Make this check for the region under study, because a site can be unusual in one region and not in others.
 - **With 80 or more controls,** the choice matters little, and ReForm needs the fewest assumptions.
 
 There are several limitations.
 First, only 10 sites from 7 groups were large enough to test calibration, so confidence intervals for those results may be too narrow, although leaving out any one group moved no average by more than 0.4 percentage points.
 Second, local controls were drawn at random from the people tested, and real controls may differ from patients in more than age.
-Third, the sample was young, covered only the cortex and went through one processing pipeline, and sites that also differ in software may fit worse before calibration.
+Third, the sample was young, covered only the cortex apart from hippocampal volumes from other software, and went through one processing pipeline, and sites that also differ in software may fit worse before calibration.
 Fourth, we studied healthy people only.
 A wider cutoff also flags fewer patients, and we did not measure that loss.
 Fifth, shrinkage relies on the chart's estimate of how much sites differ, which here came from 45 to 59 sites and would be less certain in a chart built from few.
@@ -262,6 +306,7 @@ Figures and tables here derive from OpenBHB and carry its license, and the Open 
 An AI system (Claude) wrote the plan, code, analyses, figures and this text at the direction of a person.
 That person chose the question, the data, the chart types, the 10% limit and the methods to compare, suggested shrinkage, approved the plan before the data were opened, and asked for the comparison of existing software.
 The main averages were recomputed in R with separate code and separate random draws, and the secondary results were checked the same way (Supplementary Section S2).
+The analysis of the worst regions was added after a reviewer pointed out that an average can hide them.
 No person has yet checked the numbers.
 [To be updated by the authors before submission, here and in the cover letter.]
 
@@ -346,6 +391,8 @@ Refits of three or four parameters agreed to within 0.5 points with 20 or more c
 In GG charts with 5 and 10 controls they did not agree: 20.5% and 12.5% in the main analysis against 29.2% and 14.9% in the check.
 The cause is a limit that our code sets on the skewness offset, which small samples often push to extreme values; with the same limit, the check gave rates within 0.4 points of the main analysis on four of the measures.
 The rates for three parameters with 5 to 10 controls therefore depend on that limit, and would be higher without it.
+The rates of the worst regions were counted again from the saved output with separate code, for shrinkage with the prediction cutoff at 5, 10 and 50 controls, MLE at 10 and 20, and MLE with the prediction cutoff at 10, and agreed exactly.
+The calibration itself was not repeated in R for all 204 measures.
 
 ### S3. Supplementary tables and figures
 
@@ -399,10 +446,40 @@ The rates for three parameters with 5 to 10 controls therefore depend on that li
 | ABIDE I and ABIDE II | 90 | 7 |
 | GSP | 73 | 1 |
 
+**Table S5. The worst region and the worst 5% after calibration.** GG charts, averages over 10 sites, by number of local controls. The value expected by luck alone is in brackets.
+
+| | 5 controls | 10 | 20 | 50 |
+|---|---|---|---|---|
+| MLE, worst region | 19.2% (19.1%) | 12.2% (11.6%) | 9.3% (8.5%) | 7.8% (6.9%) |
+| MLE + prediction, worst region | 6.6% (5.7%) | 6.8% (5.8%) | 6.9% (5.8%) | 7.0% (5.9%) |
+| Shrinkage, worst region | 9.4% (9.7%) | 8.8% (8.4%) | 8.3% (7.4%) | 7.6% (6.7%) |
+| Shrinkage + prediction, worst region | 7.0% (6.1%) | 6.9% (6.1%) | 7.0% (6.1%) | 7.0% (6.1%) |
+| ReForm, worst region | 33.8% (33.8%) | 18.5% (18.5%) | 9.8% (9.7%) | 4.0% (4.0%) |
+| MLE, worst 5% | 19.1% (19.0%) | 11.7% (11.5%) | 8.5% (8.3%) | 6.9% (6.7%) |
+| MLE + prediction, worst 5% | 5.9% (5.6%) | 6.0% (5.7%) | 5.9% (5.7%) | 5.9% (5.7%) |
+| Shrinkage, worst 5% | 9.2% (9.1%) | 8.2% (8.0%) | 7.3% (7.1%) | 6.7% (6.4%) |
+| Shrinkage + prediction, worst 5% | 6.6% (5.7%) | 6.4% (5.7%) | 6.3% (5.8%) | 6.1% (5.8%) |
+| ReForm, worst 5% | 33.7% (33.7%) | 18.5% (18.4%) | 9.7% (9.7%) | 4.0% (4.0%) |
+
+**Table S6. The entorhinal cortex and hippocampus before and after calibration.** GG charts, averages over sites, with the highest site in brackets. Calibration used 10 local controls. The first column covers the 44 sites with at least 20 people, and the others the 10 sites with at least 70.
+
+| | Uncalibrated, 44 sites | Uncalibrated, same 10 sites | MLE | MLE + prediction | Shrinkage + prediction |
+|---|---|---|---|---|---|
+| Entorhinal thickness, left | 11.2% (77.8%) | 6.6% (17.9%) | 11.6% (12.2%) | 5.6% (6.8%) | 4.6% (5.9%) |
+| Entorhinal thickness, right | 10.9% (66.7%) | 6.4% (14.7%) | 11.3% (12.1%) | 5.5% (6.4%) | 4.3% (7.1%) |
+| Entorhinal area, left | 7.8% (59.3%) | 5.5% (11.1%) | 10.6% (11.7%) | 4.7% (5.4%) | 4.6% (7.6%) |
+| Entorhinal area, right | 7.7% (33.3%) | 5.7% (13.7%) | 11.0% (11.8%) | 5.1% (6.1%) | 4.9% (10.7%) |
+| Entorhinal volume, left | 9.2% (85.2%) | 5.0% (9.4%) | 10.9% (11.8%) | 5.4% (6.7%) | 4.3% (6.4%) |
+| Entorhinal volume, right | 9.2% (63.0%) | 7.3% (21.3%) | 11.2% (11.6%) | 5.4% (6.1%) | 5.2% (8.9%) |
+| Hippocampal volume (CAT12), left | 8.3% (72.7%) | 5.6% (8.2%) | 11.2% (11.9%) | 5.1% (5.9%) | 4.9% (6.5%) |
+| Hippocampal volume (CAT12), right | 7.9% (81.8%) | 5.4% (7.8%) | 10.9% (12.3%) | 5.0% (5.8%) | 4.7% (6.2%) |
+
 ![**Figure S1. False positive rate by number of local controls in BCT charts.** As Figure 2, for Box-Cox t (BCT) charts.](figures/figS1-calibration-size-bct.png)
 
 ![**Figure S2. What shrinkage gains and what it costs in BCT charts.** As Figure 3, for Box-Cox t (BCT) charts.](figures/figS2-one-sample-bct.png)
 
 ![**Figure S3. False positive rate by number of chart parameters re-estimated.** Maximum likelihood with the usual cutoff, for (a) GG and (b) BCT charts. Tail weight is a parameter of BCT charts only. In GG charts with 10 or fewer controls, the rate for three parameters depends on a limit set on skewness (Supplementary Section S2).](figures/figS3-parameters.png)
+
+![**Figure S4. The worst regions after calibration in BCT charts.** As Figure 4, for Box-Cox t (BCT) charts.](figures/figS4-worst-region-bct.png)
 
 ## References

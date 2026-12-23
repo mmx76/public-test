@@ -45,6 +45,32 @@ We compared five ways to adjust a chart:
 - **An average hides luck.** With 10 people, the adjusted refit flagged 5% on average, but single attempts ran from 0% to 17%. Empirical Bayes ran from 2% to 9%, the steadiest of the five.
 - **Empirical Bayes has a weak spot.** Where a site's spread was far larger than usual for that measure, it still flagged 8% to 9% with 10 people. The adjusted refit stayed at 5%.
 
+## Added 23 December 2026: does the average hide regions where it fails?
+
+A reviewer of the article asked this. It wasn't in the plan, and the averages were already known, so it is exploratory. The [amendment](AMENDMENT-2026-12-23.md) set the definitions before anyone compared adjusted regions, and is published together with these results.
+
+**Before adjusting, yes.** At the 10 sites we could test, the chart should flag 5 of every 100 healthy people. In the worst of the 204 regions it flagged 27.
+
+**After adjusting to 10 local people, no.** With empirical Bayes, the worst region flagged 7 of every 100. The highest of 204 numbers looks bad even when nothing is wrong, so the last column shows what luck alone would give. The worst region was a little above it.
+
+| With 10 local people | Average region | Worst 5% of regions | Worst region | Worst region by luck alone |
+|---|---|---|---|---|
+| Not adjusted, same sites | 8.4% | 21.6% | 27.0% | |
+| Plain refit | 11.1% | 11.7% | 12.2% | 11.6% |
+| Adjusted refit | 5.2% | 6.0% | 6.8% | 5.8% |
+| Empirical Bayes | 4.9% | 6.4% | 6.9% | 6.1% |
+
+- **Does the advice of 5 to 10 people hold in every region?** Yes, for empirical Bayes and for the adjusted refit, with both kinds of chart. With 5 people and empirical Bayes the worst region flagged 7.0%.
+- **The plain refit needs more people for its worst region:** 20 with GG charts and 15 with BCT, instead of 12.
+- **The worst regions changed from site to site.** We picked the worst region at some sites and measured it at the others. There it flagged 5.9%, and the worst 10 flagged 4.9%, the same as the average.
+- **Unusual sites are what's left.** With empirical Bayes and 10 people, 27 of the 2,040 region and site pairs were still above 10%, up to 14%. All 27 were where the site's people varied more than usual, and 18 were at one site.
+- **The entorhinal cortex** flagged 4.3% to 5.2% with empirical Bayes and 10 people, for its thickness, area and volume on each side. **Hippocampal volume**, measured with other software, flagged 4.9% on the left and 4.7% on the right. Both were already between 5% and 7% at these sites before adjusting. The plain refit with 10 people made them worse, at about 11%.
+- **What we couldn't test.** The site where the chart failed most for the entorhinal cortex flagged 85% of healthy people for its left volume. It had 27 people, too few to adjust the chart and test it on the rest.
+
+Two things were decided after the numbers were seen. A site's spread is compared with how much the chart's own sites differ, and some charts put that difference near zero, so we held the comparison within 5 standard deviations before averaging it. We also added the unadjusted rates at the same 10 sites and the count of regions above 10% at each site.
+
+The plan had promised quartiles, the 90th percentile and the number of sites above 10% for each region before adjusting. They were left out at first and are now in `results/uncalibrated-by-measure-full.csv`.
+
 ## Our predictions, one by one
 
 The brackets are 95% intervals. We fitted two kinds of chart, GG and BCT, and a prediction counts only if both agree.
