@@ -1,7 +1,8 @@
-"""Hypothesis 3: is a study better off with a chart or with its own age and sex terms? Can the plan's rule tell the answers apart?
+"""Hypothesis 3: is a small study better off with a chart alone, or with no chart and its own age and sex terms? Can the plan's rule tell the answers apart?
 People are made up. Their brain measures follow the 2022 charts' curves (101 measures), so the age patterns are realistic. No data about people are read.
 Usage: python3 chart_or_not.py CURVES_CSV [repeats, default 1000]     (CURVES_CSV comes from export_curves.R and stays outside the repository)"""
 import csv, sys
+from multiprocessing import Pool
 import numpy as np
 from scipy import stats
 from theory import ns, show, pc
@@ -12,8 +13,8 @@ SIZES = (15, 25, 50)                                  # people per group
 rng = np.random.default_rng(20261225)
 
 
-def load(path):
-    rows = list(csv.DictReader(open(path))); names = list(dict.fromkeys(r["measure"] for r in rows)); grid = np.array(sorted({float(r["age"]) for r in rows}))
+def load(path, keep=None):
+    rows = list(csv.DictReader(open(path))); names = list(dict.fromkeys(r["measure"] for r in rows)); rows = [r for r in rows if r["measure"] in names[:keep]]; names = names[:keep]; grid = np.array(sorted({float(r["age"]) for r in rows}))
     get = lambda k: np.array([float(r[k]) for r in rows]).reshape(len(names), 2, len(grid))
     return grid, get("logmu"), get("sigma"), get("nu")[:, 0, 0]
 
@@ -35,7 +36,7 @@ def study(c, n, curves, bend=1.0, slip=0.0):
     return age, male, g, y, M + slip * s * (np.outer(u, k[0] * np.sqrt(.8)) + np.outer((u ** 2 - 1) / np.sqrt(2), k[1] * np.sqrt(.2))), s
 
 
-ARMS = ("no chart, spline", "chart as offset, spline", "no chart, straight age", "chart as offset, straight age", "chart instead of age and sex")
+ARMS = ("no chart, spline", "chart with non-linear local adjustments", "no chart, straight line", "chart with linear local adjustments", "chart alone")
 
 
 def fit(Y, x, Z):
@@ -66,21 +67,29 @@ def interval(d):
 
 
 def verdicts(own, slip, reps=20000, measures=20):
-    """Chance of each verdict. own: mean squared error without a chart, by size. The chart's is 2/n plus the square of its slope error times the age gap.
-    Cohorts differ in how wrong the chart is (SD 0.4 on a log scale); 20 independent measures stand in for the 101 related ones."""
+    """Chance of each verdict. own: mean squared error without a chart, by rival (straight line, spline) and size. The chart's is 2/n plus the square of its slope
+    error times the age gap. Cohorts differ in how wrong the chart is (SD 0.4 on a log scale); 20 independent measures stand in for the 101 related ones."""
     size = slip * np.exp(.4 * rng.standard_normal((reps, len(COHORTS))) - .08); b2 = (.25 * .8 * size[..., None] ** 2 * rng.standard_normal((reps, len(COHORTS), measures)) ** 2).mean(-1)
-    lo, hi = interval(np.mean([np.log((2 / n + b2) / own[j]) for j, n in enumerate(SIZES)], 0))
-    return f"{100 * (hi < 0).mean():.0f} / {100 * ((lo <= 0) & (hi >= 0)).mean():.0f} / {100 * (lo > 0).mean():.0f}"
+    lh = [interval(np.mean([np.log((2 / n + b2) / o[j]) for j, n in enumerate(SIZES)], 0)) for o in own]
+    win, lose = np.all([h < 0 for _, h in lh], 0), np.all([l > 0 for l, _ in lh], 0)
+    return f"{100 * win.mean():.0f} / {100 * (~win & ~lose).mean():.0f} / {100 * lose.mean():.0f}"
+
+
+def job(a):
+    global rng
+    rng = np.random.default_rng([20261225, a[3]]); return run(load(a[0], 101), a[1], **a[2])
 
 
 if __name__ == "__main__":
-    curves = load(sys.argv[1]); reps = int(sys.argv[2]) if sys.argv[2:] else 1000; R8, R9, R10 = [], [], []
-    for lab, bend in (("as steep as the 2022 charts", 1), ("3 times as steep", 3), ("6 times as steep", 6)):
-        m = run(curves, reps, bend=bend); e, f, p = m.mean((1, 2)); R8.append([lab] + [f"{pc(f[a])} / {pc(p[a])}" for a in range(5)])
-        if bend == 1: own = m[0, :, :, 0].mean(0)
-    show("8. False positives / real effects found when the chart is exactly right, by how fast the brain changes with age", ["age changes"] + list(ARMS), R8)
-    for slip in (0, .05, .1, .15, .2, .3, .4):
-        m = run(curves, reps, slip=slip); ratio = np.log(m[0, :, :, 4] / m[0, :, :, 0]); d = ratio.mean(1); lo, hi = interval(d)
-        R9.append([f"{100 * slip ** 2:.1f}%"] + [f"{np.exp(ratio[:, j].mean()):.2f}" for j in range(len(SIZES))] + [f"{np.exp(d.mean()):.2f} ({np.exp(lo):.2f} to {np.exp(hi):.2f})", verdicts(own, slip)]
-                  + [f"{pc(m[k, :, :, a].mean())}" for k in (1, 2) for a in (4, 0)])
-    show("9. Chart instead of the study's own age and sex terms: ratio of squared errors (below 1: the chart is better)", ["typical leftover age"] + [f"{n} per group" for n in SIZES] + ["all sizes (95% interval)", "chart better / inconclusive / own terms better (%)", "false positives, chart", "own terms", "effects found, chart", "own terms"], R9)
+    reps = int(sys.argv[2]) if sys.argv[2:] else 1000; bends, slips = (1, 3, 6), (0, .1, .15, .2, .3, .4)
+    with Pool() as pool: res = pool.map(job, [(sys.argv[1], reps, kw, k) for k, kw in enumerate([dict(bend=b) for b in bends] + [dict(slip=x) for x in slips])], chunksize=1)
+    R8, R9 = [], []
+    for b, m in zip(bends, res):
+        f, p = m.mean((1, 2))[1:]; R8.append([f"{b} times"] + [f"{pc(f[a])} / {pc(p[a])}" for a in range(5)])
+    show("8. False positives / real effects found when the chart is exactly right, by how steep age changes are compared with the 2022 charts", ["age changes"] + list(ARMS), R8)
+    own = [res[0][0, :, :, a].mean(0) for a in (2, 0)]
+    for x, m in zip(slips, res[len(bends):]):
+        d = [np.log(m[0, :, :, 4] / m[0, :, :, a]) for a in (2, 0)]
+        R9.append([f"{100 * x ** 2:.1f}%"] + [f"{np.exp(d[0][:, j].mean()):.2f}" for j in range(len(SIZES))] + [f"{np.exp(k.mean()):.2f}" for k in d] + [verdicts(own, x)] + [pc(m[1, :, :, a].mean()) for a in (4, 2, 0)] + [pc(m[2, :, :, a].mean()) for a in (4, 2, 0)])
+    show("9. Chart alone against no chart: ratio of squared errors (below 1: the chart is better)", ["typical leftover age"] + [f"{n} per group, against the line" for n in SIZES]
+         + ["all sizes, against the line", "all sizes, against the spline", "chart better / inconclusive / no chart better (%)"] + [f"{k}, {a}" for k in ("false positives", "effects found") for a in ("chart alone", "line", "spline")], R9)

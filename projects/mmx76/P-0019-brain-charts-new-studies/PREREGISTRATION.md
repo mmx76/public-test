@@ -21,9 +21,11 @@ This study asks whether that is safe when the chart was built elsewhere, and wha
 | Use | How it works |
 |---|---|
 | **Centiles, as advised** | Turn each measure into a centile. Compare groups, or correlate, with no age or sex terms. Z-scores are shown beside them. |
-| **No chart** | Use the measure itself, with the study's own age and sex terms. |
-| **Chart as an offset** | Subtract what the chart expects from the measure, and still include the study's own age and sex terms. |
-| **Chart instead of age and sex** | Subtract what the chart expects from the measure, and include no age or sex terms. |
+| **No chart** | Use the measure itself, with the study's own age and sex terms. Age is a straight line in one version and a curve (a spline) in the other. |
+| **Chart alone** | Subtract what the chart expects from the measure, and include no age or sex terms. |
+| **Chart with local adjustments** | Subtract what the chart expects, and also include the study's own age and sex terms. |
+
+**Local adjustments** are the study's own age and sex terms, added on top of the chart. They correct for how this study's age and sex pattern differs from the chart's. They can be *linear* (a straight line for age) or *non-linear* (a spline). They are not a person's "deviation score", and they are not the adjustment of the chart's average and spread to a site, which section 5 describes.
 
 **An example.** Patients are on average a few years older than controls, and the disease does nothing to the brain. Suppose the chart expects slightly too little shrinkage with age for this scanner. Then every older person looks a little low, and the patients look ill. Age terms would have caught it.
 
@@ -84,20 +86,35 @@ So centiles can win when data have outliers. They lose when a few patients are f
 
 **Z-scores and the offset nearly tie.** With normal data they are the same. With outliers, each wins by about 4 points on one kind of effect. When the spread changes with age and the chart has that right, z-scores win by up to 4 points. When the chart has it wrong, the offset wins by up to 4. So the offset's advantage over centiles comes from not squashing the tails, and z-scores share it.
 
-**As an offset, a chart can hardly help or hurt.** Once a study has its own age and sex terms, subtracting the chart's age curve changes almost nothing, because the study's terms can already draw nearly the same curve. We made up people whose brains follow the 2022 charts' own curves, at the ages of the test studies, with 15, 25 or 50 people per group. Even with an exactly right chart, the offset and no chart both found 73% of effects. That held when the brain changed 3 or 6 times as fast with age. So a test of the offset against no chart, with the same terms in both, has its answer before any data are seen. It is reported, and it is not a hypothesis.
+**What local adjustments do to a chart.** A chart can bend in many ways, because it was fitted with many parameters. A small study's own terms can't. So a chart might give a study a shape that it could not learn itself. We checked this with made-up people whose brains follow the 2022 charts' own curves, over four age ranges (8 to 22, 21 to 50, 21 to 89 and 6 to 85), with 15, 25 or 50 people per group and patients half an SD older. The table shows the squared error of the group difference, divided by the squared error with no chart and a straight line for age. Below 1 is better.
 
-**A chart can help only by replacing the study's own terms.** A small study pays for estimating its own age curve. With a right chart it doesn't have to. With a wrong chart, the chart's mistake goes straight into the answer. The table shows the squared error of the group difference with the chart, divided by the squared error with the study's own terms. Below 1, the chart is better. For example, 0.85 is about what a study would gain from 18% more people.
+| | Chart right | Slope wrong (4% left to age) | Shape wrong (4% left) | Shape wrong (16% left) |
+|---|---|---|---|---|
+| Chart alone | 0.89 | 1.05 | 0.91 | 0.98 |
+| Chart with linear local adjustments | 1.00 | 1.00 | 1.02 | 1.08 |
+| Chart with non-linear local adjustments | 1.04 | 1.04 | 1.04 | 1.04 |
+| No chart, spline | 1.04 | 1.04 | 1.04 | 1.04 |
 
-| Share of the measure's variation left to age | 15 per group | 25 per group | 50 per group | All three | False positives, chart / own terms |
-|---|---|---|---|---|---|
-| 0% | 0.80 | 0.86 | 0.90 | 0.85 | 5% / 5% |
-| 1% | 0.82 | 0.88 | 0.94 | 0.88 | 5% / 5% |
-| 2% | 0.83 | 0.92 | 1.01 | 0.92 | 6% / 5% |
-| 4% | 0.87 | 0.96 | 1.09 | 0.97 | 6% / 5% |
-| 9% | 0.95 | 1.10 | 1.33 | 1.12 | 7% / 5% |
-| 16% | 1.07 | 1.28 | 1.65 | 1.31 | 9% / 5% |
+- *Non-linear local adjustments* give the same answer as a spline with no chart. The study's spline can draw nearly the same curve as the chart, so it undoes whatever the chart did, right or wrong.
+- *Linear local adjustments* give the same answer as a straight line with no chart, unless the chart's shape is wrong, and then they do a little worse. They repair a wrong slope but keep the chart's shape. Within these ages the 2022 curves are nearly straight compared with how much people vary, so the right shape is worth little. This was also true for the ventricles and subcortical gray matter.
+- *The chart alone* is the only one that can clearly win or lose.
 
-A straight age term costs the study less than a curved one: it found 75% of effects, against 73% for the curve and 80% for a right chart. It is reported beside H3.
+So either local adjustment protects a study from a bad chart, and also takes away most of what a good one could give. A test of these against no chart could hardly come out in favor of the chart, whatever the data say. They are reported, and they are not a hypothesis.
+
+**When shape does matter.** With no chart, a straight line fails over very wide ages when patients also differ from controls in how spread out their ages are. We made patients half an SD older and half as spread out. At ages 6 to 85 with 200 people per group, false positives were 9% for a typical measure and 26% for the worst. With 50 per group they were 6% and 10%. At ages 21 to 89 and 200 per group they were 6% and 9%, and at narrower ages 5% to 7%. A right chart removes this problem, and so does a spline with no chart (5%).
+
+**The chart alone against no chart.** A small study pays for estimating its own age pattern. With a right chart it doesn't have to. With a wrong chart, nothing cleans up the mistake. This table uses the ages of the eight test cohorts:
+
+| Share of the measure's variation left to age | 15 per group, against a straight line | 25 | 50 | All three, against a straight line | All three, against a spline | False positives, chart alone |
+|---|---|---|---|---|---|---|
+| 0% | 0.86 | 0.90 | 0.92 | 0.89 | 0.85 | 5% |
+| 1% | 0.89 | 0.92 | 0.97 | 0.92 | 0.88 | 5% |
+| 2% | 0.90 | 0.95 | 1.02 | 0.96 | 0.92 | 6% |
+| 4% | 0.93 | 1.00 | 1.11 | 1.01 | 0.97 | 6% |
+| 9% | 1.03 | 1.14 | 1.34 | 1.16 | 1.11 | 7% |
+| 16% | 1.15 | 1.32 | 1.67 | 1.37 | 1.31 | 9% |
+
+A ratio of 0.89 is about what a study would gain from 12% more people. With no chart, false positives stayed at 5%. A right chart found 80% of real effects, against 76% with a straight line and 74% with a spline.
 
 So this comparison can go either way, and it depends on how well the chart fits real sites. That is what H3 tests.
 
@@ -160,17 +177,17 @@ The number of people per site is posted in an amendment before any rate is compu
 
 Centiles are spread evenly between 0 and 100 and stop at both ends, so they get rank tests. Z-scores follow a normal curve if the chart is right, so they get the regular tests. A rank test gives the same answer on centiles and on z-scores, so it is run once. Z-scores are computed from the logarithm of the tail probability, so that a very extreme person still gets a finite score. A t-test or Pearson correlation on raw centiles is reported only because people do it.
 
-**Offset.** With y the measure, M the chart's expected value for that age and sex, and x the group or the outcome:
+**Chart with local adjustments (the offset).** With y the measure, M the chart's expected value for that age and sex, and x the group or the outcome:
 
 $$
 \log y - \log M = b_0 + b_1 x + s(\mathrm{age}) + b_2 \, \mathrm{sex} + e
 $$
 
-Here s is a natural cubic spline with 3 degrees of freedom, and the test is on the coefficient of x. No adjustment to the site is needed, because the constant absorbs it. The p-value is the same whether the brain is called the outcome or the predictor.
+For non-linear local adjustments, s is a natural cubic spline with 3 degrees of freedom. For linear ones, it is a straight line. The test is on the coefficient of x. Where this plan says "the offset" without more, it means the non-linear version. The chart's average and spread don't need adjusting to the site here, because the constant absorbs it. The p-value is the same whether the brain is called the outcome or the predictor.
 
-**No chart.** The same model with log y alone.
+**No chart.** The same two models with log y alone.
 
-**Chart instead of age and sex.** The offset with no age or sex terms: Welch's t-test on log y minus log M for groups, and Pearson correlation for an outcome.
+**Chart alone.** The offset with no local adjustments: Welch's t-test on log y minus log M for groups, and Pearson correlation for an outcome.
 
 **Centiles and z-scores with age and sex.** The same model with the centile on the left. The same is also run with the ranks of the centiles, and with z-scores.
 
@@ -198,7 +215,7 @@ These show how often each method finds a real effect. They have no hypothesis at
 
 - **H1. Comparing groups.** Centiles, used as advised, give more than 7.5% false positives when groups differ in age by half an SD.
 - **H2. Correlating.** Centiles, used as advised, give more than 7.5% false positives when the outcome changes with age.
-- **H3. Chart or no chart.** In small studies, using the chart instead of the study's own age and sex terms makes the estimated group difference more accurate.
+- **H3. Chart or no chart.** In small studies, the chart alone gives a more accurate group difference than no chart and the study's own age and sex terms.
 
 **Centiles and z-scores.** H1 and H2 are decided by the rank tests on centiles. The z-score versions are scored by the same rule, for both charts, and shown beside them. They can't change the verdict. If they disagree, we say so in the same sentence as the verdict:
 
@@ -209,12 +226,12 @@ These show how often each method finds a real effect. They have no hypothesis at
 
 **Averaging.** For H1 and H2, rates are averaged over the 101 measures within a site, over the sites of a cohort, and then over the 8 cohorts (BHRC, CCNP, HBN, NKI, PNC, CNP, DLBS, IDEAS) with equal weight. So a large study doesn't outvote a small one, and RBC's five cohorts count as five. The 95% interval is a t interval over the cohorts.
 
-**H3's measure** is the ratio in section 3. The groups are made up, so the true difference is zero and the estimate is the error, in SDs of the measure. Errors are squared and averaged over repeats and measures. The chart's average is divided by the average without a chart, for each site and study size. The logs of these ratios are averaged over the three sizes and then as above. One number is used because it counts both ways to be wrong: a biased answer and a noisy one.
+**H3's measure** is the ratio in section 3. The groups are made up, so the true difference is zero and the estimate is the error, in SDs of the measure. Errors are squared and averaged over repeats and measures. The average for the chart alone is divided by the average for no chart, for each site and study size. This is done twice, against no chart with a straight line and against no chart with a spline. The logs of these ratios are averaged over the three sizes and then as above. One number is used because it counts both ways to be wrong: a biased answer and a noisy one.
 
 | | Supported if | Contradicted if |
 |---|---|---|
 | H1, H2 | the whole interval is above 7.5% | the whole interval is at or below 7.5% |
-| H3 | the whole interval for the ratio is below 1: the chart is better | the whole interval is above 1: the study's own age and sex terms are better |
+| H3 | the whole interval for the ratio is below 1 against both no-chart versions: the chart is better | the whole interval is above 1 against both: no chart is better |
 
 Anything else is inconclusive.
 
@@ -222,9 +239,12 @@ Anything else is inconclusive.
 
 **What H3 will be taken to mean.**
 
-- *Supported:* yes, use a chart in small studies like these, instead of your own age and sex terms. We also report the size at which that stops being true.
-- *Contradicted:* no, adjust for age and sex yourself. A chart makes these comparisons worse, and as an offset it changes almost nothing.
-- *Inconclusive, or the two charts disagree:* these studies don't settle it, and we say for which charts and sizes it leaned which way.
+The chart has to beat both no-chart versions to win, and lose to both to lose. A straight line costs a small study little but can miss a curve. A spline costs more but follows it. Using both means the chart isn't set against a rival that is needlessly crude or needlessly costly, and nobody can pick the easier rival afterwards. In made-up data the straight line was the harder one to beat.
+
+- *Supported (the chart beats both):* yes, use a chart alone in small studies like these. We also report the size at which that stops being true.
+- *Contradicted (the chart loses to both):* no, adjust for age and sex yourself. Either way of doing it is more accurate than the chart alone, and a chart with local adjustments brings you back to about the same place as no chart.
+- *Inconclusive:* anything else. This includes a chart that beats the spline but not the straight line, or the other way round. Then the answer depends on how the study adjusts for age, and we say which way each comparison went.
+- *The two charts disagree:* the answer depends on the chart, and we say which one helped.
 
 H3 supported and H1 supported can both be true. A small study can gain from a chart while a large one gets false positives from it, because noise shrinks with size and the chart's mistake doesn't. In every case the false positive rate is shown beside the ratio, and a chart that is more accurate but gives more than 7.5% false positives is not recommended.
 
@@ -233,12 +253,12 @@ H3 supported and H1 supported can both be true. A small study can gain from a ch
 | Share of the centile's variation left to age | H1 average | H1 supported / inconclusive / contradicted | H2 average | H2 supported / inconclusive / contradicted | H3 supported / inconclusive / contradicted |
 |---|---|---|---|---|---|
 | 0% | 5% | 0 / 0 / 100 | 5% | 0 / 0 / 100 | 100 / 0 / 0 |
-| 1% | 7% | 0 / 78 / 22 | 13% | 36 / 64 / 0 | 100 / 0 / 0 |
-| 2% | 10% | 5 / 95 / 0 | 20% | 87 / 13 / 0 | 90 / 10 / 0 |
-| 4% | 13% | 40 / 60 / 0 | 28% | 99 / 1 / 0 | 49 / 51 / 0 |
-| 9% | 20% | 91 / 9 / 0 | 40% | 100 / 0 / 0 | 1 / 94 / 4 |
+| 1% | 7% | 0 / 78 / 22 | 13% | 36 / 64 / 0 | 99 / 1 / 0 |
+| 2% | 10% | 5 / 95 / 0 | 20% | 87 / 13 / 0 | 71 / 29 / 0 |
+| 4% | 13% | 40 / 60 / 0 | 28% | 99 / 1 / 0 | 18 / 82 / 0 |
+| 9% | 20% | 91 / 9 / 0 | 40% | 100 / 0 / 0 | 0 / 95 / 5 |
 
-H1 may well be inconclusive. For H3, a chart with 16% left to age gives 0 / 56 / 44 (supported / inconclusive / contradicted).
+H1 may well be inconclusive. For H3, a chart with 16% left to age gives 0 / 54 / 46 (supported / inconclusive / contradicted), and one with 25% gives 0 / 16 / 84.
 
 ## 7. What the field could say, and what would show it is right
 
@@ -255,8 +275,8 @@ These are estimates with intervals. They have no hypothesis attached.
 
 Reported without a verdict:
 
-1. **False positive rates for all methods,** including the offset, the chart instead of age and sex, no chart, a t-test and Pearson correlation on raw centiles, and centiles, their ranks and z-scores with age and sex added. All of those with age and sex should be near 5%. The same table shows how many made-up case effects each finds.
-2. **Study size and mismatch:** 50, 100, 200 and 400 people; ages 0, 0.25, 0.5 and 1 SD apart; groups that differ in sex; a straight age term in place of the spline, in every method that has age terms.
+1. **False positive rates for all methods,** including the chart alone, the chart with linear and with non-linear local adjustments, no chart with a straight line and with a spline, a t-test and Pearson correlation on raw centiles, and centiles, their ranks and z-scores with age and sex added. All of those with age and sex should be near 5%. The same table shows how many made-up case effects each finds, and H3's ratio for each.
+2. **Study size and mismatch:** 50, 100, 200 and 400 people; ages 0, 0.25, 0.5 and 1 SD apart; groups that differ in sex; patients whose ages are half as spread out as controls'; linear in place of non-linear terms, in every method that has age terms.
 3. **Which part of the chart is wrong.** A simulation breaks the average, the spread and the skew one at a time. It explains the result and doesn't test it.
 4. **By study, age group, type of measure and FreeSurfer version,** and with each cohort left out in turn.
 5. **A Box-Cox t chart** in place of the generalized gamma one, from OpenBHB.
@@ -288,7 +308,10 @@ Reported without a verdict:
 | The point that a test given age only equals a correlation of residuals, and that the outcome is not being adjusted | A colleague of that person |
 | The offset with age and sex terms kept, and natural splines for age | A person |
 | Putting "should we be using charts at all" up front, and comparing the chart with no chart in H3. This person is fine with either answer | A person |
-| Letting the chart replace the study's age and sex terms in H3, because made-up data showed that an offset with the same terms can hardly differ from no chart; and measuring accuracy | AI |
+| The point that a chart has many degrees of freedom and a study's own terms have few, and testing both linear and non-linear terms | A person |
+| The name "local adjustments" | Suggested by AI, chosen by a person |
+| Testing the chart alone in H3, because made-up data showed that a chart with local adjustments could hardly win | Proposed by AI, chosen by a person |
+| Measuring accuracy, and scoring no chart with both a straight line and a spline | AI |
 | Rank tests for centiles and regular tests for z-scores | A person. Letting the centiles decide the verdict, and what to conclude if the two disagree: AI |
 | The objections about extra parameters and tens of thousands of people, and that charts also put age and sex in the spread | A person |
 | The spread as part of the main test, and the skew as secondary | A person |
