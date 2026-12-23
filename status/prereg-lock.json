@@ -59,6 +59,11 @@
   "locked_at": "2026-12-22T15:11:39+00:00",
   "sha256": "d91fa01f07d8ab623eb0e187f290197f18c786cf9a0cac069ca897d6d2a968b4"
  },
+ "projects/mmx76/P-0016-update-lab-limits/AMENDMENT-2026-12-22.md": {
+  "commit": "e6d8d9ef36af9567d41bab753d52b7ac8968d3fc",
+  "locked_at": "2026-12-23T13:45:51+00:00",
+  "sha256": "11fe22e5743fbd6c71ee76f5f6b6f413b2b5011c69eef06428417249a2c8dabf"
+ },
  "projects/mmx76/P-0016-update-lab-limits/PREREGISTRATION.md": {
   "commit": "8cf55095ad09685175cdb0e17eaa3e6cac2421a6",
   "locked_at": "2026-12-22T17:59:19+00:00",
