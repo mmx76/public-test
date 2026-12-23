@@ -127,7 +127,7 @@ Other prices move the line. Over the whole range it runs from 4.7% to 21.1% at $
 
 | | People | Outcome | Cheap measures | From the scan |
 |---|---|---|---|---|
-| **AOMIC ID1000** (OpenNeuro ds003097) | 924 of 928 healthy adults aged 19 to 26, Amsterdam | Total score on the Intelligence Structure Test | Age, sex, education (3 levels), parents' income and education, body mass index, five personality scores (NEO-FFI), trait anxiety (STAI) | Total cortical surface area, mean cortical thickness, subcortical gray matter volume, white matter volume |
+| **AOMIC ID1000** (OpenNeuro ds003097) | 917 of 928 healthy adults aged 19 to 26, Amsterdam | Total score on the Intelligence Structure Test | Age, sex, education (3 levels), parents' income and education, body mass index, five personality scores (NEO-FFI), trait anxiety (STAI) | Total cortical surface area, mean cortical thickness, subcortical gray matter volume, white matter volume |
 | **SOOP** (OpenNeuro ds004889) | 620 people with acute ischemic stroke, South Carolina | Modified Rankin score at discharge, 0 (no symptoms) to 6 (death) | Age, sex, stroke severity from a bedside exam (NIHSS) | Volume of the new stroke, on a log scale |
 
 **Why intelligence.** It gives the scan a fair chance. Of the many traits that Ooi et al. predicted from fMRI, a cognitive score was predicted best. The link with brain volume is well established, at a correlation of about 0.24 (Pietschnig et al. 2015). That is 6% of the variation, before sex and education take their share. If a scan doesn't pay here, it is less likely to pay for a questionnaire score.
@@ -146,9 +146,9 @@ Other prices move the line. Over the whole range it runs from 4.7% to 21.1% at $
 
 ## 4. Sample and variables
 
-**Who is included.** Everyone with the outcome, all cheap measures and all scan measures. Nobody is left out for an unusual value.
+**Who is included.** Everyone with the outcome, all cheap measures and all scan measures. Nobody is left out for an unusual value, unless the value is impossible.
 
-- **AOMIC:** the authors had already removed people with unusable scans. Four of the 928 lack a score or a questionnaire.
+- **AOMIC:** the authors had already removed people with unusable scans. Four of the 928 lack a score or a questionnaire. Seven more have a body mass index of 0, which can only mean that it is missing, so they are left out too.
 - **SOOP:** 1,106 people have clinical data, 738 of them have a Rankin score, and 620 of those also have an outline of the new stroke.
 
 **How measures enter.** Each is one straight line, with no interactions and no adjustment for head size. Sex is 0 or 1, and education is three groups.
@@ -177,7 +177,7 @@ The exact lines are 5.80%, 7.85% and 0.74%, as set in `code/`. Both predictions 
 
 ## 6. Can these fail?
 
-We made up 1,000 studies of each size for each true share, with skewed, yes-or-no and rounded measures like the real ones (`code/simulated/`). The table shows how often each verdict comes out.
+We made up 1,000 studies of each dataset's size for each true share (924 and 620 people, the first counted before seven were dropped), with skewed, yes-or-no and rounded measures like the real ones (`code/simulated/`). The table shows how often each verdict comes out.
 
 | Share the scan really explains | $100,000: skip / unclear / worth it | $1,000,000: skip / unclear / worth it |
 |---|---|---|
@@ -192,7 +192,7 @@ We made up 1,000 studies of each size for each true share, with skewed, yes-or-n
 | 15% | 0 / 4 / 96 | 0 / 0 / 100 |
 
 - **H1 is a real test.** Earlier work points to a share under 6%, and 2% to 4% is a fair guess. There, "skip" comes out in 87% down to 24% of studies, and "unclear" in the rest. "Worth it" needs a share about twice what earlier work suggests.
-- **H2 is lopsided.** 924 people are too few to show that a share is below 0.7%. If a scan adds nothing at all, H2 is contradicted in only 28% of studies. So "unclear" at $1,000,000 will mean that nobody can yet say the scan pays, and we will word it that way.
+- **H2 is lopsided.** 917 people are too few to show that a share is below 0.7%. If a scan adds nothing at all, H2 is contradicted in only 28% of studies. So "unclear" at $1,000,000 will mean that nobody can yet say the scan pays, and we will word it that way.
 - **The stroke check** passes 85% of the time if stroke volume explains 7%, and 99% if it explains 10%.
 - **The interval** held the true value in 93% to 98% of studies in every setting.
 
@@ -219,8 +219,8 @@ Anything else is exploratory and labelled so.
 
 **What had been seen before registration.**
 
-- **AOMIC:** the documentation, the participant table and the FreeSurfer tables, taken from OpenNeuro's public storage and used only to list columns and count complete people. The age range and the number of men, women and people at each education level were printed. No brain measure or score was summarized, and nothing was related to anything.
-- **SOOP:** the documentation, the participant table and the list of outline files, used the same way. The number of men and women was printed. No outline was opened.
+- **AOMIC:** the documentation, the participant table and the FreeSurfer tables, taken from OpenNeuro's public storage and used only to list columns and count complete people. The age range and the number of men, women and people at each education level were printed. So were the lowest and highest values of the cheap measures, which is how the seven zeros were found. The scores were checked for missing values and zeros, no brain measure was summarized, and nothing was related to anything.
+- **SOOP:** the documentation, the participant table and the list of outline files, used the same way. The number of men and women, the range of the severity score and the list of Rankin grades in use were printed. No outline was opened.
 - **Published results on the same people.** A preprint relates brain volumes to the intelligence score in AOMIC (Dumoulin 2026). We read which data and measures it uses, and not its results, though its title says that white matter is related to cognition. The stroke result of Jin et al. was read, which is why stroke is a check and not a prediction.
 - **Earlier use of the brain measures.** AOMIC's volumes were part of a larger pool of scans that this account used to study brain charts. Its test scores and questionnaires were not.
 - **Simulations.** Section 6 came before the lines were fixed. It showed that H2 is hard to contradict. A second AI session checked the first draft and showed that H1 was too easy to support, so its line for "skip" was lowered from 7.9% to 5.8%.
