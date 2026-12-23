@@ -1,0 +1,238 @@
+# Pre-registration: How should brain charts be used in new studies?
+
+Question: "How should brain charts be used in new studies?" (its number is added once the question has one)
+
+Written by: AI (drafted by Claude for the account that opens the pull request). Section 9 says which decisions a person made and which the AI made.
+
+Status of the data: no brain measure from the four test studies has been opened, and no chart has been applied to them. Section 10 lists everything looked at.
+
+## 1. What the question means here
+
+A brain chart says what is usual for a brain measure at each age and sex, like a growth chart for height. It turns a person's measure into a **centile**: 50 is typical, 2 is unusually low.
+
+New studies are often told to use those centiles in place of the measures themselves, for example to compare patients with controls, or to correlate the brain with a test score. The centile already accounts for age and sex, so age and sex are then often left out.
+
+This study asks whether that is safe when the chart was built elsewhere, and what works better. We test three uses:
+
+| Use | How it works |
+|---|---|
+| **Centiles, as advised** | Turn each measure into a centile. Compare groups, or correlate, with no age or sex terms. |
+| **No chart** | Use the measure itself, with the study's own age and sex terms. |
+| **Chart as an offset** | Subtract what the chart expects from the measure, and still include the study's own age and sex terms. |
+
+**An example.** Patients are on average a few years older than controls, and the disease does nothing to the brain. Suppose the chart expects slightly too little shrinkage with age for this scanner. Then every older person looks a little low, and the patients look ill. Age terms would have caught it.
+
+## 2. What is already known
+
+**The advice.**
+
+- Alyas N et al. (2025). Normative modelling in neuroimaging: a practical guide for researchers. arXiv 2509.07237. "Normative models are robust to demographic mismatches; even when control cohorts are age- or sex-biased, deviation scores remain reproducible." It compares group effect sizes computed from chart scores.
+- Rutherford S et al. (2023). Evidence for embracing normative modeling. *eLife* 12:e85082. Compares patients and controls with two-sample t-tests on chart scores. "Across all benchmarks, we show the advantage of using normative modeling features".
+- Bethlehem RAI et al. (2022). Brain charts for the human lifespan. *Nature* 604:525-533. Compares patients with controls, and relates birth measures to the brain, using centiles.
+
+**The advice is more careful than a slogan.** The guide also says to check whether controls' scores still change with age or sex, and prefers representative controls. Rutherford et al. write "we do not claim the superiority of normative modeling over case-control methods", and they removed age, sex and site from the raw data before comparing. And some studies do keep age and sex in the model with chart scores. One gives the reason: "to account for any residual biases not fully captured by normative modeling" (Charting brain structure in 22q11.2 deletion syndrome with clinical neuroimaging, medRxiv 2025.11.25.25339898).
+
+**The statistics are old.** Regressing on residuals is not the same as putting the covariate in the model, and can mislead (Freckleton RP 2002, *J Anim Ecol* 71:542-545).
+
+We found no study that measured false positives from chart scores in group comparisons or correlations. That comes from a few searches, not a systematic review.
+
+## 3. What theory says
+
+These come from `code/`, with made-up people.
+
+**With a correct chart, centiles don't cause false positives.** This holds even if age is left in the outcome, because a correct centile carries no information about age. A correlation between a centile and an outcome is still not the same as the correlation given age. It is weaker, because the outcome keeps its age-related variation.
+
+**With a wrong chart, they can.** What matters is how much of the centile still changes with age. The table gives the false positive rate, which should be 5%:
+
+| Share of the centile's variation left to age | Groups half an SD apart in age, 100 people | 200 | 400 | An outcome with a quarter of its variation from age, 100 people | 200 | 400 |
+|---|---|---|---|---|---|---|
+| 0% | 5% | 5% | 5% | 5% | 5% | 5% |
+| 1% | 6% | 6% | 8% | 8% | 11% | 17% |
+| 5% | 8% | 12% | 19% | 20% | 35% | 61% |
+| 10% | 12% | 19% | 33% | 35% | 61% | 89% |
+
+A bigger study makes it worse, not better.
+
+**Which mistake matters.** With 400 people, a wrong age slope gave 16% (groups) and 48% (outcome). A wrong spread or skew alone gave 5% to 9%. Adding the study's own age term brought every case back to about 5%, for centiles too.
+
+**Finding real effects,** when every method has the same age and sex terms and there are 100 people per group:
+
+| | Centiles | Offset | No chart |
+|---|---|---|---|
+| Everyone affected a little, normal data | 77% | 79% | 79% |
+| Everyone affected a little, data with outliers | 87% | 80% | 80% |
+| A fifth of patients affected a lot, normal data | 48% | 67% | 67% |
+| A fifth of patients affected a lot, data with outliers | 49% | 67% | 67% |
+
+So centiles can win when data have outliers. They lose when a few patients are far from normal, because a centile can't go below 0.
+
+**The offset adds little to a study's own age curve.** With 10 to 100 people per group, the offset and no chart found the same share of effects to within one point, once both had the same terms. We therefore expect the chart to be harmless as an offset, but not much help. This is a prediction we would be glad to see fail.
+
+**The chart alone should win in one place:** very few controls, of a very different age. With 35 controls and 15 patients two SDs apart in age, a correct chart gives a typical error of 0.31 SD in the patients' effect, against about 0.5 with the study's own age terms. By a slope error of 0.2 SD per SD of age, that advantage is gone.
+
+## 4. Data
+
+One fixed chart is applied to new studies, as in real life.
+
+### The two charts
+
+Both are main tests.
+
+- **The OpenBHB chart** is built for this study from OpenBHB's public healthy people (3,984 people, 64 sites). It is a generalized gamma GAMLSS with a smooth age term, sex and a random site effect in both the average and the spread, fitted with the code of [P-0008](../P-0008-calibrate-brain-chart/PREREGISTRATION.md). It has seen none of the test studies.
+- **The 2022 charts** (Bethlehem et al.) are the ones people use. Their parameters are read from the authors' public files (github.com/brainchart/Lifespan, commit `4a6faa1`): `OriginalModels` for regional volume, `RefittedModels` for regional thickness and area. The regional charts rest on about 58,000 to 61,000 scans.
+
+**The 2022 charts have already seen most of the test people.** Their files list every test study except IDEAS, and the regional ones also leave out NKI. This favors them. We don't use the effects stored for those studies: each is treated as new. NKI and IDEAS are also reported on their own.
+
+The 2022 files are licensed CC BY-NC-ND 4.0. We read them where they are and share no copy or modified version. The files don't say how the refitted charts differ from the published ones.
+
+### The four test studies
+
+| Study | People to test on | Ages | Scanners | FreeSurfer | Terms |
+|---|---|---|---|---|---|
+| Reproducible Brain Charts (RBC): BHRC, CCNP, HBN, NKI, PNC | 4,649 at 8 sites | 5 to 86 | one or more per site | not confirmed | CC BY-NC-SA |
+| UCLA Consortium for Neuropsychiatric Phenomics (CNP) | 130 healthy; 50 with schizophrenia | 21 to 50 | 2 | 6.0 | CC0, with OpenNeuro's statement |
+| Dallas Lifespan Brain Study (DLBS), first wave | 464 healthy | 21 to 89 | 1 | 5.3, with manual edits | CC0, with OpenNeuro's statement |
+| IDEAS | 100 controls; 442 with epilepsy | not confirmed for controls | 2 | 7.3.2 | CC0 |
+
+- None of the terms read mentions AI tools. OpenNeuro asks a downloader to state that they have their institution's permission to receive de-identified data and won't try to identify anyone. A person accepts that before CNP or DLBS is downloaded.
+- RBC counts are people whose scan passed RBC's quality check, one scan each. Many HBN children have a diagnosis. That doesn't matter for false positives, because the groups are made up at random.
+- FreeSurfer versions differ between studies. That is part of the misfit a real user meets, so it is reported by study and not corrected.
+- Most of these people are under 23. NKI, CNP, DLBS and IDEAS cover adults, and NKI and DLBS older adults.
+
+**Overlap with OpenBHB.** None of the four is a source of OpenBHB. But OpenBHB includes CoRR, and CoRR has scans from the Nathan Kline Institute, which also runs NKI. No Nathan Kline site was among the public OpenBHB sites when P-0008 named them. That naming used site totals, and a few names are uncertain. So any CoRR site that could be Nathan Kline is left out of the chart, along with every site from UCLA and from the Institute of Psychology in Beijing, which run CNP and CCNP. People are never matched across datasets.
+
+### Sample and measures
+
+- Age and sex recorded, all measures present and above zero, one scan per person (the earliest).
+- RBC: quality check passed. CNP: people the study lists as having a scan artifact are left out.
+- Ages inside the range of the chart in use. OpenBHB has few people over 65, so results are also shown by age: under 23, 23 to 59, and 60 or older.
+- A test site needs at least 80 people. HBN's CUNY site (64) is left out. CNP and IDEAS each count as one site, with scanner handled in every method: the chart is adjusted per scanner, and the other models have a scanner term.
+- **Main measures (101):** thickness, surface area and gray matter volume of the 34 Desikan regions, averaged over the two hemispheres, as in the 2022 charts. Those have no surface area chart for the entorhinal cortex, so it is left out.
+- **Easy examples (3), shown apart:** total cortical volume, mean thickness and total surface area, built the same way in all four studies.
+
+The number of people per site is posted in an amendment before any rate is computed. If IDEAS gives its controls' ages only in 5-year bands, the middle of the band is used. If it gives none, its controls are left out of the hypotheses.
+
+## 5. Methods
+
+**Centiles.** The chart's site effect is unknown for a new study, so the average and spread are first adjusted to the study's controls by maximum likelihood, as the 2022 paper describes. This is the main version. We also report centiles with no adjustment, and with the penalty that the 2022 code adds, which pulls the adjustment toward zero.
+
+- Groups: Welch's two-sample t-test on centiles.
+- Outcome: Pearson correlation between the centile and the outcome.
+
+**Offset.** With y the measure, M the chart's expected value for that age and sex, and x the group or the outcome:
+
+$$
+\log y - \log M = b_0 + b_1 x + s(\mathrm{age}) + b_2 \, \mathrm{sex} + e
+$$
+
+Here s is a natural cubic spline with 3 degrees of freedom, and the test is on the coefficient of x. No adjustment to the site is needed, because the constant absorbs it. The p-value is the same whether the brain is called the outcome or the predictor.
+
+**No chart.** The same model with log y alone.
+
+**Centiles with age and sex.** The same model with the centile on the left.
+
+### Made-up groups and outcomes in real people
+
+The false positive rate can only be measured when the truth is known. So we give real people a made-up label that has nothing to do with their brain, except through age.
+
+- **Groups:** two equal halves, at random, with the "patients" older by half the site's SD of age. This is a moderate mismatch, milder than the guide's own example, which set patients under 40 against controls of 40 and over.
+- **Outcome:** a made-up score with a quarter of its variation from age, in a straight line, and the rest random.
+- **Study size:** everyone at the site, up to 400 people. Larger sites are sampled again each time.
+- **Repeats:** 1,000 per site, the same for every method, measure and chart.
+
+A result with p below 0.05 is a false positive.
+
+### Made-up case effects
+
+The same groups, with the patients' measures lowered. There are two kinds, each half of the weight:
+
+- **Everyone a little:** every patient is lowered by the same amount, set so that an ideal test finds it 80% of the time.
+- **A few a lot:** a random fifth of patients is lowered by five times that amount.
+
+## 6. Hypotheses and decision rules
+
+- **H1. Comparing groups.** Centiles, used as advised, give more than 7.5% false positives when groups differ in age by half an SD.
+- **H2. Correlating.** Centiles, used as advised, give more than 7.5% false positives when the outcome changes with age.
+- **H3. The fix.** With the same age and sex terms in both, the chart as an offset finds more of the made-up case effects than centiles do.
+
+**The line** is one and a half times the 5% that a test promises. It is the outer limit of Bradley's "liberal" criterion for a robust test (Bradley JV 1978, *Br J Math Stat Psychol* 31:144-152).
+
+**Averaging.** Rates are averaged over the 101 measures within a site, over the sites of a cohort, and then over the 8 cohorts (BHRC, CCNP, HBN, NKI, PNC, CNP, DLBS, IDEAS) with equal weight. So a large study doesn't outvote a small one, and RBC's five cohorts count as five. The 95% interval is a t interval over the cohorts.
+
+| | Supported if | Contradicted if |
+|---|---|---|
+| H1, H2 | the whole interval is above 7.5% | the whole interval is at or below 7.5% |
+| H3 | the whole interval for the difference is above zero | the whole interval is below zero |
+
+Anything else is inconclusive.
+
+**Two charts, one verdict.** Each hypothesis is scored with both charts. It is supported or contradicted only if both charts say so. If they disagree, the verdict is "depends on the chart", and we say which. No correction is made across the three hypotheses, and all are reported.
+
+**Can these fail?** Yes. The chance of each verdict for one chart, if the leftover age effect is as listed:
+
+| Share of the centile's variation left to age | H1 average | H1 supported / inconclusive / contradicted | H2 average | H2 supported / inconclusive / contradicted |
+|---|---|---|---|---|
+| 0% | 5% | 0 / 0 / 100 | 5% | 0 / 0 / 100 |
+| 1% | 7% | 0 / 81 / 19 | 14% | 43 / 57 / 0 |
+| 2% | 10% | 6 / 93 / 0 | 21% | 90 / 10 / 0 |
+| 4% | 13% | 44 / 56 / 0 | 29% | 99 / 1 / 0 |
+| 9% | 20% | 92 / 8 / 0 | 41% | 100 / 0 / 0 |
+
+H1 may well be inconclusive. H3 should favor the offset by about 5 to 10 points overall, but the "everyone a little" half can go the other way if brain measures have outliers. Both halves are shown.
+
+## 7. What the field could say, and what would show it is right
+
+| Objection | How it is tested | The field is right if |
+|---|---|---|
+| Charts also model how the spread changes with age and sex, which a plain model ignores. | Offset for the average only, against two others: the same with robust standard errors, and one that also divides by the chart's spread. | Using the spread finds at least 5 points more real effects, or the plain offset passes 7.5% false positives and the version with the spread doesn't. |
+| Good charts need tens of thousands of people, and a small study can't learn the age curve itself. | The OpenBHB chart fitted to a tenth, a quarter, a half and all of its people, beside the 2022 charts. Offset against no chart with 10, 15, 25, 50 and 100 people per group, over narrow and wide ages. | False positives from centiles fall steadily with chart size and the 2022 charts end at 7.5% or below, or the offset finds at least 5 points more than no chart in small studies. |
+| Centiles rescue studies with badly matched controls. | 35 controls and 15 made-up patients, with ages 0, 1 and 2 SDs apart: how far each method's estimate is from the truth. | Centiles have the smallest error. |
+| Users check the chart first. | H1 and H2 again, only where controls' centiles show no link with age (p above 0.05). | The rates drop to 7.5% or below. |
+
+These are estimates with intervals. They have no hypothesis attached.
+
+## 8. Other analyses, limits and deviations
+
+Reported without a verdict:
+
+1. **False positive rates for all methods,** including the offset, no chart, z-scores in place of centiles, and centiles with age and sex added. All of those with age and sex should be near 5%.
+2. **Study size and mismatch:** 50, 100, 200 and 400 people; ages 0, 0.25, 0.5 and 1 SD apart; groups that differ in sex; a straight age term in place of the spline; a rank test in place of the t-test.
+3. **Which part of the chart is wrong.** A simulation breaks the average, the spread and the skew one at a time. It explains the result and doesn't test it.
+4. **By study, age group, type of measure and FreeSurfer version,** and with each cohort left out in turn.
+5. **A Box-Cox t chart** in place of the generalized gamma one, from OpenBHB.
+6. **Real patients,** as an illustration: 50 people with schizophrenia against CNP's healthy people, and left temporal lobe epilepsy (122 people) against IDEAS controls. We show the effect in each region under every method, and how many regions pass a 5% false discovery rate.
+
+**What the real patients can't show.** Nobody knows the true answer there, so a method that finds more isn't shown to be better. With 50 patients and 130 controls, a single region needs a difference of about 0.47 SD to be found 80% of the time, before any correction for many regions. It is one center, so nothing can be said about schizophrenia in general.
+
+**Limits.** There are only 8 cohorts, and five come from one project that processed them the same way. Two cohorts have one site of about 100 people. The 101 measures are related, so they don't count as separate evidence. The results are about the cortex and T1 scans. They say nothing about using centiles to describe one person, which is what charts were made for.
+
+**Deviations.** Changes go in a dated `AMENDMENT-YYYY-MM-DD.md` beside this file before the affected analysis is run. The analysis code is written and tested on made-up people before any brain measure is opened. The main numbers are then computed a second time with separate code.
+
+**What will be shared.** One `RESULTS.md`, the code, and summary tables by site, with each dataset's terms beside them. No table has a row for a person.
+
+## 9. Who decided what
+
+| Decision | Made by |
+|---|---|
+| The question, and testing the advice to use centiles in two-sample and correlation tests | A person |
+| The idea that a wrong chart inflates false positives | A person, from earlier work (section 10) |
+| The point that a test given age only equals a correlation of residuals, and that the outcome is not being adjusted | A colleague of that person |
+| The offset with age and sex terms kept, and natural splines for age | A person |
+| The objections about extra parameters and tens of thousands of people, and that charts also put age and sex in the spread | A person |
+| The spread as part of the main test, and the skew as secondary | A person |
+| Fixing the chart and varying the test site; building it in OpenBHB and applying it to these four studies | A person. The AI found and checked the four |
+| Using the 2022 charts too, and making both charts main tests | A person |
+| Made-up case effects, with real schizophrenia cases if open | A person |
+| Three hypotheses at most | A person |
+| The wording of H1 to H3, the 7.5% line, the half-SD age gap, the quarter of variation, the two kinds of case effect, equal weight per cohort, and the verdict rules | AI |
+| The theory, the simulations, the literature search, the measures and the sample rules | AI |
+| What would show the field is right (section 7) | AI |
+
+## 10. Work done before registration
+
+- **The inflation was seen before.** The person who asked for this study had already found inflated false positives from centiles in two-sample tests, when the chart was misspecified, in another collection, not named here. So H1 is not a blind guess. That collection is not used as a test study, and no number from it was used here.
+- **The view held beforehand** is that the advice is wrong and that an offset is the likely fix. The rules above were fixed before any test study was opened, so that this view can't change how the results are judged.
+- **Earlier studies by this account.** [P-0007](../P-0007-verify-reference-interval/RESULTS.md) and [P-0008](../P-0008-calibrate-brain-chart/RESULTS.md) measured how many healthy people OpenBHB charts flag at new sites within OpenBHB. Their results were known. P-0001 used other brain measures from RBC, in people aged 5 to 22, for a different question.
+- **The test studies.** Read: their papers, licenses, variable lists and file lists. From RBC, ages, sites and quality ratings were counted, and one person's table was opened to read its column and region names. No brain value was used.
+- **The 2022 charts.** Their parameters were read and checked. Our reader gives the same average, spread and skew as the repository's own code for all 149 chart files on made-up people, and the same ages of peak cortical volume, area and thickness as the paper. The *gamlss* package could not be installed, so its link functions and distribution were replaced by small stand-ins, and the distribution was checked by numerical integration.
+- **Literature.** Alyas et al. was read in most of its text. The key passages of Rutherford et al. were read in the original. Bethlehem et al. and the 22q11.2 paper were read through automated summaries that quote them. Bradley and Freckleton were checked only through papers that cite them. No person has checked the references.
