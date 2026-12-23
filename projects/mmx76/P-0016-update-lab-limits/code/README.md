@@ -23,6 +23,8 @@ Written by AI (Claude). The first group was written before the plan was merged, 
 | `run_ixi.py` | The brain scans |
 | `analyse.py`, `analyse_simulations.py` | The results and the tables |
 | `check_nhanes.py`, `check_streams.c` | The main numbers a second time, with separate code |
+| `check_secondary.py`, `check_dropping.c` | The secondary numbers quoted in the article a second time, with separate code |
+| `figures.py` | The figures of the article |
 
 ## Running it
 
@@ -40,4 +42,6 @@ python3 run_simulations.py --plan-merged --out OUT/sim --case healthy --truth no
 python3 run_simulations.py --plan-merged --out OUT/sim --case healthy --truth normal --refit  # each case, normal and skewed
 python3 analyse.py --out OUT --tables TABLES
 python3 analyse_simulations.py --sim OUT/sim --tables TABLES
+python3 check_secondary.py --plan-merged --files OUT/files --brainnet CLONE_OF_BRAINNET --out OUT --table TABLES/second_check.tsv  # about 8 minutes
+python3 figures.py --out OUT --tables TABLES --figures FIGURES  # needs matplotlib
 ```

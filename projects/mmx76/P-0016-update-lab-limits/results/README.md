@@ -164,5 +164,7 @@ The locked plan's code was run on 2026-12-22 and 23, after the plan merged. Thin
 - `simulated_streams_*.tsv` and `simulated_refits.tsv`: the made-up data, without age and sex and with normal or skewed values.
 - `ixi_summary.tsv` and `ixi_blocks.tsv`: the brain scans, in total and in blocks of 20 people.
 - `validation.tsv`: the check on the exact distribution.
+- `second_check.tsv`: the secondary numbers quoted in the article, computed again with separate code (added 2026-12-23).
+- `figure_curves.tsv`: points along the average curves in the article's figures (added 2026-12-23).
 
 In the tables, `restart`, `all` and `last79` (or `window`) are the rules for which samples count, `fixed` or `never` is the borrowed range, and shares run from 0 to 1.

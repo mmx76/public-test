@@ -1,0 +1,323 @@
+figure	line	samples_or_percent_unhealthy	rate_percent
+1	never updated, average of the 19 blood tests	0	5.366
+1	never updated, average of the 19 blood tests	20	5.366
+1	never updated, average of the 19 blood tests	40	5.366
+1	never updated, average of the 19 blood tests	60	5.366
+1	never updated, average of the 19 blood tests	80	5.366
+1	never updated, average of the 19 blood tests	100	5.366
+1	never updated, average of the 19 blood tests	120	5.366
+1	never updated, average of the 19 blood tests	140	5.366
+1	never updated, average of the 19 blood tests	160	5.366
+1	never updated, average of the 19 blood tests	180	5.366
+1	never updated, average of the 19 blood tests	200	9.445
+1	never updated, average of the 19 blood tests	220	9.445
+1	never updated, average of the 19 blood tests	240	9.445
+1	never updated, average of the 19 blood tests	260	9.445
+1	never updated, average of the 19 blood tests	280	9.445
+1	never updated, average of the 19 blood tests	300	9.445
+1	never updated, average of the 19 blood tests	320	9.445
+1	never updated, average of the 19 blood tests	340	9.445
+1	never updated, average of the 19 blood tests	360	9.445
+1	never updated, average of the 19 blood tests	380	9.445
+1	never updated, average of the 19 blood tests	400	9.445
+1	never updated, average of the 19 blood tests	420	9.445
+1	never updated, average of the 19 blood tests	440	9.445
+1	never updated, average of the 19 blood tests	460	9.445
+1	never updated, average of the 19 blood tests	480	9.445
+1	never updated, average of the 19 blood tests	500	9.445
+1	never updated, average of the 19 blood tests	520	9.445
+1	never updated, average of the 19 blood tests	540	9.445
+1	never updated, average of the 19 blood tests	560	9.445
+1	never updated, average of the 19 blood tests	580	9.445
+1	never updated, average of the 19 blood tests	600	9.445
+1	never updated, average of the 19 blood tests	620	9.445
+1	never updated, average of the 19 blood tests	640	9.445
+1	never updated, average of the 19 blood tests	660	9.445
+1	never updated, average of the 19 blood tests	680	9.445
+1	never updated, average of the 19 blood tests	700	8.963
+1	never updated, average of the 19 blood tests	720	8.963
+1	never updated, average of the 19 blood tests	740	8.963
+1	never updated, average of the 19 blood tests	760	8.963
+1	never updated, average of the 19 blood tests	780	8.963
+1	never updated, average of the 19 blood tests	800	8.963
+1	never updated, average of the 19 blood tests	820	8.963
+1	never updated, average of the 19 blood tests	840	8.963
+1	never updated, average of the 19 blood tests	860	8.963
+1	never updated, average of the 19 blood tests	880	8.963
+1	never updated, average of the 19 blood tests	900	8.963
+1	never updated, average of the 19 blood tests	920	8.963
+1	never updated, average of the 19 blood tests	940	8.963
+1	never updated, average of the 19 blood tests	960	8.963
+1	never updated, average of the 19 blood tests	980	8.963
+1	never updated, average of the 19 blood tests	1000	8.963
+1	never updated, average of the 19 blood tests	1020	8.963
+1	never updated, average of the 19 blood tests	1040	8.963
+1	never updated, average of the 19 blood tests	1060	8.963
+1	never updated, average of the 19 blood tests	1080	8.963
+1	never updated, average of the 19 blood tests	1100	8.963
+1	never updated, average of the 19 blood tests	1120	8.963
+1	never updated, average of the 19 blood tests	1140	8.963
+1	never updated, average of the 19 blood tests	1160	8.963
+1	never updated, average of the 19 blood tests	1180	8.963
+1	never updated, average of the 19 blood tests	1200	8.963
+1	updated, average of the 19 blood tests	0	5.366
+1	updated, average of the 19 blood tests	20	9.102
+1	updated, average of the 19 blood tests	40	4.607
+1	updated, average of the 19 blood tests	60	3.089
+1	updated, average of the 19 blood tests	80	4.640
+1	updated, average of the 19 blood tests	100	3.734
+1	updated, average of the 19 blood tests	120	4.638
+1	updated, average of the 19 blood tests	140	4.005
+1	updated, average of the 19 blood tests	160	4.647
+1	updated, average of the 19 blood tests	180	4.156
+1	updated, average of the 19 blood tests	200	9.297
+1	updated, average of the 19 blood tests	220	5.946
+1	updated, average of the 19 blood tests	240	4.992
+1	updated, average of the 19 blood tests	260	4.122
+1	updated, average of the 19 blood tests	280	4.459
+1	updated, average of the 19 blood tests	300	4.108
+1	updated, average of the 19 blood tests	320	4.403
+1	updated, average of the 19 blood tests	340	4.151
+1	updated, average of the 19 blood tests	360	4.393
+1	updated, average of the 19 blood tests	380	4.197
+1	updated, average of the 19 blood tests	400	4.403
+1	updated, average of the 19 blood tests	420	4.240
+1	updated, average of the 19 blood tests	440	4.411
+1	updated, average of the 19 blood tests	460	4.275
+1	updated, average of the 19 blood tests	480	4.423
+1	updated, average of the 19 blood tests	500	4.292
+1	updated, average of the 19 blood tests	520	4.413
+1	updated, average of the 19 blood tests	540	4.316
+1	updated, average of the 19 blood tests	560	4.426
+1	updated, average of the 19 blood tests	580	4.327
+1	updated, average of the 19 blood tests	600	4.425
+1	updated, average of the 19 blood tests	620	4.337
+1	updated, average of the 19 blood tests	640	4.423
+1	updated, average of the 19 blood tests	660	4.352
+1	updated, average of the 19 blood tests	680	4.428
+1	updated, average of the 19 blood tests	700	4.841
+1	updated, average of the 19 blood tests	720	4.843
+1	updated, average of the 19 blood tests	740	4.736
+1	updated, average of the 19 blood tests	760	4.677
+1	updated, average of the 19 blood tests	780	4.589
+1	updated, average of the 19 blood tests	800	4.595
+1	updated, average of the 19 blood tests	820	4.539
+1	updated, average of the 19 blood tests	840	4.568
+1	updated, average of the 19 blood tests	860	4.521
+1	updated, average of the 19 blood tests	880	4.548
+1	updated, average of the 19 blood tests	900	4.496
+1	updated, average of the 19 blood tests	920	4.526
+1	updated, average of the 19 blood tests	940	4.498
+1	updated, average of the 19 blood tests	960	4.533
+1	updated, average of the 19 blood tests	980	4.494
+1	updated, average of the 19 blood tests	1000	4.514
+1	updated, average of the 19 blood tests	1020	4.480
+1	updated, average of the 19 blood tests	1040	4.512
+1	updated, average of the 19 blood tests	1060	4.486
+1	updated, average of the 19 blood tests	1080	4.517
+1	updated, average of the 19 blood tests	1100	4.491
+1	updated, average of the 19 blood tests	1120	4.506
+1	updated, average of the 19 blood tests	1140	4.489
+1	updated, average of the 19 blood tests	1160	4.504
+1	updated, average of the 19 blood tests	1180	4.484
+1	updated, average of the 19 blood tests	1200	4.500
+2a	never updated	0	7.814
+2a	never updated	5	7.814
+2a	never updated	10	7.814
+2a	never updated	20	7.814
+2a	never updated	50	7.814
+2a	updated	0	7.311
+2a	updated	5	7.076
+2a	updated	10	6.830
+2a	updated	20	6.422
+2a	updated	50	5.424
+2b	never updated	5	51.601
+2b	never updated	10	51.601
+2b	never updated	20	51.601
+2b	never updated	50	51.601
+2b	updated	5	32.216
+2b	updated	10	20.967
+2b	updated	20	11.511
+2b	updated	50	4.750
+3a	new interval	20	26.062
+3a	new interval	30	17.963
+3a	new interval	40	13.618
+3a	new interval	50	11.004
+3a	new interval	60	9.658
+3a	new interval	70	8.938
+3a	new interval	80	8.374
+3a	new interval	90	7.857
+3a	new interval	100	7.448
+3a	new interval	110	7.181
+3a	new interval	120	6.978
+3a	new interval	130	6.781
+3a	new interval	140	6.619
+3a	new interval	150	6.490
+3a	new interval	160	6.344
+3a	new interval	170	6.217
+3a	new interval	180	6.108
+3a	new interval	190	6.017
+3a	new interval	200	5.937
+3a	new interval	210	5.864
+3a	new interval	220	5.798
+3a	new interval	230	5.745
+3a	new interval	240	5.694
+3a	new interval	250	5.650
+3a	new interval	260	5.599
+3a	new interval	270	5.564
+3a	new interval	280	5.524
+3a	new interval	290	5.488
+3a	new interval	300	5.459
+3a	new interval	310	5.424
+3a	new interval	320	5.391
+3a	new interval	330	5.363
+3a	new interval	340	5.339
+3a	new interval	350	5.310
+3a	new interval	360	5.288
+3a	new interval	370	5.266
+3a	new interval	380	5.248
+3a	new interval	390	5.232
+3a	new interval	400	5.211
+3a	new interval	410	5.193
+3a	new interval	420	5.175
+3a	new interval	430	5.155
+3a	new interval	440	5.146
+3a	new interval	450	5.126
+3a	new interval	460	5.110
+3a	new interval	470	5.095
+3a	new interval	480	5.080
+3a	new interval	490	5.072
+3a	new interval	500	5.059
+3a	adjusted borrowed interval	20	9.061
+3a	adjusted borrowed interval	30	6.088
+3a	adjusted borrowed interval	40	4.591
+3a	adjusted borrowed interval	50	3.669
+3a	adjusted borrowed interval	60	3.033
+3a	adjusted borrowed interval	70	2.589
+3a	adjusted borrowed interval	80	4.609
+3a	adjusted borrowed interval	90	4.089
+3a	adjusted borrowed interval	100	3.671
+3a	adjusted borrowed interval	110	3.345
+3a	adjusted borrowed interval	120	4.635
+3a	adjusted borrowed interval	130	4.270
+3a	adjusted borrowed interval	140	3.962
+3a	adjusted borrowed interval	150	3.697
+3a	adjusted borrowed interval	160	4.650
+3a	adjusted borrowed interval	170	4.373
+3a	adjusted borrowed interval	180	4.129
+3a	adjusted borrowed interval	190	3.908
+3a	adjusted borrowed interval	200	4.668
+3a	adjusted borrowed interval	210	4.435
+3a	adjusted borrowed interval	220	4.231
+3a	adjusted borrowed interval	230	4.046
+3a	adjusted borrowed interval	240	4.675
+3a	adjusted borrowed interval	250	4.489
+3a	adjusted borrowed interval	260	4.310
+3a	adjusted borrowed interval	270	4.147
+3a	adjusted borrowed interval	280	4.682
+3a	adjusted borrowed interval	290	4.516
+3a	adjusted borrowed interval	300	4.366
+3a	adjusted borrowed interval	310	4.224
+3a	adjusted borrowed interval	320	4.687
+3a	adjusted borrowed interval	330	4.546
+3a	adjusted borrowed interval	340	4.410
+3a	adjusted borrowed interval	350	4.280
+3a	adjusted borrowed interval	360	4.691
+3a	adjusted borrowed interval	370	4.563
+3a	adjusted borrowed interval	380	4.439
+3a	adjusted borrowed interval	390	4.325
+3a	adjusted borrowed interval	400	4.695
+3a	adjusted borrowed interval	410	4.578
+3a	adjusted borrowed interval	420	4.466
+3a	adjusted borrowed interval	430	4.360
+3a	adjusted borrowed interval	440	4.699
+3a	adjusted borrowed interval	450	4.592
+3a	adjusted borrowed interval	460	4.491
+3a	adjusted borrowed interval	470	4.394
+3a	adjusted borrowed interval	480	4.697
+3a	adjusted borrowed interval	490	4.600
+3a	adjusted borrowed interval	500	4.508
+3b	never updated	0	20.000
+3b	never updated	10	20.000
+3b	never updated	20	20.000
+3b	never updated	30	20.000
+3b	never updated	40	20.000
+3b	never updated	50	20.000
+3b	never updated	60	20.000
+3b	never updated	70	20.000
+3b	never updated	80	20.000
+3b	never updated	90	20.000
+3b	never updated	100	20.000
+3b	never updated	110	20.000
+3b	never updated	120	20.000
+3b	never updated	130	20.000
+3b	never updated	140	20.000
+3b	never updated	150	20.000
+3b	never updated	160	20.000
+3b	never updated	170	20.000
+3b	never updated	180	20.000
+3b	never updated	190	20.000
+3b	never updated	200	20.000
+3b	keep all samples	0	19.232
+3b	keep all samples	10	17.468
+3b	keep all samples	20	16.837
+3b	keep all samples	30	15.472
+3b	keep all samples	40	14.242
+3b	keep all samples	50	13.155
+3b	keep all samples	60	12.953
+3b	keep all samples	70	12.075
+3b	keep all samples	80	11.284
+3b	keep all samples	90	10.581
+3b	keep all samples	100	10.570
+3b	keep all samples	110	9.975
+3b	keep all samples	120	9.436
+3b	keep all samples	130	8.958
+3b	keep all samples	140	9.037
+3b	keep all samples	150	8.609
+3b	keep all samples	160	8.228
+3b	keep all samples	170	7.867
+3b	keep all samples	180	7.982
+3b	keep all samples	190	7.669
+3b	keep all samples	200	7.369
+3b	keep the last 79	0	18.709
+3b	keep the last 79	10	11.495
+3b	keep the last 79	20	7.902
+3b	keep the last 79	30	6.058
+3b	keep the last 79	40	4.922
+3b	keep the last 79	50	4.248
+3b	keep the last 79	60	3.921
+3b	keep the last 79	70	4.073
+3b	keep the last 79	80	5.040
+3b	keep the last 79	90	5.028
+3b	keep the last 79	100	5.030
+3b	keep the last 79	110	5.012
+3b	keep the last 79	120	4.997
+3b	keep the last 79	130	5.015
+3b	keep the last 79	140	4.994
+3b	keep the last 79	150	4.991
+3b	keep the last 79	160	4.967
+3b	keep the last 79	170	4.979
+3b	keep the last 79	180	5.009
+3b	keep the last 79	190	4.979
+3b	keep the last 79	200	5.009
+3b	start afresh at an alarm	0	18.897
+3b	start afresh at an alarm	10	11.713
+3b	start afresh at an alarm	20	6.068
+3b	start afresh at an alarm	30	4.214
+3b	start afresh at an alarm	40	3.353
+3b	start afresh at an alarm	50	2.829
+3b	start afresh at an alarm	60	2.508
+3b	start afresh at an alarm	70	3.267
+3b	start afresh at an alarm	80	3.798
+3b	start afresh at an alarm	90	3.555
+3b	start afresh at an alarm	100	3.304
+3b	start afresh at an alarm	110	3.773
+3b	start afresh at an alarm	120	4.117
+3b	start afresh at an alarm	130	3.919
+3b	start afresh at an alarm	140	3.718
+3b	start afresh at an alarm	150	4.046
+3b	start afresh at an alarm	160	4.291
+3b	start afresh at an alarm	170	4.139
+3b	start afresh at an alarm	180	3.981
+3b	start afresh at an alarm	190	4.231
+3b	start afresh at an alarm	200	4.419

@@ -1,0 +1,57 @@
+what	value	unit
+NHANES, after the change, average rate, never	9.204	percent
+NHANES, after the change, share of samples over 10%, never	34.21	percent
+NHANES, after the change, distance from 5%, never	4.583	percent
+NHANES, no change, distance from 5%, never	1.277	percent
+NHANES, healthy only, unhealthy flagged at 500, never	7.814	percent
+NHANES, 20% unhealthy, unhealthy flagged at 500, never	7.814	percent
+NHANES, after the change, average rate, restart	4.511	percent
+NHANES, after the change, share of samples over 10%, restart	0.5053	percent
+NHANES, after the change, distance from 5%, restart	1.522	percent
+NHANES, no change, distance from 5%, restart	1.595	percent
+NHANES, healthy only, unhealthy flagged at 500, restart	7.32	percent
+NHANES, 20% unhealthy, unhealthy flagged at 500, restart	6.419	percent
+NHANES, after the change, average rate, all	4.805	percent
+NHANES, after the change, share of samples over 10%, all	1.084	percent
+NHANES, after the change, distance from 5%, all	1.301	percent
+NHANES, no change, distance from 5%, all	1.467	percent
+NHANES, healthy only, unhealthy flagged at 500, all	7.414	percent
+NHANES, 20% unhealthy, unhealthy flagged at 500, all	6.518	percent
+NHANES, no change, distance from 5% at samples 401-500, restart	1.171	percent
+NHANES, no change, distance from 5% at samples 401-500, last79	1.94	percent
+NHANES, 5% unhealthy, unhealthy flagged at 500, restart	7.051	percent
+NHANES, 10% unhealthy, unhealthy flagged at 500, restart	6.835	percent
+NHANES, 50% unhealthy, unhealthy flagged at 500, restart	5.422	percent
+NHANES, leaving out flagged people, healthy flagged at 500, all	20.9	percent
+NHANES, leaving out flagged people, healthy flagged at 500, last79	39.26	percent
+NHANES, right range, healthy flagged	4.513	percent
+NHANES, right range, unhealthy flagged	7.893	percent
+NHANES, distance from 5% in an age group at 500, ranges by age	1.183	percent
+NHANES, distance from 5% in an age group at 500, ranges by sex	1.595	percent
+NHANES, samples needed, moved, mean over tests	21.58	samples
+NHANES, samples needed, moved, median test	20	samples
+NHANES, distance from 5% in an age group at 180, moved	1.272	percent
+NHANES, distance from 5% in an age group at 200, moved	1.129	percent
+NHANES, distance from 5% in an age group at 210, moved	1.154	percent
+NHANES, distance from 5% in an age group at 220, moved	1.229	percent
+NHANES, distance from 5% in an age group at 250, moved	1.164	percent
+NHANES, distance from 5% in an age group at 500, moved	1.198	percent
+NHANES, samples needed, refit, mean over tests	62.63	samples
+NHANES, samples needed, refit, median test	60	samples
+NHANES, distance from 5% in an age group at 180, refit	1.428	percent
+NHANES, distance from 5% in an age group at 200, refit	1.239	percent
+NHANES, distance from 5% in an age group at 210, refit	1.159	percent
+NHANES, distance from 5% in an age group at 220, refit	1.078	percent
+NHANES, distance from 5% in an age group at 250, refit	0.896	percent
+NHANES, distance from 5% in an age group at 500, refit	0.5049	percent
+Made-up, 20% outside, 200 samples before, samples to recover, all	43	samples
+Made-up, 20% outside, 200 samples before, samples to recover, restart	12	samples
+Made-up, 20% outside, 500 samples before, samples to recover, all	109	samples
+Made-up, 20% outside, 500 samples before, samples to recover, restart	13	samples
+Made-up, no change, false alarms per 1,000 samples	0.6565	alarms
+Made-up, 20% unhealthy, unhealthy flagged at 500, restart	11.45	percent
+Made-up, 5% unhealthy, unhealthy flagged at 500, restart	32.23	percent
+IXI, rest of Guy's, share outside, never	10.21	percent
+IXI, rest of Guy's, share outside, updated	5.43	percent
+IXI, Hammersmith, share outside, never	12.79	percent
+IXI, Hammersmith, share outside, updated	5.763	percent
