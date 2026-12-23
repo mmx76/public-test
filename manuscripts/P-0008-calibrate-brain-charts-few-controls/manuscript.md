@@ -225,7 +225,7 @@ The companion package *chartcal* applies both corrections by default.
 ReForm answers a different need.
 Its guarantee does not depend on the chart having the right shape or on knowing how sites differ, and from about 40 controls its average FPR was at or below the target.
 The price is that it cannot work in small samples, because ranks among a few controls say little about the extremes.
-This is a known limit of rank-based intervals and not a fault in ReForm, whose authors recommend 80 controls.
+This limit applies to any rank-based interval, and the authors of ReForm recommend 80 controls for a 95% interval.
 Our charts fitted these healthy samples fairly well, which favors the methods that rely on the chart's shape.
 For a measure or population where that is in doubt, and with enough controls, ReForm remains the safer choice.
 
