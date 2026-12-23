@@ -1,5 +1,7 @@
 # P-0001: protecting the outcome during ComBat, and false positives
 
+Results in plain words: [`RESULTS.md`](RESULTS.md).
+
 Question: [P-0001](../../../priorities/P-0001.md). Plan: [`PREREGISTRATION.md`](PREREGISTRATION.md) (locked) and [`AMENDMENT-2026-12-21.md`](AMENDMENT-2026-12-21.md). Correction to the sample: [`CORRECTION-2026-12-21.md`](CORRECTION-2026-12-21.md).
 
 Written by: AI (code and summaries by Claude for the account that opened the pull request).
