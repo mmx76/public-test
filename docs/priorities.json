@@ -196,7 +196,7 @@
      "path": "projects/mmx76/P-0008-calibrate-brain-chart",
      "user": "mmx76",
      "folder": "P-0008-calibrate-brain-chart",
-     "status": "Results posted",
+     "status": "In progress",
      "results": [
       {
        "path": "projects/mmx76/P-0008-calibrate-brain-chart/RESULTS.md",
@@ -204,7 +204,9 @@
        "added": "2026-12-23T13:39:15Z"
       }
      ],
-     "manuscripts": [],
+     "manuscripts": [
+      "P-0008-calibrate-brain-charts-few-controls"
+     ],
      "locked": "2026-12-22T16:35:08+00:00"
     }
    ],
