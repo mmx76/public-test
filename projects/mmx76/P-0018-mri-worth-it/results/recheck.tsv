@@ -1,0 +1,110 @@
+number	value	kind
+intelligence_people	917	plan
+intelligence_share	0.0456174	plan
+intelligence_low	0.0229381	plan
+intelligence_high	0.0772996	plan
+intelligence_r2_cheap	0.335335	plan
+intelligence_r2_both	0.365655	plan
+intelligence_line_100000	0.0785392	plan
+intelligence_line_1000000	0.0073777	plan
+intelligence_budget_estimate	167342	plan
+intelligence_budget_low	101522	plan
+intelligence_budget_high	326110	plan
+stroke_people	620	plan
+stroke_share	0.13081	plan
+stroke_low	0.0857774	plan
+stroke_high	0.184835	plan
+stroke_r2_cheap	0.245648	plan
+stroke_r2_both	0.344325	plan
+stroke_line_100000	0.0212707	plan
+stroke_line_1000000	0.00208094	plan
+stroke_budget_estimate	18392.9	plan
+stroke_budget_low	13771.1	plan
+stroke_budget_high	26705	plan
+forms_on_basics_people	917	plan
+forms_on_basics_share	0.0895601	plan
+forms_on_basics_low	0.0573296	plan
+forms_on_basics_high	0.129193	plan
+forms_on_basics_r2_cheap	0.269951	plan
+forms_on_basics_r2_both	0.335335	plan
+scan_on_basics_people	917	plan
+scan_on_basics_share	0.0368081	plan
+scan_on_basics_low	0.016727	plan
+scan_on_basics_high	0.0661631	plan
+scan_on_basics_r2_cheap	0.269951	plan
+scan_on_basics_r2_both	0.296823	plan
+r2_new_people_basics_100000	0.247466	plan
+r2_new_people_basics_1000000	0.267772	plan
+r2_new_people_forms_100000	0.293822	plan
+r2_new_people_forms_1000000	0.331422	plan
+r2_new_people_scan_100000	0.232985	plan
+r2_new_people_scan_1000000	0.290969	plan
+PIOP1_people	208	plan
+PIOP1_share	-0.00978885	plan
+PIOP1_low	0	plan
+PIOP1_high	0.0335257	plan
+PIOP1_r2_cheap	0.140551	plan
+PIOP1_r2_both	0.132138	plan
+PIOP2_people	224	plan
+PIOP2_share	-0.00103265	plan
+PIOP2_low	0	plan
+PIOP2_high	0.0494242	plan
+PIOP2_r2_cheap	0.0889985	plan
+PIOP2_r2_both	0.0880578	plan
+draws_cheap_ordinary_mean	0.287676	plan
+draws_cheap_ordinary_median	0.2914	plan
+draws_cheap_ridge_mean	0.290808	plan
+draws_cheap_ridge_median	0.293828	plan
+draws_simple_ordinary_mean	0.259775	plan
+draws_simple_ordinary_median	0.265748	plan
+draws_simple_ridge_mean	0.278892	plan
+draws_simple_ridge_median	0.281653	plan
+draws_rich_ridge_mean	0.15652	plan
+draws_rich_ridge_median	0.165401	plan
+draws_scan_wins_ordinary	0.229	plan
+draws_scan_wins_ridge	0.342	plan
+stroke_weighted_share	0.118527	plan
+stroke_weighted_low	0.07043	plan
+stroke_weighted_high	0.175675	plan
+both_PIOP_people	432	not in the plan
+both_PIOP_share	0.000205668	not in the plan
+both_PIOP_low	0	not in the plan
+both_PIOP_high	0.0270047	not in the plan
+both_PIOP_r2_cheap	0.116353	not in the plan
+both_PIOP_r2_both	0.116534	not in the plan
+chance_of_both_PIOP_this_low_if_share_is_0.0456	0.00174731	not in the plan
+chance_of_both_PIOP_this_low_if_share_is_0.0229	0.0431758	not in the plan
+intelligence_with_PIOP_measures_people	917	not in the plan
+intelligence_with_PIOP_measures_share	0.0532074	not in the plan
+intelligence_with_PIOP_measures_low	0.0285985	not in the plan
+intelligence_with_PIOP_measures_high	0.0865115	not in the plan
+intelligence_with_PIOP_measures_r2_cheap	0.287509	not in the plan
+intelligence_with_PIOP_measures_r2_both	0.325419	not in the plan
+intelligence_bootstrap_low	0.0251829	not in the plan
+intelligence_bootstrap_high	0.0807484	not in the plan
+intelligence_leave_one_out_low	0.0440062	not in the plan
+intelligence_leave_one_out_high	0.0480879	not in the plan
+intelligence_area_alone_people	917	not in the plan
+intelligence_area_alone_share	0.0264199	not in the plan
+intelligence_area_alone_low	0.0103416	not in the plan
+intelligence_area_alone_high	0.0521682	not in the plan
+intelligence_area_alone_r2_cheap	0.335335	not in the plan
+intelligence_area_alone_r2_both	0.352895	not in the plan
+intelligence_thick_alone_people	917	not in the plan
+intelligence_thick_alone_share	0.00267003	not in the plan
+intelligence_thick_alone_low	0	not in the plan
+intelligence_thick_alone_high	0.0158824	not in the plan
+intelligence_thick_alone_r2_cheap	0.335335	not in the plan
+intelligence_thick_alone_r2_both	0.337109	not in the plan
+intelligence_sgv_alone_people	917	not in the plan
+intelligence_sgv_alone_share	0.0191739	not in the plan
+intelligence_sgv_alone_low	0.00605925	not in the plan
+intelligence_sgv_alone_high	0.0422257	not in the plan
+intelligence_sgv_alone_r2_cheap	0.335335	not in the plan
+intelligence_sgv_alone_r2_both	0.348079	not in the plan
+intelligence_wmv_alone_people	917	not in the plan
+intelligence_wmv_alone_share	0.00512895	not in the plan
+intelligence_wmv_alone_low	0.000142226	not in the plan
+intelligence_wmv_alone_high	0.0205302	not in the plan
+intelligence_wmv_alone_r2_cheap	0.335335	not in the plan
+intelligence_wmv_alone_r2_both	0.338744	not in the plan
