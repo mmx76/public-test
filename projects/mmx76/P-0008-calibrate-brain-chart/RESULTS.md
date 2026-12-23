@@ -15,6 +15,16 @@ The code released with the first lifespan charts (Bethlehem et al. 2022) already
 
 This page also called the plain refit the usual way to score people from a new site. That line is corrected below.
 
+## Correction, 23 December 2026: chart fits that stopped early
+
+This page said that all 2,070 chart fits converged. That was never really checked. Our test looked for fits that ran 100 steps, but the software stops at 20 by default, so the test could not fail.
+
+We counted again. 103 of the 2,070 fits had stopped at 20 steps, 79 of them GG charts and 24 BCT. With a higher limit, all 103 finished, the slowest in 175 steps.
+
+**It changes no verdict and no conclusion.** We ran the study again with the 103 refitted charts in place. No average moved by more than 0.006 percentage points, and the number of local people each method needs stayed the same. With 10 local people, no region's average moved by more than 0.12 points. Before adjusting, the largest move for one region was 0.5 points.
+
+The tables here still come from the original fits. `code/check_limit.R` repeats the count and the refits, and `results/chart-step-limit.csv` lists the 103 charts. The adjustments to local people use different code, and giving them ten times as many steps changed none of the 308,000 we checked.
+
 ## The question
 
 A brain chart says what range of a brain measure is normal for someone's age and sex. A 95% range should flag 5% of healthy people as unusual. At a hospital whose scanner wasn't used to build the chart, it can flag many more. The fix is to scan some healthy local people and adjust the chart to them. How many do you need?
@@ -151,7 +161,7 @@ Where two numbers are given, BCT charts gave the first and GG charts the second.
 - **A numerical limit.** In 79 of the 1,035 BCT charts, the estimated tail was as light as a normal curve's and its parameter was too large to compute with. It was capped at 100,000. On made-up data, a higher cap gave the same rates to within 0.02 points.
 - **Faster code.** The calibration was rewritten to run faster before any rate was computed. On made-up sites it gave the same rates as the version tested before the plan was locked.
 
-Nothing else changed. All 2,070 chart fits converged.
+Nothing else changed. (Corrected on 23 December 2026: this line first said that all 2,070 chart fits converged.)
 
 ## What this can't tell you
 

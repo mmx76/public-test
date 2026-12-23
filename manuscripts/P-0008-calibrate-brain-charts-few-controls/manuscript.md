@@ -394,6 +394,9 @@ The rates for three parameters with 5 to 10 controls therefore depend on that li
 The rates of the worst regions were counted again from the saved output with separate code, for shrinkage with the prediction cutoff at 5, 10 and 50 controls, MLE at 10 and 20, and MLE with the prediction cutoff at 10, and agreed exactly.
 The calibration itself was not repeated in R for all 204 measures.
 
+Of the 2,070 chart fits, 103 had stopped at the software's default limit of 20 steps.
+Refitted with a higher limit, all 103 finished, and replacing them moved no average in Table 1 by more than 0.01 percentage points and changed no conclusion.
+
 ### S3. Supplementary tables and figures
 
 **Table S1. False positive rates in BCT charts.** Averages over 204 measures and 10 sites, with the range that holds 90% of single calibration samples.

@@ -21,7 +21,7 @@ Written by: AI. The code was written and tested on made-up data before the plan 
 | Download OpenBHB, set up a fresh Linux machine, run the worst-region analysis | `get_openbhb.py`, `setup_cloud.sh`, `run_regions.sh` |
 | Figures 1 to 3 | `figures.py` |
 | Second calculation in R, and its comparison with the main one | `second_check.R`, `compare_second.py` |
-| Whether every chart fit converged | `check_convergence.R` |
+| Whether every chart fit converged | `check_convergence.R` looked for the wrong limit; `check_limit.R`, `check_limit_rates.py` and `check_small_fits.py` correct it |
 | Tests on made-up people | `test_simulated.py`, `test_pipeline.py`, `test_load.py` |
 | Checks against *gamlss2charts* and *ReForm*, and that offsets count once | `check_packages.R`, `check_packages.py`, `check_offsets.R`, `check_offsets.py` |
 | Predictions and checks quoted in the plan | `theory3.py`, `theory4.py`, `sim4.py`, `sim7.py` to `sim12.py` |

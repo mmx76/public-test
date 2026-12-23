@@ -12,7 +12,7 @@ fit_one <- function(tr, fam, more = FALSE) {
   do.call(gamlss2, a)
 }
 site_sd <- function(b, p) { s <- b$fitted.specials[[p]]; 1 / sqrt(s[[grep("site", names(s))]]$lambdas) }
-converged <- function(b) b$iterations < 100                     # gamlss2's default limit
+converged <- function(b) b$iterations < 100                     # wrong, and left as it was run: the default limit is 20, so this never fails (see check_limit.R)
 
 chart <- function(d, m, fam, k) {
   tr <- droplevels(d[d$fold != k, ]); te <- d[d$fold == k, ]; r <- quantile(tr$age, c(.01, .99))
