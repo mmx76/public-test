@@ -73,5 +73,10 @@
   "commit": "8cf55095ad09685175cdb0e17eaa3e6cac2421a6",
   "locked_at": "2026-12-22T17:59:19+00:00",
   "sha256": "4397c9bec2cee3d275d47d2e37c86ba3fec746cd23632dd9e498fab637e2eb2b"
+ },
+ "projects/mmx76/P-0017-stop-imaging-early/PREREGISTRATION.md": {
+  "commit": "093bca802fd43d43b30ba926510732f22e2a796a",
+  "locked_at": "2026-12-23T16:02:19+00:00",
+  "sha256": "0d1072eedac822eabe323f3830b7340340cd07091646b70674ece390dc88db28"
  }
 }

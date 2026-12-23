@@ -406,11 +406,28 @@
    "question": "How early can you determine if a study/trial is doomed to fail?",
    "path": "priorities/P-0017.md",
    "votes": 0,
-   "accounts": [],
+   "accounts": [
+    {
+     "user": "mmx76",
+     "folders": [
+      "projects/mmx76/P-0017-stop-imaging-early"
+     ]
+    }
+   ],
    "closed": false,
    "issue": "https://github.com/sci-commons/public-test/issues/106",
    "discussion": "https://github.com/sci-commons/public-test/discussions/107",
-   "preregistrations": [],
+   "preregistrations": [
+    {
+     "path": "projects/mmx76/P-0017-stop-imaging-early",
+     "user": "mmx76",
+     "folder": "P-0017-stop-imaging-early",
+     "status": "Planned",
+     "results": [],
+     "manuscripts": [],
+     "locked": "2026-12-23T16:02:19+00:00"
+    }
+   ],
    "rank": 17
   },
   {
