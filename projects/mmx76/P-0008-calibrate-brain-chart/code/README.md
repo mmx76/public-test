@@ -13,6 +13,8 @@ Written by: AI. The code was written and tested on made-up data before the plan 
 | Site averages, the band, distance from the target, H1 to H4 | `report.py`, `summarise.py` |
 | Empirical Bayes at sites unlike the chart's own | `far_sites.py` |
 | Tables in `results/` | `tables.py`, `secondary_tables.py` |
+| Figures of the article | `paper_figures.py` |
+| Recheck of the secondary results, in R | `third_check.R` |
 | Figures 1 to 3 | `figures.py` |
 | Second calculation in R, and its comparison with the main one | `second_check.R`, `compare_second.py` |
 | Whether every chart fit converged | `check_convergence.R` |
