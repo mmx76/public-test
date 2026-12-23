@@ -1,7 +1,0 @@
-group	r	share_known_limits	share_2022_charts	share_main_method	flagged_2022_charts	flagged_main_method
-same scanner	0.83	0.482	0.492	0.511	0.052	0.049
-other scanner	0.78	0.412	0.386	0.301	0.051	0.052
-same scanner	0.93	0.654	0.656	0.669	0.052	0.050
-other scanner	0.9	0.584	0.545	0.404	0.051	0.052
-same scanner	0.97	0.761	0.767	0.774	0.051	0.049
-other scanner	0.97	0.773	0.698	0.476	0.052	0.054

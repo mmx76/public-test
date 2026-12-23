@@ -1,8 +1,9 @@
 """Made-up people only: does the plan's analysis give the right answer, and can the verdicts go either way?
-Usage: python3 precision.py    (about 2 minutes on 4 cores; writes precision.tsv beside this file)
+Usage: python3 precision.py    (about 6 minutes on 4 cores; writes precision.tsv beside this file)
 
 Each made-up study has the plan's design, less a few people lost to image quality: 82 rescanned on the same scanner
-(47 B-B, 35 C-C) and 122 on another (40 A-B, 35 A-C, 47 B-O), with 68 regions each. Scanners differ in their average.
+(47 B-B, 35 C-C) and 122 on another (40 A-B, 35 A-C, 47 B-O), with 68 regions each. Scanners differ in their average,
+and in their spread when `spread` is above 0: it is the standard deviation of a scanner's log spread, region by region.
 `r` is the typical scan-rescan correlation of a region, for the same and for another scanner; regions vary around it.
 True values share a common factor across regions (correlation 0.48) and so do errors (0.32). `bad` is the share of
 scans where every region reads 1.5 SD too low. The truth is the share that holds up in a very large made-up
@@ -24,14 +25,32 @@ def people(rng, n, rho, bad):
     return np.stack([person * np.sqrt(rho) + draw(.32) * np.sqrt(1 - rho) - 1.5 * (rng.random((n, 1)) < bad) for _ in (0, 1)])
 
 
-def scores(y, scanners, X):
-    """y: visits x people x regions. Remove scanner differences, estimated within people, then age, age squared and sex."""
-    dummies = np.eye(4)[scanners]                                                    # people x visits x scanners
-    moved = scanners[:, 0] != scanners[:, 1]
-    effect = np.linalg.lstsq((dummies[:, 0] - dummies[:, 1])[moved], (y[0] - y[1])[moved], rcond=None)[0]
-    y = np.stack([y[v] - dummies[:, v] @ effect for v in (0, 1)])
-    design, both = np.vstack([X, X]), np.vstack(y)
-    return (both - design @ np.linalg.lstsq(design, both, rcond=None)[0]).reshape(y.shape)
+LINKS = ((0, 1), (0, 2), (1, 3))                                                     # scanners that people moved between
+
+
+def scores(y, scanners, X, spread=True):
+    """y: visits x people x regions. Each person's score uses everyone else's scans only: sums over all people, less the person's own.
+    Averages and spreads of the scanners are estimated within the people scanned on two; then age, age squared and sex."""
+    n, p, Y, D = len(X), X.shape[1], y.transpose(1, 0, 2), np.eye(4)[scanners]          # D: people x visits x scanners
+    rest = lambda a: a.sum(0) - a
+    d, dy = D[:, 0] - D[:, 1], y[0] - y[1]                                            # zero for people who stayed on one scanner
+    average = np.linalg.pinv(rest(np.einsum("ia,ib->iab", d, d))) @ rest(np.einsum("ia,ik->iak", d, dy))
+    XX, XD = 2 * rest(np.einsum("ia,ib->iab", X, X)), rest(np.einsum("ia,ivb->iab", X, D))
+    beta = np.linalg.solve(XX, rest(np.einsum("ia,ivk->iak", X, Y)) - XD @ average)
+    left = Y - np.einsum("ia,iak->ik", X, beta)[:, None] - np.einsum("iva,iak->ivk", D, average)
+    if not spread: return left.transpose(1, 0, 2)
+    Z, coef = np.concatenate([np.repeat(X[:, None], 2, 1), D], 2), np.concatenate([beta, average], 1)
+    logs, weights, sides = [], [], []
+    for link in LINKS:
+        on = (scanners == link).all(1); ss = []
+        for v in (0, 1):                                                              # everyone else's squared residuals at this visit
+            zv, yv = Z[:, v] * on[:, None], Y[:, v] * on[:, None]
+            zz, zy, yy = rest(np.einsum("ia,ib->iab", zv, zv)), rest(np.einsum("ia,ik->iak", zv, yv)), rest(yv ** 2)
+            ss.append(yy - 2 * (coef * zy).sum(1) + (coef * (zz @ coef)).sum(1))
+        logs.append(np.log(ss[0] / ss[1]) / 2); weights.append(on.sum()); sides.append(np.eye(4)[link[0]] - np.eye(4)[link[1]])
+    w = np.sqrt(np.array(weights, float))[:, None]
+    logsd = np.einsum("sg,gik->isk", np.linalg.pinv(np.array(sides) * w) * w.T, np.array(logs))
+    return (left / np.exp(np.einsum("ivs,isk->ivk", D, logsd))).transpose(1, 0, 2)
 
 
 def low_flags(z):
@@ -72,16 +91,18 @@ def rhos(r):
 
 
 def studies(job):
-    r, bad, seed, count = job
+    r, bad, spread, seed, count = job
     rng, n = np.random.default_rng(seed), len(PAIRS)
     rho, out = np.where(SAME[:, None], rhos(r[0]), rhos(r[1])), []
     for _ in range(count):
         age, sex = rng.uniform(-1, 1, n), rng.random(n) < .5
         X = np.column_stack([np.ones(n), age, age ** 2, sex])
         offset = .5 * rng.standard_normal((4, REGIONS))
-        y = people(rng, n, rho, bad) - .3 * age[:, None] + np.stack([offset[PAIRS[:, v]] for v in (0, 1)])
-        num, den = held(scores(y, PAIRS, X))
-        out.append(sum(([*interval(num[g], den[g]), *each(num[g], den[g])] for g in (SAME, ~SAME)), []))
+        scale = np.exp(spread * rng.standard_normal((4, REGIONS)))
+        y = np.stack([scale[PAIRS[:, v]] for v in (0, 1)]) * people(rng, n, rho, bad) - .3 * age[:, None] + np.stack([offset[PAIRS[:, v]] for v in (0, 1)])
+        z = scores(y, PAIRS, X); num, den = held(z); num0, den0 = held(scores(y, PAIRS, X, spread=False)); f = low_flags(z) | low_flags(-z)
+        out.append(sum(([*interval(num[g], den[g]), *each(num[g], den[g]), *interval(num0[g], den0[g])] for g in (SAME, ~SAME)), [])
+                   + [f[PAIRS.T == s].mean() for s in range(4)])
     return np.array(out)
 
 
@@ -98,16 +119,17 @@ def truth(r, bad, rng, n=200000):
 
 
 if __name__ == "__main__":
-    rows = ["group\tr\tbad\ttrue_share\tmean_estimate\tinterval_width\tcoverage_of_truth\tsupported\tcontradicted"
-            "\teach_true_share\teach_mean_estimate\teach_interval_width\teach_coverage_of_truth"]
-    cases = [((.83, .78), 0), ((.83, .78), .05), ((.90, .85), 0), ((.93, .90), 0), ((.945, .945), 0), ((.97, .97), 0), ((.98, .98), 0)]
+    rows = ["group\tr\tbad\tspread\ttrue_share\tmean_estimate\tinterval_width\tcoverage_of_truth\tsupported\tcontradicted"
+            "\teach_true_share\teach_mean_estimate\teach_interval_width\teach_coverage_of_truth\tmean_estimate_averages_only\tsupported_averages_only\tcontradicted_averages_only\tflagged_lowest_scanner\tflagged_highest_scanner"]
+    rs = [((.83, .78), 0), ((.83, .78), .05), ((.90, .85), 0), ((.93, .90), 0), ((.936, .936), 0), ((.945, .945), 0), ((.97, .97), 0), ((.98, .98), 0)]
+    cases = [(r, bad, s) for s in (.18, 0) for r, bad in rs]                          # .18: the studies behind the BrainChart thickness models
     with ProcessPoolExecutor(4) as pool:
-        for i, (r, bad) in enumerate(cases):
+        for i, (r, bad, spread) in enumerate(cases):
             true = truth(r, bad, np.random.default_rng(1000 + i))
-            o = np.concatenate(list(pool.map(studies, [(r, bad, 100 * i + j, STUDIES // 4) for j in range(4)])))
+            o = np.concatenate(list(pool.map(studies, [(r, bad, spread, 100 * i + j, STUDIES // 4) for j in range(4)])))
             for g, name in enumerate(("same scanner", "other scanner")):
-                p, lo, hi, q, qlo, qhi = o[:, 6 * g:6 * g + 6].T
+                p, lo, hi, q, qlo, qhi, p0, lo0, hi0 = o[:, 9 * g:9 * g + 9].T; f = o[:, 18:].mean(0)
                 t, u = true[g]
-                rows.append(f"{name}\t{r[g]}\t{bad}\t{t:.3f}\t{p.mean():.3f}\t{(hi - lo).mean():.2f}\t{((lo <= t) & (t <= hi)).mean():.2f}\t{(hi < LINE).mean():.2f}\t{(lo > LINE).mean():.2f}"
-                            f"\t{u:.3f}\t{q.mean():.3f}\t{(qhi - qlo).mean():.2f}\t{((qlo <= u) & (u <= qhi)).mean():.2f}")
+                rows.append(f"{name}\t{r[g]}\t{bad}\t{spread}\t{t:.3f}\t{p.mean():.3f}\t{(hi - lo).mean():.2f}\t{((lo <= t) & (t <= hi)).mean():.2f}\t{(hi < LINE).mean():.2f}\t{(lo > LINE).mean():.2f}"
+                            f"\t{u:.3f}\t{q.mean():.3f}\t{(qhi - qlo).mean():.2f}\t{((qlo <= u) & (u <= qhi)).mean():.2f}\t{p0.mean():.3f}\t{(hi0 < LINE).mean():.2f}\t{(lo0 > LINE).mean():.2f}\t{f.min():.3f}\t{f.max():.3f}")
     pathlib.Path(__file__).with_suffix(".tsv").write_text("\n".join(rows) + "\n"); print("\n".join(rows))

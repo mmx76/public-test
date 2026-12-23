@@ -16,7 +16,7 @@ We answer this in 210 adults scanned twice, 3 to 5 weeks apart, in a study we ha
 
 - **A red flag** is a cortical region whose thickness falls outside the 95% reference interval for a person's age and sex. It is a statistical flag, not a radiologist's finding.
 - **It holds up** if the same region is flagged on the same side, too thin or too thick, on the person's other scan.
-- **The reference** in the main test is not a brain chart. It is a simple model of age and sex, fitted to this study's own people. The published 2022 brain charts are used beside it (section 6).
+- **The reference** in the main test is not a brain chart. It is a simple model of age and sex, fitted to this study's own people, with each scanner's average and spread corrected. Published brain charts are used beside it (section 6).
 - **The line** is two in three. We predict that fewer than two in three red flags hold up, on the same scanner (H1) and on another one (H2).
 
 ## What came from the human contributor
@@ -27,7 +27,9 @@ We answer this in 210 adults scanned twice, 3 to 5 weeks apart, in a study we ha
 - **The two kinds of rescan.** They asked for a second dataset, either another scan and rescan or a change of scanner.
 - **The limit of T1-weighted scans.** They asked whether thickness from these scans alone is good enough, or whether adding FLAIR helps (section 5).
 - **Several flags in one person, and single regions.** They asked how several red flags in one person are handled, how the 68 regions are analyzed together, and whether to narrow the study to single regions. The additions and the example in sections 6 and 7 answer this.
-- **The 2022 brain charts.** They asked how the chart was fitted, and approved adding the published charts.
+- **Published brain charts.** They asked how the chart was fitted, approved adding published charts, and suggested the BrainChart software for them.
+- **Each scanner's spread.** They approved correcting it in the main test.
+- **Other plans here.** They suggested learning from them and citing them, which sections 4 to 6 do.
 - **These two sections.**
 
 ## What came from AI
@@ -37,7 +39,8 @@ We answer this in 210 adults scanned twice, 3 to 5 weeks apart, in a study we ha
 - **The predictions,** the line at two in three, and what counts as supported or contradicted (sections 2 and 6).
 - **The sample and analysis.** Who is left out, the interval, the estimates and the sensitivity analyses (sections 4, 6 and 7).
 - **Two late additions,** proposed after the contributor's questions and approved by them before any data were opened: the check in which every person counts equally (section 7), and the entorhinal cortex and hippocampus as named examples (section 6).
-- **The use of the 2022 brain charts** beside the main test, proposed after the contributor's question, and how it is done (section 6).
+- **How published charts are used** beside the main test (section 6).
+- **The correction for spread.** AI found in simulations that an earlier version of this plan corrected only each scanner's average, and that this could make H2 look supported when scans agree well. It proposed the fix and how it is done (sections 4 and 5).
 - **The checks.** The simulations, and a review by a second AI agent that changed the flag rule (sections 4 and 8).
 - **The earlier look.** The analyses listed in section 8 were also run by AI agents.
 - **The text** of this plan, and the code so far.
@@ -57,7 +60,7 @@ We chose each part of the design for this question:
 | **Unit** | One region in one person | This is what a report shows and a reader reacts to. With 68 regions and 5% flagged, each scan has more than three flags on average, so "any flag at all" says little |
 | **Flag** | Outside the 95% reference interval, on either side | It is the usual rule for a laboratory test, and it matches the $\left\lvert z \right\rvert > 1.96$ rule for brain charts |
 | **Brain measure** | Mean thickness of 68 cortical regions | It is widely used in studies that flag regions person by person [2, 3]. Volumes and surface area are reported as estimates |
-| **Reference** | A linear model of age and sex, fitted to the study's own participants. **This is not a brain chart** | An outside chart would add differences in population and software to the answer. This one isolates the rescan. The published 2022 charts are used as a second reference, without a verdict |
+| **Reference** | A linear model of age and sex, fitted to the study's own participants. **This is not a brain chart** | An outside chart would add differences in population and software to the answer. This one isolates the rescan. Published charts are used as a second reference, without a verdict |
 | **Same or other scanner** | Both, analyzed apart | Patients are often rescanned elsewhere |
 
 ## 2. Hypotheses
@@ -125,32 +128,52 @@ $$
 
 where the median and the median absolute deviation (MAD) are taken over all scans of the same scanner, from both visits.
 
-A region that FreeSurfer doesn't return for one of a person's scans is left out for that person only. We report how many people each step removes.
+A region that FreeSurfer doesn't return for one of a person's scans is left out for that person only. We report how many people each step removes. The number kept in each pairing of scanners is posted in a dated amendment before any thickness is read, as in the amendment to [P-0008](../P-0008-calibrate-brain-chart/AMENDMENT-2026-12-22.md).
 
-**Is it enough?** We simulated 1,000 studies for each row below, with the plan's pairings of scanners and its analysis (`code/simulated/precision.py`, made-up people only). We assumed that 2 people on the same scanner and 4 on another are left out. The true share comes from a very large made-up population.
+**Is it enough?** We simulated 1,000 studies for each row below, with the plan's pairings of scanners and its analysis (`code/simulated/precision.py`, made-up people only). We assumed that 2 people on the same scanner and 4 on another are left out. Scanners differed in average, and in spread by a typical 18%, as the studies behind the published charts do (section 6). The true share comes from a very large made-up population. The last two columns show what happens if only the averages are corrected.
 
-| Typical scan-rescan correlation of a region | True share that holds up | Average estimate | Average width of the 95% interval | "Supported" | "Contradicted" |
-|:---------------------|--------------:|-------------:|----------------:|--------------:|----------------:|
-| **Same scanner:** 0.83 | 47% | 48% | 16 points | 99% | 0% |
-| 0.90 | 59% | 59% | 14 points | 58% | 0% |
-| 0.93 | 65% | 65% | 13 points | 9% | 1% |
-| 0.97 | 77% | 77% | 10 points | 0% | 95% |
-| **Another scanner:** 0.78 | 41% | 42% | 14 points | 100% | 0% |
-| 0.90 | 59% | 60% | 12 points | 65% | 0% |
-| 0.945 | 69% | 70% | 10 points | 0% | 20% |
-| 0.97 | 77% | 77% | 8 points | 0% | 99% |
+| Typical scan-rescan correlation of a region | True share that holds up | Average estimate | Average width of the 95% interval | "Supported" | "Contradicted" | Estimate if only averages are corrected | "Supported" if only averages are corrected |
+|:------------------|--------:|--------:|---------:|----------:|-----------:|----------:|----------:|
+| **Same scanner:** 0.83 | 47% | 49% | 15 points | 98% | 0% | 50% | 98% |
+| 0.90 | 59% | 60% | 14 points | 48% | 0% | 61% | 44% |
+| 0.936 | 67% | 68% | 13 points | 2% | 4% | 68% | 1% |
+| 0.97 | 77% | 78% | 10 points | 0% | 97% | 78% | 0% |
+| **Another scanner:** 0.78 | 41% | 40% | 13 points | 100% | 0% | 33% | 100% |
+| 0.90 | 59% | 58% | 12 points | 81% | 0% | 45% | 100% |
+| 0.936 | 67% | 66% | 11 points | 6% | 1% | 50% | 100% |
+| 0.945 | 69% | 68% | 10 points | 1% | 5% | 51% | 99% |
+| 0.97 | 77% | 76% | 9 points | 0% | 97% | 55% | 95% |
 
-The estimates were within about 1 point of the truth, and the intervals covered it in 93% to 96% of studies. That includes simulations in which 5% of scans were badly off, where the intervals for the same scanner were wider (21 points). Either answer is possible. But "contradicted" is likely only at correlations near 0.97, well above the 0.8 usually reported, so we expect "supported". If the true share is close to two in three, the answer will be inconclusive, and we will say so.
+- **The estimates** were within 2 points of the truth, slightly high on the same scanner and slightly low on another. In simulations where 5% of scans were badly off, they were within 3 points.
+- **The intervals** covered the truth in 90% to 95% of studies, so they can be a little too narrow.
+- **H2 leans a little toward "supported",** which is what we predict. When the true share is right at two in three (0.936), H2 is supported in 6% of studies and contradicted in 1%, where 2.5% each would be ideal. H1 leans the other way. We don't adjust for this, but we will say so beside any verdict whose interval ends within 2 points of the line.
+- **When scanners have the same spread,** the estimates are the same to within 1 point.
+- **About 5% of scores were flagged** on every scanner (4.9% to 5.3%).
+- **Correcting only the averages** fails between scanners. At a correlation of 0.97, 77% of flags truly hold up, but that method finds 55%, and it wrongly supports H2 in 95% of studies. That is why the main test corrects the spread too.
+
+Either answer is possible. But "contradicted" is likely only at correlations near 0.97, well above the 0.8 usually reported, so we expect "supported". If the true share is close to two in three, the answer will be inconclusive, and we will say so.
 
 ## 5. Variables
 
-**Thickness.** Mean thickness of the 68 regions of the Desikan-Killiany atlas from FreeSurfer 7 (`recon-all`). Every scan is processed alone, with the same version on the same computer, and we report the exact version. We don't use FreeSurfer's longitudinal stream, since it shares information between a person's scans.
+**Thickness.** Mean thickness of the 68 regions of the Desikan-Killiany atlas from FreeSurfer 7.4.1 (`recon-all`, default settings). Every scan is processed alone. The scans are split across several cloud machines with the same build, and both scans of a person go to the same machine. Each machine also processes one and the same scan from outside the study, and we report whether the results agree. We don't use FreeSurfer's longitudinal stream, since it shares information between a person's scans.
 
 **A limit: T1-weighted scans only.** The study has no T2-weighted or FLAIR scans, which FreeSurfer can use to place the outer surface of the cortex. Whether they help is unsettled. In 54 older adults, 82% of images were rated good or better with FLAIR added, against 55% without, and more regions showed thinning with age [13]. In 266 older adults, T1-weighted scans alone were rated best [14]. Adding FLAIR made the cortex look thicker in both. The first study didn't rescan anyone, and the abstract of the second, all we could read, reports no rescans. So our answer applies to thickness from T1-weighted scans alone, and flags might hold up more or less often with FLAIR added.
 
-**Score.** For each region, the average differences between scanners are estimated by least squares from the between-visit differences of the people scanned on two scanners, and subtracted. We then fit one linear model to all scans, with age, age squared and sex. The score is what the model leaves over. So H2 describes centers that have each corrected for the average of their own scanner, but not for differences in spread. If scanners differ in spread, flags hold up less often between them, and that counts in H2.
+**Score.** Scanners can differ in the average thickness they give and in how much people spread around it. We correct both, one region at a time. For each person we do the three steps below on **everyone else's scans only**, from both groups and both visits, and then apply them to that person. So no one's score rests on a correction that they helped to set:
 
-**Red flag.** Each person is compared with everyone else. For each region, the limits are the 2.5% and 97.5% quantiles of the scores of all other people, both visits together. With $M$ scores from other people, put in order, each limit sits at position $0.025 (M + 1)$ from its end, interpolated linearly. A score strictly beyond a limit is a red flag. About 5% of scores are flagged by construction. The share that holds up is not.
+1. **Averages.** The differences between scanners are estimated from the people scanned on two scanners, by least squares on the change between their visits, and subtracted. No effect of the visit itself is fitted.
+2. **Age and sex.** One linear model is fitted to all scans, with age, age squared and sex. Age is the one in the participant table. What the model leaves over is the residual $e$.
+3. **Spread.** The same people were scanned on both scanners of a pair, so if one gives a wider spread of residuals, that comes from the scanner, apart from chance. For scanners $s$ and $t$, over the people scanned on both:
+
+$$
+\widehat{\log \frac{\sigma_s}{\sigma_t}} = \frac{1}{2} \log \frac{\sum_i e_{is}^2}{\sum_i e_{it}^2}
+$$
+
+The residuals are not centered within the pair. The three pairs of scanners (A and B, A and Cima.X, B and Vida) form a chain that links all four, so each ratio is used as it is, with no weights. The four values of $\log \sigma$ are set to average zero, each scanner counting once. The score is the residual divided by $\sigma$. If a pair loses so many people that a scanner is no longer linked, we say so in an amendment before any thickness is read.
+
+This is a shift and a scale for each scanner and region, the same kind of adjustment that published charts get at a new site. So H2 describes centers that have each adjusted their reference to their own scanner. It doesn't remove a difference in noise. If one scanner is much noisier than the others, fewer flags hold up on it, and that alone can support H2. So we show each pairing apart (section 6).
+
+**Red flag.** Each person is compared with everyone else. For each region, the limits are the 2.5% and 97.5% quantiles of the scores of all other people, in both groups and at both visits. With $M$ scores from other people, put in order, each limit sits at position $0.025 (M + 1)$ from its end, interpolated linearly. A score strictly beyond a limit is a red flag. Scores and limits are rounded to nine decimals first, so rounding error can't make a flag. That problem came up in [P-0016](../P-0016-update-lab-limits/AMENDMENT-2026-12-22.md). Because every score was made without the person's own scans, the limits already allow for how uncertain the corrections are. About 5% of scores are flagged by construction. The share that holds up is not.
 
 **Holds up.** A flag holds up if the same person has the same region flagged on the same side at the other visit. Each visit takes a turn as the first scan.
 
@@ -191,48 +214,52 @@ Both are reported whichever way they come out, with no correction across the two
 **Reported as estimates, without a test:**
 
 1. **What measurement error alone predicts.** The share expected if scores are normal with each region's own scan-rescan correlation. The gap to the observed share shows whether flags do worse than reliability says they should.
-2. **Same scanner against another.** The difference in shares, with an interval from the two standard errors combined, and the share for each of the five pairings of scanners. The groups are different people, and the difference will be imprecise (about 20 points wide).
-3. **A shared reference.** H2 again without removing the differences between scanners, as when a chart ignores the scanner.
-4. **How far outside the interval.** The share that holds up for scores of 1.96 to 2.5, 2.5 to 3 and above 3 standard deviations.
+2. **Same scanner against another.** The difference in shares, with an interval from the two standard errors combined, and the share for each of the five pairings of scanners. The groups are different people, and the difference will be imprecise (about 20 points wide). In our simulations the same scanner came out about 2 points higher even when the true shares were equal, because errors in the corrections are shared by two scans on one scanner and not by scans on two.
+3. **A shared reference.** H2 again without correcting averages or spreads, as when a chart ignores the scanner. We also report each scanner's estimated spread.
+4. **How far outside the interval.** The share of red flags that hold up when the flagged score is under 2.5, 2.5 to 3 and above 3 standard deviations (as $z$ in section 7) from zero.
 5. **Too thin against too thick.**
 6. **People.** The share of people with any flag, and the share of those who have at least one of the same flags again.
 7. **Other measures.** Surface area of the 68 regions, and volumes of seven subcortical structures on each side and the lateral ventricles, with head size in the model.
 8. **Reliability.** The intraclass correlation for absolute agreement of each region's score.
-9. **Two examples by name.** Thickness of the entorhinal cortex and volume of the hippocampus, left and right, with the number of red flags and the share that holds up. We expect about 8 flags per region in the same-scanner group and 13 in the other. That is too few to judge a single region, so we give no interval or verdict.
+9. **Two examples by name.** Thickness of the entorhinal cortex and volume of the hippocampus, left and right, with the number of red flags and the share that holds up. We expect about 8 flags per region in the same-scanner group and 12 in the other. That is too few to judge a single region, so we give no interval or verdict.
 
-**The published 2022 brain charts, beside the main test.** The main reference is not a brain chart, and readers will use one. So we repeat H1 and H2 with the published lifespan charts [6]. This is an estimate next to the main answer. It has no verdict and doesn't change the main one.
+**Published brain charts, beside the main test.** The main reference is not a brain chart, and readers will use one. So we repeat H1 and H2 with published charts, scored by the software that their authors released. This is an estimate next to the main answer. It has no verdict and doesn't change the main one.
 
-- **Charts.** The thickness charts of the authors' release of February 2025 (github.com/brainchart/Lifespan, commit `4a6faa1`, files `RefittedModels/FIT_CT_*.rds`). We read them where they are and share no copy, since their license is CC BY-NC-ND 4.0.
-- **Measures.** There are 34 charts, one for each region averaged over the left and right hemispheres. So this analysis covers all 68 regions, but as 34 averages. The value is the plain mean of left and right in mm, divided by 10,000 as in the chart files. If either side is missing, the average is missing for that person. For comparison we also run the main method on the same 34 averages.
-- **Scores.** A chart gives the whole distribution $F(y \mid x)$ of thickness $y$ for a person's age and sex $x$, as a generalized gamma distribution. New scanners need an adjustment, so each scanner gets a shift $a$ in log average and $b$ in log spread for each region. The score is $z = \Phi^{-1}(F(y \mid x, a, b))$, where $\Phi$ is the standard normal distribution function.
-- **Adjustment.** We estimate $a$ and $b$ by shrinkage, as in [P-0008](../P-0008-calibrate-brain-chart/PREREGISTRATION.md). The prior is the standard deviation of the charts' own study effects (`mu$sigma` and `sigma$sigma` in the files). Both $a$ and $b$ come from the scans of **all other people** on that scanner, both visits together, so no one sets their own limits. Only people kept in section 4 count, and age is the one in the main model. Both visits on a scanner share one adjustment, and two scans of one person are treated as separate, which makes the cutoff slightly too low.
-- **Red flag.** A region is flagged if $\left\lvert z \right\rvert > c$. The cutoff $c$ is the one from P-0008 that gives a new healthy person a 5% chance of a flag, allowing for how uncertain $a$ and $b$ are. It is computed at the median chart average, spread and shape of the people on that scanner. With about 45 other people on the smallest scanner, it is about 2.05. The rule for holding up, the share and its interval are those of the main test. We also report how many scores are flagged, since that is no longer 5% by construction.
-- **FreeSurfer version.** The charts mix several versions and have a term for them, which we leave at its average. All our scans use one version, so a constant difference in average or spread goes into $a$ and $b$. A difference that changes with age would remain.
+- **Software.** BrainChart (github.com/brainchart/brainchart-oos, commit `32576eb`, December 2026), with the versions of *gamlss2*, *gamlss2charts* and *gamlssTools* that it names. It scores new scanners against a chart. Its check of these versions matters, since a later *gamlss2* can count an adjustment twice, as an amendment to [P-0007](../P-0007-verify-reference-interval/AMENDMENT-2026-12-22.md) also notes.
+- **Charts.** The software's own models, the 2026 update of the lifespan charts [15] (github.com/BGDlab/sex_mod_braincharts, commit `cf68a51`, without correction for brain size). We had planned to use the 2022 charts [6]. Their files hold curves only, and the software reads fitted models. The newer ones also cover each of the 68 regions on its own side and have a setting for FreeSurfer 7 with T1-weighted scans. We found none of this study's sites among those named in the models. The license is CC BY-NC-ND 4.0, so we share no copy.
+- **Scores.** Each region has two models, one from each half of the authors' data, and the software averages their z-scores. Two regions, the right fusiform and right lateral occipital, have only one. For a new scanner, the software estimates a shift in log average and in log spread by maximum likelihood, from reference scans on that scanner.
+- **Who sets the adjustment.** For each person, the reference scans are those of **all other people** on that scanner. So its scoring functions are run once per person, not through its web page. The software asks for at least 100 reference scans on a scanner. Prisma A and the Vida have about 75 and 46, so we lower its minimum to 40.
+- **Red flag.** With so few reference scans, the usual $\left\lvert z \right\rvert > 1.96$ would flag too many people, as [P-0008](../P-0008-calibrate-brain-chart/PREREGISTRATION.md) explains. We use the 95% prediction limit for a new person, given the $m$ other people on the scanner:
 
-**Does it work?** Our reader gives the same average, spread and shape as the authors' own code for all 149 of their files, on made-up people (largest difference 3 in 10 trillion). The *gamlss* package could not be installed, so the check used stand-ins for its functions, and the distribution was checked by numerical integration. The reader must match again before the real run. We then ran 80 made-up studies per row, in which scanners differ as much as the studies behind the charts do (`code/simulated/charts2022.py`):
+$$
+c = t_{0.975, m-1} \sqrt{1 + \frac{1}{m}}
+$$
 
-| Typical scan-rescan correlation of a region | Share if the right limits were known | With the 2022 charts | With the main method |
+This is 1.99 to 2.04 here. The rule for holding up, the share and its interval are those of the main test. We also report how many scores are flagged, since that is no longer 5% by construction.
+
+**Does it work?** We couldn't install the software where this plan was written. So we wrote a stand-in for its scoring from its source code and its models, and **we haven't seen the two agree yet**. The real run uses the software itself, and we first compare the stand-in with it on made-up people. If any score differs by more than 0.01, we find out why before any real scan is scored. With the stand-in we ran 150 made-up studies per row, in which scanners differ as much as the studies behind these charts (`code/simulated/charts.py`):
+
+| Typical scan-rescan correlation of a region | Share if the right limits were known | With the published charts | With the main method |
 |:---------------------|--------------:|-------------:|-------------:|
-| **Same scanner:** 0.83 | 48% | 49% | 51% |
-| 0.93 | 65% | 66% | 67% |
-| 0.97 | 76% | 77% | 77% |
-| **Another scanner:** 0.78 | 41% | 39% | 30% |
-| 0.90 | 58% | 55% | 40% |
-| 0.97 | 77% | 70% | 48% |
+| **Same scanner:** 0.83 | 48% | 48% | 50% |
+| 0.93 | 65% | 66% | 66% |
+| 0.97 | 77% | 77% | 78% |
+| **Another scanner:** 0.78 | 41% | 39% | 40% |
+| 0.90 | 59% | 55% | 57% |
+| 0.97 | 77% | 70% | 76% |
 
-The charts flagged 5.1% to 5.2% of scores. On the same scanner, both methods come close to the right answer. Between scanners, the charts run low by 2 to 8 points.
-
-**What this means for H2.** Between scanners that differ this much in spread, the main method finds far fewer flags that hold up, because it corrects the average only. H2 can then be supported even when scans agree very well (48% at a correlation of 0.97). The table in section 4 assumes equal spread. The four scanners here are one brand and strength and probably differ less, but we can't know that yet. If the main method's share on the 34 averages is at least 10 points below the share with the charts, we will call differences in spread a likely reason, next to the verdict on H2. We report the estimated $b$ of each scanner either way.
+The charts flagged 5.1% of scores. On the same scanner both methods come close to the right answer. Between scanners, the charts run low by 2 to 7 points, probably because each scanner's adjustment rests on different people. The main method learns it from people scanned on both. So a gap of up to about 7 points between the two is expected, and only a larger one needs another explanation.
 
 Anything else is exploratory and labeled so.
 
 ## 7. Sensitivity analyses and deviations
 
-Three, for H1 and H2:
+Four, for H1 and H2:
 
 1. Keeping the scans with poor image quality.
-2. Using $\left\lvert z \right\rvert > 1.96$ in place of the quantiles, where $z$ is the score divided by the region's standard deviation over all scans.
+2. Using $\left\lvert z \right\rvert > 1.96$ in place of the quantiles, where $z$ is the score divided by the standard deviation of the region's scores over all scans of everyone else.
 3. Counting every person equally, so that a few people with many flags can't drive the answer.
+4. Correcting only each scanner's average, not its spread. It should agree with the main result on the same scanner, and run lower between scanners that differ in spread. The table in section 4 shows by how much.
 
 For the third, we take each person's own share and average it over the $k$ people with at least one red flag:
 
@@ -242,9 +269,9 @@ $$
 
 Its standard error is the standard deviation of the $q_i$ divided by $\sqrt{k}$. The 95% interval is computed on the logit scale as in section 6, with $k - 1$ degrees of freedom.
 
-This share answers another question, and it runs lower. People with one or two flags count as much as people with many, and their flags hold up less often. In our simulations, a main share of 65% on the same scanner went with a per-person share of 48%. So we report it beside the main result and don't compare it with two in three. Its interval covered the truth in 93% to 96% of simulated studies.
+This share answers another question, and it runs lower. People with one or two flags count as much as people with many, and their flags hold up less often. In our simulations, a main share of 66% on the same scanner went with a per-person share of 50%. So we report it beside the main result and don't compare it with two in three. Its interval covered the truth in 88% to 97% of simulated studies.
 
-The analysis code, apart from the simulations and the chart code named above, is written after this plan locks and tested on made-up people first. A second agent, who hasn't seen the code or the results, computes the main numbers again from this plan. Any change goes in a dated `AMENDMENT-YYYY-MM-DD.md` beside this file before the affected analysis is run.
+The analysis code, apart from the simulations, is written after this plan locks and tested on made-up people first. A second agent, who hasn't seen the code or the results, computes the main numbers again from this plan. Any change goes in a dated `AMENDMENT-YYYY-MM-DD.md` beside this file before the affected analysis is run.
 
 ## 8. What had been seen before registration
 
@@ -266,9 +293,9 @@ Of the 208, 193 had FreeSurfer results for both scans. The other 15 of those, wi
 
 **The study in this plan, ds008792.** We read its README, change log, list of data issues, participant table (age, sex and scanner at each visit), file names, and the settings stored with each T1-weighted scan. We haven't downloaded an image or computed or read a brain measure. A web search found no published result on thickness from it. Since 21 December the study has been on our list for automatic FreeSurfer processing, in 28th place, behind about 8,500 people from other studies. We don't expect that any of it has been processed, and no output has been opened.
 
-**The 2022 charts.** We have read the chart files, which hold fitted curves and no one's data. The study here is newer than the charts, so we don't expect its people to be in them.
+**The published charts.** We have read the files of the 2022 and 2026 charts, which hold fitted models and no one's data.
 
-**How this shaped the plan.** We knew the NKI rates when we drew the line at two in three, and nearly all are below it. The highest, 64% for thick regions with a fixed limit, comes close. We chose the line for what it means to a reader and checked in simulations that the study could contradict it. The choice of both sides, the reference and the interval was made afresh, but by a contributor and agents who knew the earlier results. A first version of this plan ranked scores at each visit separately. A second agent found in simulations that this made "supported" too likely, and the rule was changed before any data were opened. Another agent checked the part on the 2022 charts by writing its flags again from scratch, and they matched on made-up people.
+**How this shaped the plan.** We knew the NKI rates when we drew the line at two in three. All the overall rates are below it, and the highest is 64%, for thick regions with a fixed limit. Only thick regions beyond 3 standard deviations were above it (95%). We chose the line for what it means to a reader and checked in simulations that the study could contradict it. The choice of both sides, the reference and the interval was made afresh, but by a contributor and agents who knew the earlier results. A first version of this plan ranked scores at each visit separately. A second agent found in simulations that this made "supported" too likely, and the rule was changed before any data were opened. A later version corrected only each scanner's average, and we found that this could make H2 look supported between scanners that differ in spread. The spread correction was then added, also before any data were opened. A third agent scored made-up people from the text of this plan with its own code. In the main test, all of its 7,344 flags matched ours. It also found places where the text was unclear or wrong, and the lean near two in three that section 4 describes, and we corrected the text.
 
 ## Sources
 
@@ -286,3 +313,4 @@ Of the 208, 193 had FreeSurfer results for both scans. The other 15 of those, wi
 12. Rosen AFG et al. (2018). Quantitative assessment of structural image quality. *NeuroImage*, doi 10.1016/j.neuroimage.2017.12.059.
 13. Lindroth H et al. (2019). Examining the identification of age-related atrophy between T1 and T1 + T2-FLAIR cortical thickness measurements. *Scientific Reports*, doi 10.1038/s41598-019-47294-2.
 14. Wiskoski HE et al. (2026). Contrast input and manual interventions significantly affect FreeSurfer morphometry and clinical correlations. *NeuroImage*, doi 10.1016/j.neuroimage.2026.121831. Abstract only.
+15. Gardner M et al. (2026). Brain charts for neuroanatomical sex differences across the human lifespan. *bioRxiv*, doi 10.64898/2026.05.09.724029.
