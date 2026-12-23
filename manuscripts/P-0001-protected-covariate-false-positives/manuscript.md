@@ -59,6 +59,9 @@ We kept one scan per participant, from the earliest session that passed quality 
 This gave n=3,831 participants in 9 sites, with n=54 to n=1,428 per site.
 Of these, 3,553 had a p-factor score, a measure of general psychopathology.
 The 20 features were the left and right volumes of the thalamus, caudate, putamen, pallidum, hippocampus, amygdala and nucleus accumbens, left and right mean cortical thickness and surface area, total gray matter volume and estimated total intracranial volume.
+RBC's total gray matter volume was too high for 487 participants from HBN, including all n=471 at one site.
+Their scans had voxels of about 0.51 mm³, and the volume appeared to count each voxel as 1 mm³, which made it about 22% larger than the sum of its parts.
+We found this after the results were known, so we report the registered analysis with this feature, and repeat it without the feature and with the feature rebuilt from its parts.
 
 ABIDE I and II pool autistic and typically developing participants across many sites [@dimartino2014; @dimartino2017].
 We used FreeSurfer 5.1 outputs for ABIDE I and FreeSurfer 6 outputs for ABIDE II.
@@ -177,7 +180,7 @@ ComBat without the outcome erred in the other direction, with an FPR of 1.0% at 
 
 Contrary to our expectations, controls-only ComBat gave more false positives than protected ComBat at every imbalance above zero (Figure 1, Table S1).
 Its FPR was 12.6% (11.7-13.5%) at $d = 1.5$ and 19.0% (17.9-20.1%) at $d = 2$, so it exceeded the limit at a milder imbalance than protected ComBat.
-Simulation gave 12.2% (11.7-12.7%) and 18.1% (17.5-18.7%).
+Simulation gave 12.2% (11.7-12.7%) and 18.1% (17.6-18.7%).
 Neither hypothesis about controls-only ComBat was supported.
 
 ### 3.3 Protecting a continuous outcome inflates false positives more steeply
@@ -224,6 +227,14 @@ The formula overpredicted substantially when there were no true site effects.
 
 ![**Figure 5. Observed against predicted false positive rates.** Each point is one tenth of the replicates for an approach and outcome, grouped by the rate predicted by Equation (3), for the permutation experiment and the simulation experiment by size of site effects. The diagonal marks perfect agreement. Bars are 95% intervals for the observed rate.](figures/fig4-predicted-vs-observed.png)
 
+### 3.8 An error in total gray matter volume does not change the results
+
+Leaving out total gray matter volume, or rebuilding it from its parts, changed no hypothesis verdict (Table S2).
+In the permutation experiment, no FPR moved by more than 0.2 percentage points.
+In simulation, FPRs moved by at most 1.0 point.
+Rates with site in the final model stayed between 3.6% and 5.6%.
+Random outcomes are independent of the features, so an error in a feature changes only the site effects that ComBat has to remove, and inflation depended little on their size (Section 3.5).
+
 ## 4 Discussion
 
 We have shown that two common ways to use ComBat before a case-control comparison inflate false positives when cases are spread unevenly across sites.
@@ -263,6 +274,7 @@ RBC data are openly available from github.com/ReproBrainChart, and ABIDE I and I
 The figures and tables here derive from them and carry the same terms.
 The registered plan, its amendments, all code and summary tables are in the folder projects/mmx76/P-0001-protected-covariate-false-positives at https://github.com/sci-commons/public-test.
 No data from individual people are shared.
+For HBN, RBC's summary volumes that count voxels (subcortical gray, brain segmentation, mask and total gray matter volume) should be checked against their parts before use.
 
 ## Use of AI
 
@@ -307,5 +319,22 @@ No person has yet checked the numbers.
 | Continuous: 75% | 4.2% | **30.5%** | | 4.2% | |
 
 For case-control status, each row gives the target share of cases in the two kinds of site. For a continuous outcome, it gives the average share of the outcome's variance explained by site.
+
+**Table S2. False positive rates at the strongest imbalance, with total gray matter volume as registered, left out or rebuilt from its parts.** Site effects are at the size seen in RBC, at the full sample size, with 95% intervals. This check was made after the results were known.
+
+| Experiment and outcome | Approach | As registered | Left out | Rebuilt |
+|---|---|---|---|---|
+| Permutation, case-control | Protected | 14.7% (13.7-15.6%) | 14.8% (13.8-15.7%) | 14.8% (13.9-15.8%) |
+| Permutation, case-control | Controls only | 19.0% (17.9-20.1%) | 18.9% (17.8-19.9%) | 18.9% (17.8-20.0%) |
+| Permutation, case-control | Protected, site in model | 5.0% (4.4-5.6%) | 5.0% (4.4-5.5%) | 5.0% (4.4-5.5%) |
+| Permutation, case-control | Controls only, site in model | 5.3% (4.8-5.9%) | 5.3% (4.7-5.9%) | 5.3% (4.7-5.9%) |
+| Permutation, continuous | Protected | 30.5% (29.3-31.6%) | 30.4% (29.2-31.5%) | 30.3% (29.1-31.4%) |
+| Permutation, continuous | Protected, site in model | 4.2% (3.7-4.7%) | 4.1% (3.7-4.6%) | 4.2% (3.7-4.6%) |
+| Simulation, case-control | Protected | 14.1% (13.6-14.6%) | 14.5% (14.0-15.1%) | 14.4% (13.9-15.0%) |
+| Simulation, case-control | Controls only | 18.1% (17.6-18.7%) | 18.2% (17.6-18.8%) | 18.3% (17.7-18.9%) |
+| Simulation, case-control | Protected, site in model | 4.9% (4.6-5.2%) | 4.5% (4.2-4.8%) | 4.6% (4.3-4.9%) |
+| Simulation, case-control | Controls only, site in model | 5.2% (4.9-5.5%) | 4.8% (4.5-5.2%) | 5.1% (4.8-5.4%) |
+| Simulation, continuous | Protected | 31.6% (30.9-32.3%) | 32.0% (31.2-32.7%) | 31.5% (30.8-32.1%) |
+| Simulation, continuous | Protected, site in model | 4.5% (4.2-4.8%) | 4.7% (4.4-5.1%) | 4.6% (4.3-4.9%) |
 
 ## References
