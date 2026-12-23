@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>P-0002-late-birth-maternal-cognition: pre-registration</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    :root { color-scheme: light dark; --muted: #6b7280; --line: #d1d5db; --accent: #2563eb; --soft: rgba(37,99,235,.07); }
+    html { color: CanvasText; background: Canvas; }
+    body { font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 42rem; margin: 2rem auto;
+           padding: 0 1.1rem 4rem; hyphens: auto; overflow-wrap: break-word; }
+    header#title-block-header h1.title { font-size: 1.9rem; line-height: 1.25; margin: .6rem 0 1rem; }
+    h1, h2, h3, h4 { line-height: 1.3; }
+    h1 { font-size: 1.55rem; margin-top: 2.6rem; }
+    h2 { font-size: 1.3rem; margin-top: 2.4rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+    h3 { font-size: 1.08rem; margin-top: 1.8rem; }
+    a { color: var(--accent); }
+    a:visited { color: var(--accent); }
+    blockquote { margin: 1.2rem 0; padding: .6rem 1rem; border-left: 3px solid var(--accent); background: var(--soft); color: inherit; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; display: block; overflow-x: auto; }
+    th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-weight: 600; color: var(--muted); }
+    img { max-width: 100%; height: auto; }
+    figure { margin: 1.5rem 0; } figcaption { color: var(--muted); font-size: .92rem; margin-top: .4rem; }
+    code { font-size: .9em; } pre { overflow-x: auto; padding: .8rem; border: 1px solid var(--line); border-radius: .4rem; }
+    .csl-entry { margin: .5rem 0; padding-left: 1.5em; text-indent: -1.5em; }
+    nav.ms { border: 1px solid var(--line); border-radius: .6rem; padding: .9rem 1rem; margin: 0 0 2rem; font-size: .95rem; line-height: 1.5; }
+    nav.ms p { margin: .45rem 0; }
+    nav.ms .crumb { color: var(--muted); font-size: .9rem; margin-top: 0; }
+    nav.ms .tags span { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                        background: var(--soft); font-size: .88rem; }
+    nav.ms .actions a { display: inline-block; margin: .2rem .35rem .2rem 0; padding: .5rem .8rem; min-height: 2.6rem;
+                        box-sizing: border-box; border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; }
+    nav.ms .actions a:hover, nav.ms .actions a:focus { background: var(--accent); color: #fff; }
+    nav.ms .tags a.badge { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                          border: 1px solid var(--accent); font-size: .88rem; text-decoration: none; }
+    nav.ms .how { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: .6rem 0; padding: .4rem 0; }
+    nav.ms .how-title { font-weight: 600; margin: .3rem 0; }
+    nav.ms .step { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .7rem; margin: .45rem 0; }
+    nav.ms .step a { display: inline-block; padding: .5rem .8rem; min-height: 2.6rem; box-sizing: border-box;
+                     border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; white-space: nowrap; }
+    nav.ms .step a:hover, nav.ms .step a:focus { background: var(--accent); color: #fff; }
+    nav.ms .step span { flex: 1 1 16rem; font-size: .9rem; }
+    nav.ms .meta, nav.ms details { color: var(--muted); font-size: .9rem; }
+    nav.ms details p { color: CanvasText; }
+    nav.ms summary { cursor: pointer; }
+    @media (max-width: 600px) { body { font-size: 16px; margin-top: 1rem; } header#title-block-header h1.title { font-size: 1.55rem; } }
+    @media print { nav.ms { display: none; } body { max-width: none; font-size: 11pt; } }
+  </style>
+</head>
+<body>
+<nav class="ms"><p class="crumb"><a href="../../../">Scientific Commons</a> · pre-registration by mmx76</p>
+<p><b>P-0002:</b> Does older age pregnancy affect long term cognition</p>
+<p class="tags"><span>Planned</span><span>locked 2026-12-20</span></p>
+<p class="meta"><a href="https://github.com/sci-commons/public-test/tree/main/projects/mmx76/P-0002-late-birth-maternal-cognition">All files on GitHub</a> · <a href="https://github.com/sci-commons/public-test/commits/main/projects/mmx76/P-0002-late-birth-maternal-cognition/PREREGISTRATION.md">history</a>. The plan locked when it merged; changes come as dated amendments below it.</p></nav>
+<h1
+id="pre-registration-age-at-last-birth-and-womens-cognition-in-later-life">Pre-registration:
+Age at last birth and women’s cognition in later life</h1>
+<p>Question: <a
+href="https://github.com/sci-commons/public-test/blob/main/priorities/P-0002.md">P-0002</a>,
+“Does older age pregnancy affect long term cognition”.</p>
+<p>Written by: AI (drafted by Claude for the account that opens the pull
+request). No person has run any part of this plan yet.</p>
+<p>Status of the data: nobody working on this plan has downloaded or
+looked at the data named below. The plan was written from published
+papers and the data providers’ documentation only.</p>
+<h2 id="what-the-question-means-here">1. What the question means
+here</h2>
+<p>The question can be read two ways: the mother’s own cognition decades
+after a pregnancy at an older age, or the cognition of children born to
+older mothers. This plan takes the first reading: <strong>in women who
+have given birth, is having a birth at age 35 or older associated with
+their cognitive level and cognitive decline from age 50 on?</strong> The
+second reading (offspring cognition) is a different study with different
+data and would need its own folder.</p>
+<p>This is an observational study. Women who give birth at 35 or older
+differ from other women in education, wealth, partnership history and
+how quickly their ovaries age, so any association may reflect those
+differences rather than the pregnancy itself. The plan states an
+association as its estimand and uses fathers as a negative control
+(section 5) to judge how much of any association is social rather than
+biological. It makes no causal claim.</p>
+<h2 id="what-is-already-known">2. What is already known</h2>
+<ul>
+<li>Karim R, Dang H, Henderson VW, et al. (2016). Effect of reproductive
+history and exogenous hormone use on cognitive function in mid- and late
+life. <em>Journal of the American Geriatrics Society</em>
+64(12):2448-2456. doi:10.1111/jgs.14658. In baseline data from two
+clinical trials of postmenopausal women (WISH and ELITE), a last
+pregnancy after 35 went with better verbal memory; age at last pregnancy
+as a continuous measure did not.</li>
+<li>Read SL, Grundy EMD (2017). Fertility history and cognition in later
+life. <em>Journals of Gerontology: Series B</em> 72(6):1021-1031.
+doi:10.1093/geronb/gbw013. In the English Longitudinal Study of Ageing,
+early parenthood went with poorer cognition and motherhood after 35 with
+better cognition; many associations weakened after adjustment for
+socioeconomic position and health.</li>
+<li>Zhang Y (2022). Fertility history and risk of cognitive impairment
+among older parents in the United States. <em>Journals of Gerontology:
+Series B</em> 77(12):2326-2337. doi:10.1093/geronb/gbac091. In the
+Health and Retirement Study (HRS), age at last birth had a U-shaped
+association with risk of cognitive impairment in mothers: both very
+early and very late last births went with higher risk.</li>
+</ul>
+<p>The literature points in different directions, partly because studies
+define “late” birth and “cognition” differently. This plan therefore
+tests two-sided and fixes its definitions in advance. Because Zhang
+(2022) used the same survey proposed here, the HRS analysis is partly a
+replication with a different exposure definition, outcome and model;
+that overlap should be stated in any write-up.</p>
+<h2 id="data">3. Data</h2>
+<h3 id="what-the-analysis-needs">What the analysis needs</h3>
+<p>For each woman: her birth year; the birth year (or age) of each
+biological child she bore; repeated cognitive scores from age 50 on;
+education, race and ethnicity, childhood socioeconomic position, birth
+cohort, and later-life health. For the negative control, the same for
+men and the children they fathered.</p>
+<h3 id="which-datasets-could-serve-and-what-each-allows">Which datasets
+could serve, and what each allows</h3>
+<p>None of the datasets listed in <code>datasets/</code> is suited to
+the primary analysis. The table below is honest about what would be
+needed.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>In <code>datasets/</code>?</th>
+<th>Has reproductive history and repeated cognition?</th>
+<th>Access</th>
+<th>Can results go in this repository?</th>
+<th>Use in this plan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Health and Retirement Study (HRS), with the RAND HRS longitudinal
+and Family Data files</td>
+<td>No; a <code>datasets/hrs.md</code> file must be added first, by its
+own pull request</td>
+<td>Yes: children’s ages and whether each is biological (used by Zhang
+2022); cognition measured every two years</td>
+<td>Free registration with HRS; its Conditions of Use bar passing files
+to anyone else; no restricted files are needed</td>
+<td>Summary numbers only, no rows; the closest level in
+<code>datasets/README.md</code> is <code>public</code></td>
+<td><strong>Primary</strong></td>
+</tr>
+<tr>
+<td>English Longitudinal Study of Ageing (ELSA)</td>
+<td>No</td>
+<td>Yes (life-history interview; used by Read and Grundy 2017)</td>
+<td>UK Data Service End User Licence; terms to be checked</td>
+<td>Summary numbers only, if the licence allows</td>
+<td>Replication, if someone registers</td>
+</tr>
+<tr>
+<td>Survey of Health, Ageing and Retirement in Europe (SHARE)</td>
+<td>No</td>
+<td>Yes (SHARELIFE histories; repeated cognition)</td>
+<td>SHARE Research Data Center registration for scientific use; terms to
+be checked</td>
+<td>Summary numbers only, if the terms allow</td>
+<td>Replication, if someone registers</td>
+</tr>
+<tr>
+<td>UK Biobank</td>
+<td>Yes, marked restricted</td>
+<td>Reproductive history for women and repeated cognitive tests</td>
+<td>Paid application to UK Biobank</td>
+<td><strong>No.</strong> Results stay outside this repository</td>
+<td>Not planned here; a group with access could follow this plan and
+report elsewhere</td>
+</tr>
+<tr>
+<td>NACC, ADNI, AIBL, and the Anti-Amyloid Treatment in Asymptomatic
+Alzheimer’s study with its LEARN companion</td>
+<td>Yes, all marked restricted</td>
+<td>Not known to record birth histories in a usable form</td>
+<td>Data use agreements; ADNI bars AI tools</td>
+<td><strong>No</strong></td>
+<td>Not used</td>
+</tr>
+<tr>
+<td>OpenNeuro sets in <code>datasets/</code> (for example DLBS)</td>
+<td>Yes, public</td>
+<td>No reproductive history known</td>
+<td>CC0</td>
+<td>Yes</td>
+<td>Not used</td>
+</tr>
+</tbody>
+</table>
+<p>Before any analysis, the analyst must:</p>
+<ol type="1">
+<li>register with HRS personally (the Conditions of Use do not allow
+sharing a download);</li>
+<li>open a pull request adding <code>datasets/hrs.md</code>, quoting the
+Conditions of Use, with an access level agreed by contributor vote;</li>
+<li>check whether HRS terms allow an AI tool to read the files; until
+that is settled, only people run code on HRS data;</li>
+<li>confirm in the RAND HRS Family Data documentation the exact variable
+names for each child’s birth year and biological status, and record them
+in a dated amendment beside this file if they change anything in
+sections 4 to 6.</li>
+</ol>
+<p>No rows, per-person tables or files from HRS will ever be committed.
+Code and summary tables (counts, means, model estimates) will be.</p>
+<h2 id="sample">4. Sample</h2>
+<ul>
+<li><strong>Women:</strong> HRS respondents born 1924 to 1959 with at
+least two cognitive assessments at age 50 or over in the 1998 to 2020
+waves, and at least one biological child.</li>
+<li><strong>Men (negative control):</strong> the same rules, for fathers
+of biological children.</li>
+<li><strong>Excluded:</strong> proxy interviews (no direct cognitive
+test), and children whose birth would imply a parental age under 14 or
+over 55 for women, or over 70 for men (data errors).</li>
+<li><strong>Nulliparous women</strong> are not in the primary
+comparison; they enter one secondary analysis (H4).</li>
+</ul>
+<p>Exact counts are not known until the data are opened. Zhang (2022)
+analysed several thousand mothers and fathers from HRS, which is the
+expected order of magnitude.</p>
+<h3 id="power">Power</h3>
+<p>The primary test (H1) compares women with any birth at 35 or older
+against women whose births were all at 20 to 34, on standardized
+cognition. Assuming covariates explain 30% of the variance in cognition,
+a two-sided test at alpha 0.05 with 90% power detects a difference
+of:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Mothers analysed</th>
+<th>10% had a birth at 35 or older</th>
+<th>15% had a birth at 35 or older</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2,000</td>
+<td>0.20 SD</td>
+<td>0.17 SD</td>
+</tr>
+<tr>
+<td>4,000</td>
+<td>0.14 SD</td>
+<td>0.12 SD</td>
+</tr>
+<tr>
+<td>8,000</td>
+<td>0.10 SD</td>
+<td>0.085 SD</td>
+</tr>
+</tbody>
+</table>
+<p>The smallest effect of interest is <strong>0.10 SD</strong>, about
+the cognitive difference of one to two years of age in this age range.
+Detecting it with 90% power needs about 5,800 mothers if 15% had a late
+birth, or about 8,200 if 10% did. If the eligible sample is smaller, the
+study will still run and will report the smallest effect it could
+detect; a null result then rules out only effects larger than that. The
+sex comparison (H3) needs roughly twice as many people per sex for the
+same difference and is expected to be underpowered for effects under
+about 0.12 to 0.14 SD.</p>
+<h2 id="variables">5. Variables</h2>
+<h3 id="exposure">Exposure</h3>
+<ul>
+<li><strong>Primary:</strong> any biological birth at maternal age 35 or
+older (yes or no), with mothers whose births were all at age 20 to 34 as
+the reference. Mothers with any birth before 20 and none at 35 or older
+form a third category, reported but not part of the H1 contrast.</li>
+<li><strong>Secondary:</strong> age at last birth as a continuous
+variable, modelled with a restricted cubic spline (knots at 25, 30 and
+35), to allow the U-shape reported by Zhang (2022).</li>
+<li>Parental age at each birth is the parent’s birth year subtracted
+from the child’s birth year.</li>
+</ul>
+<h3 id="outcomes">Outcomes</h3>
+<ul>
+<li><strong>Primary:</strong> the HRS 27-point total cognition score
+(immediate and delayed word recall, serial sevens, backward counting),
+standardized to the women’s sample at their first eligible wave.</li>
+<li><strong>Secondary:</strong>
+<ul>
+<li>episodic memory (immediate plus delayed recall, 0 to 20);</li>
+<li>cognitive impairment (dementia or cognitive impairment without
+dementia) by the Langa-Weir classification, as an event over
+follow-up.</li>
+</ul></li>
+</ul>
+<h3 id="covariates-fixed-before-seeing-the-data">Covariates (fixed
+before seeing the data)</h3>
+<p>Birth cohort (five-year bands), race and ethnicity, education
+(years), childhood socioeconomic position (parents’ education and
+self-rated childhood finances), US region of birth, number of biological
+children, age at first birth, marital status at first eligible wave, and
+HRS sample cohort.</p>
+<p>Not adjusted in the primary models, because they may lie on the path
+from late birth to later cognition: wealth and income in later life, age
+at menopause, hormone therapy, hypertension, diabetes, depression. They
+enter sensitivity model S2.</p>
+<h3 id="negative-control">Negative control</h3>
+<p>Men’s age at fatherhood. A pregnancy-specific effect would show in
+mothers but not fathers; a similar association in fathers points to
+shared social causes. This is a comparison of patterns, not a formal
+test of causality.</p>
+<h2 id="hypotheses-and-analysis">6. Hypotheses and analysis</h2>
+<p>All models are linear mixed models with a random intercept and a
+random slope for age per person, age centred at 65, fitted by restricted
+maximum likelihood (<code>lme4</code> in R). Standard errors are
+model-based; HRS survey weights are used in sensitivity model S3.</p>
+<p><strong>H1 (primary).</strong> Among mothers, a birth at 35 or older
+is associated with the level of cognition at age 65. Test: the
+coefficient on the late-birth indicator in the model of standardized
+total cognition, adjusted for the covariates in section 5. Two-sided,
+alpha 0.05. Expected direction, from Karim et al. (2016) and Read and
+Grundy (2017): higher cognition. The test is two-sided because Zhang
+(2022) found the opposite at the extremes.</p>
+<p><strong>H2.</strong> Among mothers, a birth at 35 or older is
+associated with the rate of cognitive change with age. Test: the
+late-birth by age interaction in the same model.</p>
+<p><strong>H3.</strong> The H1 association differs between mothers and
+fathers. Test: the sex by late-birth interaction in a model fitting both
+sexes, with late fatherhood defined the same way (any child at the
+father’s age 35 or older).</p>
+<p><strong>H4 (descriptive).</strong> Nulliparous women compared with
+mothers whose births were all at 20 to 34, on the H1 outcome, to place
+the late-birth contrast against having no births.</p>
+<p>H2 to H4 and the secondary outcomes are adjusted for multiple testing
+with the Holm method across the six secondary tests (H2, H3, H4, and H1
+repeated for memory, impairment, and the continuous exposure). H1 is not
+adjusted.</p>
+<p><strong>What counts as support.</strong> H1 is supported if its 95%
+confidence interval excludes zero. The result is called practically
+meaningful only if the interval also lies wholly beyond 0.10 SD in one
+direction; an interval that lies wholly within -0.10 to 0.10 SD is
+reported as evidence of no meaningful association (equivalence at 0.10
+SD, two one-sided tests).</p>
+<p><strong>Cognitive impairment.</strong> A discrete-time survival model
+(complementary log-log) with the same covariates, women only.</p>
+<h3 id="missing-data">Missing data</h3>
+<p>Covariates with missing values are imputed by chained equations (20
+imputations, <code>mice</code> in R), including the outcome and exposure
+in the imputation model; estimates are pooled by Rubin’s rules. Women
+with no usable birth dates for any child are excluded and counted.</p>
+<h3
+id="sensitivity-analyses-reported-in-full-whatever-they-show">Sensitivity
+analyses (reported in full, whatever they show)</h3>
+<ul>
+<li><strong>S1:</strong> exposure as age at first birth instead of last
+birth.</li>
+<li><strong>S2:</strong> add the possible mediators listed in section
+5.</li>
+<li><strong>S3:</strong> HRS respondent weights.</li>
+<li><strong>S4:</strong> inverse probability of attrition weights for
+dropout and death.</li>
+<li><strong>S5:</strong> exclude women classed as impaired at their
+first eligible wave.</li>
+<li><strong>S6:</strong> E-value for the H1 estimate, to say how strong
+unmeasured confounding would need to be to explain it.</li>
+<li><strong>S7:</strong> restrict to birth cohorts born 1931 to 1953
+(the core HRS cohorts).</li>
+</ul>
+<h3 id="deviations">Deviations</h3>
+<p>Any change to this plan goes in a dated
+<code>AMENDMENT-YYYY-MM-DD.md</code> beside this file before the
+affected analysis is run, saying what changed and why. Analyses not
+listed here are reported as exploratory.</p>
+<h2 id="what-will-be-shared">7. What will be shared</h2>
+<ul>
+<li>In this folder, after this file is merged and locked: analysis code,
+a data dictionary of the HRS variables used, and summary tables (counts,
+means, model estimates with confidence intervals).</li>
+<li>Never: rows, per-person tables, or downloaded HRS files.</li>
+<li>If anyone runs this plan on UK Biobank or another restricted
+dataset, the results stay outside this repository and are reported where
+that dataset’s agreement allows.</li>
+</ul>
+<h2 id="open-choices-for-a-person-to-make-before-running">8. Open
+choices for a person to make before running</h2>
+<ul>
+<li>Whether to keep the mother’s-cognition reading of P-0002 or also
+plan an offspring study in a separate folder.</li>
+<li>Which access level <code>datasets/hrs.md</code> should carry, and
+whether HRS terms allow AI tools to read the files.</li>
+<li>Who registers with HRS and runs the analysis; a person, not an
+agent, until the AI question is settled.</li>
+</ul>
+</body>
+</html>

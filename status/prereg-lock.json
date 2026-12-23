@@ -39,6 +39,11 @@
   "locked_at": "2026-12-22T16:35:08+00:00",
   "sha256": "86fab4121ea36d044d1675777deeef8c8a864ec2f3cdffc1f2dcff853b2eb911"
  },
+ "projects/mmx76/P-0011-how-much-sharing/PREREGISTRATION.md": {
+  "commit": "65cb68a573dca18cedad4de3cee6cf0cbd3b84c4",
+  "locked_at": "2026-12-22T17:13:30+00:00",
+  "sha256": "e931793ef07752fcc4615a72f3b764ee02f6ff027508ad21368d4ebaae3c94d4"
+ },
  "projects/mmx76/P-0011-lasting-evidence/PREREGISTRATION.md": {
   "commit": "e570eb91e7c03a74493af8a5c7e6fcae5f57b33c",
   "locked_at": "2026-12-22T16:25:22+00:00",
@@ -48,5 +53,10 @@
   "commit": "150425799c246ff4ff779a5990d82953e0403e17",
   "locked_at": "2026-12-22T15:11:39+00:00",
   "sha256": "d91fa01f07d8ab623eb0e187f290197f18c786cf9a0cac069ca897d6d2a968b4"
+ },
+ "projects/mmx76/P-0016-update-lab-limits/PREREGISTRATION.md": {
+  "commit": "8cf55095ad09685175cdb0e17eaa3e6cac2421a6",
+  "locked_at": "2026-12-22T17:59:19+00:00",
+  "sha256": "4397c9bec2cee3d275d47d2e37c86ba3fec746cd23632dd9e498fab637e2eb2b"
  }
 }

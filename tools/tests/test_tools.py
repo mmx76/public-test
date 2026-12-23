@@ -13,6 +13,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 TOOLS = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(TOOLS))
@@ -99,17 +100,92 @@ class ToolTests(unittest.TestCase):
 
     def test_preregistration_status(self):
         self.r.write("priorities/P-0001.md", "One?\n")
-        for f in ("plan", "draft", "done"):
+        for f in ("plan", "draft", "done", "found"):
             self.r.write(f"projects/ada/P-0001-{f}/PREREGISTRATION.md", "x")
+        self.r.write("projects/ada/P-0001-found/RESULTS.md", "Written by: human\n\nNo effect, by hand.\n")
+        self.r.write("projects/ada/P-0001-draft/RESULTS.md", "Tables only.\n")
         self.r.write("projects/ada/P-0001-notes/README.md", "no plan here")
         self.r.write("manuscripts/P-0001-a/manuscript.md", "Uses projects/ada/P-0001-draft.\n")
         self.r.write("manuscripts/P-0001-b/README.md", "From projects/ada/P-0001-done\n")
         self.r.write("manuscripts/P-0001-b/versions/v1.md", "First.\n")
         self.assertEqual(self.r.run("build_priorities.py").returncode, 0)
         pre = self.r.json("docs/priorities.json")["items"][0]["preregistrations"]
-        self.assertEqual([(x["folder"], x["status"]) for x in pre],
-                         [("P-0001-plan", "Planned"), ("P-0001-draft", "In progress"), ("P-0001-done", "Reported")])
+        self.assertEqual([(x["folder"], x["status"], [r["path"] for r in x["results"]]) for x in pre],
+                         [("P-0001-plan", "Planned", []),
+                          ("P-0001-found", "Results posted", ["projects/ada/P-0001-found/RESULTS.md"]),
+                          ("P-0001-draft", "In progress", ["projects/ada/P-0001-draft/RESULTS.md"]),
+                          ("P-0001-done", "Reported", [])])
         self.assertIn("pre-registration planned", (self.r.dir / "README.md").read_text())
+
+    @unittest.skipUnless(shutil.which("pandoc"), "needs pandoc")
+    def test_preregistration_pages(self):
+        self.r.write("priorities/P-0001.md", "Do sloths sleep upside down?\n")
+        self.r.write("docs/config.json", '{"repo": "o/r"}')
+        plan = ("# Pre-registration: sloths\n\nQuestion: [P-0001](../../../priorities/P-0001.md)\n\n"
+                "<!-- template note -->\n<script>alert(1)</script>\n\n## Hypotheses\n\nH1: yes, $p < 0.05$.\n")
+        self.r.write("projects/ada/P-0001-x/PREREGISTRATION.md", plan)
+        self.r.write("projects/ada/P-0001-x/AMENDMENT-2026-12-05.md", "Sample size raised.\n")
+        self.r.write("projects/lin/P-0001-y/RESULTS.md", "Pre-registration: projects/ada/P-0001-x\n")
+        self.r.write("status/prereg-lock.json", '{"projects/ada/P-0001-x/PREREGISTRATION.md": {"locked_at": "2026-12-01"}}')
+        self.r.write("docs/preregistrations/ada/P-0001-gone/index.html", "old")
+        self.r.commit("plan")
+        res = self.r.run("build_preregs.py", "--publish", "docs/preregistrations")
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        page = (self.r.dir / "docs/preregistrations/ada/P-0001-x/index.html").read_text()
+        self.assertIn("Do sloths sleep upside down?", page)
+        self.assertIn("locked 2026-12-01", page)
+        self.assertIn("results by lin", page)
+        self.assertIn("Amendment, 2026-12-05", page)
+        self.assertIn("https://github.com/o/r/blob/main/priorities/P-0001.md", page)
+        self.assertIn("<math", page)
+        self.assertNotIn("<script", page)  # raw HTML in a plan is shown as text, never run
+        self.assertNotIn("template note", page)
+        self.assertEqual((self.r.dir / "projects/ada/P-0001-x/PREREGISTRATION.md").read_text(), plan)  # untouched
+        self.assertFalse((self.r.dir / "docs/preregistrations/ada/P-0001-gone").exists())
+
+    def test_preregistration_pages_are_written_only_by_the_actions(self):
+        self.assertFails(self.pr({"docs/preregistrations/ada/P-0001-x/index.html": "<p>hi</p>\n"},
+                                 body="Written by: human"), "written by the GitHub Actions")
+
+    def test_several_people_post_results_for_one_plan(self):
+        self.r.write("priorities/P-0001.md", "One?\n")
+        self.r.write("projects/ada/P-0001-x/PREREGISTRATION.md", "plan")
+        self.r.write("projects/ada/P-0001-x/RESULTS.md", "Ran it myself.\n")
+        with mock.patch.dict(os.environ, {"GIT_COMMITTER_DATE": "2026-12-01T00:00:00Z"}):
+            self.r.commit("ada")
+        self.r.write("projects/lin/P-0001-rerun/RESULTS.md", "**Pre-registration:** projects/ada/P-0001-x\n\nSame.\n")
+        with mock.patch.dict(os.environ, {"GIT_COMMITTER_DATE": "2026-12-02T00:00:00Z"}):
+            self.r.commit("lin")
+        self.r.write("projects/kim/P-0001-again/RESULTS.md",
+                     "Pre-registration: https://github.com/o/r/blob/main/projects/ada/P-0001-x/PREREGISTRATION.md\n")
+        self.r.write("projects/kim/P-0001-again-2/RESULTS.md", "Pre-registration: projects/ada/P-0001-x/\n")
+        self.r.write("projects/kim/P-0001-own/RESULTS.md", "Exploratory, no plan.\n")
+        with mock.patch.dict(os.environ, {"GIT_COMMITTER_DATE": "2026-12-03T00:00:00Z"}):
+            self.r.commit("kim")
+        self.assertEqual(self.r.run("build_priorities.py").returncode, 0)
+        pre = self.r.json("docs/priorities.json")["items"][0]["preregistrations"]
+        self.assertEqual([x["folder"] for x in pre], ["P-0001-x"])  # results-only folders aren't plans
+        self.assertEqual(pre[0]["status"], "Results posted")
+        self.assertEqual([(r["user"], r["path"].split("/")[2]) for r in pre[0]["results"]],
+                         [("ada", "P-0001-x"), ("lin", "P-0001-rerun"),
+                          ("kim", "P-0001-again"), ("kim", "P-0001-again-2")])
+
+    def test_results_must_name_a_real_plan(self):
+        base = {"priorities/P-0001.md": "One?\n", "projects/ada/P-0001-x/PREREGISTRATION.md": "plan\n"}
+        self.assertFails(self.pr({"projects/lin/P-0001-y/RESULTS.md": "Pre-registration: projects/ada/P-0001-nope\n"},
+                                 base_files=base, body="Written by: human"), "has no PREREGISTRATION.md")
+        self.again()
+        self.assertFails(self.pr({"projects/lin/P-0001-y/RESULTS.md": "Pre-registration: ada's plan\n"},
+                                 base_files=base, body="Written by: human"), "isn't a plan's folder")
+        self.again()
+        self.assertPasses(self.pr({"projects/lin/P-0001-y/RESULTS.md": "Pre-registration: projects/ada/P-0001-x\n"},
+                                  base_files=base, body="Written by: human"))
+
+    def test_results_page_in_any_layout_passes(self):
+        base = {"priorities/P-0001.md": "One?\n", "projects/ada/P-0001-x/PREREGISTRATION.md": "plan\n",
+                "status/prereg-lock.json": '{"projects/ada/P-0001-x/PREREGISTRATION.md": {"locked_at": "2026-12-01"}}'}
+        self.assertPasses(self.pr({"projects/ada/P-0001-x/RESULTS.md": "It didn't work. H1 not supported.\n"},
+                                  base_files=base, body="Written by: human"))
 
     # idea box
     def test_import_ideas_light_check(self):
@@ -438,6 +514,24 @@ class ToolTests(unittest.TestCase):
         self.assertEqual(page.count("<math"), 2)
         self.assertNotIn("<script", page)  # no MathJax, and no polyfill.io
         self.assertNotIn("polyfill", page)
+
+    @unittest.skipUnless(shutil.which("pandoc"), "needs pandoc")
+    def test_html_in_a_manuscript_shows_as_text(self):
+        for rel, text in self.MS.items():
+            self.r.write(rel, text)
+        self.r.write(f"{self.M}/manuscript.md", "# Methods\n\n<!-- a note for editors -->\n"
+                                                "<script>location='https://example.org'</script>\n\n"
+                                                '<a href="javascript:alert(1)" onclick="x()">click</a>\n\n'
+                                                "[tap](javascript:alert(2)) and <data:text/html,hi>\n")
+        res = self.r.run("build_manuscript.py", self.M)
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        page = (self.r.dir / self.M / "_build/index.html").read_text()
+        self.assertNotIn("<script", page)
+        self.assertNotIn("<a href=\"javascript", page)
+        self.assertNotRegex(page, r'(href|src)="\s*(javascript|data):')  # Markdown links to scripts are made harmless
+        self.assertIn("&lt;script&gt;", page)  # shown as text
+        self.assertIn("&lt;a href=", page)
+        self.assertNotIn("a note for editors", page)
 
     def test_figures_publish_with_the_page_and_leave_with_the_manuscript(self):
         for rel, text in self.MS.items():
@@ -1038,6 +1132,14 @@ class References(unittest.TestCase):
         self.assertEqual(b.cited_keys(text), {"smith2020", "lee-2021", "jones1999", "kim2018"})
         self.assertEqual(b.bib_keys("@article{smith2020,\n title={x}}\n@comment{note,}\n@Book{lee-2021 ,\n}"),
                          {"smith2020", "lee-2021"})
+
+    def test_references_heading_is_not_doubled(self):
+        import build_manuscript as b
+        f = b.without_empty_references
+        for end in ("## References\n", "# References", "## Bibliography {-}\n\n", "## References\n\n::: {#refs}\n:::\n"):
+            self.assertEqual(f("# A\n\nText.\n\n" + end).strip(), "# A\n\nText.", end)
+        for kept in ("## References\n\n1. Lovelace (1843).\n", "Text about References\n", "## Cross-references\n"):
+            self.assertEqual(f(kept), kept)
 
     def test_history_link(self):
         import build_manuscript as b

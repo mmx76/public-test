@@ -63,7 +63,7 @@
   "P-0013": {
    "closed": false,
    "issue": 84,
-   "votes": 0
+   "votes": 1
   },
   "P-0014": {
    "closed": false,
@@ -73,6 +73,21 @@
   "P-0015": {
    "closed": false,
    "issue": 90,
+   "votes": 0
+  },
+  "P-0016": {
+   "closed": false,
+   "issue": 101,
+   "votes": 0
+  },
+  "P-0017": {
+   "closed": false,
+   "issue": 106,
+   "votes": 0
+  },
+  "P-0018": {
+   "closed": false,
+   "issue": 109,
    "votes": 0
   }
  },

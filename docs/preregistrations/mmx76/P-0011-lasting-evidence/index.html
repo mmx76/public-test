@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>P-0011-lasting-evidence: pre-registration</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    :root { color-scheme: light dark; --muted: #6b7280; --line: #d1d5db; --accent: #2563eb; --soft: rgba(37,99,235,.07); }
+    html { color: CanvasText; background: Canvas; }
+    body { font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 42rem; margin: 2rem auto;
+           padding: 0 1.1rem 4rem; hyphens: auto; overflow-wrap: break-word; }
+    header#title-block-header h1.title { font-size: 1.9rem; line-height: 1.25; margin: .6rem 0 1rem; }
+    h1, h2, h3, h4 { line-height: 1.3; }
+    h1 { font-size: 1.55rem; margin-top: 2.6rem; }
+    h2 { font-size: 1.3rem; margin-top: 2.4rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+    h3 { font-size: 1.08rem; margin-top: 1.8rem; }
+    a { color: var(--accent); }
+    a:visited { color: var(--accent); }
+    blockquote { margin: 1.2rem 0; padding: .6rem 1rem; border-left: 3px solid var(--accent); background: var(--soft); color: inherit; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; display: block; overflow-x: auto; }
+    th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-weight: 600; color: var(--muted); }
+    img { max-width: 100%; height: auto; }
+    figure { margin: 1.5rem 0; } figcaption { color: var(--muted); font-size: .92rem; margin-top: .4rem; }
+    code { font-size: .9em; } pre { overflow-x: auto; padding: .8rem; border: 1px solid var(--line); border-radius: .4rem; }
+    .csl-entry { margin: .5rem 0; padding-left: 1.5em; text-indent: -1.5em; }
+    nav.ms { border: 1px solid var(--line); border-radius: .6rem; padding: .9rem 1rem; margin: 0 0 2rem; font-size: .95rem; line-height: 1.5; }
+    nav.ms p { margin: .45rem 0; }
+    nav.ms .crumb { color: var(--muted); font-size: .9rem; margin-top: 0; }
+    nav.ms .tags span { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                        background: var(--soft); font-size: .88rem; }
+    nav.ms .actions a { display: inline-block; margin: .2rem .35rem .2rem 0; padding: .5rem .8rem; min-height: 2.6rem;
+                        box-sizing: border-box; border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; }
+    nav.ms .actions a:hover, nav.ms .actions a:focus { background: var(--accent); color: #fff; }
+    nav.ms .tags a.badge { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                          border: 1px solid var(--accent); font-size: .88rem; text-decoration: none; }
+    nav.ms .how { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: .6rem 0; padding: .4rem 0; }
+    nav.ms .how-title { font-weight: 600; margin: .3rem 0; }
+    nav.ms .step { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .7rem; margin: .45rem 0; }
+    nav.ms .step a { display: inline-block; padding: .5rem .8rem; min-height: 2.6rem; box-sizing: border-box;
+                     border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; white-space: nowrap; }
+    nav.ms .step a:hover, nav.ms .step a:focus { background: var(--accent); color: #fff; }
+    nav.ms .step span { flex: 1 1 16rem; font-size: .9rem; }
+    nav.ms .meta, nav.ms details { color: var(--muted); font-size: .9rem; }
+    nav.ms details p { color: CanvasText; }
+    nav.ms summary { cursor: pointer; }
+    @media (max-width: 600px) { body { font-size: 16px; margin-top: 1rem; } header#title-block-header h1.title { font-size: 1.55rem; } }
+    @media print { nav.ms { display: none; } body { max-width: none; font-size: 11pt; } }
+  </style>
+</head>
+<body>
+<nav class="ms"><p class="crumb"><a href="../../../">Scientific Commons</a> · pre-registration by mmx76</p>
+<p><b>P-0011:</b> How should existing studies be incorporated into the design of future studies?</p>
+<p class="tags"><span>Results posted</span><span>locked 2026-12-22</span></p>
+<p><a href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0011-lasting-evidence/RESULTS.md">results by mmx76</a></p>
+<p class="meta"><a href="https://github.com/sci-commons/public-test/tree/main/projects/mmx76/P-0011-lasting-evidence">All files on GitHub</a> · <a href="https://github.com/sci-commons/public-test/commits/main/projects/mmx76/P-0011-lasting-evidence/PREREGISTRATION.md">history</a>. The plan locked when it merged; changes come as dated amendments below it.</p></nav>
+<h1
+id="pre-registration-how-far-do-effects-move-between-studies-and-how-much-old-evidence-does-that-leave">Pre-registration:
+How far do effects move between studies, and how much old evidence does
+that leave?</h1>
+<p>Question: <a
+href="https://github.com/sci-commons/public-test/blob/main/priorities/P-0011.md">P-0011</a>,
+“How should existing studies be incorporated into the design of future
+studies?”</p>
+<p>Written by: AI (drafted by Claude for the account that opens the pull
+request). No person has run any part of this plan yet.</p>
+<p>Status of the data: no NHANES data file has been opened for this
+plan, and no result it tests has been looked at. The code was written
+first and tested on made-up numbers. Section 9 lists everything looked
+at before registration.</p>
+<h2 id="what-the-question-means-here">1. What the question means
+here</h2>
+<p>Studies build on each other, but rarely ask exactly the same thing.
+The group changes, or the adjustment, or simply the year. <strong>When
+that happens, how much does the earlier evidence still count?</strong>
+This plan measures it on real associations, for one kind of change at a
+time.</p>
+<h3 id="the-measure">The measure</h3>
+<p>This is an applied study. Evidence is counted with
+<strong>e-values</strong>, an existing tool, and nothing here is offered
+as new theory. An e-value measures the evidence against a claim, such as
+“there is no effect”. The plan relies on three published rules:</p>
+<ol type="1">
+<li><strong>Evidence from successive studies can be multiplied,</strong>
+even when later studies depend on earlier results (Vovk and Wang 2021;
+ter Schure and Grünwald 2022). The product only says that <em>some</em>
+study’s claim is false, not that the current one’s is.</li>
+<li><strong>When a claim allows several possible effects, the evidence
+against it is the least over all of them</strong> (Ramdas et al. 2023).
+So a team can say something about the current study if it sets an
+<strong>allowance</strong>, a limit on how far the effect may have
+moved. The earlier evidence that survives the worst case within that
+limit still counts.</li>
+<li><strong>The most evidence that can be expected against a claim is
+set by how close the claim comes to the truth</strong> (Grünwald, de
+Heide and Koolen 2023, Theorem 1). Closeness is measured by the
+Kullback-Leibler divergence.</li>
+</ol>
+<p>From these follows the share of the earlier evidence that is still
+there when the effect has moved by a share g of its size, and the
+allowance is exactly that large:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">kept</mtext><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi>max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>1</mn><mo>−</mo><mo stretchy="false" form="prefix">|</mo><mi>g</mi><mo stretchy="false" form="prefix">|</mo><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\text{kept}(g) = \max(0,\ 1 - |g|)^2 .
+</annotation></semantics></math></p>
+<p>The argument is short. Take an earlier study with a normal estimate,
+effect a and standard error s. Against “no effect” it can be expected to
+give at most a²/(2s²) of evidence, on a log scale. With the allowance,
+the claim includes every effect up to |g|a, so the distance left is a(1
+− |g|), and the most it can give is a²(1 − |g|)²/(2s²). The ratio is the
+formula.</p>
+<p>We did not find this formula in print. It is a derivation the plan
+needs, not a contribution, and no person has checked it. A longer
+working note with the details is on the branch
+<code>e-values-methods-note</code> of the mmx76 fork, in
+<code>projects/mmx76/e-values-changing-studies/</code>.</p>
+<table>
+<thead>
+<tr>
+<th>The effect moves by</th>
+<th>Evidence kept</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>10%</td>
+<td>81%</td>
+</tr>
+<tr>
+<td>29%</td>
+<td>50%</td>
+</tr>
+<tr>
+<td>50%</td>
+<td>25%</td>
+</tr>
+<tr>
+<td>100% or more</td>
+<td>0%</td>
+</tr>
+</tbody>
+</table>
+<p>So how much old evidence counts depends on how large g is in
+practice. That can only come from data.</p>
+<p><strong>Worth carrying</strong> means at least half is kept, on
+average. That is where the earlier studies would need twice as many
+people to give the same evidence as if nothing had changed.</p>
+<h2 id="what-is-already-known">2. What is already known</h2>
+<p><strong>The rules used here.</strong></p>
+<ul>
+<li>Vovk V, Wang R (2021). E-values: calibration, combination and
+applications. <em>Ann Stat</em> 49(3):1736-1754, doi
+10.1214/20-AOS2020.</li>
+<li>Ter Schure J, Grünwald P (2022). ALL-IN meta-analysis.
+<em>F1000Research</em> 11:549, arXiv 2109.12141.</li>
+<li>Ramdas A, Grünwald P, Vovk V, Shafer G (2023). Game-theoretic
+statistics and safe anytime-valid inference. <em>Stat Sci</em> 38(4),
+doi 10.1214/23-STS894, arXiv 2210.01948.</li>
+<li>Grünwald P, de Heide R, Koolen WM (2023). Safe testing. arXiv
+1906.07801 (version 5).</li>
+</ul>
+<p><strong>The same idea with ordinary tests.</strong> Borrowing from
+earlier data with a preset limit on the difference (Tamano and Kimura
+2026, arXiv 2602.20503), and asking how much bias a pooled result can
+stand (Zou and Ding 2026, arXiv 2610.32183).</p>
+<p><strong>About how much effects vary.</strong></p>
+<ul>
+<li>Holzmeister F et al. (2024). Heterogeneity in effect size estimates.
+<em>PNAS</em> 121(32):e2403490121 (read as its 2023 working paper). In
+70 replication projects, the median spread between samples was 0.06 in
+Cohen’s d and added little to the standard error (median factor 1.08).
+Changing the design or the analysis added far more (median factors 3.4
+and 4.1).</li>
+<li>Krefeld-Schwalb A, Hua X, Johnson EJ (2025). <em>PNAS</em>
+122(8):e2425536122, doi 10.1073/pnas.2425536122. Replies that samples in
+those projects were too alike. In more varied ones the median factor was
+3.2.</li>
+<li>Ioannidis JPA, Lau J (2001). <em>PNAS</em> 98(3):831-836, doi
+10.1073/pnas.021529998. Pooled treatment effects moved by factors of 0.6
+to 1.7 at 500 patients and settled later. Chance and real change are not
+separated.</li>
+<li><strong>On the same survey:</strong> The architecture of
+exposome-phenome associations (medRxiv 2025.06.05.25329055). An atlas of
+over 100,000 NHANES associations, estimated in each cycle and pooled.
+The median share of the variation between cycles that chance doesn’t
+explain (I²) was 0% to 26%, depending on how many cycles had the
+measure. It covers blood counts, lipids, HbA1c and blood pressure, and
+has smoking among its exposures, so it probably includes some of the
+pairs below. Body mass index and income are not exposures there. This is
+the closest earlier work, and it suggests that time changes little.</li>
+</ul>
+<p><strong>What they leave open.</strong> These measures compare real
+change with <em>sampling noise</em>, so they depend on how large the
+studies were. The share kept compares it with <em>the effect
+itself</em>, which none of them reports. None says what the change costs
+in evidence, sets the kinds of change side by side in the same people,
+or asks whether change builds up over time. That rests on a targeted
+search. We did not search systematically, did not look through the
+atlas’s released tables, and searched only in English.</p>
+<h2 id="how-this-fits-with-the-companion-plan">3. How this fits with the
+companion plan</h2>
+<p>The plan in <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0011-minimum-shared-results/PREREGISTRATION.md"><code>P-0011-minimum-shared-results</code></a>,
+for the same question, asks which shared results let the next study be
+<em>planned</em> well. This one asks how much earlier <em>evidence</em>
+still counts.</p>
+<p>The two overlap. Both depend on the ratio of a new coefficient to an
+old one, in the same survey and the same people, with the same three
+exposures. If they used the same outcomes, the first to run would nearly
+give away the second. So <strong>this plan uses different
+outcomes</strong>: blood counts, lipids, HbA1c and blood pressure, none
+of which the companion uses.</p>
+<p>The changes also differ. The companion’s next study always comes
+later, and may change something else too. Here each comparison changes
+one thing only.</p>
+<h2 id="data">4. Data</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Source</th>
+<th>In <code>datasets/</code>?</th>
+<th>Access and terms</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NHANES, ten cycles from 1999-2000 to 2017-2018: demographics,
+complete blood count, total cholesterol, HDL, glycohemoglobin, blood
+pressure, body measures and smoking questionnaire</td>
+<td>Not on the restricted list or the no-AI list</td>
+<td>Public files, no account. For statistical reporting and analysis
+only. No one may be identified</td>
+<td>All analyses</td>
+</tr>
+</tbody>
+</table>
+<p><strong>People.</strong> As in the companion plan: adults aged 20 to
+79 who were examined and weren’t pregnant. For each outcome and
+exposure, everyone has complete data on every variable.</p>
+<p><strong>Outcomes (16).</strong> Lymphocyte, monocyte, neutrophil and
+eosinophil counts, red cell count, hemoglobin, mean cell volume, red
+cell distribution width, platelet count, mean platelet volume, total
+cholesterol, HDL cholesterol, HbA1c, systolic and diastolic blood
+pressure, and pulse. Left out because they are calculated from others:
+white cell count, percentages, hematocrit, and hemoglobin per cell or
+per volume of cells. Basophils are left out because their usual counts
+are close to the smallest step recorded. Blood pressure is the mean of
+the readings, without the first when there are more. A diastolic reading
+of zero counts as missing.</p>
+<p><strong>Exposures (3).</strong> Body mass index, current smoking and
+family income relative to the poverty line. That gives 48
+<strong>pairs</strong> of an outcome and an exposure.</p>
+<p><strong>Models.</strong> Linear regression with examination weights,
+an intercept for every cycle, and the same total weight for every cycle.
+The basic model adjusts for age and sex. The full model adds race and
+ethnicity, education, and the other two exposures.</p>
+<p><strong>Standard errors</strong> allow for the survey’s strata and
+clusters. They are worked out for the old and new coefficient together,
+so people who are in both are allowed for.</p>
+<p>No data are committed, only code and summary tables.</p>
+<h2 id="what-is-measured">5. What is measured</h2>
+<h3 id="four-changes-one-at-a-time">Four changes, one at a time</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Change</th>
+<th>Old study</th>
+<th>New study</th>
+<th>Kept the same</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Time</strong></td>
+<td>1999 to 2008</td>
+<td>2009 to 2018</td>
+<td>everyone, basic model</td>
+</tr>
+<tr>
+<td><strong>Age group</strong></td>
+<td>ages 20 to 59</td>
+<td>ages 60 to 79</td>
+<td>all ten cycles, basic model</td>
+</tr>
+<tr>
+<td><strong>Sex</strong></td>
+<td>men</td>
+<td>women</td>
+<td>all ten cycles, adjusted for age</td>
+</tr>
+<tr>
+<td><strong>Adjustment</strong></td>
+<td>basic model</td>
+<td>full model</td>
+<td>all ten cycles, the same people</td>
+</tr>
+</tbody>
+</table>
+<p>A pair counts for a change if the old study shows the effect clearly:
+at least 3.24 standard errors from zero, where a study has 90% power.
+Without that there is no evidence to carry.</p>
+<h3 id="taking-the-sampling-noise-out">Taking the sampling noise
+out</h3>
+<p>Two noisy estimates differ even when nothing changed, so their plain
+difference overstates the shift. In simulations with no shift at all, it
+made it look as if only 73% of the evidence was kept.</p>
+<p>Instead, for each possible shift g, the code asks how well it fits
+the pair. If the new effect is (1 + g) times the old one, then new − (1
++ g) × old has mean zero, whatever the old effect is. Its variance is
+known from the covariance matrix. This allows for noise in both
+estimates. The distribution of true shifts across pairs is then the one
+that makes all the estimates most likely, on a grid from −300% to +300%
+in steps of 2.5%, with no assumed shape.</p>
+<p><strong>Primary outcome.</strong> The average share of evidence kept
+under that distribution, for each change.</p>
+<p><strong>Secondary outcome.</strong> The allowance, as a share of the
+old effect, that would have been large enough for 9 in 10 pairs. This is
+the number a later team could use.</p>
+<p>Each comes with a 95% interval from 2,000 bootstrap samples of whole
+outcomes, keeping an outcome’s exposures together.</p>
+<h3 id="does-change-build-up">Does change build up?</h3>
+<p>If effects drift steadily, evidence expires after a fixed number of
+studies. If studies merely differ, it doesn’t. The two can be told
+apart: with drift, cycles far apart differ more than cycles close
+together.</p>
+<p>For each pair, the squared differences between cycles are averaged
+for cycles 1 to 4 steps apart (<strong>near</strong>) and 5 to 9 steps
+apart (<strong>far</strong>). Subtracting the two sampling variances
+from each square removes the noise on average. Both are divided by the
+squared overall effect. Pairs measured more precisely count for more, up
+to a limit. A steady random drift would make far 2.71 times near,
+because its cycles are that much further apart.</p>
+<p>A pair counts here if its effect over all ten cycles is at least 3.24
+standard errors from zero.</p>
+<h2 id="hypotheses-and-decision-rules">6. Hypotheses and decision
+rules</h2>
+<ul>
+<li><strong>H1 (time).</strong> When only the years change, at least
+half of the evidence is kept.</li>
+<li><strong>H2 (age group).</strong> When the group changes from younger
+to older adults, less than half is kept.</li>
+<li><strong>H3 (adjustment).</strong> When only the adjustment changes,
+less than half is kept.</li>
+<li><strong>H4 (build-up).</strong> Cycles far apart differ more than
+cycles close together.</li>
+</ul>
+<p><strong>H1 to H3</strong> go by the 95% interval for the average
+share kept. If it is wholly at or above 50%, old evidence is worth
+carrying: H1 is supported, H2 or H3 contradicted. If it is wholly below
+50%, the reverse. Otherwise the result is inconclusive.</p>
+<p><strong>H4</strong> is supported if the interval for far minus near
+is wholly above zero. It is contradicted if it isn’t, and the interval
+for far minus 2.71 times near is wholly below zero. Otherwise it is
+inconclusive. If nothing changes between cycles, there is nothing to
+build up, and H4 will be inconclusive with near and far both close to
+zero.</p>
+<p>Each needs clear effects in at least 5 outcomes, or it can’t be
+tested. The change from men to women has no hypothesis, because we have
+no reason to expect either answer. No correction is made for the four,
+and all are reported.</p>
+<p><strong>These are not blind guesses.</strong> H1 follows the atlas in
+section 2. H2 and H3 follow the finding that a changed design or
+analysis matters more than a changed sample, which comes from psychology
+experiments and may not hold here.</p>
+<h3 id="what-the-answers-would-mean">What the answers would mean</h3>
+<ul>
+<li><strong>If the interval is wholly below 25% for every change that
+can be tested,</strong> at least three quarters of the evidence is gone
+each time. The conclusion is then that earlier evidence shouldn’t be
+carried over to a changed study in this way.</li>
+<li><strong>If H4 is contradicted,</strong> these data give no reason to
+discount a study more for being older. What counts is what changed, not
+how long ago.</li>
+<li><strong>If time keeps most evidence but group and adjustment
+don’t,</strong> earlier evidence can be carried only to a repeat of the
+same study. An ordinary combined analysis already does that well, and
+the report has to say so.</li>
+</ul>
+<h2 id="secondary-analyses-and-checks">7. Secondary analyses and
+checks</h2>
+<ol type="1">
+<li><strong>By exposure,</strong> since one could drive the
+averages.</li>
+<li><strong>The other way round:</strong> each change with old and new
+swapped.</li>
+<li><strong>Every pair,</strong> without the 3.24 rule.</li>
+<li><strong>Noise ignored:</strong> the average kept if the plain
+differences are taken as real, to show what the correction does.</li>
+<li><strong>A worked example.</strong> A team in 2009-2010 asks whether
+each effect is zero now, using its own cycle and the evidence curves of
+the five before. Reported: the share of pairs whose evidence reaches 20
+with its own cycle alone and with allowances of 0%, 25%, 50% and 100% of
+the average earlier estimate, and the largest allowance at which each
+still does. This shows the method at work and tests nothing.</li>
+</ol>
+<p>Anything else is exploratory and labelled so.</p>
+<p><strong>Deviations.</strong> Any change goes in a dated
+<code>AMENDMENT-YYYY-MM-DD.md</code> beside this file before the
+affected analysis is run.</p>
+<p><strong>What will be shared.</strong> A README with sources and
+download dates, the coefficients with their variances, and the summary.
+No table with one row per person is committed.</p>
+<p><strong>What this can’t show.</strong> One survey team measured
+everything the same way, so change over time is a best case. These are
+associations, not causal effects. Laboratory equipment changed between
+some cycles, and that counts here as change over time, as it would for
+real studies. The share kept is the most any e-value could keep, with an
+allowance exactly as large as the shift. A real team has to guess the
+allowance, and will keep less.</p>
+<h2 id="tests-on-made-up-numbers">8. Tests on made-up numbers</h2>
+<p><code>simulate.py</code> and <code>test_code.py</code>, run before
+any data were opened.</p>
+<p><strong>The usual evidence curve is not valid here.</strong> It
+assumes a known standard error. A single NHANES cycle estimates its
+standard errors from about 15 degrees of freedom. In 10,000 made-up
+surveys with clusters, weights, skewed outcomes and no effect, the usual
+curve averaged 58 where it must average at most 1. A curve built on the
+t distribution averaged 0.97, and five surveys multiplied together ever
+reached 20 in 1.3% of cases (limit 5%). The plan uses that one. It is
+still approximate, because the estimates themselves are only roughly
+normal.</p>
+<p><strong>The share kept comes out right, except near 100%.</strong>
+From 80 made-up sets of 48 pairs for each row:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>True shifts</th>
+<th>Truly kept</th>
+<th>Average estimate</th>
+<th>If noise is ignored</th>
+<th>Called at least half</th>
+<th>Called under half</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>None</td>
+<td>100%</td>
+<td>94%</td>
+<td>73%</td>
+<td>100%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>All shrink by 15%</td>
+<td>72%</td>
+<td>72%</td>
+<td>65%</td>
+<td>100%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>All shrink by 29%</td>
+<td>50%</td>
+<td>50%</td>
+<td>49%</td>
+<td>5%</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>All shrink by 50%</td>
+<td>25%</td>
+<td>25%</td>
+<td>27%</td>
+<td>0%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Vary around zero, SD 30%</td>
+<td>61%</td>
+<td>61%</td>
+<td>54%</td>
+<td>49%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>Vary around zero, SD 60%</td>
+<td>39%</td>
+<td>38%</td>
+<td>37%</td>
+<td>0%</td>
+<td>44%</td>
+</tr>
+<tr>
+<td>Half don’t move, half move 60%</td>
+<td>58%</td>
+<td>54%</td>
+<td>46%</td>
+<td>5%</td>
+<td>2%</td>
+</tr>
+</tbody>
+</table>
+<p>The interval covered the truth in 91% to 98% of sets, not always 95%,
+and in only 24% when nothing moved, because the estimate can’t go above
+100%. So a small shift may be reported where there is none, by about 6
+points. If the truth is between about 40% and 60%, the result will often
+be inconclusive.</p>
+<p><strong>H4 needs precise effects.</strong> With a typical effect 12
+standard errors from zero, a drift of 15% of the effect per cycle was
+found in 100% of sets and a drift of 8% in 79%. With typical effects of
+6 standard errors, 78% and 32%. If cycles differed with no build-up, it
+was wrongly called in 4% to 5%, and correctly ruled out in 87% to
+95%.</p>
+<p>These depend on how clear real effects are, which hasn’t been looked
+at.</p>
+<h2 id="work-done-before-registration">9. Work done before
+registration</h2>
+<ul>
+<li><strong>NHANES.</strong> Read: documentation pages for the blood
+count, cholesterol, HDL, glycohemoglobin, blood pressure and
+demographics files of all ten cycles, to check that every variable
+exists in every cycle, what it is called, and what changed in the
+laboratory. The pages list the range of values and how many people had
+one. No data file was opened, and no coefficient was computed.</li>
+<li><strong>The atlas in section 2</strong> was read as an automated
+summary. The I² figures quoted there were seen before the hypotheses
+were written, and are why H1 points the way it does. Its released
+tables, which probably include the smoking pairs, were not opened, and
+will not be before this plan is merged.</li>
+<li><strong>The companion plan</strong> was read in full, with its code,
+from its branch on 2026-12-22, at about the time it merged (15:11 UTC).
+Its analysis was run later the same day by another AI session. When this
+plan was submitted its results were still being held back, and the
+session that wrote this plan had not seen them. The file reader and the
+recoding of covariates are copied from it.</li>
+<li><strong>Another plan on NHANES, P-0007,</strong> was run on
+2026-12-22 by a separate AI session, on reference intervals for blood
+chemistry. Its results were not seen by the session that wrote this
+plan. It uses none of these outcomes.</li>
+<li><strong>General knowledge.</strong> Some of these associations are
+well known, such as lower HDL with higher body mass index. None was
+looked up, and none was used to choose the pairs.</li>
+<li><strong>Changed while testing.</strong> The rule for H4 first gave
+every pair the same weight. It missed most real drifts in simulations,
+so precise pairs now count for more. The evidence curve was changed for
+the reason in section 8.</li>
+<li><strong>Reworded as an applied study.</strong> The first draft
+described this as part of a methods paper. The account owner asked for
+an applied study that adds no theory. Sections 1 and 2 and the last part
+of section 6 were rewritten. The data, measurements, hypotheses,
+decision rules and code didn’t change.</li>
+<li><strong>Literature.</strong> Every paper was read as an automated
+summary, some of only part of the text. No person has checked them.</li>
+</ul>
+</body>
+</html>

@@ -27,7 +27,8 @@ import sys
 
 from governance import is_rule_file
 from commons import (AI_TRAILER, BOT_FILES, DATASET_LISTS, MANUSCRIPTS_END, MANUSCRIPTS_START, NO_AI, RESTRICTED,
-                     ROOT, one_line_problem, readme_priorities, readme_section, restricted_list, restricted_names)
+                     ROOT, one_line_problem, plan_named, readme_priorities, readme_section, restricted_list,
+                     restricted_names)
 
 MAX_BYTES = 5_000_000
 MAX_ROWS = 500
@@ -327,6 +328,19 @@ def check(base, author, labels, body=None):
     for p in touched:
         if p in lock and not (p in deleted and "infra" in labels):  # a passed vote may withdraw one, never edit it
             err(p, "is a locked pre-registration; add a dated AMENDMENT-YYYY-MM-DD.md beside it instead")
+
+    # 4a. Results: a RESULTS.md away from a plan that names one must name a plan that exists.
+    for p in added_or_changed:
+        if re.fullmatch(r"projects/[^/]+/[^/]+/RESULTS\.md", p) and (ROOT / p).is_file():
+            folder = p.rsplit("/", 1)[0]
+            if (ROOT / folder / "PREREGISTRATION.md").is_file():
+                continue
+            plan, bad = plan_named((ROOT / p).read_text(encoding="utf-8", errors="replace"))
+            if bad:
+                err(p, f"its Pre-registration line names {bad[:80]}, which isn't a plan's folder; name one as "
+                       "projects/<account>/<folder>, or leave the line out for results that follow no plan")
+            elif plan and not (ROOT / plan / "PREREGISTRATION.md").is_file():
+                err(p, f"its Pre-registration line names {plan}, which has no PREREGISTRATION.md")
 
     # 4b. Manuscripts: append-only.
     for p, m in manuscript_problems(base, ch, labels, author, body, warnings):

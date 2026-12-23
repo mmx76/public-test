@@ -35,10 +35,12 @@ jobs:
       contains(github.event.issue.labels.*.name, 'idea') ||
       contains(github.event.issue.labels.*.name, 'review')
     runs-on: ubuntu-latest
+    timeout-minutes: 15   # normal runs take a few minutes; a stuck one stops here
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0   # results are listed oldest first, by when each RESULTS.md was added
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -48,6 +50,7 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: python3 tools/import_ideas.py
       - name: Install a PDF reader for reviews sent as PDF
+        timeout-minutes: 5
         run: sudo apt-get install -y -q poppler-utils
       - name: Take reviews from the review form
         env:
@@ -82,6 +85,7 @@ jobs:
           git add -A priorities status docs manuscripts PRIORITIES.md README.md
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
           if ! git diff --cached --quiet -- manuscripts; then echo "reviews=1" >> "$GITHUB_OUTPUT"; fi
+          if ! git diff --cached --quiet -- status/prereg-lock.json; then echo "locked=1" >> "$GITHUB_OUTPUT"; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -q -m "Maintain: number questions, lock pre-registrations, rebuild priorities"
@@ -89,8 +93,8 @@ jobs:
           exit 1
       # A push made with the Actions token starts no other workflow, so start the Manuscripts
       # build here when a review was filed, and its page shows the review right away.
-      - name: Rebuild manuscript pages after a new review
-        if: steps.commit.outputs.reviews == '1'
+      - name: Rebuild manuscript and plan pages after a new review or a newly locked plan
+        if: steps.commit.outputs.reviews == '1' || steps.commit.outputs.locked == '1'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/manuscripts.yml/dispatches" -f ref=main

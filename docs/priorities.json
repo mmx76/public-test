@@ -23,6 +23,7 @@
      "user": "mmx76",
      "folder": "P-0001-protected-covariate-false-positives",
      "status": "In progress",
+     "results": [],
      "manuscripts": [
       "P-0001-protected-covariate-false-positives"
      ],
@@ -53,6 +54,7 @@
      "user": "mmx76",
      "folder": "P-0002-late-birth-maternal-cognition",
      "status": "Planned",
+     "results": [],
      "manuscripts": [],
      "locked": "2026-12-20T06:10:34+00:00"
     }
@@ -105,6 +107,7 @@
      "user": "mmx76",
      "folder": "P-0005-trials-building-on-trials",
      "status": "In progress",
+     "results": [],
      "manuscripts": [
       "P-0005-trials-building-on-trials"
      ],
@@ -112,6 +115,18 @@
     }
    ],
    "rank": 5
+  },
+  {
+   "id": "P-0013",
+   "question": "How far are we from inventing teleportation?",
+   "path": "priorities/P-0013.md",
+   "votes": 1,
+   "accounts": [],
+   "closed": false,
+   "issue": "https://github.com/sci-commons/public-test/issues/84",
+   "discussion": "https://github.com/sci-commons/public-test/discussions/85",
+   "preregistrations": [],
+   "rank": 6
   },
   {
    "id": "P-0006",
@@ -123,7 +138,7 @@
    "issue": "https://github.com/sci-commons/public-test/issues/42",
    "discussion": "https://github.com/sci-commons/public-test/discussions/43",
    "preregistrations": [],
-   "rank": 6
+   "rank": 7
   },
   {
    "id": "P-0007",
@@ -147,11 +162,12 @@
      "user": "mmx76",
      "folder": "P-0007-verify-reference-interval",
      "status": "Planned",
+     "results": [],
      "manuscripts": [],
      "locked": "2026-12-22T00:40:54+00:00"
     }
    ],
-   "rank": 7
+   "rank": 8
   },
   {
    "id": "P-0008",
@@ -175,11 +191,12 @@
      "user": "mmx76",
      "folder": "P-0008-calibrate-brain-chart",
      "status": "Planned",
+     "results": [],
      "manuscripts": [],
      "locked": "2026-12-22T16:35:08+00:00"
     }
    ],
-   "rank": 8
+   "rank": 9
   },
   {
    "id": "P-0009",
@@ -191,7 +208,7 @@
    "issue": "https://github.com/sci-commons/public-test/issues/72",
    "discussion": "https://github.com/sci-commons/public-test/discussions/73",
    "preregistrations": [],
-   "rank": 9
+   "rank": 10
   },
   {
    "id": "P-0010",
@@ -203,7 +220,7 @@
    "issue": "https://github.com/sci-commons/public-test/issues/75",
    "discussion": "https://github.com/sci-commons/public-test/discussions/76",
    "preregistrations": [],
-   "rank": 10
+   "rank": 11
   },
   {
    "id": "P-0011",
@@ -212,8 +229,15 @@
    "votes": 0,
    "accounts": [
     {
+     "user": "mir88cee",
+     "folders": [
+      "projects/mir88cee/P-0011-how-much-sharing"
+     ]
+    },
+    {
      "user": "mmx76",
      "folders": [
+      "projects/mmx76/P-0011-how-much-sharing",
       "projects/mmx76/P-0011-lasting-evidence",
       "projects/mmx76/P-0011-minimum-shared-results"
      ]
@@ -224,10 +248,32 @@
    "discussion": "https://github.com/sci-commons/public-test/discussions/79",
    "preregistrations": [
     {
+     "path": "projects/mmx76/P-0011-how-much-sharing",
+     "user": "mmx76",
+     "folder": "P-0011-how-much-sharing",
+     "status": "Results posted",
+     "results": [
+      {
+       "path": "projects/mir88cee/P-0011-how-much-sharing/RESULTS.md",
+       "user": "mir88cee",
+       "added": "2026-12-22T19:33:46Z"
+      }
+     ],
+     "manuscripts": [],
+     "locked": "2026-12-22T17:13:30+00:00"
+    },
+    {
      "path": "projects/mmx76/P-0011-lasting-evidence",
      "user": "mmx76",
      "folder": "P-0011-lasting-evidence",
-     "status": "Planned",
+     "status": "Results posted",
+     "results": [
+      {
+       "path": "projects/mmx76/P-0011-lasting-evidence/RESULTS.md",
+       "user": "mmx76",
+       "added": "2026-12-22T16:47:26Z"
+      }
+     ],
      "manuscripts": [],
      "locked": "2026-12-22T16:25:22+00:00"
     },
@@ -235,12 +281,19 @@
      "path": "projects/mmx76/P-0011-minimum-shared-results",
      "user": "mmx76",
      "folder": "P-0011-minimum-shared-results",
-     "status": "Planned",
+     "status": "Results posted",
+     "results": [
+      {
+       "path": "projects/mmx76/P-0011-minimum-shared-results/RESULTS.md",
+       "user": "mmx76",
+       "added": "2026-12-22T16:47:01Z"
+      }
+     ],
      "manuscripts": [],
      "locked": "2026-12-22T15:11:39+00:00"
     }
    ],
-   "rank": 11
+   "rank": 12
   },
   {
    "id": "P-0012",
@@ -251,18 +304,6 @@
    "closed": false,
    "issue": "https://github.com/sci-commons/public-test/issues/81",
    "discussion": "https://github.com/sci-commons/public-test/discussions/82",
-   "preregistrations": [],
-   "rank": 12
-  },
-  {
-   "id": "P-0013",
-   "question": "How far are we from inventing teleportation?",
-   "path": "priorities/P-0013.md",
-   "votes": 0,
-   "accounts": [],
-   "closed": false,
-   "issue": "https://github.com/sci-commons/public-test/issues/84",
-   "discussion": "https://github.com/sci-commons/public-test/discussions/85",
    "preregistrations": [],
    "rank": 13
   },
@@ -289,6 +330,59 @@
    "discussion": "https://github.com/sci-commons/public-test/discussions/91",
    "preregistrations": [],
    "rank": 15
+  },
+  {
+   "id": "P-0016",
+   "question": "Should we continually update lab limits as samples come in?",
+   "path": "priorities/P-0016.md",
+   "votes": 0,
+   "accounts": [
+    {
+     "user": "mmx76",
+     "folders": [
+      "projects/mmx76/P-0016-update-lab-limits"
+     ]
+    }
+   ],
+   "closed": false,
+   "issue": "https://github.com/sci-commons/public-test/issues/101",
+   "discussion": "https://github.com/sci-commons/public-test/discussions/102",
+   "preregistrations": [
+    {
+     "path": "projects/mmx76/P-0016-update-lab-limits",
+     "user": "mmx76",
+     "folder": "P-0016-update-lab-limits",
+     "status": "Planned",
+     "results": [],
+     "manuscripts": [],
+     "locked": "2026-12-22T17:59:19+00:00"
+    }
+   ],
+   "rank": 16
+  },
+  {
+   "id": "P-0017",
+   "question": "How early can you determine if a study/trial is doomed to fail?",
+   "path": "priorities/P-0017.md",
+   "votes": 0,
+   "accounts": [],
+   "closed": false,
+   "issue": "https://github.com/sci-commons/public-test/issues/106",
+   "discussion": "https://github.com/sci-commons/public-test/discussions/107",
+   "preregistrations": [],
+   "rank": 17
+  },
+  {
+   "id": "P-0018",
+   "question": "For a given budget and fixed outcome, what data should be collected to maximally explain the outcome?",
+   "path": "priorities/P-0018.md",
+   "votes": 0,
+   "accounts": [],
+   "closed": false,
+   "issue": "https://github.com/sci-commons/public-test/issues/109",
+   "discussion": "https://github.com/sci-commons/public-test/discussions/110",
+   "preregistrations": [],
+   "rank": 18
   }
  ]
 }

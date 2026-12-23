@@ -23,6 +23,7 @@ jobs:
       github.event.issue.pull_request && startsWith(github.event.comment.body, '/revert') &&
       github.event.comment.user.type != 'Bot'
     runs-on: ubuntu-latest
+    timeout-minutes: 10   # normal runs take a few minutes; a stuck one stops here
     steps:
       - uses: actions/checkout@v4
         with:
