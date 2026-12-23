@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>P-0005-trials-building-on-trials: pre-registration</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    :root { color-scheme: light dark; --muted: #6b7280; --line: #d1d5db; --accent: #2563eb; --soft: rgba(37,99,235,.07); }
+    html { color: CanvasText; background: Canvas; }
+    body { font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 42rem; margin: 2rem auto;
+           padding: 0 1.1rem 4rem; hyphens: auto; overflow-wrap: break-word; }
+    header#title-block-header h1.title { font-size: 1.9rem; line-height: 1.25; margin: .6rem 0 1rem; }
+    h1, h2, h3, h4 { line-height: 1.3; }
+    h1 { font-size: 1.55rem; margin-top: 2.6rem; }
+    h2 { font-size: 1.3rem; margin-top: 2.4rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+    h3 { font-size: 1.08rem; margin-top: 1.8rem; }
+    a { color: var(--accent); }
+    a:visited { color: var(--accent); }
+    blockquote { margin: 1.2rem 0; padding: .6rem 1rem; border-left: 3px solid var(--accent); background: var(--soft); color: inherit; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; display: block; overflow-x: auto; }
+    th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-weight: 600; color: var(--muted); }
+    img { max-width: 100%; height: auto; }
+    figure { margin: 1.5rem 0; } figcaption { color: var(--muted); font-size: .92rem; margin-top: .4rem; }
+    code { font-size: .9em; } pre { overflow-x: auto; padding: .8rem; border: 1px solid var(--line); border-radius: .4rem; }
+    .csl-entry { margin: .5rem 0; padding-left: 1.5em; text-indent: -1.5em; }
+    nav.ms { border: 1px solid var(--line); border-radius: .6rem; padding: .9rem 1rem; margin: 0 0 2rem; font-size: .95rem; line-height: 1.5; }
+    nav.ms p { margin: .45rem 0; }
+    nav.ms .crumb { color: var(--muted); font-size: .9rem; margin-top: 0; }
+    nav.ms .tags span { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                        background: var(--soft); font-size: .88rem; }
+    nav.ms .actions a { display: inline-block; margin: .2rem .35rem .2rem 0; padding: .5rem .8rem; min-height: 2.6rem;
+                        box-sizing: border-box; border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; }
+    nav.ms .actions a:hover, nav.ms .actions a:focus { background: var(--accent); color: #fff; }
+    nav.ms .tags a.badge { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                          border: 1px solid var(--accent); font-size: .88rem; text-decoration: none; }
+    nav.ms .how { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: .6rem 0; padding: .4rem 0; }
+    nav.ms .how-title { font-weight: 600; margin: .3rem 0; }
+    nav.ms .step { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .7rem; margin: .45rem 0; }
+    nav.ms .step a { display: inline-block; padding: .5rem .8rem; min-height: 2.6rem; box-sizing: border-box;
+                     border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; white-space: nowrap; }
+    nav.ms .step a:hover, nav.ms .step a:focus { background: var(--accent); color: #fff; }
+    nav.ms .step span { flex: 1 1 16rem; font-size: .9rem; }
+    nav.ms .meta, nav.ms details { color: var(--muted); font-size: .9rem; }
+    nav.ms details p { color: CanvasText; }
+    nav.ms summary { cursor: pointer; }
+    @media (max-width: 600px) { body { font-size: 16px; margin-top: 1rem; } header#title-block-header h1.title { font-size: 1.55rem; } }
+    @media print { nav.ms { display: none; } body { max-width: none; font-size: 11pt; } }
+  </style>
+</head>
+<body>
+<nav class="ms"><p class="crumb"><a href="../../../">Scientific Commons</a> · pre-registration by mmx76</p>
+<p><b>P-0005:</b> How can knowledge be accumulated instead of owned, forgotten, and rediscovered?</p>
+<p class="tags"><span>In progress</span><span>locked 2026-12-20</span></p>
+<p>Manuscripts: <a href="../../../manuscripts/P-0005-trials-building-on-trials/">P-0005-trials-building-on-trials</a></p>
+<p class="meta"><a href="https://github.com/sci-commons/public-test/tree/main/projects/mmx76/P-0005-trials-building-on-trials">All files on GitHub</a> · <a href="https://github.com/sci-commons/public-test/commits/main/projects/mmx76/P-0005-trials-building-on-trials/PREREGISTRATION.md">history</a>. The plan locked when it merged; changes come as dated amendments below it.</p></nav>
+<h1
+id="pre-registration-do-new-clinical-trials-build-on-earlier-trials-of-the-same-treatment">Pre-registration:
+Do new clinical trials build on earlier trials of the same
+treatment?</h1>
+<p>Question: <a
+href="https://github.com/sci-commons/public-test/blob/main/priorities/P-0005.md">P-0005</a>,
+“How can knowledge be accumulated instead of owned, forgotten, and
+rediscovered?”</p>
+<p>Written by: AI (drafted by Claude for the account that opens the pull
+request). No person has run any part of this plan yet.</p>
+<p>Status of the data: no trial reference list or citation outcome has
+been looked at. Registry records were downloaded once for the counts in
+section 8. The plan was written from published papers and the data
+providers’ public documentation only. Section 8 lists everything done
+before registration.</p>
+<h2 id="what-the-question-means-here">1. What the question means
+here</h2>
+<p>P-0005 asks how knowledge can be accumulated instead of forgotten and
+rediscovered. Before asking how, it helps to measure how often
+accumulation fails, in a field where it should be easiest to see.
+Randomized trials of the same treatment for the same condition are that
+field: each new trial has a clear set of earlier trials it could build
+on, and the results can be pooled.</p>
+<p>This plan measures two kinds of failure:</p>
+<ol type="1">
+<li><strong>Forgetting.</strong> A new trial’s report does not cite the
+earlier trials of the same question. Measured by the prior research
+citation index (Robinson and Goodman 2011): the share of earlier trials
+of the same treatment for the same condition, published at least one
+year before, that the new report cites.</li>
+<li><strong>Rediscovery.</strong> Trials keep enrolling people after the
+pooled evidence already answered the question. Measured as the number of
+trials and participants randomized after a cumulative meta-analysis
+first crossed a pre-set boundary.</li>
+</ol>
+<p>A third part of the question, knowledge that is “owned”, is touched
+only descriptively (D1): how often trials say they will share individual
+participant data.</p>
+<p>This is an observational, meta-research study. It describes the
+literature and makes no causal claim about why reports cite what they
+cite.</p>
+<h2 id="what-is-already-known">2. What is already known</h2>
+<ul>
+<li>Robinson KA, Goodman SN (2011). A systematic examination of the
+citation of prior research in reports of randomized, controlled trials.
+<em>Annals of Internal Medicine</em> 154(1):50-55.
+doi:10.7326/0003-4819-154-1-201101040-00007. Across 227 meta-analyses
+(1,523 trials published 1963 to 2004), trial reports cited a median 21%
+of the earlier trials they could have cited. The median number cited was
+2, and it did not rise as the number of citable trials grew. Reports
+after 2000 cited more than earlier ones.</li>
+<li>Fergusson D, Glass KC, Hutton B, Shapiro S (2005). Randomized
+controlled trials of aprotinin in cardiac surgery: could clinical
+equipoise have stopped the bleeding? <em>Clinical Trials</em>
+2(3):218-229. In 64 trials of aprotinin, the pooled effect on
+transfusion was settled by the 12th trial (1992), yet trials continued
+for a decade; reports cited a median 20% of earlier trials.</li>
+<li>Lau J, Antman EM, Jimenez-Silva J, Kupelnick B, Mosteller F,
+Chalmers TC (1992). Cumulative meta-analysis of therapeutic trials for
+myocardial infarction. <em>New England Journal of Medicine</em>
+327(4):248-254. Cumulative meta-analysis showed several treatments were
+effective years before textbooks and later trials reflected it.</li>
+</ul>
+<p>The existing estimates come from meta-analyses chosen by hand and
+from trials published before 2005. This plan asks whether the pattern
+holds in trials registered since ClinicalTrials.gov results reporting
+began, using a sample built by rule rather than by hand, and whether it
+has changed over time.</p>
+<h2 id="data">3. Data</h2>
+<h3 id="what-the-analysis-needs">What the analysis needs</h3>
+<p>For each randomized trial: what treatment it tested, for which
+condition, when its main report was published, and the reference list of
+that report. For the rediscovery measure: trial-level outcome counts
+with dates, for sets of trials of one question.</p>
+<h3 id="sources">Sources</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Source</th>
+<th>In <code>datasets/</code>?</th>
+<th>Access and terms</th>
+<th>Use in this plan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ClinicalTrials.gov (registry records via its public API)</td>
+<td>No; a dated note in <code>datasets/clinicaltrials-gov/</code> should
+be added by its own pull request</td>
+<td>Public US government records; anyone may download them. Its terms
+are to be read and quoted in that note before any download</td>
+<td><strong>Primary</strong> (M1): trials, design, MeSH terms, linked
+result publications (PubMed IDs), data sharing statements</td>
+</tr>
+<tr>
+<td>OpenAlex (works and their reference lists)</td>
+<td>No; same as above, <code>datasets/openalex/</code></td>
+<td>CC0</td>
+<td><strong>Primary</strong> (M1): publication dates and reference
+lists, looked up by PubMed ID</td>
+</tr>
+<tr>
+<td><code>metadat</code> R package (open collection of published
+meta-analysis datasets, github.com/wviechtb/metadat)</td>
+<td>No; same as above</td>
+<td>Open source package; its licence is to be quoted in the dataset
+note</td>
+<td><strong>Exploratory only</strong> (M2): trial-level counts with
+publication years</td>
+</tr>
+<tr>
+<td>NIH RePORTER and PubMed</td>
+<td>Yes, <code>nih-reporter</code> (check the terms)</td>
+<td>Public records; automated use needs a terms check</td>
+<td>Not used. PubMed IDs are used only as identifiers to look records up
+in OpenAlex</td>
+</tr>
+<tr>
+<td>All other datasets in <code>datasets/</code></td>
+<td>Yes</td>
+<td>Mixed</td>
+<td>Not used. None holds trial registrations or trial reports</td>
+</tr>
+</tbody>
+</table>
+<p>None of these sources holds data about individual people. All of them
+hold records of trials and publications. No raw downloads will be
+committed. Code and summary tables (counts, medians, model estimates)
+will be, together with the list of registry and publication identifiers
+analysed, since those are public record identifiers and needed to check
+the work. That list must stay under the repository’s 500-row limit per
+table, so it is split into several files if needed.</p>
+<p>Before any analysis, someone must read and quote the
+ClinicalTrials.gov and OpenAlex terms in dataset notes, including what
+they say about automated access and AI tools. If either forbids AI
+tools, only people run code on it.</p>
+<h2 id="sample-for-m1-forgetting">4. Sample for M1 (forgetting)</h2>
+<h3 id="trials">Trials</h3>
+<p>ClinicalTrials.gov records, downloaded once, on one recorded date,
+that are:</p>
+<ul>
+<li>interventional, with allocation “Randomized”;</li>
+<li>primary purpose “Treatment” or “Prevention”;</li>
+<li>linked to at least one reference of type “RESULT” (added by the
+trial’s sponsor) or “DERIVED” (added by ClinicalTrials.gov when a PubMed
+abstract names the trial’s NCT number) with a PubMed ID, published on or
+after the trial’s primary completion date (its start date if none is
+given);</li>
+<li>mapped by ClinicalTrials.gov to at least one intervention MeSH term
+and one condition MeSH term (its derived browse fields, the
+<code>meshes</code> lists, not their ancestors).</li>
+</ul>
+<p>A trial’s <strong>report</strong> is the earliest-published of those
+references, dated by OpenAlex’s publication date. Huser and Cimino
+(2013, <em>PLoS ONE</em> 8(7):e68409) found that sponsor-added links
+cover only a small share of published trials and NCT numbers in
+abstracts a much larger one, which is why both kinds count. The
+validation step below also checks that the chosen reference is the
+trial’s main results report.</p>
+<h3 id="questions-clusters">Questions (clusters)</h3>
+<p>A <strong>question</strong> is one intervention MeSH term paired with
+one condition MeSH term. A trial belongs to every question its MeSH
+terms form. Intervention or condition terms that map to more than 1,000
+eligible trials are too broad to define a question and are dropped (for
+example, a term that covers a whole drug class or a whole organ system).
+The threshold is fixed here and not tuned. Intervention terms that name
+a comparator, a vehicle or dosage form, usual care, or a general kind of
+treatment rather than a specific one are dropped before questions are
+formed, because they would join trials of unrelated treatments. The
+list, fixed from the feasibility count in section 8 (all intervention
+terms mapping to at least 50 eligible trials were screened by name
+only), is: Sodium Chloride, Saline Solution, Glucose, Sugars,
+maltodextrin, Standard of Care, Control Groups, Therapeutics, Drug
+Therapy, Methods, Tablets, Injections, Educational Status, Population
+Groups, Nutrition Assessment, salicylhydroxamic acid (a registry mapping
+of “sham”), BID protein, human (a registry mapping of “twice daily”),
+Surgical Procedures, Operative, Radiation, Dietary Supplements,
+Vaccines, and Chemotherapy, Adjuvant. A trial left with no intervention
+term is not eligible.</p>
+<h3 id="index-reports-and-citable-trials">Index reports and citable
+trials</h3>
+<ul>
+<li>A report is an <strong>index report</strong> if, for at least one of
+its questions, there are at least 3 other trials whose reports were
+published at least 365 days before it. Those trials are its
+<strong>citable trials</strong>. A trial with several shared questions
+is counted once.</li>
+<li>A citable trial must have a different NCT number and a different
+report (a different PubMed ID) from the index trial.</li>
+<li>Index reports with fewer than 10 references in OpenAlex are
+excluded, because a missing reference list would read as no citations.
+The count excluded is reported.</li>
+</ul>
+<h3 id="checking-that-questions-are-real-validation">Checking that
+questions are real (validation)</h3>
+<p>Registry MeSH terms can join trials that a reviewer would not call
+the same question. Before the main analysis, a random sample of 200
+index-citable pairs (seed 5005) is read by a rater who sees both
+registry records (title, arms, condition, population) and does
+<strong>not</strong> see whether the index report cites the citable
+trial. A pair counts as the same question if a systematic review of that
+treatment for that condition would include both trials. For the same 200
+pairs, the rater also judges whether each chosen report is the trial’s
+main results report (not a protocol, secondary analysis or commentary);
+the share that are is reported, and if it is under 80%, M1 is labelled
+as resting on imprecise report matching. The first rater may be an AI
+model working from a written rubric; a person reads a random 50 of the
+200 independently, and the agreement (Cohen’s kappa) is reported.</p>
+<ul>
+<li>If at least 70% of pairs are judged the same question, M1 goes ahead
+as confirmatory.</li>
+<li>If 50% to 70% are, M1 goes ahead, but the main estimate is the H1
+median corrected as in section 6, and all M1 results are labelled as
+resting on an imprecise clustering.</li>
+<li>If under 50% are, M1 results are reported as exploratory only.</li>
+</ul>
+<h3 id="power">Power</h3>
+<p>The main analyses need a few hundred index reports. With a standard
+deviation of the citation index near 0.25 (as in earlier studies) and a
+design effect of 2 for shared questions, the 95% confidence interval for
+the median citation index has a half-width of about 0.07 with 150 index
+reports and 0.05 with 300. For H2 (does the citation index fall as more
+trials become citable), with about 8 citable trials per report and a
+within-report correlation of 0.3, a two-sided test at alpha 0.05 has
+about 48% power with 150 index reports, 77% with 300 and 97% with 600 to
+detect the smallest effect of interest, an odds ratio of 0.80 per
+doubling of citable trials. These figures come from a normal
+approximation, not from the data. If fewer index reports are available,
+the analysis still runs and reports the smallest effect it could
+detect.</p>
+<h2 id="variables">5. Variables</h2>
+<h3 id="m1">M1</h3>
+<ul>
+<li><strong>Outcome per pair:</strong> whether the index report’s
+OpenAlex reference list includes the citable trial’s report (matched by
+OpenAlex work ID; if a citable trial has several RESULT reports
+published at least 365 days before the index report, citing any of them
+counts).</li>
+<li><strong>Prior research citation index (PRCI):</strong> cited citable
+trials divided by citable trials, per index report.</li>
+<li><strong>Predictors:</strong> number of citable trials (log base 2),
+publication year of the index report, the index trial’s phase, whether
+its lead sponsor class is “INDUSTRY”, and the number of references in
+the index report (log base 2).</li>
+<li><strong>Secondary outcome:</strong> whether the index report cites
+the largest citable trial (by enrolment).</li>
+</ul>
+<h3 id="m2-exploratory">M2 (exploratory)</h3>
+<p>From every <code>metadat</code> dataset (version 1.7-4) whose
+documentation describes a meta-analysis of controlled trials of a
+treatment with a binary outcome, event counts in both arms and a year
+for every trial, and at least 5 trials. Where a dataset holds several
+binary outcomes, the first one listed in its documentation is used. A
+dataset that repeats another’s trials (<code>dat.colditz1994</code>
+repeats <code>dat.bcg</code>) counts once.</p>
+<p>At registration this rule selects 12 datasets:
+<code>dat.anand1999</code>, <code>dat.bcg</code>,
+<code>dat.collins1985b</code>, <code>dat.damico2009</code>,
+<code>dat.dorn2007</code>, <code>dat.egger2001</code>,
+<code>dat.karner2014</code>, <code>dat.laopaiboon2015</code>,
+<code>dat.lau1992</code>, <code>dat.lee2004</code>,
+<code>dat.li2007</code> and <code>dat.nielweise2007</code>. Each is
+analysed as follows:</p>
+<ul>
+<li>trials ordered by year (ties kept in the dataset’s order);</li>
+<li>cumulative random-effects meta-analysis of the log risk ratio
+(DerSimonian-Laird, 0.5 added to all cells of a trial with a zero
+cell);</li>
+<li>the point of <strong>conclusion</strong>: the first trial after
+which the cumulative Z statistic crosses a Lan-DeMets O’Brien-Fleming
+boundary (two-sided alpha 0.05), with the information fraction set by
+accrued participants over a required information size for a 20% relative
+risk reduction at the pooled control event rate, 80% power, adjusted for
+heterogeneity (D-squared); or, for futility, accrued participants reach
+the required information size without crossing;</li>
+<li><strong>outcomes:</strong> the number of trials, and of participants
+enrolled in trials, whose year is later than the year of
+conclusion.</li>
+</ul>
+<h3 id="d1-descriptive">D1 (descriptive)</h3>
+<p>Among eligible trials, the share whose ClinicalTrials.gov record says
+it plans to share individual participant data (“Yes”), by trial start
+year.</p>
+<h2 id="hypotheses-and-analysis">6. Hypotheses and analysis</h2>
+<p><strong>H1 (primary).</strong> Reports of randomized trials cite
+fewer than half of the earlier trials of the same question. Test: median
+PRCI across index reports, with a 95% confidence interval from a cluster
+bootstrap (resampling questions, 2,000 replicates, seed 5005). Supported
+if the upper limit is below 0.50. Expected: near 0.21, as in Robinson
+and Goodman (2011). An upper limit at or above 0.50 is reported as no
+support. If validation precision is below 70%, pairs not judged the same
+question would lower the PRCI, so H1 is also estimated within the
+validated sample alone and that estimate becomes the main one.</p>
+<p><strong>H2.</strong> The share of citable trials that are cited falls
+as the number of citable trials grows (citation does not keep up with
+accumulating evidence). Test: mixed-effects logistic regression of the
+pair outcome on log2 citable trials, publication year, phase, sponsor
+class and log2 reference count, with random intercepts for index report
+and for question. Two-sided, alpha 0.05, on the log2 citable
+coefficient. Supported if the odds ratio is below 1.</p>
+<p><strong>H3.</strong> The citation index has changed with calendar
+time. Test: the publication-year coefficient in the H2 model. Two-sided.
+Expected to rise, as Robinson and Goodman (2011) saw, but tested
+two-sided.</p>
+<p><strong>H4.</strong> Reports cite the largest earlier trial more
+often than a typical earlier trial. Test: among index reports, the share
+citing the largest citable trial compared with their own PRCI (paired
+Wilcoxon signed-rank test). Two-sided.</p>
+<p>H2 to H4 are adjusted with the Holm method across those three tests.
+H1 is not adjusted.</p>
+<p><strong>M2 and D1</strong> are descriptive and exploratory: no
+hypothesis test, reported in full. M2 runs on a convenience collection
+of well-known meta-analyses, which may over-represent famous cases of
+redundant trials, so its results do not generalize to trials in
+general.</p>
+<h3 id="missing-data">Missing data</h3>
+<p>No imputation. A trial with no publication date in OpenAlex for its
+report is dropped from M1, and the count is reported. A citable trial
+whose report is not in OpenAlex is dropped from that index report’s
+denominator and counted.</p>
+<h3 id="sensitivity-analyses-reported-whatever-they-show">Sensitivity
+analyses (reported whatever they show)</h3>
+<ul>
+<li><strong>S1:</strong> require at least 5 citable trials, as Robinson
+and Goodman did for one of their summaries.</li>
+<li><strong>S2:</strong> count a citation within 0 to 365 days as
+citable too (no one-year lag).</li>
+<li><strong>S3:</strong> restrict to questions where both terms map to
+at most 200 eligible trials (narrower questions).</li>
+<li><strong>S4:</strong> drug and biological interventions only.</li>
+<li><strong>S5:</strong> exclude index reports with more than one shared
+question.</li>
+<li><strong>S6:</strong> restrict to trials with exactly one
+intervention term, so that a shared background treatment (for example,
+the same chemotherapy given in both arms) cannot join trials of
+different add-on treatments.</li>
+</ul>
+<h3 id="deviations">Deviations</h3>
+<p>Any change to this plan goes in a dated
+<code>AMENDMENT-YYYY-MM-DD.md</code> beside this file before the
+affected analysis is run, saying what changed and why. Analyses not
+listed here are reported as exploratory.</p>
+<h2 id="what-will-be-shared">7. What will be shared</h2>
+<p>In this folder, after this file is merged and locked: code to
+download and process the records, the list of trial and publication
+identifiers analysed, the validation ratings, and summary tables.</p>
+<h2 id="work-done-before-registration">8. Work done before
+registration</h2>
+<ul>
+<li>Read the abstracts of Robinson and Goodman (2011) and Fergusson et
+al. (2005).</li>
+<li>Computed the power figures in section 4 from a normal approximation;
+no data were used.</li>
+<li>No trial records, reference lists or meta-analysis data were
+downloaded or looked at before the first version of this file was
+committed.</li>
+<li>After that first commit, and before this version: a feasibility
+screen read the <code>metadat</code> documentation and the column names,
+row counts and missing values of its datasets, and summed their
+participant counts. No effect size or cumulative analysis was computed.
+Because some datasets that meet the rule otherwise are documented as
+“trials” without the word “randomized”, or include trials allocated
+alternately, the M2 rule was changed from randomized trials to
+controlled trials, the outcome and duplicate rules were added, and the
+list of 12 datasets was fixed from that screen. Huser and Cimino (2013)
+was read, and the M1 rule was widened from sponsor-added links alone to
+include links made from NCT numbers in abstracts.</li>
+</ul>
+<p>After this file is committed, a feasibility check will count eligible
+trials, index reports and reference-list coverage, without computing any
+citation outcome. Its counts will be reported in an amendment or in the
+analysis pull request, labelled as a feasibility check.</p>
+<p><strong>Feasibility check, 2026-12-20 (before this plan was
+merged).</strong> ClinicalTrials.gov registry records matching the
+section 4 design filters were downloaded once through its public API on
+2026-12-20: 76,443 randomized treatment or prevention trials with a
+RESULT or DERIVED reference. Only counts were computed; no reference
+list was read and no citation outcome was computed. OpenAlex could not
+be reached from the environment used, so report dates were approximated
+by the year printed in the registry’s citation text, and reference-list
+coverage (the 10-reference rule) was not counted.</p>
+<ul>
+<li>13,540 had no such reference with a PubMed ID published in or after
+the trial’s primary completion year; 29,969 lacked an intervention or a
+condition MeSH term (after the exclusion list above). That leaves 32,934
+eligible trials.</li>
+<li>One term maps to more than 1,000 eligible trials (condition:
+Diabetes Mellitus, Type 2) and is dropped. No intervention term
+does.</li>
+<li>50,018 questions, of which 4,520 have at least 4 trials.</li>
+<li>Index reports: about 12,300 if citable reports must be at least two
+calendar years earlier, about 13,400 if one year earlier; a median of 10
+citable trials in the index report’s largest question. 19,453 eligible
+trials have exactly one intervention term (S6).</li>
+</ul>
+<p>These counts led to two changes made before merging: the comparator
+exclusion list in section 4 (the most common intervention terms included
+Sodium Chloride, Saline Solution, Standard of Care and Control Groups)
+and sensitivity analysis S6. The sample is far larger than the few
+hundred index reports the power calculation in section 4 assumed, so
+power is not a concern for H1 to H4; the validation sample stays at 200
+pairs.</p>
+</body>
+</html>

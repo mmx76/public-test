@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>P-0011-how-much-sharing: pre-registration</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    :root { color-scheme: light dark; --muted: #6b7280; --line: #d1d5db; --accent: #2563eb; --soft: rgba(37,99,235,.07); }
+    html { color: CanvasText; background: Canvas; }
+    body { font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 42rem; margin: 2rem auto;
+           padding: 0 1.1rem 4rem; hyphens: auto; overflow-wrap: break-word; }
+    header#title-block-header h1.title { font-size: 1.9rem; line-height: 1.25; margin: .6rem 0 1rem; }
+    h1, h2, h3, h4 { line-height: 1.3; }
+    h1 { font-size: 1.55rem; margin-top: 2.6rem; }
+    h2 { font-size: 1.3rem; margin-top: 2.4rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+    h3 { font-size: 1.08rem; margin-top: 1.8rem; }
+    a { color: var(--accent); }
+    a:visited { color: var(--accent); }
+    blockquote { margin: 1.2rem 0; padding: .6rem 1rem; border-left: 3px solid var(--accent); background: var(--soft); color: inherit; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; display: block; overflow-x: auto; }
+    th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-weight: 600; color: var(--muted); }
+    img { max-width: 100%; height: auto; }
+    figure { margin: 1.5rem 0; } figcaption { color: var(--muted); font-size: .92rem; margin-top: .4rem; }
+    code { font-size: .9em; } pre { overflow-x: auto; padding: .8rem; border: 1px solid var(--line); border-radius: .4rem; }
+    .csl-entry { margin: .5rem 0; padding-left: 1.5em; text-indent: -1.5em; }
+    nav.ms { border: 1px solid var(--line); border-radius: .6rem; padding: .9rem 1rem; margin: 0 0 2rem; font-size: .95rem; line-height: 1.5; }
+    nav.ms p { margin: .45rem 0; }
+    nav.ms .crumb { color: var(--muted); font-size: .9rem; margin-top: 0; }
+    nav.ms .tags span { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                        background: var(--soft); font-size: .88rem; }
+    nav.ms .actions a { display: inline-block; margin: .2rem .35rem .2rem 0; padding: .5rem .8rem; min-height: 2.6rem;
+                        box-sizing: border-box; border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; }
+    nav.ms .actions a:hover, nav.ms .actions a:focus { background: var(--accent); color: #fff; }
+    nav.ms .tags a.badge { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                          border: 1px solid var(--accent); font-size: .88rem; text-decoration: none; }
+    nav.ms .how { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: .6rem 0; padding: .4rem 0; }
+    nav.ms .how-title { font-weight: 600; margin: .3rem 0; }
+    nav.ms .step { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .7rem; margin: .45rem 0; }
+    nav.ms .step a { display: inline-block; padding: .5rem .8rem; min-height: 2.6rem; box-sizing: border-box;
+                     border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; white-space: nowrap; }
+    nav.ms .step a:hover, nav.ms .step a:focus { background: var(--accent); color: #fff; }
+    nav.ms .step span { flex: 1 1 16rem; font-size: .9rem; }
+    nav.ms .meta, nav.ms details { color: var(--muted); font-size: .9rem; }
+    nav.ms details p { color: CanvasText; }
+    nav.ms summary { cursor: pointer; }
+    @media (max-width: 600px) { body { font-size: 16px; margin-top: 1rem; } header#title-block-header h1.title { font-size: 1.55rem; } }
+    @media print { nav.ms { display: none; } body { max-width: none; font-size: 11pt; } }
+  </style>
+</head>
+<body>
+<nav class="ms"><p class="crumb"><a href="../../../">Scientific Commons</a> · pre-registration by mmx76</p>
+<p><b>P-0011:</b> How should existing studies be incorporated into the design of future studies?</p>
+<p class="tags"><span>Results posted</span><span>locked 2026-12-22</span></p>
+<p><a href="https://github.com/sci-commons/public-test/blob/main/projects/mir88cee/P-0011-how-much-sharing/RESULTS.md">results by mir88cee</a></p>
+<p class="meta"><a href="https://github.com/sci-commons/public-test/tree/main/projects/mmx76/P-0011-how-much-sharing">All files on GitHub</a> · <a href="https://github.com/sci-commons/public-test/commits/main/projects/mmx76/P-0011-how-much-sharing/PREREGISTRATION.md">history</a>. The plan locked when it merged; changes come as dated amendments below it.</p></nav>
+<h1
+id="pre-registration-how-many-nonsignificant-studies-have-to-be-shared-to-undo-publication-bias">Pre-registration:
+How many nonsignificant studies have to be shared to undo publication
+bias?</h1>
+<p>Question: <a
+href="https://github.com/sci-commons/public-test/blob/main/priorities/P-0011.md">P-0011</a>,
+“How should existing studies be incorporated into the design of future
+studies?”</p>
+<p>Written by: AI (drafted by Claude for the account that opens the pull
+request). No person has run any part of this plan yet.</p>
+<p>Status of the data: the table this plan tests has not been opened.
+The code was written first and tested on made-up numbers. Section 8
+lists everything looked at.</p>
+<h2 id="what-the-question-means-here">1. What the question means
+here</h2>
+<p>Teams often choose the size of a new study from the results of
+earlier ones. If only the significant results were shared, the effect
+looks larger than it is. The new study is then too small, and it misses
+effects that are really there. This is one cost of publication bias.</p>
+<p><strong>An example.</strong> Five labs run the same experiment. The
+effect is real but modest, so each lab has a 30% chance of a significant
+result. The next team wants a study that misses the effect only 10% of
+the time.</p>
+<table>
+<thead>
+<tr>
+<th>Who shares an estimate</th>
+<th>How often the next study misses the effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Only the labs with significant results</td>
+<td>55%</td>
+</tr>
+<tr>
+<td>Those, and half of the others</td>
+<td>29%</td>
+</tr>
+<tr>
+<td>All five</td>
+<td>17%</td>
+</tr>
+</tbody>
+</table>
+<p>(It is 17% and not 10% because five small studies are still a noisy
+guide. The numbers come from probability theory, for sets where at least
+one lab was significant.)</p>
+<p>The <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0011-minimum-shared-results/RESULTS.md">first
+study</a> for this question compared the two ends of that table in real
+data. With blood tests and earlier studies of 200 people, the next study
+missed 58% of real effects when only significant studies shared, and 26%
+when all did. Real life is in between, because some nonsignificant
+studies do get published. So this study asks what happens
+<strong>between</strong> the ends: how many nonsignificant studies have
+to be shared before the next study is planned nearly as well as when
+every study shares?</p>
+<p><strong>Nearly as well</strong> means at most 5 percentage points
+more missed effects than when every study shares. The next team already
+accepts missing 10%. Five points is half of that, or one more real
+effect lost in every 20. It is a judgment, not a law, so the whole curve
+will be shown and not only the verdicts.</p>
+<p>The message being tested is: <strong>every study should share its
+estimates.</strong> Section 5 says what would show it wrong.</p>
+<h2 id="what-is-already-known">2. What is already known</h2>
+<p><strong>That some null results must be published has been shown, for
+other goals.</strong></p>
+<ul>
+<li>Nissen SB, Magidson T, Gross K, Bergstrom CT (2016). Publication
+bias and the canonization of false facts. <em>eLife</em> 5:e21451. In a
+mathematical model, false claims come to be accepted as facts unless
+enough negative results are published. In one setting they had to be at
+least 20% as likely to be published as positive ones. The model is about
+true and false claims, not the size of effects or the next study.</li>
+<li>Nuijten MB, van Assen MALM, Veldkamp CLS, Wicherts JM (2015). The
+replication paradox. <em>Rev Gen Psychol</em> 19(2):172-182. When
+publication is selective, adding published replications may not reduce
+the bias in an effect.</li>
+<li>Van Aert RCM, Wicherts JM, van Assen MALM (2019). <em>PLoS ONE</em>
+14(4):e0215052. Simulates the whole range of publication rates. The bias
+in a combined effect was small when half of the nonsignificant results
+were published.</li>
+<li>Carter EC, Schönbrodt FD, Gervais WM, Hilgard J (2019). <em>Adv
+Methods Pract Psychol Sci</em> 2(2):115-144. Compares statistical
+corrections at several levels of publication bias.</li>
+</ul>
+<p><strong>Not everyone agrees that everything should be
+published.</strong></p>
+<ul>
+<li>De Winter J, Happee R (2013). <em>PLoS ONE</em> 8(6):e66463.
+Publishing selectively can give an accurate combined effect from fewer
+papers. Van Assen MALM et al. (2014), <em>PLoS ONE</em> 9(1):e84896,
+reply that publishing everything is more effective.</li>
+<li>McElreath R, Smaldino PE (2015). <em>PLoS ONE</em> 10(8):e0136088.
+In their model, little is lost by ignoring new negative findings, but
+negative replications matter.</li>
+<li>Frankel A, Kasy M (2022). Which findings should be published? <em>Am
+Econ J Microecon</em> 14(1):1-38. If the goal is to inform a decision,
+it is best to publish the findings that change it.</li>
+</ul>
+<p><strong>Planning from selected results goes wrong.</strong> Anderson
+SF, Kelley K, Maxwell SE (2017), <em>Psychol Sci</em> 28(11):1547-1562,
+show it for one earlier study when only significant results are
+published, and offer a correction. Albers C, Lakens D (2018), <em>J Exp
+Soc Psychol</em> 74:187-195, show it for pilot studies.</p>
+<p><strong>What rates are realistic?</strong> These are chances of
+publication for nonsignificant results, compared with significant
+ones.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Where</th>
+<th>Rate</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Psychology lab experiments, p above 0.10</td>
+<td>about 1%</td>
+<td>Andrews I, Kasy M (2019), <em>Am Econ Rev</em> 109(8):2766-2794, a
+statistical estimate</td>
+</tr>
+<tr>
+<td>Older antidepressant trials</td>
+<td>about 11% (4 of 37, against nearly all positive ones)</td>
+<td>Turner EH et al. (2022), <em>PLoS Med</em> 19(1):e1003886</td>
+</tr>
+<tr>
+<td>Survey experiments in the social sciences</td>
+<td>about 34% (21% against 62%)</td>
+<td>Franco A, Malhotra N, Simonovits G (2014), <em>Science</em>
+345(6203):1502-1505</td>
+</tr>
+<tr>
+<td>Newer antidepressant trials</td>
+<td>about 47% (7 of 15, against all 15 positive ones)</td>
+<td>Turner et al. (2022)</td>
+</tr>
+</tbody>
+</table>
+<p>A 2025 update of the survey experiments (<em>PNAS</em> 122(12),
+e2426937122) reports that the problem is now smaller but still there. We
+couldn’t read its numbers.</p>
+<p><strong>What is still open.</strong> Each piece exists: the bias at
+every publication rate, and the damage to the next study at the worst
+one. We found nobody who put them together and measured, in real
+studies, how well the next one is planned at the rates in between. That
+is a small gap. It rests on a targeted search in English, not a
+systematic review.</p>
+<h2 id="what-theory-expects">3. What theory expects</h2>
+<p>These are worked out from probability (<code>code/theory.py</code>),
+for five earlier studies of equal size that share estimates. “Chance of
+a significant result” is for each earlier study.</p>
+<p><strong>Real effects missed by the next study:</strong></p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>Chance of a significant result</th>
+<th>None of the nonsignificant studies shared</th>
+<th>10%</th>
+<th>25%</th>
+<th>50%</th>
+<th>75%</th>
+<th>90%</th>
+<th>All shared</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10%</td>
+<td>84%</td>
+<td>77%</td>
+<td>67%</td>
+<td>54%</td>
+<td>44%</td>
+<td>39%</td>
+<td>37%</td>
+</tr>
+<tr>
+<td>30%</td>
+<td>55%</td>
+<td>48%</td>
+<td>39%</td>
+<td>29%</td>
+<td>22%</td>
+<td>19%</td>
+<td>17%</td>
+</tr>
+<tr>
+<td>50%</td>
+<td>35%</td>
+<td>32%</td>
+<td>27%</td>
+<td>21%</td>
+<td>16%</td>
+<td>14%</td>
+<td>13%</td>
+</tr>
+<tr>
+<td>80%</td>
+<td>18%</td>
+<td>17%</td>
+<td>16%</td>
+<td>14%</td>
+<td>13%</td>
+<td>12%</td>
+<td>11%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>When there is no effect,</strong> the earlier studies
+together suggest one 21%, 17%, 12%, 8%, 6%, 5% and 5% of the time.</p>
+<p>Three things follow:</p>
+<ol type="1">
+<li><strong>The first few don’t help much.</strong> Sharing 10% leaves
+more than 80% of the loss.</li>
+<li><strong>Half gets most of it back, but not all.</strong> Between 31%
+and 43% of the loss is left. Whether that is still more than 5 points
+depends on how strong real effects are, which theory can’t say.</li>
+<li><strong>The last few matter little.</strong> Going from 90% to 100%
+saves 2 points or less.</li>
+</ol>
+<p>So this study can’t show that literally every study is needed, and a
+result won’t be described that way. It can show whether half is enough,
+or three quarters.</p>
+<h2 id="data-and-method">4. Data and method</h2>
+<h3 id="data">Data</h3>
+<p><strong>Many Labs 2</strong> (Klein RA et al. 2018, <em>Adv Methods
+Pract Psychol Sci</em> 1(4):443-490). 125 groups of participants, from
+36 countries and territories, repeated 28 psychology experiments. Each
+experiment was run in about half of the groups, with a median of 99
+people per group. We call each group a lab.</p>
+<p>This suits the question better than a simulation, for three reasons.
+They are real studies of the same question by different teams. All of
+them were reported, whatever they found, so we can hide some and see
+what is lost. And publication bias is a known problem in this field.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Source</th>
+<th>In <code>datasets/</code>?</th>
+<th>Terms</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>manylabs2018</code> in the R package <em>psymetadata</em>
+1.0.2, from its GitHub repository: 1,414 rows, one per lab and
+experiment, with an effect (Cohen’s d), its variance and the sample
+size</td>
+<td>Not on the restricted list or the no-AI list</td>
+<td>The package is under the GPL (version 2 or later). It doesn’t
+mention AI tools. The project’s own code and data package,
+<em>manylabRs</em>, is under the GPL (version 3). The project’s OSF page
+couldn’t be read with the tools used here</td>
+<td>Main analysis</td>
+</tr>
+<tr>
+<td>NHANES 1999 to 2018, the files of the first study</td>
+<td>Not on either list</td>
+<td>Public files, for statistical reporting and analysis only. No one
+may be identified</td>
+<td>Secondary analysis 1</td>
+</tr>
+</tbody>
+</table>
+<p>There is no row for a person in the main table. A row without a
+usable effect, variance or sample size is left out. If a lab has more
+than one row for an experiment, the one with the lowest ID is kept. Both
+counts are reported. No data are committed.</p>
+<h3 id="method">Method</h3>
+<p>For each experiment:</p>
+<ol type="1">
+<li><strong>Draw five labs at random.</strong> They are the earlier
+studies. This is done 4,000 times.</li>
+<li><strong>Decide who shares.</strong> Labs with p &lt; 0.05 always
+share their estimate. Each other lab shares with a set chance, from 0%
+to 100% in steps of 5%. This chance is the <strong>sharing
+level</strong>.</li>
+<li><strong>Plan the next study</strong> as the first study did: combine
+the shared estimates, weighted by precision, take the result at face
+value, and choose the size that would miss it 10% of the time.</li>
+<li><strong>Work out how often a study of that size misses the real
+effect.</strong> The real effect is the combined estimate of all the
+labs that weren’t drawn. If the plan points in the wrong direction, it
+counts as a miss.</li>
+</ol>
+<p>Only draws in which at least one of the five labs was significant are
+used. Otherwise there is nothing to plan from at the 0% level. This is
+the first study’s rule, and it means the same draws are compared at
+every level.</p>
+<p>An experiment counts if its average effect over all labs is clear: at
+least 3.24 standard errors from zero, as in the first study. The
+standard error allows for real differences between labs. At least 15
+labs are needed.</p>
+<p><strong>Main outcome.</strong> The extra share of real effects missed
+at each sharing level, compared with 100%, averaged over the experiments
+that count.</p>
+<h2 id="hypotheses-and-decision-rules">5. Hypotheses and decision
+rules</h2>
+<ul>
+<li><strong>H1 (main). Half is not enough.</strong> When half of the
+nonsignificant studies are shared, the next study misses at least 5
+percentage points more real effects than when every study shares.</li>
+<li><strong>H2. Three quarters is enough.</strong> When three quarters
+of them are shared, it misses less than 5 points more.</li>
+</ul>
+<p>Each average comes with a 95% interval (t distribution, one number
+per experiment).</p>
+<ul>
+<li><strong>H1</strong> is supported if the whole interval is at or
+above 5 points, and contradicted if it is wholly below.</li>
+<li><strong>H2</strong> is supported if the whole interval is below 5
+points, and contradicted if it is wholly at or above.</li>
+<li>Otherwise the result is inconclusive. If fewer than 5 experiments
+count, neither can be tested.</li>
+</ul>
+<p>No correction is made for the two, and both are reported.</p>
+<p><strong>What the answers would mean:</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Result</th>
+<th>What we would say</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1 contradicted</td>
+<td>The message is wrong as it stands. Sharing half of the
+nonsignificant studies already does nearly as well.</td>
+</tr>
+<tr>
+<td>H1 and H2 supported</td>
+<td>Most studies have to share, somewhere between half and three
+quarters of the nonsignificant ones. “Every study” is a simple rule to
+follow, but more than the minimum.</td>
+</tr>
+<tr>
+<td>H1 supported, H2 contradicted</td>
+<td>Even three quarters falls short. This is the strongest support the
+message can get here.</td>
+</tr>
+<tr>
+<td>Anything else</td>
+<td>The data can’t settle it. We would show the curve and make no claim
+about a level.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>These are not blind guesses.</strong> By the table in section
+3, H1 should hold if labs typically had less than about a 65% chance of
+a significant result, and fail if effects are stronger. H2 should hold
+unless that chance was typically below about 30%.</p>
+<h2 id="tests-on-made-up-numbers">6. Tests on made-up numbers</h2>
+<p><code>code/simulate.py</code> makes up 15 experiments with 55 labs of
+about 100 people each, 100 times for each row. There are two rows for
+each strength of effect. In the first, the real effect is exactly the
+same in every lab, so results differ only by chance. In the second, the
+real effect itself is somewhat larger in some labs and smaller in others
+(a standard deviation of 30% of the effect), as it would be if places or
+participants matter.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Chance that a lab finds the effect</th>
+<th>Extra missed at half</th>
+<th>H1 supported / inconclusive / contradicted</th>
+<th>Extra missed at three quarters</th>
+<th>H2 supported / inconclusive / contradicted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10% to 30%</td>
+<td>13 points</td>
+<td>100 / 0 / 0</td>
+<td>5 points</td>
+<td>0 / 81 / 19</td>
+</tr>
+<tr>
+<td>the same, but the real effect differs between labs</td>
+<td>14 points</td>
+<td>100 / 0 / 0</td>
+<td>6 points</td>
+<td>0 / 49 / 51</td>
+</tr>
+<tr>
+<td>10% to 95%</td>
+<td>7 points</td>
+<td>19 / 81 / 0</td>
+<td>3 points</td>
+<td>98 / 2 / 0</td>
+</tr>
+<tr>
+<td>the same, but the real effect differs between labs</td>
+<td>8 points</td>
+<td>67 / 33 / 0</td>
+<td>3 points</td>
+<td>91 / 9 / 0</td>
+</tr>
+<tr>
+<td>30% to 70%</td>
+<td>6 points</td>
+<td>48 / 52 / 0</td>
+<td>3 points</td>
+<td>100 / 0 / 0</td>
+</tr>
+<tr>
+<td>the same, but the real effect differs between labs</td>
+<td>7 points</td>
+<td>98 / 2 / 0</td>
+<td>3 points</td>
+<td>100 / 0 / 0</td>
+</tr>
+<tr>
+<td>70% to 95%</td>
+<td>2 points</td>
+<td>0 / 0 / 100</td>
+<td>1 point</td>
+<td>100 / 0 / 0</td>
+</tr>
+<tr>
+<td>the same, but the real effect differs between labs</td>
+<td>4 points</td>
+<td>0 / 5 / 95</td>
+<td>2 points</td>
+<td>100 / 0 / 0</td>
+</tr>
+</tbody>
+</table>
+<p>The intervals covered the average in 92% to 99% of cases. Both
+hypotheses can come out either way, and H1 may well be inconclusive if
+effects are a mix of weak and strong.</p>
+<p><code>code/test_code.py</code> checks the main calculation against
+the same rules written out separately as a plain loop, the reading of
+the file, the decision rules, and, on a made-up survey, that the two
+ends match the first study’s own code.</p>
+<h2 id="secondary-analyses-limits-and-deviations">7. Secondary analyses,
+limits and deviations</h2>
+<p>Reported without a verdict:</p>
+<ol type="1">
+<li><strong>The first study’s blood tests,</strong> with the levels in
+between added: same question, estimates, 200 people. Both ends are
+already known (58% and 26%), so only the middle is new.</li>
+<li><strong>Ten and twenty earlier labs</strong> instead of five.</li>
+<li><strong>Every draw,</strong> including those with no significant
+lab. A team that hears of nothing is assumed to run a study of the usual
+size, the median lab. How often nothing is heard is also reported.</li>
+<li><strong>How much of the loss is left</strong> at each level, with
+the realistic rates from section 2 marked on the curve.</li>
+<li><strong>Each experiment left out in turn,</strong> to see whether
+one decides a verdict.</li>
+</ol>
+<p>Anything else is exploratory and labelled so.</p>
+<p><strong>Limits.</strong></p>
+<ul>
+<li>Significant studies are always shared here, and the others at
+random. In real life a result just short of significance, or in the
+expected direction, is more likely to be published.</li>
+<li>These labs followed one protocol, planned in advance. Studies by
+separate teams differ more, and results can be polished until they are
+significant. That isn’t covered.</li>
+<li>The same people took part in several experiments, so experiments are
+not fully independent.</li>
+<li>It says nothing about statistical corrections for publication bias.
+Whether they can replace sharing is a separate study.</li>
+</ul>
+<p><strong>Deviations.</strong> Any change goes in a dated
+<code>AMENDMENT-YYYY-MM-DD.md</code> beside this file before the
+affected analysis is run.</p>
+<p><strong>What will be shared.</strong> One <code>RESULTS.md</code> in
+this folder, and summary tables by experiment and sharing level.</p>
+<h2 id="work-done-before-registration">8. Work done before
+registration</h2>
+<ul>
+<li><strong>A view held beforehand.</strong> The account owner, who
+asked for this study, already believes that every study’s results should
+be shared, whatever they show, so that the effort of the people who took
+part and did the work isn’t wasted. This study can’t test that reason.
+It tests only what sharing does for planning the next study, and it may
+find that less than full sharing is nearly as good. The hypotheses, the
+5-point line and the verdict rules are fixed before the data are opened,
+so that this view can’t change how the results are judged.</li>
+<li><strong>Many Labs 2.</strong> The table has not been opened. We
+checked that the file exists and read its documentation. We also read
+automated summaries of the paper and its abstract, which report that 15
+of the 28 experiments gave a significant result in the original
+direction, with a median effect of 0.15. The paper also gives each
+experiment’s average effect, and these are widely known. Together with
+the theory in section 3 they would allow a rough guess at the answer. We
+didn’t make one.</li>
+<li><strong>The first study.</strong> Its results were read before this
+plan was written. They are why the two ends count as known for the blood
+tests, and why those tests are secondary here.</li>
+<li><strong>The companion plan on lasting evidence</strong> and its
+verdicts were read. They don’t bear on this question.</li>
+<li><strong>Theory and simulations.</strong> Everything in sections 3
+and 6 was computed before registration. The 5-point line was set after
+seeing the theory table, and before any real data.</li>
+<li><strong>Literature.</strong> No paper was read in full by the AI
+session that wrote this. <em>Automated summary of the full text or most
+of it:</em> Nissen; van Aert; Carter; de Winter; van Assen; McElreath;
+Frankel (working paper); Anderson; Albers; Andrews (working paper);
+Franco (its table of rates); Turner 2022; Klein. <em>Abstract only:</em>
+Nuijten, and the 2025 update of Franco. Volume and page numbers were
+compared with publisher, university or index pages, not with one single
+database. No person has checked the references.</li>
+</ul>
+</body>
+</html>

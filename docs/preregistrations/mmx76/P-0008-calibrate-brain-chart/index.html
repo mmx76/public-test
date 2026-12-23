@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>P-0008-calibrate-brain-chart: pre-registration</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    :root { color-scheme: light dark; --muted: #6b7280; --line: #d1d5db; --accent: #2563eb; --soft: rgba(37,99,235,.07); }
+    html { color: CanvasText; background: Canvas; }
+    body { font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 42rem; margin: 2rem auto;
+           padding: 0 1.1rem 4rem; hyphens: auto; overflow-wrap: break-word; }
+    header#title-block-header h1.title { font-size: 1.9rem; line-height: 1.25; margin: .6rem 0 1rem; }
+    h1, h2, h3, h4 { line-height: 1.3; }
+    h1 { font-size: 1.55rem; margin-top: 2.6rem; }
+    h2 { font-size: 1.3rem; margin-top: 2.4rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+    h3 { font-size: 1.08rem; margin-top: 1.8rem; }
+    a { color: var(--accent); }
+    a:visited { color: var(--accent); }
+    blockquote { margin: 1.2rem 0; padding: .6rem 1rem; border-left: 3px solid var(--accent); background: var(--soft); color: inherit; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; display: block; overflow-x: auto; }
+    th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-weight: 600; color: var(--muted); }
+    img { max-width: 100%; height: auto; }
+    figure { margin: 1.5rem 0; } figcaption { color: var(--muted); font-size: .92rem; margin-top: .4rem; }
+    code { font-size: .9em; } pre { overflow-x: auto; padding: .8rem; border: 1px solid var(--line); border-radius: .4rem; }
+    .csl-entry { margin: .5rem 0; padding-left: 1.5em; text-indent: -1.5em; }
+    nav.ms { border: 1px solid var(--line); border-radius: .6rem; padding: .9rem 1rem; margin: 0 0 2rem; font-size: .95rem; line-height: 1.5; }
+    nav.ms p { margin: .45rem 0; }
+    nav.ms .crumb { color: var(--muted); font-size: .9rem; margin-top: 0; }
+    nav.ms .tags span { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                        background: var(--soft); font-size: .88rem; }
+    nav.ms .actions a { display: inline-block; margin: .2rem .35rem .2rem 0; padding: .5rem .8rem; min-height: 2.6rem;
+                        box-sizing: border-box; border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; }
+    nav.ms .actions a:hover, nav.ms .actions a:focus { background: var(--accent); color: #fff; }
+    nav.ms .tags a.badge { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                          border: 1px solid var(--accent); font-size: .88rem; text-decoration: none; }
+    nav.ms .how { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: .6rem 0; padding: .4rem 0; }
+    nav.ms .how-title { font-weight: 600; margin: .3rem 0; }
+    nav.ms .step { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .7rem; margin: .45rem 0; }
+    nav.ms .step a { display: inline-block; padding: .5rem .8rem; min-height: 2.6rem; box-sizing: border-box;
+                     border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; white-space: nowrap; }
+    nav.ms .step a:hover, nav.ms .step a:focus { background: var(--accent); color: #fff; }
+    nav.ms .step span { flex: 1 1 16rem; font-size: .9rem; }
+    nav.ms .meta, nav.ms details { color: var(--muted); font-size: .9rem; }
+    nav.ms details p { color: CanvasText; }
+    nav.ms summary { cursor: pointer; }
+    @media (max-width: 600px) { body { font-size: 16px; margin-top: 1rem; } header#title-block-header h1.title { font-size: 1.55rem; } }
+    @media print { nav.ms { display: none; } body { max-width: none; font-size: 11pt; } }
+  </style>
+</head>
+<body>
+<nav class="ms"><p class="crumb"><a href="../../../">Scientific Commons</a> · pre-registration by mmx76</p>
+<p><b>P-0008:</b> How many samples does it take to calibrate a brain chart?</p>
+<p class="tags"><span>Planned</span><span>locked 2026-12-22</span></p>
+<p class="meta"><a href="https://github.com/sci-commons/public-test/tree/main/projects/mmx76/P-0008-calibrate-brain-chart">All files on GitHub</a> · <a href="https://github.com/sci-commons/public-test/commits/main/projects/mmx76/P-0008-calibrate-brain-chart/PREREGISTRATION.md">history</a>. The plan locked when it merged; changes come as dated amendments below it.</p></nav>
+<h1
+id="pre-registration-how-many-samples-does-it-take-to-calibrate-a-brain-chart">Pre-registration:
+How many samples does it take to calibrate a brain chart?</h1>
+<p>Question: <a
+href="https://github.com/sci-commons/public-test/blob/main/priorities/P-0008.md">P-0008</a>,
+“How many samples does it take to calibrate a brain chart?”</p>
+<p>Written by: AI (drafted by Claude for the account that opens the pull
+request). No person has run any part of this plan yet.</p>
+<p>Status of the data: no OpenBHB file has been downloaded, and no false
+positive rate has been computed from it. The predictions in section 6
+come from probability theory and simulated data. Section 10 lists
+everything looked at before registration.</p>
+<h2 id="what-the-question-means-here">1. What the question means
+here</h2>
+<p>A brain chart gives the range of a brain measure expected in healthy
+people of a given age and sex. A 95% reference interval should flag 5%
+of healthy people. At a new site, a different scanner or sample can push
+that false positive rate (FPR) well above 5%. The remedy is to calibrate
+the chart with some of the site’s own healthy controls. This study asks
+two things, with equal weight:</p>
+<ol type="1">
+<li><strong>How bad is it?</strong> What share of healthy people does an
+uncalibrated chart flag, site by site, across the major cortical
+measures from FreeSurfer’s recon-all?</li>
+<li><strong>How many local controls fix it?</strong> For each
+calibration method, what is the smallest number that keeps the rate from
+doubling?</li>
+</ol>
+<p>The target is 5% in total, counting both tails. <strong>The limit is
+double the target:</strong> an average total FPR above 10% counts as a
+problem. The answer for a method is therefore:</p>
+<blockquote>
+<p>the smallest number of local controls at which the average total FPR
+is at most 10%, there and at every larger number tested.</p>
+</blockquote>
+<p>This is the primary outcome. Only the high side is capped. A rate
+below 5% flags too few people, not too many, and its cost shows up as a
+wider interval.</p>
+<p><strong>The secondary target is exactly 5%.</strong> We report how
+far each method lands from it, in either direction, at each number of
+controls. There is no pass or fail. A method that is often far too low
+or far too high does badly here even if its average looks right.</p>
+<p>Doubling is a judgment, not a standard. It has a precedent in
+laboratory medicine: the usual check of a borrowed reference interval
+accepts it when at most 2 of 20 healthy people, 10%, fall outside,
+though the article that describes it gives no reason for that cutoff
+(Ozarda et al. 2019). It is also the main case in the companion plan, <a
+href="https://github.com/sci-commons/public-test/blob/main/priorities/P-0007.md">P-0007</a>.
+Limits on a laboratory’s bias are stricter. The usual one, a quarter of
+the spread between people (Koerbin et al. 2014), would put only about
+5.7% outside if values are normal. This is one reason for the secondary
+outcome.</p>
+<p>An average hides luck: each site gets only one calibration sample. So
+the main figure shows the average at each sample size with a band that
+holds 90% of single calibration samples.</p>
+<h2 id="what-is-already-known">2. What is already known</h2>
+<ul>
+<li>Bethlehem RAI et al. (2022). Brain charts for the human lifespan.
+<em>Nature</em> 604:525-533. Fits generalized gamma (GG) charts and
+scores new studies by estimating study offsets by maximum likelihood
+(out-of-sample, OOS, centile scoring). Recommends more than 100 scans
+for stable scores.</li>
+<li>Chen AA et al. (2026). Calibration of MRI-based reference intervals
+to new samples. <em>Imaging Neuroscience</em> (preprint doi
+10.1101/2025.11.25.690453). Introduces ReForm, which recalibrates an
+interval by conformal prediction, with Box-Cox t (BCT) charts of one
+measure. Recommends 80 samples for a 95% interval.</li>
+<li>Sharma N et al. (2026). Transferable conditional brain charts link
+cortico-subcortical structure to Alzheimer’s disease progression. arXiv
+2610.21660. Re-estimates one, two or four parameters of a chart from 5
+to 100 local people. Location alone gave the best overall fit at 20, and
+all four matched or beat it from about 50. It does not report FPR.</li>
+<li>Adamson C et al. (2026). <em>Human Brain Mapping</em> 47(3):e70476.
+Stabilizes OOS offsets in small samples with repeat scans, and notes
+unstable estimates at 100 or fewer.</li>
+<li>Ozarda Y, Higgins V, Adeli K (2019). Verification of reference
+intervals in routine clinical laboratories: practical challenges and
+recommendations. <em>Clin Chem Lab Med</em> 57(1):30-37, doi
+10.1515/cclm-2018-0059. Describes the 20-person check in section 1.</li>
+<li>Koerbin G et al. (2014). Bias assessment of general chemistry
+analytes using commutable samples. <em>Clin Biochem Rev</em>
+35(4):203-211. States the usual limits on laboratory bias.</li>
+<li>Crawford JR, Howell DC (1998). Comparing an individual’s test score
+against norms derived from small samples. <em>The Clinical
+Neuropsychologist</em> 12(4):482-486. Compares one person with a small
+control group using a t distribution and a factor for the group’s size.
+The prediction adjustment below is the same idea.</li>
+<li>Holmes AJ et al. (2015). Brain Genomics Superstruct Project initial
+data release with structural, functional, and behavioral measures.
+<em>Scientific Data</em> 2:150031, doi 10.1038/sdata.2015.31. Describes
+how the GSP data were collected.</li>
+<li>Kia SM et al. (2020). Hierarchical Bayesian regression for
+multi-site normative modeling of neuroimaging data. arXiv 2005.12055.
+Uses what a chart learned about its sites as the prior for a new site,
+the idea behind the empirical Bayes refit below. It doesn’t report FPR
+or vary the size of the local sample.</li>
+<li>Kia SM et al. (2022). Closing the life-cycle of normative modeling
+using federated hierarchical Bayesian regression. <em>PLOS ONE</em>.
+Bayesian charts that adapt to new sites, another route to carrying
+uncertainty about a site.</li>
+</ul>
+<p>In the GAMLSS-based papers above, and in the <em>gamlss2charts</em>
+package, we found no OOS centile scoring that widens the interval for
+having few local controls, or that uses the chart’s own spread between
+sites to steady the offsets. That is a search of a few sources, not a
+systematic review.</p>
+<h2 id="data">3. Data</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Source</th>
+<th>In <code>datasets/</code>?</th>
+<th>Access and terms</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenBHB, the public training and validation parts: FreeSurfer
+measures by Desikan region, participant table, quality-control table,
+site labels</td>
+<td>Not on the restricted list or the no-AI list</td>
+<td>CC BY-NC-SA 3.0. Its Hugging Face page says that downloading means
+agreeing to the strictest data use agreement among its ten source
+studies. No page read mentions AI tools. The account owner accepts those
+terms before any download</td>
+<td>All real-data analyses</td>
+</tr>
+</tbody>
+</table>
+<p>Before any file is opened, the source studies’ own terms are checked,
+including what they say about AI tools. A study whose terms forbid them
+is left out, and the change is recorded in an amendment. No data are
+committed, only code and summary tables by site or group, which carry
+OpenBHB’s CC BY-NC-SA terms.</p>
+<p><strong>Brain Genomics Superstruct Project (GSP).</strong> Its Open
+Access Data Use Terms (version of 22 April 2014) have been read. They
+don’t mention AI tools. This study follows them in three ways:</p>
+<ul>
+<li><strong>No linking.</strong> No one tries to identify a GSP
+participant, and GSP records are not matched to any other data,
+including the other source studies and any earlier dataset, even to look
+for duplicates.</li>
+<li><strong>Same terms for anything derived.</strong> Any shared table
+with GSP results in it states the GSP terms beside OpenBHB’s
+license.</li>
+<li><strong>Credit.</strong> The manuscript and any other presentation
+of results carry the acknowledgment sentence the terms require and cite
+the project’s methods paper (Holmes et al. 2015).</li>
+</ul>
+<p>OpenBHB holds healthy controls only, one scan each: 5,330 people from
+71 sites in 10 studies, with a mean age of 25. The public parts hold
+3,984 of them.</p>
+<h3 id="sample">Sample</h3>
+<ul>
+<li>Age, sex and site recorded, and every measure below present and
+positive.</li>
+<li>OpenBHB’s own quality rule (Euler number above -217). No further
+rule is added.</li>
+<li>A <strong>site</strong> is OpenBHB’s official label, a pair of
+acquisition site and scanner setting.</li>
+<li>At a target site, people outside the 1st to 99th percentile of the
+chart’s training ages are left out.</li>
+<li>OpenBHB lists one scan per person. If its own participant table
+marks two records as the same person or as relatives, one is kept,
+because both break the assumption that people are exchangeable. Nobody
+is matched across source studies or to outside data to look for more, so
+any that remain are a limitation.</li>
+</ul>
+<h3 id="measures">Measures</h3>
+<ul>
+<li><strong>Main set (204):</strong> cortical thickness, surface area
+and gray matter volume in each of the 68 Desikan regions.</li>
+<li><strong>Global (3), reported separately:</strong> mean cortical
+thickness (average over regions, weighted by area), total surface area
+and total cortical gray matter volume (sums over regions).</li>
+</ul>
+<p>OpenBHB’s FreeSurfer tables cover the cortex only. They have no
+subcortical, ventricular, white matter or intracranial volumes, so this
+study can’t speak to those. OpenBHB’s subcortical volumes come from
+other software (CAT12) and are not used. The curvature measures and the
+standard deviation of thickness are available but left out, because few
+brain charts use them.</p>
+<h3 id="which-sites">Which sites</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Use</th>
+<th>Controls a site needs</th>
+<th>Sites expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Part 1, uncalibrated FPR</td>
+<td>20</td>
+<td>about 40 to 50</td>
+</tr>
+<tr>
+<td>Part 2, main analysis (5 to 50 local controls, at least 20 left to
+test)</td>
+<td>70</td>
+<td>about 12 to 17</td>
+</tr>
+<tr>
+<td>80 local controls</td>
+<td>100</td>
+<td>about 10 to 12</td>
+</tr>
+<tr>
+<td>120 local controls</td>
+<td>140</td>
+<td>about 5 to 7</td>
+</tr>
+<tr>
+<td>199 local controls, ReForm’s minimum for a 99% interval</td>
+<td>219</td>
+<td>about 3 to 6</td>
+</tr>
+</tbody>
+</table>
+<p>OpenBHB’s pages give no count per site, so these are estimates. For
+ABIDE I and II and CoRR they come from the studies’ own participant
+tables, scaled by the public share of OpenBHB (75%). For the rest they
+come from published totals, with assumed splits between scanners where
+the split is unknown, so the last rows are the least certain. The actual
+counts are posted in an amendment after the download and before any rate
+is computed. If fewer than 5 sites qualify for the main analysis of part
+2, it is reported as a description without H2 to H4.</p>
+<h2 id="charts">4. Charts</h2>
+<ul>
+<li><strong>Families:</strong> GG, as in Bethlehem et al. (2022), and
+BCT, as in Chen et al. (2026). Both are fitted to every measure, and
+neither is chosen over the other after seeing results.</li>
+<li><strong>Location and scale:</strong> a smooth term for age, a fixed
+effect of sex and a random effect of site, each with a log link. A log
+link makes a site offset a percentage change.</li>
+<li><strong>Skewness (both families) and tail weight (BCT):</strong>
+constant.</li>
+<li><strong>Software:</strong> the R package <em>gamlss2</em>, with its
+default smooths, at commit <code>f34c742</code>, the one
+<em>gamlss2charts</em> pins.</li>
+</ul>
+<p>Every chart in this study has the site random effect in both location
+and scale, secondary analyses included. This follows Bethlehem et
+al. (2022) and Chen et al. (2026), whose charts also had a random effect
+of site, set to zero at new sites. One experiment in Chen et al. used a
+single training site. Here every chart is fitted to many sites. Without
+the random effect, differences between sites would count as spread
+between people and widen every interval.</p>
+<p><strong>Every site is new to its chart.</strong> Sites are grouped so
+that no one’s own institution helps build their chart: by institution
+for ABIDE I, ABIDE II and CoRR, which share several, and by study for
+the rest. The groups are split at random into five folds of similar size
+(seed 20261222). Each chart is fitted on four folds and used on the
+fifth with site effects set to zero.</p>
+<p>A chart that doesn’t converge is refitted once with more iterations.
+If it still fails, that measure is dropped for that family and
+listed.</p>
+<h2 id="methods-compared">5. Methods compared</h2>
+<p>Let F be the chart’s distribution for a person’s age and sex, and let
+n be the number of local controls used for calibration. The interval has
+a target rate of alpha = 5%.</p>
+<p><strong>Unadjusted.</strong> The interval runs from the chart’s 2.5th
+to 97.5th percentile.</p>
+<p><strong>OOS refit.</strong> The chart is held fixed. The site’s
+offsets in log location and log scale are estimated from the n controls
+by maximum likelihood. A person’s centile under the refitted chart is
+turned into a z-score:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><msup><mi mathvariant="normal">Φ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mover><mi>F</mi><mo accent="true">̂</mo></mover><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+r = \Phi^{-1}\left(\hat F_{\mathrm{site}}(y)\right)
+</annotation></semantics></math></p>
+<p>The plain version flags a person when |r| &gt; 1.96. It treats the
+estimated offsets as if they were known.</p>
+<p><strong>OOS refit with prediction adjustment.</strong> The same
+offsets, with a cutoff that allows for estimating two of them from n
+people:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>r</mi><mo stretchy="false" form="prefix">|</mo><mo>&gt;</mo><msub><mi>t</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn><mo>,</mo><mn>0.975</mn></mrow></msub><msqrt><mfrac><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac></msqrt></mrow><annotation encoding="application/x-tex">
+|r| &gt; t_{n-1,0.975} \sqrt{\frac{n+1}{n-1}}
+</annotation></semantics></math></p>
+<p>Here t is the 97.5th percentile of a t distribution with n - 1
+degrees of freedom. The usual textbook factor is the square root of 1 +
+1/n, for a standard deviation that divides by n - 1. Maximum likelihood
+divides by n, which gives the factor above. The cutoff is 3.40 at n = 5,
+2.50 at n = 10, 2.20 at n = 20 and 2.07 at n = 40. This is exact when
+the z-scores are normal with a shifted mean and spread. For GG and BCT
+it is an approximation, applied on the z-score scale and checked in
+section 6.</p>
+<p><strong>Empirical Bayes refit.</strong> The two refits above treat
+each new site as if nothing were known about how sites differ. The chart
+does know: its random effects give the spread of site offsets among the
+sites it was fitted on. With a and b the site’s offsets in log location
+and log scale, that spread is the prior:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msubsup><mi>τ</mi><mi>a</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo><mspace width="2.0em"></mspace><mi>b</mi><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msubsup><mi>τ</mi><mi>b</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+a \sim N(0, \tau_a^2)
+\qquad
+b \sim N(0, \tau_b^2)
+</annotation></semantics></math></p>
+<p>The two variances are the ones <em>gamlss2</em> estimates for the
+chart in use. The new site and its whole group are in the held-out fold,
+so they never contribute to their own prior. The offsets are set to
+their posterior mode, which pulls a small sample toward the chart and
+leaves a large one almost alone. The interval then allows for what is
+still unknown about them. A person is flagged when |r| &gt; c, where r
+is the z-score at the posterior mode and c solves</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>r</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mo stretchy="false" form="prefix">|</mo><mo>&gt;</mo><mi>c</mi><mo>∣</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">
+E \left[ P\left( |r_{\mathrm{new}}| &gt; c \mid a, b \right) \right] = \alpha
+</annotation></semantics></math></p>
+<p>The average is over the posterior of a and b given the n controls,
+computed by numerical integration for a person of median age at the
+site. In simulation c is about 2.1 at n = 10, against 2.50 for the
+adjusted refit. If a variance is estimated at zero, its offset stays at
+zero and the method runs as it stands. No floor is added, and the number
+of such charts is reported.</p>
+<p><strong>ReForm.</strong> Each bound of the unadjusted interval is
+moved by a conformal correction. With L and U the unadjusted bounds, the
+n controls give the residuals</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>e</mi><mi>i</mi><mi>L</mi></msubsup><mo>=</mo><mi>L</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mspace width="2.0em"></mspace><msubsup><mi>e</mi><mi>i</mi><mi>U</mi></msubsup><mo>=</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mi>U</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+e_i^{L} = L(x_i) - y_i
+\qquad
+e_i^{U} = y_i - U(x_i)
+</annotation></semantics></math></p>
+<p>and each bound moves outward by the k-th smallest of its own
+residuals (inward if that is negative), where</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mrow><mi>min</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">⌈</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">⌉</mo></mrow><mo>,</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+k = \min\left(\left\lceil (1-\alpha/2)(n+1) \right\rceil, n\right)
+</annotation></semantics></math></p>
+<p>A 2.5% tail needs at least 39 controls. Below that the largest
+residual is used, as in version 0.1.0 of the <em>ReForm</em> package,
+and the guarantee no longer holds.</p>
+<h2 id="what-theory-and-simulation-predict">6. What theory and
+simulation predict</h2>
+<p>If the local z-scores are normal apart from a shift and a change of
+spread, the average rate and its band can be computed. Each cell gives
+the average total FPR, with the range that holds 90% of single
+calibration samples in brackets:</p>
+<table>
+<thead>
+<tr>
+<th>Local controls</th>
+<th>Plain refit</th>
+<th>Adjusted refit</th>
+<th>ReForm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>18.5% (1.0 to 51.4)</td>
+<td>5.0% (0.0 to 24.9)</td>
+<td>33.3% (7.6 to 65.7)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>11.0% (1.4 to 28.7)</td>
+<td>5.0% (0.2 to 17.3)</td>
+<td>18.2% (3.7 to 39.4)</td>
+</tr>
+<tr>
+<td>20</td>
+<td>7.8% (1.8 to 17.6)</td>
+<td>5.0% (0.8 to 12.8)</td>
+<td>9.5% (1.8 to 21.6)</td>
+</tr>
+<tr>
+<td>30</td>
+<td>6.8% (2.1 to 13.9)</td>
+<td>5.0% (1.3 to 11.0)</td>
+<td>6.5% (1.2 to 14.9)</td>
+</tr>
+<tr>
+<td>40</td>
+<td>6.3% (2.3 to 12.1)</td>
+<td>5.0% (1.6 to 10.1)</td>
+<td>4.9% (0.9 to 11.3)</td>
+</tr>
+<tr>
+<td>50</td>
+<td>6.1% (2.5 to 11.1)</td>
+<td>5.0% (1.9 to 9.5)</td>
+<td>3.9% (0.7 to 9.1)</td>
+</tr>
+<tr>
+<td>80</td>
+<td>5.6% (2.9 to 9.3)</td>
+<td>5.0% (2.4 to 8.4)</td>
+<td>4.9% (1.7 to 9.4)</td>
+</tr>
+<tr>
+<td><strong>At most 10% from</strong></td>
+<td><strong>12</strong></td>
+<td><strong>any number</strong></td>
+<td><strong>19</strong></td>
+</tr>
+</tbody>
+</table>
+<p>ReForm’s average dips and recovers (2.5% at 78 controls, 5.0% at 79)
+because its correction moves in whole ranks.</p>
+<p><strong>The adjustment under GG and BCT.</strong> In simulated sites,
+with the same spread as the chart or 15% more, the adjusted refit
+averaged 4.8% to 5.2% with GG and 2.9% to 4.8% with BCT, for 5 to 35
+controls. It is cautious with BCT in the smallest samples. The plain
+refit fell to 10% or less at 12 controls with both.</p>
+<p><strong>The empirical Bayes refit.</strong> Its average is also 5%
+when the prior is right. What it should change is luck. These are
+simulated averages at 10 and 30 controls, with the range that holds 90%
+of single calibration samples in brackets. Site offsets have a standard
+deviation of 0.6 of the spread between people in location, and 11% in
+spread:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Simulated sites</th>
+<th>Controls</th>
+<th>Adjusted, GG</th>
+<th>Empirical Bayes, GG</th>
+<th>Adjusted, BCT</th>
+<th>Empirical Bayes, BCT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Like the chart’s own sites</td>
+<td>10</td>
+<td>4.9% (0.2 to 16.8)</td>
+<td>5.0% (1.7 to 9.8)</td>
+<td>4.0% (0.2 to 13.5)</td>
+<td>5.0% (2.1 to 9.1)</td>
+</tr>
+<tr>
+<td>Like the chart’s own sites</td>
+<td>30</td>
+<td>5.0% (1.4 to 10.9)</td>
+<td>5.1% (2.3 to 8.7)</td>
+<td>4.7% (1.4 to 10.1)</td>
+<td>5.1% (2.6 to 8.3)</td>
+</tr>
+<tr>
+<td>Prior half as wide as it should be</td>
+<td>10</td>
+<td>5.1% (0.2 to 18.2)</td>
+<td>5.9% (2.0 to 11.7)</td>
+<td>4.1% (0.2 to 14.8)</td>
+<td>5.8% (2.3 to 10.8)</td>
+</tr>
+<tr>
+<td>Prior twice as wide as it should be</td>
+<td>10</td>
+<td>5.0% (0.2 to 18.1)</td>
+<td>4.8% (1.2 to 10.8)</td>
+<td>4.1% (0.2 to 14.5)</td>
+<td>4.7% (1.5 to 10.0)</td>
+</tr>
+<tr>
+<td>Location 3 SD from the average site</td>
+<td>10</td>
+<td>4.9% (0.1 to 17.2)</td>
+<td>6.2% (3.2 to 11.6)</td>
+<td>4.0% (0.2 to 14.0)</td>
+<td>6.3% (3.6 to 11.0)</td>
+</tr>
+<tr>
+<td>Spread 3 SD above the average site</td>
+<td>10</td>
+<td>5.1% (0.1 to 18.2)</td>
+<td>12.6% (8.2 to 17.3)</td>
+<td>4.1% (0.2 to 14.4)</td>
+<td>11.8% (8.4 to 15.5)</td>
+</tr>
+<tr>
+<td>Spread 3 SD above the average site</td>
+<td>30</td>
+<td>4.9% (1.3 to 10.8)</td>
+<td>10.0% (6.5 to 14.1)</td>
+<td>4.7% (1.4 to 10.0)</td>
+<td>9.8% (6.8 to 13.2)</td>
+</tr>
+</tbody>
+</table>
+<p>So it is a trade. A typical site gets a much steadier result from few
+controls. A site whose spread is far above the others’ is pulled toward
+them and keeps too many false positives, which no average over sites
+will show.</p>
+<p><strong>ReForm’s rate is fixed by arithmetic here.</strong> When
+calibration and test people are a random split of the same site, the
+distribution of ReForm’s rate depends only on n and the number tested,
+whatever the site or measure, unless values are tied. So its FPR results
+in part 2 check the code and are not evidence about brains. What the
+data can show for ReForm is how wide its intervals are and what happens
+when the calibration controls differ from the people tested (section 8).
+The refits have no such guarantee. Their results depend on whether the
+chart’s shape fits the site, which is the empirical question.</p>
+<p><strong>Distance from 5%.</strong> An average of 5% can hide rates
+that are far off on both sides. The secondary target is exactly 5%, so
+this table gives the average distance of a single calibration sample’s
+rate from it, in percentage points. For the same simulated sites, “like
+the chart’s own”:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Controls</th>
+<th>Location only</th>
+<th>Plain refit</th>
+<th>Adjusted refit</th>
+<th>Empirical Bayes</th>
+<th>ReForm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>3.7, 3.2</td>
+<td>15.0, 13.4</td>
+<td>6.1, 5.1</td>
+<td>2.2, 1.9</td>
+<td>28.4</td>
+</tr>
+<tr>
+<td>10</td>
+<td>2.7, 2.3</td>
+<td>7.5, 6.7</td>
+<td>4.3, 3.8</td>
+<td>2.0, 1.7</td>
+<td>13.5</td>
+</tr>
+<tr>
+<td>20</td>
+<td>2.3, 1.9</td>
+<td>3.9, 3.6</td>
+<td>2.9, 2.7</td>
+<td>1.7, 1.5</td>
+<td>5.6</td>
+</tr>
+<tr>
+<td>30</td>
+<td>2.3, 1.9</td>
+<td>2.9, 2.7</td>
+<td>2.4, 2.2</td>
+<td>1.6, 1.4</td>
+<td>3.3</td>
+</tr>
+<tr>
+<td>50</td>
+<td>2.1, 1.8</td>
+<td>2.1, 2.0</td>
+<td>1.9, 1.8</td>
+<td>1.4, 1.2</td>
+<td>2.4</td>
+</tr>
+</tbody>
+</table>
+<p>The first number in each cell is for GG and the second for BCT.
+ReForm’s is from theory and is the same for both. With no calibration
+the distance is 5.0 to 5.4 points for GG and 3.8 to 4.1 for BCT. So with
+few controls the adjusted refit is right on average but not reliably
+close, and changing location alone gets closer. That order depends on
+how much spread really differs between sites, which these simulations
+assume.</p>
+<h2 id="outcomes-and-analysis">7. Outcomes and analysis</h2>
+<h3 id="part-1-the-uncalibrated-chart">Part 1: the uncalibrated
+chart</h3>
+<p>For each site with at least 20 controls, the total FPR is the share
+of its people outside the unadjusted interval, averaged over the 204
+measures. Reported:</p>
+<ul>
+<li>the mean, median, interquartile range, 90th percentile and worst
+site;</li>
+<li>the number of sites above 10%;</li>
+<li>the same for each type of measure, for the global measures and for
+each region.</li>
+</ul>
+<h3 id="part-2-how-many-local-controls">Part 2: how many local
+controls</h3>
+<p>For each site with at least 70 controls, and for n = 5, 8, 10, 12,
+15, 20, 25, 30, 40 and 50:</p>
+<ol type="1">
+<li>Draw n calibration controls at random 1,000 times. The rest of the
+site is the test set, of size m. All methods share the same draws.</li>
+<li>For each draw, compute the share of the test set outside the
+interval. The site’s total FPR at n is the mean over the draws.</li>
+</ol>
+<p>This is averaged over the 204 measures within each site, and then
+over sites with equal weight. The same sites are used at every n, so the
+curve doesn’t move because sites drop out. <strong>The answer for a
+method is the smallest n at which this average is at most 10%, there and
+at every larger n tested.</strong> If it isn’t reached by 50, the answer
+is “more than 50”. Sizes of 60, 80, 100 and 120 are reported for the
+sites that allow them.</p>
+<p><strong>The band.</strong> The rate for one draw is measured on few
+people, so its spread mixes real differences between calibration samples
+with luck in who is tested. The counts X over the 1,000 draws are fitted
+with a beta-binomial model, which separates the two:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>∣</mo><mi>p</mi><mo>∼</mo><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>,</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mspace width="2.0em"></mspace><mi>p</mi><mo>∼</mo><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+X \mid p \sim \mathrm{Binomial}(m, p)
+\qquad
+p \sim \mathrm{Beta}(a, b)
+</annotation></semantics></math></p>
+<p>The fitted distributions of p are pooled over measures and sites,
+with equal weight per site, and the band runs from the 5th to the 95th
+percentile of the pool. It therefore covers both kinds of luck: which
+controls a site draws, and which site it is. It uses only sites with at
+least 60 people left to test, because it came out too narrow with fewer
+in simulation (section 10). The average rate needs no such
+correction.</p>
+<p><strong>Distance from exactly 5% (secondary outcome).</strong> With
+the same fitted distributions, the distance for one site and measure at
+n controls is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mi>E</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>p</mi><mo>−</mo><mn>0.05</mn><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">
+D = E\left| p - 0.05 \right|
+</annotation></semantics></math></p>
+<p>It is averaged over measures and then over sites, like the rate, and
+drawn as a curve over n with its confidence interval for every method.
+It has no cutoff and no pass or fail. It uses the same sites as the
+band, with at least 60 people left to test, so fewer sites count at
+larger n and the number is reported. Methods are compared at the same n,
+where they share the same sites. A change along one curve can come from
+sites dropping out. In simulation it was right to within 0.1 points for
+the adjusted refit. It came out 0.1 to 0.6 points too high for location
+only and up to 0.5 too high for empirical Bayes, because a site’s own
+small sample adds error that these two don’t absorb. Comparisons that
+hang on a gap that small are not interpreted.</p>
+<p>Confidence intervals for both parts are 95% percentile intervals from
+10,000 bootstrap samples of the groups in section 4. Regions and sites
+within a group are kept together.</p>
+<h3 id="hypotheses-and-decision-rules">Hypotheses and decision
+rules</h3>
+<ul>
+<li><strong>H1 (uncalibrated charts are a problem).</strong> The mean
+total FPR across sites is above 10%, double the target. Supported if the
+lower confidence limit is above 10%.</li>
+<li><strong>H2 (the adjusted refit works with very few
+controls).</strong> With 5 local controls, the average rate of the
+adjusted refit is at most 10%. Supported if the upper confidence limit
+is at most 10%.</li>
+<li><strong>H3 (the plain refit does not).</strong> With 5 local
+controls, the average rate of the plain refit is above 10%. Supported if
+the lower confidence limit is above 10%.</li>
+<li><strong>H4 (empirical Bayes lands closer).</strong> With 10 local
+controls, the empirical Bayes refit is closer to 5% than the adjusted
+refit, and its average rate is at most 10%. Supported if the upper
+confidence limit of the difference in distance (empirical Bayes minus
+adjusted) is below zero and the upper limit of its average rate is at
+most 10%.</li>
+</ul>
+<p>A hypothesis is supported only if its rule holds for both GG and BCT.
+If the opposite limit crosses the threshold in both, it is contradicted.
+Anything else is inconclusive. No correction is made across the four,
+and all are reported.</p>
+<p><strong>What each one can tell us.</strong> H1 is open: in simulated
+sites like those in section 6, uncalibrated charts averaged 8% to 10%.
+H2 and H3 use 5 controls because the two refits differ most there:
+theory gives 5% and 18.5%. At 10 controls the plain refit averages about
+11%, too near the limit to test. H4 uses distance because it needs no
+cutoff and counts misses on both sides. In simulation the gap is about 2
+points, and the known error works against the hypothesis, not for
+it.</p>
+<h2 id="secondary-analyses">8. Secondary analyses</h2>
+<ol type="1">
+<li><strong>One to four parameters.</strong> Refits of location only;
+location and scale; plus skewness; plus tail weight (BCT only). These
+use the plain cutoff, since the adjustment is derived for two
+parameters. Location alone can’t correct a wrong spread, so more
+controls bring it only to a rate set by the sites. In simulated sites
+like the chart’s own that was 5.5% to 5.7%. No hypothesis is attached to
+it.</li>
+<li><strong>Empirical Bayes in more detail.</strong> The same refit with
+the plain cutoff of 1.96; and its rate at each site against how far that
+site’s offsets, estimated from all its controls, lie from the average
+site. This is where it should do worse than the adjusted refit.</li>
+<li><strong>Per tail.</strong> Each tail against its own 2.5% target,
+with 5% as the limit.</li>
+<li><strong>Width.</strong> The mean width of each calibrated interval
+divided by the width of the unadjusted one, and how far each bound
+moves. Among methods within the limit at the same n, the narrower is
+preferred. With normal data and 50 controls, ReForm’s interval should be
+about 12% wider than the adjusted refit’s.</li>
+<li><strong>Site by site.</strong> The number of sites at or below 10%
+at each n, for each method.</li>
+<li><strong>90% and 99% intervals,</strong> with the limit again at
+double the target, as in the table below, and the distance from the
+target (10% or 1%) as the secondary outcome. Few sites can support the
+99% interval, so it will rest partly on data simulated from the fitted
+charts.</li>
+<li><strong>Controls who differ from the people tested.</strong> At
+sites with at least 80 people, 30 controls are drawn from the younger
+half and tested on the older half, and the reverse. Random halves of the
+same size are the comparison. This is where ReForm’s guarantee can
+fail.</li>
+<li><strong>Agreement with theory.</strong> The observed average and
+band at each n against section 6, by family.</li>
+</ol>
+<p>The number of local controls predicted by theory for each interval,
+by the main rule:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Interval</th>
+<th>Target</th>
+<th>Limit</th>
+<th>ReForm’s minimum</th>
+<th>Plain refit</th>
+<th>Adjusted or empirical Bayes refit</th>
+<th>ReForm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>90%</td>
+<td>10%</td>
+<td>20%</td>
+<td>19</td>
+<td>8</td>
+<td>any number</td>
+<td>9</td>
+</tr>
+<tr>
+<td>99%</td>
+<td>1%</td>
+<td>2%</td>
+<td>199</td>
+<td>27</td>
+<td>any number</td>
+<td>99</td>
+</tr>
+</tbody>
+</table>
+<p>ReForm can stay within the limit below its minimum, where the
+guarantee no longer holds.</p>
+<p>Anything else is exploratory and labelled so.</p>
+<h2 id="code-checks-and-deviations">9. Code, checks and deviations</h2>
+<p>The analysis code is written and tested on simulated data before any
+OpenBHB rate is computed. It can be read on the public branch
+<code>code-P-0008</code> of the account’s fork before this file is
+merged. The refits are repeated millions of times, so they use a fast
+version written for this study. It must match <em>gamlss2charts</em> to
+within 0.01 in z-score on 200 calibration samples, and the ReForm step
+must match the <em>ReForm</em> package. No package offers the empirical
+Bayes refit, so it is checked in two ways: with a very wide prior it
+must give the maximum likelihood offsets, and on simulated sites drawn
+from its prior it must average 5%.</p>
+<p><strong>The offset bug.</strong> <em>gamlss2</em> started adding
+offsets inside its <code>predict()</code> function in commit
+<code>b1fa169</code> (7 October 2026). With that version or a later one,
+<em>gamlss2charts</em> 0.1.1 counts them twice. Agreement with the
+package is therefore not enough, so three things guard against it:</p>
+<ul>
+<li><em>gamlss2</em> is fixed at <code>f34c742</code>, and the scripts
+test how it treats offsets and stop if it adds them in
+<code>predict()</code>.</li>
+<li>A made-up site with a known shift is scored by
+<em>gamlss2charts</em> and by this study’s own refits. Each must recover
+the shift once and flag about 5% of new people.</li>
+<li>The study’s own refits take the chart’s fitted values directly and
+never use <code>predict()</code> on a model with offsets.</li>
+</ul>
+<p>On made-up data with the pinned version, both recovered the shift and
+flagged 4.8%, against 23% to 25% with no calibration. With a later
+version (<code>14b102a</code>), <em>gamlss2charts</em> flagged everyone,
+and the scripts stopped as intended.</p>
+<p>Any change to this plan goes in a dated
+<code>AMENDMENT-YYYY-MM-DD.md</code> beside this file before the
+affected analysis is run. If <em>gamlss2</em> can’t be installed, the
+replacement is named in an amendment before any chart is fitted.</p>
+<p><strong>What will be shared.</strong> In this folder, after this file
+is merged and locked: the code, the tests on simulated data, a README
+with the data source, download date and terms, and summary tables by
+site and method, with the OpenBHB and GSP terms stated beside them. No
+participant-level table is committed.</p>
+<h2 id="work-done-before-registration">10. Work done before
+registration</h2>
+<ul>
+<li><strong>An earlier version of this study exists and its results were
+seen.</strong> The account owner ran a similar comparison of these
+methods with data from a restricted collection, not named here, whose
+terms don’t allow its results to be shared. The prediction adjustment
+and an empirical Bayes refit were exploratory there and are planned
+here. The hypotheses were written knowing those results and are not
+blind predictions. No number, table or figure from it is used here.</li>
+<li><strong>Some people may be in both.</strong> The restricted
+collection includes at least ABIDE, IXI, Narratives and the Brain
+Genomics Superstruct Project, all of them sources of OpenBHB. This study
+is not independent of the earlier one.</li>
+<li><strong>ABIDE has been used by this account.</strong> The analysis
+for <a
+href="https://github.com/sci-commons/public-test/blob/main/priorities/P-0001.md">P-0001</a>
+read FreeSurfer measures of ABIDE I and II. It computed no share outside
+a reference interval.</li>
+<li><strong>A companion plan uses the same data.</strong> <a
+href="https://github.com/sci-commons/public-test/blob/main/priorities/P-0007.md">P-0007</a>,
+“How many samples does it take to verify a reference interval?”, by the
+same account, uses OpenBHB to ask how many people it takes to notice
+that an interval doesn’t transfer. This plan asks how many it takes to
+fix it. Both estimate the uncalibrated rate at some of the same sites,
+with different charts, so their results overlap.</li>
+<li><strong>Read:</strong> OpenBHB’s project, IEEE DataPort and Hugging
+Face pages, a paper that lists its FreeSurfer measures, the works in
+section 2 (some as abstracts or summaries only), and the GSP data use
+terms.</li>
+<li><strong>Counted:</strong> healthy controls per site in the
+participant tables of ABIDE I, ABIDE II (16 of its 19 collections) and
+CoRR (34 of its 35), to estimate the number of usable sites. No brain
+measure was read.</li>
+<li><strong>Computed from theory or simulated data:</strong> the
+predictions in section 6 and two checks of section 7. The table for the
+empirical Bayes refit used 2,500 simulated sites per row. The band was
+checked in simulated sites of 70, 110 and 200 people, 30 of each, with
+400 draws. With 60 or more people left to test, its limits were within
+1.5 points of the truth on average. With 20 left, they were off by up to
+3.1 points. The distance table used 3,000 simulated sites per row, and
+the distance estimate was checked in 80 simulated sites each of 70, 110
+and 200 people. The rule was checked in 60 simulated studies of 10
+sites: the plain refit’s answer came out at 12 or 15 in at least 9 of 10
+studies.</li>
+<li><strong>The empirical Bayes refit was added late.</strong> The first
+version of this plan was put on a public branch without it. The account
+owner then suggested it, and it was added with its own hypothesis (now
+H4) before this file was merged and before any OpenBHB file was
+downloaded.</li>
+<li><strong>The limit changed before registration.</strong> A first
+draft, not published, judged methods by the chance that one calibration
+sample leaves the rate above 10%. The account owner replaced that with
+the average rate and a limit of 7%, and that version was put on the
+public branch. On 22 December 2026 the account owner changed the limit
+to double the target, 10%, because a two-point margin was arbitrary. The
+same day the account owner set exactly 5% as the secondary target, with
+no cutoff. The hypotheses were rewritten to match. No OpenBHB file had
+been opened at any of these points.</li>
+<li><strong>A hypothesis was dropped before registration.</strong>
+Earlier versions, public on the branch, predicted that re-estimating
+location alone would keep the average rate above the limit or the target
+at every n. The account owner judged location alone not worth a
+hypothesis and dropped it on 22 December 2026, after simulations
+suggested the test would be inconclusive and before any OpenBHB file was
+opened. Location alone is still reported (section 8).</li>
+</ul>
+</body>
+</html>

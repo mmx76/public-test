@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>P-0011-minimum-shared-results: pre-registration</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    :root { color-scheme: light dark; --muted: #6b7280; --line: #d1d5db; --accent: #2563eb; --soft: rgba(37,99,235,.07); }
+    html { color: CanvasText; background: Canvas; }
+    body { font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 42rem; margin: 2rem auto;
+           padding: 0 1.1rem 4rem; hyphens: auto; overflow-wrap: break-word; }
+    header#title-block-header h1.title { font-size: 1.9rem; line-height: 1.25; margin: .6rem 0 1rem; }
+    h1, h2, h3, h4 { line-height: 1.3; }
+    h1 { font-size: 1.55rem; margin-top: 2.6rem; }
+    h2 { font-size: 1.3rem; margin-top: 2.4rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+    h3 { font-size: 1.08rem; margin-top: 1.8rem; }
+    a { color: var(--accent); }
+    a:visited { color: var(--accent); }
+    blockquote { margin: 1.2rem 0; padding: .6rem 1rem; border-left: 3px solid var(--accent); background: var(--soft); color: inherit; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; display: block; overflow-x: auto; }
+    th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-weight: 600; color: var(--muted); }
+    img { max-width: 100%; height: auto; }
+    figure { margin: 1.5rem 0; } figcaption { color: var(--muted); font-size: .92rem; margin-top: .4rem; }
+    code { font-size: .9em; } pre { overflow-x: auto; padding: .8rem; border: 1px solid var(--line); border-radius: .4rem; }
+    .csl-entry { margin: .5rem 0; padding-left: 1.5em; text-indent: -1.5em; }
+    nav.ms { border: 1px solid var(--line); border-radius: .6rem; padding: .9rem 1rem; margin: 0 0 2rem; font-size: .95rem; line-height: 1.5; }
+    nav.ms p { margin: .45rem 0; }
+    nav.ms .crumb { color: var(--muted); font-size: .9rem; margin-top: 0; }
+    nav.ms .tags span { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                        background: var(--soft); font-size: .88rem; }
+    nav.ms .actions a { display: inline-block; margin: .2rem .35rem .2rem 0; padding: .5rem .8rem; min-height: 2.6rem;
+                        box-sizing: border-box; border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; }
+    nav.ms .actions a:hover, nav.ms .actions a:focus { background: var(--accent); color: #fff; }
+    nav.ms .tags a.badge { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                          border: 1px solid var(--accent); font-size: .88rem; text-decoration: none; }
+    nav.ms .how { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: .6rem 0; padding: .4rem 0; }
+    nav.ms .how-title { font-weight: 600; margin: .3rem 0; }
+    nav.ms .step { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .7rem; margin: .45rem 0; }
+    nav.ms .step a { display: inline-block; padding: .5rem .8rem; min-height: 2.6rem; box-sizing: border-box;
+                     border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; white-space: nowrap; }
+    nav.ms .step a:hover, nav.ms .step a:focus { background: var(--accent); color: #fff; }
+    nav.ms .step span { flex: 1 1 16rem; font-size: .9rem; }
+    nav.ms .meta, nav.ms details { color: var(--muted); font-size: .9rem; }
+    nav.ms details p { color: CanvasText; }
+    nav.ms summary { cursor: pointer; }
+    @media (max-width: 600px) { body { font-size: 16px; margin-top: 1rem; } header#title-block-header h1.title { font-size: 1.55rem; } }
+    @media print { nav.ms { display: none; } body { max-width: none; font-size: 11pt; } }
+  </style>
+</head>
+<body>
+<nav class="ms"><p class="crumb"><a href="../../../">Scientific Commons</a> · pre-registration by mmx76</p>
+<p><b>P-0011:</b> How should existing studies be incorporated into the design of future studies?</p>
+<p class="tags"><span>Results posted</span><span>locked 2026-12-22</span></p>
+<p><a href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0011-minimum-shared-results/RESULTS.md">results by mmx76</a></p>
+<p class="meta"><a href="https://github.com/sci-commons/public-test/tree/main/projects/mmx76/P-0011-minimum-shared-results">All files on GitHub</a> · <a href="https://github.com/sci-commons/public-test/commits/main/projects/mmx76/P-0011-minimum-shared-results/PREREGISTRATION.md">history</a>. The plan locked when it merged; changes come as dated amendments below it.</p></nav>
+<h1
+id="pre-registration-what-is-the-least-a-study-can-share-so-that-the-next-one-does-as-well-as-if-it-had-the-raw-data">Pre-registration:
+What is the least a study can share so that the next one does as well as
+if it had the raw data?</h1>
+<p>Question: <a
+href="https://github.com/sci-commons/public-test/blob/main/priorities/P-0011.md">P-0011</a>,
+“How should existing studies be incorporated into the design of future
+studies?”</p>
+<p>Written by: AI (drafted by Claude for the account that opens the pull
+request). No person has run any part of this plan yet.</p>
+<p>Status of the data: no NHANES data file has been opened for this
+plan, and no result it tests has been looked at. The numbers in section
+4 come from probability theory alone (<code>code/theory.py</code>). The
+code was written first and tested on made-up numbers. Section 10 lists
+everything looked at before registration.</p>
+<h2 id="what-the-question-means-here">1. What the question means
+here</h2>
+<p>A new study can use earlier ones only through what they left behind.
+Usually that is a published estimate, and only if the study was
+published. Raw data would be better, but is often too private or too
+costly to share.</p>
+<p>This study looks for the smallest set of results between those two.
+Call it a study’s <strong>kernel</strong>. It is small enough that every
+analysis could leave one behind, whether or not it was published.</p>
+<p>A kernel has two jobs:</p>
+<ol type="1">
+<li><strong>Avoid repeating work.</strong> If the earlier studies
+already answer the new question, the next team should be able to
+tell.</li>
+<li><strong>Build on it.</strong> If they don’t, the next team should be
+able to plan a study of the right size.</li>
+</ol>
+<p>A kernel is <strong>good enough</strong> for a job if the error it
+leads to is at most twice the error intended:</p>
+<ul>
+<li>a next study planned to miss a real effect 10% of the time misses it
+at most 20% of the time;</li>
+<li>a question with no effect, which should look answered 5% of the
+time, looks answered at most 10% of the time.</li>
+</ul>
+<p>The study asks two things about kernels:</p>
+<ul>
+<li><strong>What has to be in one?</strong> Compare what happens when
+every study shares a little or a lot.</li>
+<li><strong>What is lost when only some studies leave one?</strong> Many
+findings never appear because they weren’t significant. This publication
+bias distorts what the next team sees, whatever each study shares. The
+study measures its cost to the next team in two ways: questions that
+wrongly look answered, and real effects that the next study then
+misses.</li>
+</ul>
+<p>The two meet in one comparison (H4): is a little from every study
+better than everything from the significant ones?</p>
+<p>What makes the first question hard is that the next team rarely asks
+exactly the same question. They adjust for something else, study a
+narrower group, or measure the outcome on another scale. So each kernel
+is judged on four next questions, from the same to one that nobody
+planned for.</p>
+<p>The question is about design, so it sits under P-0011. The answer is
+also something a scientist can give, so it bears on <a
+href="https://github.com/sci-commons/public-test/blob/main/priorities/P-0010.md">P-0010</a>.</p>
+<h2 id="what-is-already-known">2. What is already known</h2>
+<p>The question has been studied as two problems. Transfer learning asks
+how a study can borrow from earlier ones that differ from it.
+Distributed statistics asks what sites must send when the people can’t
+be moved.</p>
+<p><strong>Transfer learning: borrow, then correct.</strong></p>
+<ul>
+<li>Li S, Cai TT, Li H (2022). Transfer learning for high-dimensional
+linear regression: prediction, estimation and minimax optimality. <em>J
+R Stat Soc B</em> 84(1):149-173, doi 10.1111/rssb.12479. Fits the
+earlier data first, then uses the new study’s own data to correct the
+difference. Borrowing helps only if the difference is small or simple
+enough.</li>
+<li>Chen A, Owen AB, Shi M (2015). Data enriched linear regression.
+<em>Electron J Stat</em> 9(1):1078-1112, doi 10.1214/15-EJS1027.
+Combines a small study with a large, possibly biased one. With at least
+5 coefficients and enough people, the right mix beats using the small
+study alone, however large the bias. From the large study, the method
+uses only quantities that can be worked out from its
+cross-products.</li>
+<li>Chatterjee N, Chen YH, Maas P, Carroll RJ (2016). Constrained
+maximum likelihood estimation for model calibration using summary-level
+information from external big data sources. <em>J Am Stat Assoc</em>
+111(513):107-117, doi 10.1080/01621459.2015.1123157. The large study
+shares only the coefficients of a smaller model, and the new study has
+its own people with more covariates. It can be badly biased if the two
+populations differ, unless a reference sample corrects for that.</li>
+<li>Kundu P, Tang R, Chatterjee N (2019). Generalized meta-analysis for
+multiple regression models across studies with disparate covariate
+information. <em>Biometrika</em> 106(3):567-585, doi
+10.1093/biomet/asz030. Combines studies with different covariates, using
+a reference sample that has them all.</li>
+</ul>
+<p><strong>Distributed statistics: what to send.</strong></p>
+<ul>
+<li>For linear models, sending sums instead of people is exact. This is
+not new and is not tested here. Li S, Cai T, Duan R (2023), Targeting
+underrepresented populations in precision medicine: a federated transfer
+learning approach, <em>Ann Appl Stat</em> 17(4):2970-2992, doi
+10.1214/23-AOAS1747, share the cross-products XᵀX and Xᵀy in the linear
+case. Limpoco MAA, Faes C, Hens N, arXiv 2407.20796, show that means,
+covariances and sample sizes are enough for linear mixed models
+too.</li>
+<li>For other models, sites send slopes (and sometimes curvatures) of
+the likelihood at a starting value that everyone agrees on first. Jordan
+MI, Lee JD, Yang Y (2019), Communication-efficient distributed
+statistical inference, <em>J Am Stat Assoc</em> 114(526):668-681, arXiv
+1605.07689. Duan R et al. (2020), <em>J Am Med Inform Assoc</em>
+27(3):376-385, doi 10.1093/jamia/ocz199, do it in one exchange for
+logistic regression, close to the pooled answer but not identical.</li>
+<li>If every study fits the same main effect, combining the estimates is
+as efficient as pooling the raw data in large samples. Lin DY, Zeng D
+(2010), <em>Biometrika</em> 97(2):321-332, doi
+10.1093/biomet/asq006.</li>
+<li>Studies that arrive one after another can be handled by keeping
+running summaries. Luo L, Song PXK (2020), <em>J R Stat Soc B</em>
+82(1):69-97, doi 10.1111/rssb.12352. Wang C et al. (2018), Online
+updating method with new variables for big data streams, <em>Can J
+Stat</em> 46(1):123-146, doi 10.1002/cjs.11330, covers a variable that
+only later studies measured, by correcting the earlier summaries for
+bias.</li>
+<li>The least that must be sent has a theory. Zhang Y, Duchi J, Jordan
+MI, Wainwright MJ (2013), <em>NeurIPS</em> 26, give lower bounds on the
+communication needed to estimate a mean or a linear regression at the
+best possible rate. The target is fixed before anything is sent.</li>
+<li>A review: Gao Y et al. (2022). A review of distributed statistical
+inference. <em>Stat Theory Relat Fields</em> 6(2):89-99, arXiv
+2304.06245. Names differences between sites as an open problem.</li>
+</ul>
+<p><strong>Which summaries help most has been compared, for a different
+purpose.</strong> Huang MY, Qin J, Huang CY, arXiv 2603.01378, compare
+three kinds of published means for sharpening the estimates of a study
+that already has its data. Covariate means within groups of the outcome
+helped most for continuous outcomes.</p>
+<p><strong>A different adjustment is a known problem in
+meta-analysis.</strong> Fibrinogen Studies Collaboration (2009).
+<em>Stat Med</em> 28(8):1218-1237, doi 10.1002/sim.3540. Only 14 of 31
+cohorts had every confounder. Combines partly and fully adjusted
+estimates.</p>
+<p><strong>Planning from earlier estimates goes wrong even when the
+question is the same.</strong></p>
+<ul>
+<li>van Zwet EW, Goodman SN (2022). How large should the next study be?
+<em>Stat Med</em> 41(16):3090-3101, doi 10.1002/sim.9406. After one
+result with p = 0.05, an exact repeat needs about 16 times the sample
+size for 80% power.</li>
+<li>Roloff V, Higgins JPT, Sutton AJ (2013). Planning future studies
+based on the conditional power of a meta-analysis. <em>Stat Med</em>
+32(1):11-24, doi 10.1002/sim.5524. Sizes new studies by what they add to
+the pooled result.</li>
+<li>Anderson SF, Kelley K, Maxwell SE (2017). Sample-size planning for
+more accurate statistical power. <em>Psychol Sci</em> 28(11):1547-1562,
+doi 10.1177/0956797617723724. Earlier estimates taken at face value lead
+to studies that are too small, because of publication bias and chance.
+Gives a way to adjust a single earlier estimate.</li>
+<li>Murayama K, Usami S, Sakaki M (2022). Summary-statistics-based power
+analysis. <em>Psychol Methods</em>, doi 10.1037/met0000330. A way to
+size a new mixed-model study from summary statistics.</li>
+<li>Al Amer FM, Lin L (2025). Prediction performance of earlier studies
+for later studies in Cochrane reviews. <em>J Eval Clin Pract</em>
+31(4):e70172, doi 10.1111/jep.70172 (a correction was published in 2026
+and could not be read). Asks how often later trials agree with earlier
+ones, not how to size them.</li>
+</ul>
+<p><strong>Published studies are a selected set.</strong> Turner EH et
+al. (2008), <em>NEJM</em> 358(3):252-260, doi 10.1056/NEJMsa065779. Of
+74 antidepressant studies registered with the FDA, 31% were never
+published, and the published effects were 32% larger.</p>
+<p><strong>Small shareable results have been tried.</strong>
+Nanopublications package one claim with its source. Kuhn T et
+al. (2018), arXiv 1809.06532, count more than 10 million, mostly from a
+few life science databases, with 41 distinct creator identifiers. A
+nanopublication need not hold the numbers a later study would need, and
+that paper reports no use in planning one.</p>
+<p><strong>What is still open.</strong> In the work above, the summaries
+serve a model that is known when they are made, or a new study that
+already has data to correct them with. A planner has neither: the
+question has changed since the summaries were made, and no one has been
+recruited. To our knowledge, nobody has measured how well each kind of
+shared result plans the next study in that position, or how often it
+makes an open question look answered. That rests on a targeted search,
+not a systematic review.</p>
+<h2 id="what-is-compared">3. What is compared</h2>
+<h3 id="what-the-next-team-can-work-from">What the next team can work
+from</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Level</th>
+<th>What is shared</th>
+<th>How many numbers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Verdict</strong></td>
+<td>Direction, whether p &lt; 0.05, and the sample size</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Estimate</strong></td>
+<td>Coefficient, standard error and sample size, from the model that
+study ran</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Moments</strong></td>
+<td>Sample size, means, and the covariance matrix of the outcome, the
+exposure and every covariate measured</td>
+<td>91 for 12 variables</td>
+</tr>
+<tr>
+<td><strong>Raw data</strong></td>
+<td>The people</td>
+<td>all</td>
+</tr>
+</tbody>
+</table>
+<p>These four are what an earlier study could leave behind. A fifth
+option is for the new team to add something of its own:</p>
+<ul>
+<li><strong>Estimate plus pilot.</strong> The new team recruits a small
+pilot with every covariate and fits both the old model and the new one
+in it. It then moves the published estimate by the difference between
+the two, and scales the variance v by their ratio. The two fits use the
+same people, so much of the noise cancels. This is the
+borrow-then-correct idea of transfer learning, and it is run for the
+“adjusted” question only. For “log” the two coefficients are in
+different units, and for “older” there is nothing to cancel against
+unless the pilot also recruits younger people.</li>
+</ul>
+<p>Each study shares its own. Nothing is averaged across studies first,
+so differences between studies stay visible.</p>
+<h3 id="four-next-questions">Four next questions</h3>
+<p>Every earlier study regressed a blood test on an exposure, adjusting
+for age and sex. The next study asks for one of:</p>
+<ol type="1">
+<li><strong>Same.</strong> The same model.</li>
+<li><strong>Adjusted.</strong> The same, also adjusting for race and
+ethnicity, education, income, smoking and body mass index (leaving out
+whichever is the exposure).</li>
+<li><strong>Older.</strong> The same model, in people aged 60 and
+over.</li>
+<li><strong>Log.</strong> The same model, with the outcome on a log
+scale.</li>
+</ol>
+<p>All are associations in a survey. None is a claim about cause.</p>
+<h3 id="what-the-next-team-does-with-it">What the next team does with
+it</h3>
+<ul>
+<li><strong>To see whether the question is answered,</strong> it pools
+what was shared and checks whether p &lt; 0.05. With estimates it uses
+inverse-variance weights. With moments it adds the covariance matrices
+and refits. With verdicts it uses the most likely effect given the
+counts of significant and non-significant studies (vote counting, after
+Hedges and Olkin 1980).</li>
+<li><strong>To plan a study,</strong> it takes the pooled effect at face
+value and finds the size for 90% power at a two-sided 5%:</li>
+</ul>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mn>1.960</mn><mo>+</mo><mn>1.282</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>v</mi></mrow><msup><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">
+n = \frac{(1.960 + 1.282)^2 v}{\hat\beta^2}
+</annotation></semantics></math></p>
+<p>where v is the variance that one person contributes to the
+coefficient (n times the squared standard error).</p>
+<p>If the shared results can’t be refitted to the new question, the team
+uses the closest answer it has. That is what teams do with a published
+estimate now.</p>
+<h2 id="what-theory-settles">4. What theory settles</h2>
+<p>This part is mathematics, not a hypothesis.</p>
+<h3 id="where-each-level-equals-the-raw-data">Where each level equals
+the raw data</h3>
+<p>A linear model depends on the data only through the sample size,
+means and covariances of the variables in it. Adding the within-study
+covariance matrices of K studies therefore gives exactly the raw-data
+fit with one intercept per study:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>β</mi><mo accent="true">̂</mo></mover><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>n</mi><mi>k</mi></msub><msub><mi>S</mi><mrow><mi>k</mi><mo>,</mo><mi>x</mi><mi>x</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>n</mi><mi>k</mi></msub><msub><mi>S</mi><mrow><mi>k</mi><mo>,</mo><mi>x</mi><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">
+\hat\beta = \left(\sum_k n_k S_{k,xx}\right)^{-1} \sum_k n_k S_{k,xy}
+</annotation></semantics></math></p>
+<p>The standard error follows in the same way. So:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Next question</th>
+<th>Verdict</th>
+<th>Estimate</th>
+<th>Moments</th>
+<th>Moments for each age group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Same</td>
+<td>loses information</td>
+<td>equal in large samples</td>
+<td><strong>exact</strong></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>Adjusted, covariates measured and shared</td>
+<td>loses information</td>
+<td><strong>not equal: H1 and H3</strong></td>
+<td><strong>exact</strong></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>Older, if 60 and over is one of the groups</td>
+<td>loses information</td>
+<td><strong>not equal: H2</strong></td>
+<td>not equal, and gives the same answer as the estimate</td>
+<td><strong>exact</strong></td>
+</tr>
+<tr>
+<td>Log</td>
+<td>loses information</td>
+<td><strong>not equal: H2</strong></td>
+<td>not equal, and gives the same answer as the estimate</td>
+<td>not equal</td>
+</tr>
+<tr>
+<td>A covariate nobody measured</td>
+<td>nothing helps</td>
+<td>nothing helps</td>
+<td>nothing helps</td>
+<td>nothing helps</td>
+</tr>
+</tbody>
+</table>
+<p>Each step up the table buys one more kind of question. What theory
+can’t say is how much the cheaper level costs in practice, which depends
+on real data. That is what is tested.</p>
+<p>Three limits follow from the same algebra. Moments give the usual
+standard error, but not one that allows for unequal spread. They say
+nothing new about curves or interactions unless those terms were
+included when the matrix was made. And in a small group with many
+variables they come close to revealing individuals, so splitting by
+group has a privacy cost: with 200 people, three age groups hold about
+67 each.</p>
+<p><strong>Differences between studies are not a reason to need raw
+data.</strong> They harm pooled raw data in the same way. Moments kept
+by study show how any linear coefficient varies between studies as well
+as raw data do.</p>
+<h3 id="how-wrong-a-number-can-be">How wrong a number can be</h3>
+<p>If the effect used for planning is R times the one the next study
+really has:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>R</th>
+<th>Size, relative to what was needed</th>
+<th>Real effect missed (10% intended)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.5</td>
+<td>4.00</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>0.75</td>
+<td>1.78</td>
+<td>0.9%</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1.00</td>
+<td>10.0%</td>
+</tr>
+<tr>
+<td>1.1</td>
+<td>0.83</td>
+<td>16.2%</td>
+</tr>
+<tr>
+<td><strong>1.16</strong></td>
+<td><strong>0.75</strong></td>
+<td><strong>20.0%</strong></td>
+</tr>
+<tr>
+<td>1.25</td>
+<td>0.64</td>
+<td>26.3%</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>0.44</td>
+<td>42.0%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.25</td>
+<td>63.3%</td>
+</tr>
+</tbody>
+</table>
+<p>Overstating the effect by 16% is enough to double the misses.
+Understating it wastes people instead.</p>
+<h3 id="more-studies-make-a-biased-kernel-worse">More studies make a
+biased kernel worse</h3>
+<p>Suppose the adjusted effect is zero, but the shared estimate still
+has a small partial correlation because of the covariates left out. The
+chance that the question wrongly looks answered grows with the total
+number of people:</p>
+<table>
+<thead>
+<tr>
+<th>Leftover correlation</th>
+<th>500 people</th>
+<th>1,000</th>
+<th>2,000</th>
+<th>5,000</th>
+<th>20,000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.02</td>
+<td>7%</td>
+<td>10%</td>
+<td>15%</td>
+<td>29%</td>
+<td>81%</td>
+</tr>
+<tr>
+<td>0.05</td>
+<td>20%</td>
+<td>35%</td>
+<td>61%</td>
+<td>94%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>0.10</td>
+<td>61%</td>
+<td>89%</td>
+<td>99%</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table>
+<p>It doubles once the bias reaches 0.65 standard errors. So sharing
+estimates more widely doesn’t fix this by itself.</p>
+<h3 id="what-publication-bias-costs-when-the-question-is-the-same">What
+publication bias costs when the question is the same</h3>
+<p><strong>Questions wrongly look answered.</strong> If there is no
+effect, the question is the same, and only studies with p &lt; 0.05
+share anything, then even raw data mislead:</p>
+<table>
+<thead>
+<tr>
+<th>Studies done</th>
+<th>None is shared</th>
+<th>Wrongly looks answered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>95%</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>90%</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>5</td>
+<td>77%</td>
+<td>21%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>60%</td>
+<td>36%</td>
+</tr>
+<tr>
+<td>20</td>
+<td>36%</td>
+<td>50%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Real effects are missed by the next study.</strong>
+Significant results from small studies overstate the effect, so the next
+study is planned too small. With five earlier studies that share their
+estimates, and 10% misses intended:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Power of each earlier study</th>
+<th>Studies never shared</th>
+<th>Missed next, everyone shares</th>
+<th>Missed next, only significant studies share</th>
+<th>Typical planned size, relative to need (everyone, significant
+only)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10%</td>
+<td>90%</td>
+<td>37%</td>
+<td>84%</td>
+<td>0.51, 0.09</td>
+</tr>
+<tr>
+<td>30%</td>
+<td>70%</td>
+<td>17%</td>
+<td>55%</td>
+<td>0.89, 0.32</td>
+</tr>
+<tr>
+<td>50%</td>
+<td>50%</td>
+<td>13%</td>
+<td>35%</td>
+<td>0.98, 0.52</td>
+</tr>
+<tr>
+<td>80%</td>
+<td>20%</td>
+<td>11%</td>
+<td>18%</td>
+<td>1.00, 0.80</td>
+</tr>
+<tr>
+<td>95%</td>
+<td>5%</td>
+<td>11%</td>
+<td>12%</td>
+<td>1.00, 0.95</td>
+</tr>
+</tbody>
+</table>
+<p>Both columns of misses cover the cases where at least one study was
+significant, so that both teams have something to plan from. The typical
+size is a median.</p>
+<p>So the direction is known. The size depends on how strong real
+effects are for studies of realistic size, which theory can’t say. That
+is what part B measures.</p>
+<h3 id="a-little-from-everyone-or-everything-from-a-few">A little from
+everyone, or everything from a few</h3>
+<p>When the next question adjusts for more, the two problems compete:
+estimates from everyone are biased by the missing covariates, and raw
+data from a few are biased by selection. With five studies and a
+correlation of 0.95 between the two versions of the test, theory has
+them level when the leftover bias is roughly 0.4 standard errors per
+study. Which side real questions fall on is H4.</p>
+<h3 id="what-a-pilot-can-add">What a pilot can add</h3>
+<p>In the best case, the published estimate is exactly right for the old
+question. The share of real effects missed (10% intended) is then:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Correlation between the two fits</th>
+<th>Pilot of 5% of the study needed</th>
+<th>10%</th>
+<th>20%</th>
+<th>50%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.80</td>
+<td>36%</td>
+<td>25%</td>
+<td>18%</td>
+<td>14%</td>
+</tr>
+<tr>
+<td>0.90</td>
+<td>25%</td>
+<td>18%</td>
+<td>14%</td>
+<td>12%</td>
+</tr>
+<tr>
+<td>0.95</td>
+<td>18%</td>
+<td>14%</td>
+<td>12%</td>
+<td>11%</td>
+</tr>
+<tr>
+<td>0.99</td>
+<td>12%</td>
+<td>11%</td>
+<td>11%</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>No earlier estimate, pilot alone</td>
+<td>52%</td>
+<td>40%</td>
+<td>28%</td>
+<td>18%</td>
+</tr>
+</tbody>
+</table>
+<p>A small pilot can’t plan a study by itself, but it might repair an
+estimate. It can’t repair an estimate that was wrong for the old
+question too.</p>
+<h2 id="data">5. Data</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Source</th>
+<th>In <code>datasets/</code>?</th>
+<th>Access and terms</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NHANES, ten cycles from 1999-2000 to 2017-2018: demographics,
+standard biochemistry profile, body measures and smoking
+questionnaire</td>
+<td>Not on the restricted list or the no-AI list</td>
+<td>Public files, no account. The data user agreement says to “use the
+data in this dataset for statistical reporting and analysis only”, and
+forbids identifying anyone or linking to identifiable data. It doesn’t
+mention AI tools</td>
+<td>All analyses</td>
+</tr>
+</tbody>
+</table>
+<p>NHANES suits this because it is a real sequence of studies. Each
+cycle is a new national sample with the same measures, so the five
+cycles from 1999 to 2008 serve as <strong>earlier studies</strong> and
+the five from 2009 to 2018 as the <strong>next</strong> ones. The raw
+data exist for all of them, so every level can be compared with the best
+possible one. And things really changed in between, including
+laboratories.</p>
+<p>It has a limit too: one survey team measured everything the same way.
+Studies by separate teams differ more, so these results are a best case
+for every level.</p>
+<p><strong>People.</strong> Adults aged 20 to 79 who were examined and
+weren’t pregnant (RIDEXPRG = 1 is left out). Ages above that range are
+left out because the oldest are recorded as 80 or 85, depending on the
+cycle. For each blood test and exposure, everyone has complete data on
+every variable, so the four questions use the same people. Values of
+zero or below are left out, because of the log.</p>
+<p><strong>Outcomes (18).</strong> ALT, albumin, alkaline phosphatase,
+AST, bicarbonate, blood urea nitrogen, total calcium, chloride,
+creatinine, GGT, iron, LDH, phosphorus, potassium, sodium, total
+bilirubin, total protein and uric acid. These are the blood tests of the
+companion plan <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0007-verify-reference-interval/PREREGISTRATION.md">P-0007</a>,
+without creatine phosphokinase, which has no result before 2011.
+Creatinine is corrected in 1999-2000 and 2005-2006 with the equations in
+the NHANES documentation. Nothing else is converted.</p>
+<p><strong>Exposures (3).</strong> Body mass index, current smoking (now
+smokes every day or some days) and family income relative to the poverty
+line. That gives 54 <strong>pairs</strong> of a blood test and an
+exposure.</p>
+<p><strong>Covariates.</strong> Age, sex, race and ethnicity (five
+groups), education (less than high school, high school, more), and the
+two exposures not under study.</p>
+<p><strong>Weights.</strong> Examination weights, so that each cycle
+stands for the national population.</p>
+<p>No data are committed, only code and summary tables.</p>
+<h2 id="part-a-enough-earlier-data-too-little-detail">6. Part A: enough
+earlier data, too little detail</h2>
+<p>Here the earlier studies are the five full cycles, roughly 4,000
+people each by the published answer counts. With that many, chance
+matters little, and what goes wrong is due to what was left out.</p>
+<p>For each pair and each question:</p>
+<ol type="1">
+<li>Plan the next study from the pooled <strong>estimate</strong>, and
+from the <strong>raw data</strong>.</li>
+<li>Work out how often a study of that size would miss the effect in the
+later cycles. This uses the coefficient in 2009-2018 for that question,
+with a separate intercept for each cycle, and is computed, not
+simulated. The calculation allows for unequal spread, which makes the
+usual test miss more or less often than it claims.</li>
+<li>If the plan points in the wrong direction, count the effect as
+missed.</li>
+</ol>
+<p>A pair counts for a question if the later cycles show the effect
+clearly: at least 3.24 standard errors from zero. That is where the
+later cycles themselves would have 90% power, so it uses the same
+standard as the plan. Standard errors use the effective sample size
+after weighting, but don’t allow for the clustered survey design.</p>
+<p><strong>The pilot.</strong> For “adjusted”, the estimate is also
+corrected with a pilot, as in section 3. Pilots are drawn from the later
+cycles, each from one cycle, by survey weight: 2,000 for each pair and
+size. The pilot’s size is 10% of the study planned from the estimate
+alone, which is the only size the team knows at that point. The 10%
+follows a common guideline (Lackey and Wingate 1998, as cited by Hertzog
+2008, <em>Res Nurs Health</em> 31:180-191, doi 10.1002/nur.20247).
+Hertzog warns that it can be too small for a pilot that has to provide
+estimates, so 5%, 20% and 50% are run too and all are shown. A pilot has
+at least 24 people, twice the number of coefficients. If a pilot can’t
+fit both models, the estimate is used as it is. The pilot alone, without
+the earlier estimate, is shown for comparison. The pilot’s people are
+not counted in the main study, and the total number of people used is
+reported.</p>
+<p><strong>Primary outcome.</strong> The share of real effects missed,
+averaged over pairs. Good enough means at most 20%.</p>
+<p><strong>Secondary outcomes.</strong> How far the missed share lands
+from exactly 10%, and the planned size relative to the size needed in
+the later cycles. Both count errors in either direction, with no
+cutoff.</p>
+<p>Moments are not run separately. By section 4 they equal the raw data
+for “same” and “adjusted”, and for “older” and “log” they can only give
+the whole-group, original-scale answer that the estimate already
+gives.</p>
+<h2 id="part-b-small-studies-some-never-shared">7. Part B: small
+studies, some never shared</h2>
+<p>Real studies are smaller, and many are never published. Here each
+earlier cycle is treated as a population, and one study of 200 people is
+drawn from each, with probability proportional to the survey weight. The
+five studies are drawn 2,000 times for each pair. Studies of 100 and 500
+are also run, and all three sizes are reported.</p>
+<p><strong>Who shares.</strong> Either every study shares, or only those
+whose own result had p &lt; 0.05.</p>
+<p><strong>No effect.</strong> For the “same” and “adjusted” questions,
+the exposure’s effect is removed while everything else is kept. Each
+person’s outcome is replaced by the value predicted from the question’s
+covariates, plus the residual of another random person from the same
+cycle. So the exposure still goes along with income, smoking and the
+rest, as it really does, but adds nothing once they are adjusted
+for.</p>
+<p><strong>Primary outcome.</strong> How often the question wrongly
+looks answered, averaged over pairs. Good enough means at most 10%.</p>
+<p><strong>What publication bias costs.</strong> This is a main result,
+reported with 95% intervals. H6 tests one part of it. The same thing is
+shared, either by every study or only by the significant ones, and four
+numbers are compared:</p>
+<ol type="1">
+<li>the share of studies that nobody hears about, and how often none of
+the five is heard of;</li>
+<li>how often a question with no effect wrongly looks answered;</li>
+<li>with the real effects left in, how often the next study planned from
+what was shared misses the effect;</li>
+<li>how large that next study is, relative to what was needed.</li>
+</ol>
+<p>It is given for estimates and for raw data, and for “same” and
+“adjusted”. Numbers 3 and 4 use the pairs that count in part A, and only
+the draws in which at least one study was significant, so that both ways
+have something to plan from. A plan in the wrong direction counts as a
+miss. Number 4 is the median over draws for each pair, then averaged
+over pairs. For numbers 2 to 4, the difference and the ratio between the
+two ways are both reported.</p>
+<p>This is the extreme case. In practice some studies without a
+significant result are published, so the real cost lies somewhere
+between the two columns.</p>
+<p><strong>Secondary outcomes.</strong> How far the primary rate lands
+from exactly 5%, with no cutoff. With the real effects left in, how
+often the question looks answered.</p>
+<p>There is no version of this for “older” or “log”. Removing an effect
+in one age group but not the rest would create an extreme difference
+that nobody claims is typical.</p>
+<h2 id="hypotheses-and-decision-rules">8. Hypotheses and decision
+rules</h2>
+<ul>
+<li><strong>H1 (the published estimate isn’t enough when the adjustment
+changes).</strong> In part A, for “adjusted”, plans made from estimates
+miss more than 20% of real effects, and plans made from raw data, and so
+from moments, miss at most 20%.</li>
+<li><strong>H2 (it is enough when only the group or the scale
+changes).</strong> In part A, plans made from estimates miss at most 20%
+for “older” and for “log”. The two are judged separately.</li>
+<li><strong>H3 (it can also hide an open question).</strong> In part B
+with studies of 200, for “adjusted” and with every study sharing,
+estimates make a question with no effect look answered more than 10% of
+the time.</li>
+<li><strong>H4 (a little from everyone beats everything from a
+few).</strong> In part B with studies of 200, for “adjusted” with no
+effect, the question wrongly looks answered less often with estimates
+from every study than with raw data from the significant ones only.</li>
+<li><strong>H5 (a small pilot repairs the estimate).</strong> In part A,
+for “adjusted”, plans made from the estimate plus a 10% pilot miss at
+most 20% of real effects.</li>
+<li><strong>H6 (publication bias at least doubles the effects
+missed).</strong> In part B with studies of 200, for “same” and with
+estimates shared, the next study misses at least twice as many real
+effects when only the significant studies share as when every study
+does.</li>
+</ul>
+<p>Each average comes with a 95% interval from 10,000 bootstrap samples
+of blood tests, keeping each test’s exposures together.</p>
+<ul>
+<li><strong>H1</strong> is supported if the interval for estimates is
+wholly above 20% and the one for raw data wholly at or below it. It is
+contradicted if the interval for estimates is wholly at or below 20%.
+Otherwise it is inconclusive. In particular, if raw data also miss too
+often, the earlier period didn’t carry over, and more sharing wouldn’t
+have helped.</li>
+<li><strong>H2</strong> is supported if the interval is wholly at or
+below 20%, contradicted if wholly above, otherwise inconclusive.</li>
+<li><strong>H3</strong> is supported if the interval is wholly above
+10%, contradicted if wholly at or below, otherwise inconclusive.</li>
+<li><strong>H4</strong> uses the difference for each pair, raw data from
+the few minus estimates from everyone. It is supported if the interval
+for the average is wholly above zero, contradicted if wholly below,
+otherwise inconclusive.</li>
+<li><strong>H5</strong> is supported if the interval is wholly at or
+below 20%, contradicted if wholly above, otherwise inconclusive. If H1
+is contradicted, the estimate needed no repair, and H5 is reported with
+that said.</li>
+<li><strong>H6</strong> uses the ratio of two averages over pairs: the
+share missed when only significant studies share, divided by the share
+missed when every study does. The pairs and draws are those of number 3
+in section 7. Both averages are taken again in each bootstrap sample,
+and the ratio with them. H6 is supported if the interval for the ratio
+is wholly at or above 2, contradicted if wholly below, otherwise
+inconclusive. It needs at least 5 blood tests with such pairs, or it
+can’t be tested.</li>
+</ul>
+<p>A hypothesis from part A needs clear effects in at least 5 blood
+tests, or it can’t be tested. H1 is the main result. No correction is
+made for the six, and all are reported.</p>
+<p><strong>These are not blind guesses.</strong> Theory says that a
+biased estimate can only push H3’s rate up, but not whether it passes
+10%. For H1 it says that the estimate is wrong, but not by how much, or
+whether it overstates or understates the effect. H2, H4 and H5 could go
+either way. For H6, theory already says that publication bias makes the
+next study miss more. Whether it doubles the misses depends on how
+strong real effects are: in the table in section 4 it does when earlier
+studies have 50% power or less, and doesn’t at 80% or more.</p>
+<p><strong>The answer to the question</strong> will be a table like the
+one in section 4, with a measured error in each cell that theory leaves
+open, and one sentence of advice for each next question: the smallest
+level that is good enough. Beside it will stand what publication bias
+costs, since a good kernel helps only if it is left behind. If H1 holds,
+the advice is that every analysis should leave its means and covariance
+matrix behind, for every covariate it measured and not only those in its
+model. If H1 is contradicted, a coefficient, a standard error and a
+sample size are enough, and what matters is that every study shares
+them. If H1 and H5 both hold, there are two ways to handle a new
+adjustment: earlier teams share more, or the new team runs a pilot. The
+people each costs are reported side by side.</p>
+<h2 id="secondary-analyses-checks-and-deviations">9. Secondary analyses,
+checks and deviations</h2>
+<ol type="1">
+<li><strong>The other way round:</strong> part A with 2009-2018 as the
+earlier studies and 1999-2008 as the next.</li>
+<li><strong>The verdict level</strong> in part B.</li>
+<li><strong>By exposure,</strong> since one could drive the
+averages.</li>
+<li><strong>Study sizes</strong> of 100 and 500 in part B, including for
+the cost of publication bias.</li>
+<li><strong>Pilots</strong> of 5%, 20% and 50%, the pilot alone, and how
+often the smallest size applied.</li>
+</ol>
+<p>Anything else is exploratory and labelled so.</p>
+<p><strong>Code.</strong> <code>code/shared.py</code> holds the levels
+and the planning rule, <code>nhanes.py</code> builds the table,
+<code>analysis.py</code> runs both parts and the decision rules, and
+<code>run.py</code> runs everything. <code>test_code.py</code> checks
+them on made-up numbers: moments against a raw-data fit, the planning
+formula against its own power, the missed share against simulated tests,
+the pilots against direct draws, the removed effect against a 5% error
+rate, the file reader against files it writes, and the decision rules
+against an example worked out by hand.</p>
+<p><strong>Order after merging.</strong> Raw data shared by everyone
+must wrongly look answered about 5% of the time in part B. That average
+is reported before anything else. If it is above 10%, the usual test
+fails on these data by the plan’s own rule, and H3 and H4 are reported
+as descriptions only.</p>
+<p><strong>Deviations.</strong> Any change goes in a dated
+<code>AMENDMENT-YYYY-MM-DD.md</code> beside this file before the
+affected analysis is run.</p>
+<p><strong>What will be shared.</strong> In this folder, after this file
+is merged and locked: a README with sources and download dates, and
+summary tables by blood test, exposure, question and level. No table
+with one row per person is committed.</p>
+<p><strong>What this can’t show.</strong> It covers linear models with a
+handful of covariates in one survey. It can’t say how often real teams
+change the question, whether they would share a kernel if asked, or what
+happens when studies measure the same thing differently. Yes-or-no and
+survival outcomes are the natural next step. No small set of sums is
+exact there, and the usual substitute, slopes and curvatures at an
+agreed starting value (section 2), has to be made for a model chosen in
+advance.</p>
+<h2 id="work-done-before-registration">10. Work done before
+registration</h2>
+<ul>
+<li><strong>NHANES.</strong> Read: documentation pages for the 40 files,
+to check that every variable exists in every cycle, how age, education
+and smoking are coded, and the creatinine corrections. These pages list
+how many people gave each answer. No data file was opened, and no
+coefficient was computed.</li>
+<li><strong>Earlier use of the same survey.</strong> The plan for P-0007
+uses the biochemistry files from 2013-2014 onwards, and a separate AI
+session ran it on 2026-12-22. It computed healthy reference intervals
+and the share of people outside them, by sex. As that session described
+its work, it didn’t relate any blood test to body mass index, smoking or
+income. Its results were not seen by the AI session that wrote this
+plan.</li>
+<li><strong>General knowledge.</strong> Some of these associations are
+well known, such as higher uric acid with higher body mass index. None
+was looked up, and none was used to choose the pairs.</li>
+<li><strong>P-0005.</strong> Its finished manuscript was read. It found
+that only 30% of sampled trial pairs that shared registry terms asked
+the same question, which is one reason this plan tests changed
+questions. None of its data are used.</li>
+<li><strong>Theory.</strong> All numbers in section 4 were computed
+before registration, with <code>code/theory.py</code>.</li>
+<li><strong>Tests on made-up numbers.</strong> The code was run on
+made-up tables the size of NHANES or smaller. Their results say nothing
+about real blood tests.</li>
+<li><strong>Also considered.</strong> Planning rules tested on sequences
+of real trials from Cochrane reviews, which would ask how to use
+estimates rather than what to share. The data host couldn’t be reached
+and its terms weren’t read. The 12 trial sequences used in P-0005 were
+judged too few, and their results have been seen.</li>
+<li><strong>Background rewritten.</strong> On 2026-12-22, after reading
+the first draft, the account owner asked for the background to come from
+transfer learning and distributed statistics. Section 2 was rewritten.
+The data, the hypotheses and the decision rules didn’t change.</li>
+<li><strong>Pilot and publication bias.</strong> Later the same day, the
+account owner agreed to add the pilot (H5) and asked for more weight on
+what is lost with publication bias, which became a main reported result.
+After seeing that version and the theory in section 4, the account owner
+agreed to test part of it as H6. H1 to H4 didn’t change. While doing
+this, the code for part B was corrected so that a plan in the wrong
+direction counts as a miss, as in part A. No data had been opened.</li>
+<li><strong>Literature.</strong> The AI session that wrote this plan
+read no paper in full itself. It worked from these:
+<ul>
+<li><em>Automated summary of the full text, or of most of it for the
+longest papers:</em> Li, Cai and Li; Li, Cai and Duan; Chen, Owen and
+Shi (arXiv version); Chatterjee; Kundu; Jordan (arXiv version); Duan;
+Lin and Zeng; Limpoco; Gao; Huang; Fibrinogen; van Zwet; Roloff; Al
+Amer; Kuhn; Hertzog.</li>
+<li><em>Automated summary of the abstract only:</em> Zhang; Luo and
+Song; Wang; Anderson; Turner.</li>
+<li><em>Not read:</em> Lackey and Wingate (1998), cited through Hertzog;
+Murayama, known only from its title and library records; and Hedges and
+Olkin (1980, <em>Psychol Bull</em> 88(2):359-369), whose vote-counting
+rule is written out in the code.</li>
+<li><em>Found but couldn’t be opened:</em> a paper on Bayesian transfer
+learning (arXiv 2412.02986), which may also use summary statistics.</li>
+</ul></li>
+</ul>
+</body>
+</html>
