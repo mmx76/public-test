@@ -48,21 +48,24 @@ def bh_one(p, q):
     return own
 
 
-def one_draw(adj, new, local, sets, shared, sizes=(3.,), bonf_q=(P.ALPHA,)):
+def one_draw(adj, new, local, sets, shared, sizes=(3.,), bonf_q=(P.ALPHA,), strict=(1.,)):
     """new, local: row numbers. sets: list of test numbers for each panel. shared: p-value cutoff for each panel.
     Returns alarms {method: (panels, people)} and catches {(size, method): (panels,)}, averaged over people, tests and both
-    directions. 'bonferroni' has one entry per level in bonf_q."""
+    directions. 'bonferroni' has one entry per level in bonf_q. 'shared' and 'conformal' have one per step in strict, for the
+    fair comparison: a step of 1.02 makes every cutoff 2% higher in SDs."""
     x = adj.x[new]
     p, (zn, zl) = adj.p(x, new, local), adj.z(x, new, local)
-    k = P.rank_needed(len(local))
+    k, strict = P.rank_needed(len(local)), np.asarray(strict, float)
+    tighter = lambda c: 2 * P.ndtr(-P.z_of(np.float64(c)) * strict)          # p-value cutoffs of the borrowed correlations
     alarm = {m: [] for m in METHODS}
     for S, c in zip(sets, shared):
         q = p[:, S]; low = q.min(1)
         alarm["usual"].append(low < P.ALPHA)
         alarm["bonferroni"].append(np.stack([low <= a / len(S) for a in bonf_q]))
         alarm["bh"].append(P.benjamini_hochberg(q).any(1))
-        alarm["shared"].append(low <= c)
-        alarm["conformal"].append(P.conformal(zn[:, S], zl[:, :, S]).any(1) if k else np.zeros(len(new), bool))
+        alarm["shared"].append(np.stack([low <= a for a in tighter(c)]))
+        cut = kth(zl[:, :, S].max(2), k) if k else np.full(len(new), np.inf)
+        alarm["conformal"].append(np.stack([zn[:, S].max(1) > cut * a for a in strict]))
     catch = {(s, m): [] for s in sizes for m in METHODS}
     rest = [without_each(zl[:, :, S]) for S in sets] if k else None
     for s in sizes:
@@ -75,10 +78,10 @@ def one_draw(adj, new, local, sets, shared, sizes=(3.,), bonf_q=(P.ALPHA,)):
                 got["usual"][i] += (a < P.ALPHA).mean() / 2
                 got["bonferroni"][i] += np.array([(a <= b / len(S)).mean() for b in bonf_q]) / 2
                 got["bh"][i] += bh_one(p[:, S], a).mean() / 2
-                got["shared"][i] += (a <= c).mean() / 2
+                got["shared"][i] += np.array([(a <= b).mean() for b in tighter(c)]) / 2
                 if k:
                     top = np.maximum(rest[i], wl[:, :, S])
-                    got["conformal"][i] += (wn[:, S] > kth(top, k)).mean() / 2
+                    got["conformal"][i] += np.array([(wn[:, S] > kth(top, k) * b).mean() for b in strict]) / 2
         for m in METHODS:
             catch[s, m] = np.array(got[m])
     return {m: np.array(v) for m, v in alarm.items()}, catch
@@ -155,3 +158,40 @@ def h3(z, group, related, unrelated, reps=1000, seed=20261223, **kw):
         i = np.concatenate([rows[j] for j in g.integers(0, len(rows), len(rows))])
         boot.append(diff(edge(z[i], sets, draws=2_000, seed=b, **kw)))
     return diff(edge(z, sets, **kw)), *np.quantile(boot, [.025, .975])
+
+
+# ---- H2: correlations borrowed from the reference against correlations learned from the local people ------------------
+
+GRID = np.linspace(0, 9, 1801)
+
+
+def fair(rate, cut, step=.005):
+    """The cutoff, raised in small steps until the false alarm rate is at most 5%. Never lowered."""
+    a = 1.
+    while rate(cut * a) > P.ALPHA:
+        a += step
+    return a
+
+
+def borrowed_minus_learned(sites, cuts, weights=None, n=39, s=3., draws=4000, seed=0):
+    """One value per site: the share of single pushed tests caught with the borrowed cutoff, minus the share caught by
+    conformal with n local people. sites: |z|-scale tables (people, tests), everyone adjusted to their own site. cuts: each
+    site's borrowed cutoff in SDs. Whichever method has a real false alarm rate above 5% over all sites is made stricter."""
+    g, k, T = np.random.default_rng(seed), P.rank_needed(n), []
+    for i, z in enumerate(sites):
+        w = np.ones(len(z)) if weights is None else np.asarray(weights[i], float)
+        w = w / w.sum(); top = np.abs(z).max(1); o = np.argsort(top); above = 1 - np.concatenate([[0], np.cumsum(w[o])])
+        rate = lambda c, t=top[o], a=above: a[np.searchsorted(t, c, "right")]
+        caught = np.zeros(len(GRID))
+        for j in range(z.shape[1]):
+            for d in (-s, s):
+                v = np.abs(z[:, j] + d); q = np.argsort(v)
+                caught += (1 - np.concatenate([[0], np.cumsum(w[q])]))[np.searchsorted(v[q], GRID, "right")] / (2 * z.shape[1])
+        if weights is None:
+            who = distinct(g, len(z), draws, n) if len(z) > 200 else np.argsort(g.random((draws, len(z))), 1)[:, :n]
+        else:
+            who = np.searchsorted(np.cumsum(w), g.random((draws, n))).clip(0, len(z) - 1)
+        T.append((rate, caught, kth(top[who], k)))
+    a = fair(lambda f: np.mean([r(c * f) for (r, _, _), c in zip(T, cuts)]), 1.)
+    b = 1. if weights is None else fair(lambda f: np.mean([r(c * f).mean() for r, _, c in T]), 1.)
+    return np.array([np.interp(c * a, GRID, v) - np.interp(l * b, GRID, v).mean() for (_, v, l), c in zip(T, cuts)])

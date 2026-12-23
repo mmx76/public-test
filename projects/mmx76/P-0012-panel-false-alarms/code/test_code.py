@@ -83,6 +83,28 @@ def test_one_push_at_a_time():
             assert np.isclose(hit[m], np.ravel(got[3., m][i])[0]), m
 
 
+def test_borrowed_against_learned():
+    """The quick version for H2 against plain counting, and its three ways out: carries over, tighter at the site, wrong tails."""
+    g = np.random.default_rng(10); A = np.linalg.cholesky(S.equal(8, .5)); c = P.z_of(np.float64(.05 / P.effective_tests(S.equal(8, .5))))
+    z = g.standard_normal((3000, 8)) @ A.T; got = Q.borrowed_minus_learned([z], [c])[0]; same = Q.borrowed_minus_learned([z], [c], [np.ones(3000)])[0]
+    hit = []
+    for r in range(6000):
+        i = Q.distinct(g, 3000, 1, 40)[0]; y = z[i[39:]].copy(); j = g.integers(8); y[0, j] += 3 * g.choice([-1, 1])
+        hit.append(P.conformal(np.abs(y), np.abs(z[i[:39]])[None])[0, j])
+    a = Q.fair(lambda f: (np.abs(z).max(1) > c * f).mean(), 1.); b = np.mean([(np.abs(z + d) > c * a).mean() for d in (-3, 3)])
+    assert abs(got - (b - np.mean(hit))) < .02 and abs(got - same) < .012 and got > .01
+    tight = g.standard_normal((3000, 8)) @ np.linalg.cholesky(S.equal(8, .95)).T
+    assert Q.borrowed_minus_learned([tight], [c])[0] < -.05
+    mixed = [z, z * 1.4]; assert np.mean(Q.borrowed_minus_learned(mixed, [c, c])) < -.02
+
+
+def test_strict_steps():
+    g = np.random.default_rng(11); adj = Q.Normal(g.standard_normal((59, 5)), .6, .11)
+    a, c = Q.one_draw(adj, np.arange(39, 59), np.arange(39), [np.arange(5)], [.01], strict=(1., 1.2, 1.5))
+    for m in ("shared", "conformal"):
+        assert a[m].shape == (1, 3, 20) and (np.diff(a[m].mean(-1)[0]) <= 0).all() and (np.diff(c[3., m][0]) < 0).all()
+
+
 def test_related_sets():
     R = S.blocks(24, 6, .8); tight, loose = Q.related_sets(R, 6)
     assert all((t // 6 == j // 6).all() for j, t in enumerate(tight)) and all(np.bincount(x // 6).max() <= 3 for x in loose)
@@ -110,6 +132,8 @@ def test_decisions():
     e, lo, hi = D.cluster_mean(np.array([0, 1, 1, 1.]), np.array([1, 1, 2, 2.]), [("A", 1)] * 2 + [("B", 1)] * 2, [1, 2, 1, 2])
     assert np.isclose(e, .75) and lo == .5 and hi == 1
     assert D.matched_level([[.08, .05, .02]], [.05, .03, .01]) == 1 and D.matched_level([[.04, .03, .02]], [.05, .03, .01]) == 0
+    assert D.h2((.01, .03), (-.02, .04)) == "supported" and D.h2((.01, .03), (-.04, -.01)) == "inconclusive" and D.h2((-.03, -.01), (0, 1)) == "contradicted"
+    lo, hi = D.survey_interval(lambda m: m @ [0, 1, 5, 5] / 4, [0, 0, 1, 1], range(4), reps=200); assert lo == 2.5 and hi == 3
     assert D.rule(.6, 39) == "conformal" and D.rule(.95, 39) == "bonferroni"
 
 
@@ -130,7 +154,7 @@ def test_real_chart_adjustment():
     for s in range(60):
         y, par, sd = made_up_site(g, 59, 5, S.equal(5, .5)); c = Chart(y, par, sd, "BCT")
         a, k, _ = Q.run_site(c, [np.arange(5)], [.05 / 5], draws=1, new=20, seed=s)
-        any_flag.append(a["bonferroni"].ravel()[0]); conf.append(a["conformal"][0]); catch.append([k[3., "bonferroni"].ravel()[0], k[3., "conformal"][0]])
+        any_flag.append(a["bonferroni"].ravel()[0]); conf.append(a["conformal"].ravel()[0]); catch.append([k[3., "bonferroni"].ravel()[0], k[3., "conformal"].ravel()[0]])
     assert .02 < np.mean(any_flag) < .08 and .02 < np.mean(conf) < .08, (np.mean(any_flag), np.mean(conf))
     assert (np.mean(catch, 0) > .45).all(), np.mean(catch, 0)
 

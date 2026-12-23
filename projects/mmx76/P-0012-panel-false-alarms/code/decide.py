@@ -34,6 +34,25 @@ def group_mean(d, group, reps=REPS, seed=SEED):
     return d.mean(), *np.quantile(s[i].sum(1) / c[i].sum(1), [.025, .975])
 
 
+def h2(blood, brain):
+    """The blood panel decides. The brain panel can only stop a 'supported', when its whole interval is below zero.
+    blood, brain: (lower, upper) limits of borrowed minus learned."""
+    v = verdict(*blood, 0)
+    return "inconclusive" if v == "supported" and brain[1] < 0 else v
+
+
+def survey_interval(value, stratum, unit, reps=1000, seed=SEED):
+    """H2, blood. value(m) gives the result when sampling unit u counts m[u] times. Units are redrawn within strata.
+    stratum, unit: one entry per sampling unit."""
+    g, stratum = np.random.default_rng(seed), np.asarray(stratum); out = []
+    for _ in range(reps):
+        m = np.zeros(len(unit), int)
+        for a in np.unique(stratum):
+            u = np.flatnonzero(stratum == a); np.add.at(m, g.choice(u, len(u)), 1)
+        out.append(value(m))
+    return np.quantile(out, [.025, .975])
+
+
 def matched_level(alarms, levels, target=.05):
     """Bonferroni's level for a fair comparison: 5%, or the largest level tried that keeps its real false alarm rate at 5%.
     alarms: (sites, levels), levels in falling order from 5%. Returns the position in levels."""

@@ -17,8 +17,8 @@ It doesn't say whether a person is healthy. It gives a doctor a shorter list of 
 Three predictions:
 
 1. **Red flags as used now cry wolf.** More than half of healthy people get at least one on a 19-test blood panel.
-2. **Conformal catches more than Bonferroni** on a panel of 204 brain measures, when both keep false alarms at 5%.
-3. **Correlation is why.** Conformal's edge is larger when the tests move together.
+2. **Borrow the correlations.** When tests move together, a cutoff can be less strict. A cutoff built from correlations shared by the reference site catches more than one learned from 39 local people.
+3. **It matters when tests move together.** Allowing for correlation gains more over Bonferroni, the usual fix, when the tests are more related.
 
 ## 1. What is already known
 
@@ -53,14 +53,19 @@ Neither source is on the restricted or no-AI list, and none of the terms read me
 
 **The p-value.** The probability of a value as high as the one observed or higher, if the adjusted chart is right. Low values matter too, so the main analysis is two-sided: twice the smaller of the two tails. It averages over what is still uncertain about the site after only 39 people. A rounded value counts as anything it could have been rounded from.
 
-**Four ways to flag.**
+**Five ways to flag.**
 
 | Method | A test is flagged when | Uses correlation? |
 |---|---|---|
 | **Ordinary flags** | its p-value is below 0.05. The number of tests is ignored | No |
 | **Bonferroni** | its p-value is at most 0.05 divided by the number of tests | No |
 | **Benjamini-Hochberg (BH)** | it passes the usual step-up rule at 5% | No |
-| **Conformal** | it is more extreme than the panel cutoff learned from the local people | Yes |
+| **Borrowed correlations** | its p-value is at most 0.05 divided by the *effective* number of tests | Yes, from the reference site |
+| **Conformal** | it is more extreme than the panel cutoff learned from the local people | Yes, from the 39 local people |
+
+**Borrowed correlations.** Two tests that rise and fall together are almost one. The effective number of tests is how many unrelated tests would need the same cutoff as the panel. A reference site would share one table: the correlations between tests in its healthy people, after adjusting for age, sex and site. Anyone can then draw made-up panels with those correlations and read off the number (`effective_tests` in `code/panel.py`). It costs no extra local people. It relies on the correlations and the chart's tails being the same at the new site.
+
+Here the table comes from the healthy people the chart was built from, never from the site being tested.
 
 **The conformal cutoff.** Each local person gets one score: their most extreme result across the whole panel, in chart SDs. The cutoff is the second highest of the 39 scores. A new healthy person passes it in 2 of 40 cases, exactly 5%, whatever the correlations and even if the chart's shape is wrong. It still names the tests that crossed the line.
 
@@ -74,25 +79,27 @@ The same 39 people adjust the chart and set the cutoff. That is valid because th
 - *Counting flags.* It ignores how far off each test is.
 - *Conformal p-values test by test.* With n local people a two-sided one can't go below 2/(n + 1), so Bonferroni on 19 tests would need at least 759 local people before it could flag anything. One score per person avoids that.
 
-**What the correction controls.** In a person whose tests are all normal, every flag is false. There, BH and Bonferroni make the same promise: at most a 5% chance of any flag. (For BH this is proven for unrelated and some positively related tests.) They part ways once some tests are truly off. Bonferroni and conformal still hold the chance of any false flag at 5%. BH holds the expected share of flags that are false at 5%, so it catches more and lets more false ones through. The main target here is the chance of any false flag, and BH's results show both.
+**What the correction controls.** In a person whose tests are all normal, every flag is false. There, BH and Bonferroni make the same promise: at most a 5% chance of any flag. (For BH this is proven for unrelated and some positively related tests.) They part ways once some tests are truly off. Bonferroni and conformal still hold the chance of any false flag at 5%, and so do borrowed correlations when they are right. BH holds the expected share of flags that are false at 5%, so it catches more and lets more false ones through. The main target here is the chance of any false flag, and BH's results show both.
 
 ## 4. Which method should win when: made-up data
 
 **Pushed panels.** To see what a method misses, we take a real healthy person's panel and push one test up or down by a known amount, 3 SD. This is called a plasmode: real data with one part of the truth known (Schreck et al. 2023). The other tests keep their real values and correlations, and no one needs a health label.
 
-**The effective number of tests.** Two tests that rise and fall together are almost one. We count how many unrelated tests would need the same cutoff as the panel, by drawing panels with the reference sample's correlations. Dividing by the real number gives the panel's **share of separate tests**. Unrelated tests give 1. Identical tests give almost 0.
+**The share of separate tests** is the effective number of tests divided by the real number. Unrelated tests give 1. Identical tests give almost 0.
 
 We simulated 135 cases before registration, with panels of 6, 19 and 204 tests and 19, 39 or 79 local people (`code/simulate.py`, table in `code/simulated/`). With 39 local people:
 
-| Panel of 19 tests, all pairs correlated at | Acts like | Any ordinary flag in a healthy person | Pushed test caught: Bonferroni | BH | Conformal | Conformal's edge over Bonferroni |
+| Panel of 19 tests, all pairs correlated at | Acts like | Any ordinary flag in a healthy person | Pushed test caught: Bonferroni | BH | Conformal | Borrowed correlations |
 |---|---|---|---|---|---|---|
-| 0 | 19 tests | 62% | 45.0% | 45.9% | 42.7% | -2.3 points |
-| 0.4 | 15 tests | 48% | 44.7% | 45.2% | 44.3% | -0.5 points |
-| 0.6 | 11 tests | 36% | 44.8% | 45.0% | 47.5% | +2.7 points |
-| 0.8 | 6 tests | 23% | 44.9% | 44.9% | 53.7% | +8.8 points |
+| 0 | 19 tests | 62% | 45.0% | 45.9% | 42.7% | 45.2% |
+| 0.4 | 15 tests | 48% | 44.7% | 45.2% | 44.3% | 47.8% |
+| 0.6 | 11 tests | 36% | 44.8% | 45.0% | 47.5% | 52.3% |
+| 0.8 | 6 tests | 23% | 44.9% | 44.9% | 53.7% | 60.2% |
 
-- **The rule.** With 39 local people, conformal catches more when the share of separate tests is **below about three quarters**, and Bonferroni catches more above it. That held for panels of 6, 19 and 204 tests (0.73, 0.76 and 0.77). With 19 people the line is between 0.5 and 0.6, and with 79 about 0.9. At 39 the rule picked the winner in 42 of 45 cases, and the other three were ties.
-- **Why.** Bonferroni pays for tests that repeat each other. Conformal doesn't, but it pays for learning its cutoff from few people.
+Borrowing had false alarms mostly of 5% to 6% here, and at most 7%, because the site adjustment is itself uncertain. Hypothesis 2 corrects for that.
+
+- **The rule for conformal against Bonferroni.** With 39 local people, conformal catches more when the share of separate tests is **below about three quarters**, and Bonferroni catches more above it. That held for panels of 6, 19 and 204 tests (0.73, 0.76 and 0.77). With 19 people the line is between 0.5 and 0.6, and with 79 about 0.9. At 39 the rule picked the winner in 42 of 45 cases, and the other three were ties.
+- **Why.** Bonferroni pays for tests that repeat each other. Conformal doesn't, but it pays for learning its cutoff from few people. Borrowing pays for neither, as long as the reference site is like the new one.
 - **Checking beforehand.** The share comes from the large reference sample, never from the 39 local people. Choosing a method on the same people who then set the cutoff would break the 5% promise (Liang, Zhu and Barber 2024). It also needs correlations that reference studies rarely share.
 
 ## 5. Hypotheses
@@ -105,15 +112,31 @@ Each result has a 95% interval. A prediction is **supported** if the whole inter
 - *Interval:* 10,000 bootstrap samples of the survey's sampling units.
 - *What to expect:* we expect this to hold, and the size is the finding. Unrelated tests would give 62%, and correlation pulls it down. The same number is reported for the brain panel, where it should be close to 100% and isn't worth testing.
 
-**H2. Conformal catches more than Bonferroni.** On all 204 brain measures, with one measure pushed by 3 SD, conformal catches it more often. The line is a difference of **0**.
+**H2. Borrowed correlations beat learned ones.** With one test pushed by 3 SD, the borrowed-correlations cutoff catches it more often than conformal does with 39 local people. The line is a difference of **0**.
 
-- *Measure:* the difference in the share caught, averaged over measures and both directions, then over the 18 sites with equal weight.
-- *Fair comparison:* if Bonferroni's real false alarm rate is above 5%, it is made stricter until it is 5%. It is never made looser.
-- *Interval:* 10,000 bootstrap samples of the 12 groups of sites.
-- *What to expect:* this is the open one. In made-up panels like these, the edge was 0.4 points when 204 measures acted like 160, and 1.9 points when they acted like 127, with a standard error of about 1 point. So a clear answer needs strongly related measures, and "inconclusive" is quite possible.
+- *Measure:* the share caught with borrowed correlations minus the share caught by conformal, averaged over tests and both directions, then over sites with equal weight.
+- *Which panel decides:* the blood panel, where each round has thousands of people. The brain panel can only take a "supported" away: if its whole interval is below 0, the verdict is "inconclusive".
+- *Fair comparison:* neither method may have a real false alarm rate above 5%, averaged over the panel's sites. One that does gets a higher cutoff, in steps of 0.5%, until it is at 5%. Neither is ever loosened.
+- *Interval, blood:* 1,000 bootstrap samples of the survey's sampling units, redrawing within strata. Repeating the site adjustment each time would take far too long, so the interval's width comes from people already adjusted to their round, and it is placed around the full result.
+- *Interval, brain:* 10,000 bootstrap samples of the 12 groups of sites.
+- *What to expect:* it holds if correlations and tails carry over, and can fail if they don't. In made-up studies of the real sizes (`code/simulate_h2.py`, with everyone already adjusted to their site):
 
-**H3. Correlation is the reason.** Among panels of the same size, conformal's edge over Bonferroni is larger when the tests are more related. The line is a difference of **0**.
+| At the new site | Blood: difference | Interval above 0 | Interval below 0 | Brain: difference | Interval above 0 | Interval below 0 |
+|---|---|---|---|---|---|---|
+| Everything carries over | +2.2 points | 100% | 0% | +1.1 points | 23% | 3% |
+| The chart's tails are too light everywhere | +2.3 | 97% | 0% | -0.1 | 0% | 0% |
+| The spread is off by 8% at some sites | +0.3 | 5% | 3% | -1.3 | 0% | 0% |
+| Correlations differ from site to site | +0.6 | 12% | 3% | -3.7 | 0% | 68% |
+| Tests move together more at new sites | -0.8 | 0% | 23% | -7.0 | 0% | 100% |
+| Tails are heavier at every second site | -1.3 | 0% | 30% | -11.9 | 0% | 100% |
 
+**What the fair comparison can hide.** A hospital can't see its real false alarm rate, so it couldn't make that correction. In the second row, borrowing flagged 13% of healthy people on blood tests and 23% on brain measures before it. So the uncorrected rate is reported beside the verdict. If it is above 10%, double the target, borrowing isn't recommended as it stands, whatever the verdict.
+
+So "supported", with a rate of at most 10%, would mean that sharing correlations works in practice for blood tests, and the brain panel is the harder test of whether they carry over. Each row is 40 made-up studies, so the percentages are rough. We don't know which row is closest to the truth.
+
+**H3. Correlation matters more when tests move together.** Among panels of the same size, conformal's edge over Bonferroni is larger when the tests are more related. The line is a difference of **0**.
+
+- *Why conformal:* the gain from borrowing grows with correlation by arithmetic, so testing it would prove nothing. Conformal has to find the gain in 39 people, and can miss it.
 - *Panels:* 6 brain measures each. For each of the 204, one panel holds it and its 5 most related measures, and another holds measures as unrelated as possible. The 51 panels with the lowest share of separate tests are compared with the 51 with the highest. They are chosen from correlations in the reference sample alone.
 - *Measure:* the mean edge in the related panels minus the mean edge in the unrelated ones. This uses all 3,882 people, each adjusted to their own site, as if they came from one large site. Real sites are too small to show it.
 - *Interval:* 1,000 bootstrap samples of the groups of sites.
@@ -123,10 +146,10 @@ Each result has a 95% interval. A prediction is **supported** if the whole inter
 
 1. **False alarms for every method,** on both panels, with 19, 39 and 79 local people where the site allows. A rate above 10%, double the target, is called a problem. The range over single sets of local people is shown too.
 2. **BH with several tests off.** With 1, 3 and 10% of tests pushed: the share caught, the share of its flags that are false, and the chance of any false flag. This is where BH should pull ahead.
-3. **Borrowing the correlations.** A fifth method keeps the chart's p-values but replaces the number of tests in Bonferroni by the effective number from the reference sample. It needs no extra local people. In made-up data it caught more than both others, with false alarms mostly of 5% to 6% and at most 7%. It relies on the chart's tails and on correlations being the same everywhere.
-4. **Does the rule pick the winner?** For each panel in H2 and H3, for the blood panel and for blood tests in sixes, the rule's choice against the method that caught more.
-5. **When the range is wrong.** False alarms before any adjustment, at new scanning sites and after the 2017-2018 laboratory change.
-6. **The far tails.** Bonferroni on 204 measures needs p-values of 0.00025. The share of healthy people beyond 0.05, 0.01, 0.0026 and 0.00025 is compared with those numbers. If the chart's tails are too light, Bonferroni and BH give too many false alarms, and that is reported as a finding. Conformal's rate isn't affected. GG charts are run as a check.
+3. **Conformal against Bonferroni** on all 19 blood tests and all 204 brain measures, and what borrowing gains over Bonferroni. In made-up brain panels conformal's edge was only 0.4 to 1.9 points, with a standard error of about 1, too close to a tie to be worth a hypothesis.
+4. **Does the rule pick the winner?** For the two full panels, the panels in H3 and blood tests in sixes, the rule's choice against the method that caught more.
+5. **When the range is wrong.** False alarms before any adjustment, at new scanning sites and after the 2017-2018 laboratory change. H2's difference is also shown round by round and site by site.
+6. **The far tails.** Bonferroni on 204 measures needs p-values of 0.00025. The share of healthy people beyond 0.05, 0.01, 0.0026 and 0.00025 is compared with those numbers. If the chart's tails are too light, Bonferroni, BH and borrowed correlations give too many false alarms, and that is reported as a finding. Conformal's rate isn't affected. GG charts are run as a check.
 7. **High side only and low side only,** pushes of 2 and 4 SD, and the quick formulas for the effective number of tests.
 8. **The simulations again,** with new random numbers, after this plan is locked.
 
@@ -134,9 +157,9 @@ Anything else is exploratory and labelled so.
 
 ## 7. Code, checks and what is shared
 
-The code is in `code/`, with tests on made-up data (`code/test_code.py`). They check each method against a slow, plain version, conformal's 5% with a deliberately wrong chart, and the decision rules on small examples. The site adjustment uses P-0008's released code. The scripts that read the real files are written after the lock.
+The code is in `code/`, with tests on made-up data (`code/test_code.py`). They check each method against a slow, plain version, conformal's 5% with a deliberately wrong chart, that H2 comes out the other way when correlations or spread don't carry over, and the decision rules on small examples. The site adjustment uses P-0008's released code. The scripts that read the real files are written after the lock.
 
-Each site is drawn 100 times (39 local people, and up to 20 others to score), and each survey round 200 times. If a chart can't be fitted, that test is left out and listed. If fewer than 8 groups of sites can be used, H2 is reported as a description. After the results, the main numbers are computed again with separate code.
+Each site is drawn 100 times (39 local people, and up to 20 others to score), and each survey round 200 times. If a chart can't be fitted, that test is left out and listed. If fewer than 8 groups of sites can be used, the brain panel has no say in H2. After the results, the main numbers are computed again with separate code.
 
 **Shared with the results:** summary tables, and the correlations between tests in healthy people, pooled over sites, for both panels. The brain table carries the OpenBHB and GSP terms. If a term or a check of this repository stands in the way, only the effective numbers are shared.
 
@@ -148,7 +171,8 @@ Any change goes in a dated `AMENDMENT-YYYY-MM-DD.md` beside this file before the
 - **OpenBHB** was analysed for P-0007 and P-0008. After this adjustment, single measures flagged about 5% of healthy people. For a 99% range, with 40 local people, it was 1.2% with GG charts and 1.0% with BCT. That is why BCT is the main chart here. Nothing beyond the 99% range, nothing on whole panels and no correlation was looked at.
 - **An earlier study with restricted brain data,** not named here, is disclosed in P-0008. It looked at single measures.
 - **Simulations.** Those in section 4 set the rule and showed two things that changed the plan. With 19 brain measures the related and unrelated panels were too alike to tell apart, so H3 uses 6. And conformal with 19 local people usually lost to Bonferroni, so the main number is 39. The correlations in them are made up.
-- **A view held beforehand.** A person who directed this plan believes that reference sites should share more, such as the correlations between tests. Item 3 of section 6 bears on that view. It has no hypothesis, and it is reported whichever way it comes out.
+- **A view held beforehand.** A person who directed this plan believes that reference sites should share more, such as the correlations between tests. H2 now bears directly on that view, and a "supported" would favor it. The line, the fair comparison and the verdict rule are fixed here, before any correlation is computed, and the result is reported whichever way it comes out.
+- **Hypothesis 2 was changed before registration.** An earlier version, public on this branch for a short time, predicted that conformal catches more than Bonferroni on the brain panel. Made-up data suggested a near tie, so it became an estimate. No real data were involved.
 
 ## 9. Who decided what
 
@@ -159,12 +183,13 @@ Any change goes in a dated `AMENDMENT-YYYY-MM-DD.md` beside this file before the
 - defined the p-value from the brain chart, required the site adjustment, and asked for conformal p-values;
 - agreed that the same local people can serve the whole panel;
 - made ordinary, uncorrected flags the first hypothesis, and limited the plan to three;
-- made the third about correlation and which method works best when, asked whether that can be checked beforehand, and chose simulations for it.
+- made the third about correlation and which method works best when, asked whether that can be checked beforehand, and chose simulations for it;
+- raised that reference sites should share correlations, saw that a hypothesis on using them would overlap with the third, and chose the split: the second asks where the correlations should come from, and the third when they matter.
 
 **AI:**
 
-- suggested pushing healthy panels by a known amount, the conformal score, and the effective number of tests as the check. A person approved each;
-- chose 39 local people, two-sided p-values, the 3 SD push, the fair comparison in H2, panels of 6 in H3, every line and interval, and the estimates in section 6;
+- suggested pushing healthy panels by a known amount, the conformal score, the effective number of tests, and the wording of the split. A person approved each;
+- chose 39 local people, two-sided p-values, the 3 SD push, the fair comparison in H2 and letting the blood panel decide it, panels of 6 in H3, every line and interval, and the estimates in section 6;
 - searched the literature, ran the simulations, and wrote the code and this text.
 
 ## Sources
