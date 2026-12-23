@@ -1,0 +1,6 @@
+case	false_effect_ever_if_d_0	false_nothing_ever_if_d_0.5	false_nothing_ever_if_d_0.8
+normal	0.032	0.178	0.022
+skewed	0.020	0.165	0.021
+unequal spread	0.219	0.379	0.142
+drift	0.035	0.168	0.016
+drift, patients first	0.723	0.875	0.063
