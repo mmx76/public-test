@@ -1,6 +1,6 @@
 # Pre-registration: How should brain charts be used in new studies?
 
-Question: "How should brain charts be used in new studies?" (its number is added once the question has one)
+Question: [P-0019](../../../priorities/P-0019.md), "How should brain charts be used in new studies?"
 
 Written by: AI (drafted by Claude for the account that opens the pull request). Section 9 says which decisions a person made and which the AI made.
 
@@ -79,17 +79,19 @@ One fixed chart is applied to new studies, as in real life.
 Both are main tests.
 
 - **The OpenBHB chart** is built for this study from OpenBHB's public healthy people (3,984 people, 64 sites). It is a generalized gamma GAMLSS with a smooth age term, sex and a random site effect in both the average and the spread, fitted with the code of [P-0008](../P-0008-calibrate-brain-chart/PREREGISTRATION.md). It has seen none of the test studies.
-- **The 2022 charts** (Bethlehem et al.) are the ones people use. Their parameters are read from the authors' public files (github.com/brainchart/Lifespan, commit `4a6faa1`): `OriginalModels` for regional volume, `RefittedModels` for regional thickness and area. The regional charts rest on about 58,000 to 61,000 scans.
+- **The 2022 charts** (Bethlehem et al.) are the ones people use. We use the authors' refitted release of February 2025 for every measure (github.com/brainchart/Lifespan, commit `4a6faa1`, folder `RefittedModels`). The regional charts rest on about 58,000 to 61,000 scans. Below, "2022 charts" means this release.
 
-**The 2022 charts have already seen most of the test people.** Their files list every test study except IDEAS, and the regional ones also leave out NKI. This favors them. We don't use the effects stored for those studies: each is treated as new. NKI and IDEAS are also reported on their own.
+**Why the refitted release.** It is the only one with charts for regional thickness and area. The files don't say what changed, so we compared the two releases where both exist (`code/compare_refits.R`, no brain data). The curves for total cortical, subcortical and white matter volume and the ventricles are the same. For regional volume they are close: if one release were right, a centile from the other would have about 0.2% of its variation left to age and sex in a typical region, and 0.9% in the worst, the temporal pole. That region differs most in children (3% at ages 5 to 22). Regional volume is run again with the original release, to see if it changes the answer. Thickness and area have no original regional charts to compare with, but taken together they follow the charts for the whole cortex with age to within about 1%.
 
-The 2022 files are licensed CC BY-NC-ND 4.0. We read them where they are and share no copy or modified version. The files don't say how the refitted charts differ from the published ones.
+**The 2022 charts have already seen most of the test people.** The regional files list BHRC, CCNP, HBN, PNC, CNP and DLBS, but not NKI or IDEAS. Some of the charts for global volumes list NKI too. This favors them. We don't use the effects stored for those studies: each is treated as new. NKI and IDEAS are also reported on their own.
+
+The 2022 files are licensed CC BY-NC-ND 4.0. We read them where they are and share no copy or modified version. They have a term for FreeSurfer version, which we leave at its average, because the adjustment to each new study absorbs it.
 
 ### The four test studies
 
 | Study | People to test on | Ages | Scanners | FreeSurfer | Terms |
 |---|---|---|---|---|---|
-| Reproducible Brain Charts (RBC): BHRC, CCNP, HBN, NKI, PNC | 4,649 at 8 sites | 5 to 86 | one or more per site | not confirmed | CC BY-NC-SA |
+| Reproducible Brain Charts (RBC): BHRC, CCNP, HBN, NKI, PNC | 4,649 at 8 sites | 5 to 86 | one or more per site | 6.0.1 | CC BY-NC-SA |
 | UCLA Consortium for Neuropsychiatric Phenomics (CNP) | 130 healthy; 50 with schizophrenia | 21 to 50 | 2 | 6.0 | CC0, with OpenNeuro's statement |
 | Dallas Lifespan Brain Study (DLBS), first wave | 464 healthy | 21 to 89 | 1 | 5.3, with manual edits | CC0, with OpenNeuro's statement |
 | IDEAS | 100 controls; 442 with epilepsy | not confirmed for controls | 2 | 7.3.2 | CC0 |
@@ -108,13 +110,15 @@ The 2022 files are licensed CC BY-NC-ND 4.0. We read them where they are and sha
 - Ages inside the range of the chart in use. OpenBHB has few people over 65, so results are also shown by age: under 23, 23 to 59, and 60 or older.
 - A test site needs at least 80 people. HBN's CUNY site (64) is left out. CNP and IDEAS each count as one site, with scanner handled in every method: the chart is adjusted per scanner, and the other models have a scanner term.
 - **Main measures (101):** thickness, surface area and gray matter volume of the 34 Desikan regions, averaged over the two hemispheres, as in the 2022 charts. Those have no surface area chart for the entorhinal cortex, so it is left out.
-- **Easy examples (3), shown apart:** total cortical volume, mean thickness and total surface area, built the same way in all four studies.
+- **Global measures, shown apart as easy examples.** They don't count toward the hypotheses.
+  - *Both charts, all four studies (3):* total cortical volume, mean thickness and total surface area, built from the regions.
+  - *2022 charts only; RBC, CNP and DLBS only (4):* subcortical gray matter, white matter, the ventricles, and cortical gray plus white matter. OpenBHB's and IDEAS's tables hold cortical regions only, so they can't cover these. The 2022 files don't name the FreeSurfer fields they used, so the match is ours.
 
 The number of people per site is posted in an amendment before any rate is computed. If IDEAS gives its controls' ages only in 5-year bands, the middle of the band is used. If it gives none, its controls are left out of the hypotheses.
 
 ## 5. Methods
 
-**Centiles.** The chart's site effect is unknown for a new study, so the average and spread are first adjusted to the study's controls by maximum likelihood, as the 2022 paper describes. This is the main version. We also report centiles with no adjustment, and with the penalty that the 2022 code adds, which pulls the adjustment toward zero.
+**Centiles.** The chart's site effect is unknown for a new study, so the average and spread are first adjusted to the study's controls, or to everyone when there are no groups, by maximum likelihood, as the 2022 paper describes. This is the main version. We also report centiles with no adjustment, and with the penalty that the 2022 code adds, which pulls the adjustment toward zero.
 
 - Groups: Welch's two-sample t-test on centiles.
 - Outcome: Pearson correlation between the centile and the outcome.
@@ -200,7 +204,16 @@ Reported without a verdict:
 3. **Which part of the chart is wrong.** A simulation breaks the average, the spread and the skew one at a time. It explains the result and doesn't test it.
 4. **By study, age group, type of measure and FreeSurfer version,** and with each cohort left out in turn.
 5. **A Box-Cox t chart** in place of the generalized gamma one, from OpenBHB.
-6. **Real patients,** as an illustration: 50 people with schizophrenia against CNP's healthy people, and left temporal lobe epilepsy (122 people) against IDEAS controls. We show the effect in each region under every method, and how many regions pass a 5% false discovery rate.
+6. **Regional volume with the original 2022 release** in place of the refitted one.
+7. **A real outcome,** as an illustration: RBC's p-factor (below).
+8. **Real patients,** as an illustration: 50 people with schizophrenia against CNP's healthy people, and left temporal lobe epilepsy (122 people) against IDEAS controls. We show the effect in each region under every method, and how many regions pass a 5% false discovery rate.
+
+**The real outcome.** The p-factor is a score for overall mental health symptoms. RBC built it from 22 questionnaire items matched across its five cohorts. "Harmonized" in its name refers to that matching. The RBC documents we read don't mention any adjustment for age or sex. P-0001 counted about 3,550 people aged 5 to 22 with a score and a usable scan. We haven't checked whether older people have one.
+
+- **What is run:** each method within each site, then sites are combined by inverse-variance weights. We show the association for every measure, and how many of the 101 pass a 5% false discovery rate, by cohort and combined. The p-factor's own link with age and sex is shown first.
+- **What to expect:** centiles can only give false alarms here if the p-factor changes with age or sex in these cohorts and the centiles do too. If the p-factor doesn't, the methods should agree, and that is informative as well.
+- **How it is read:** a region found with centiles and not by the methods with age and sex terms is probably a false alarm. We can't be sure, because the truth isn't known.
+- **It is not a clean null.** The person who chose this outcome expects it to have little real link with the brain. RBC's own paper supports that for thickness, where links largely disappeared after site differences were removed. But it still found less surface area and gray matter volume in people with higher scores (Reproducible Brain Charts, PMC11888297). So thickness, area and volume are shown separately, and only thickness is read as close to a null.
 
 **What the real patients can't show.** Nobody knows the true answer there, so a method that finds more isn't shown to be better. With 50 patients and 130 controls, a single region needs a difference of about 0.47 SD to be found 80% of the time, before any correction for many regions. It is one center, so nothing can be said about schizophrenia in general.
 
@@ -222,7 +235,9 @@ Reported without a verdict:
 | The spread as part of the main test, and the skew as secondary | A person |
 | Fixing the chart and varying the test site; building it in OpenBHB and applying it to these four studies | A person. The AI found and checked the four |
 | Using the 2022 charts too, and making both charts main tests | A person |
+| Using the refitted release for every measure, and adding global volumes | A person. The AI compared the releases and matched the volumes |
 | Made-up case effects, with real schizophrenia cases if open | A person |
+| RBC's p-factor as the real outcome, expecting little real link | A person. How it is run and read: AI |
 | Three hypotheses at most | A person, for earlier plans, kept here |
 | The wording of H1 to H3, the 7.5% line, the half-SD age gap, the quarter of variation, the two kinds of case effect, equal weight per cohort, and the verdict rules | AI |
 | The theory, the simulations, the literature search, the measures and the sample rules | AI |
@@ -232,7 +247,7 @@ Reported without a verdict:
 
 - **The inflation was seen before.** The person who asked for this study had already found inflated false positives from centiles in two-sample tests, when the chart was misspecified, in another collection, not named here. So H1 is not a blind guess. That collection is not used as a test study, and no number from it was used here.
 - **The view held beforehand** is that the advice is wrong and that an offset is the likely fix. The rules above were fixed before any test study was opened, so that this view can't change how the results are judged.
-- **Earlier studies by this account.** [P-0007](../P-0007-verify-reference-interval/RESULTS.md) and [P-0008](../P-0008-calibrate-brain-chart/RESULTS.md) measured how many healthy people OpenBHB charts flag at new sites within OpenBHB. Their results were known. P-0001 used other brain measures from RBC, in people aged 5 to 22, for a different question.
-- **The test studies.** Read: their papers, licenses, variable lists and file lists. From RBC, ages, sites and quality ratings were counted, and one person's table was opened to read its column and region names. No brain value was used.
-- **The 2022 charts.** Their parameters were read and checked. Our reader gives the same average, spread and skew as the repository's own code for all 149 chart files on made-up people, and the same ages of peak cortical volume, area and thickness as the paper. The *gamlss* package could not be installed, so its link functions and distribution were replaced by small stand-ins, and the distribution was checked by numerical integration.
+- **Earlier studies by this account.** [P-0007](../P-0007-verify-reference-interval/RESULTS.md) and [P-0008](../P-0008-calibrate-brain-chart/RESULTS.md) measured how many healthy people OpenBHB charts flag at new sites within OpenBHB. Their results were known. P-0001 used RBC's global and subcortical measures, in people aged 5 to 22, for a different question. It also reported, without a hypothesis, that the p-factor was associated with 14 of those 20 measures at p below 0.05, so a link with some brain measures was already known. It did not look at regions, centiles or charts.
+- **The test studies.** Read: their papers, licenses, variable lists and file lists, and RBC's documents on the p-factor. From RBC, ages, sites and quality ratings were counted, and one person's table was opened to read its column and region names. No brain value and no p-factor score was used.
+- **The 2022 charts.** Their parameters were read and checked. The refitted and original releases were compared, as section 4 says. Our reader gives the same average, spread and skew as the repository's own code for all 149 chart files on made-up people, and the same ages of peak cortical volume, area and thickness as the paper. The *gamlss* package could not be installed, so its link functions and distribution were replaced by small stand-ins, and the distribution was checked by numerical integration.
 - **Literature.** Alyas et al. was read in most of its text. The key passages of Rutherford et al. were read in the original. Bethlehem et al. and the 22q11.2 paper were read through automated summaries that quote them. Bradley and Freckleton were checked only through papers that cite them. No person has checked the references.

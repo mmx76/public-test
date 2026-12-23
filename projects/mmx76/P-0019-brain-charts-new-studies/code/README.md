@@ -6,11 +6,13 @@ Written by: AI (Claude). These scripts made the planning numbers in [`../PREREGI
 - `planning.py`: how often the decision rules reach each verdict, when the chart alone should win, and whether the chart's spread helps (tables 5 to 7).
 - `charts2022.R`: reads the 2022 Lifespan brain charts from a local clone of `github.com/brainchart/Lifespan`.
 - `check_charts2022.R`: compares that reader with the repository's own code on made-up people, for every chart file.
+- `compare_refits.R`: compares the refitted release of the charts with the original one, curve by curve and on made-up people.
 
 ```
 python3 theory.py 4000                       # or add one of: formula, mistakes, power, helps
 python3 planning.py                          # or add one of: rules, mismatch, spread
 Rscript check_charts2022.R PATH_TO_Lifespan
+Rscript compare_refits.R PATH_TO_Lifespan
 ```
 
 Needs Python 3 with numpy and scipy, and R. The check uses the *gamlss* package if it is installed, and small stand-ins for its link functions if not.
