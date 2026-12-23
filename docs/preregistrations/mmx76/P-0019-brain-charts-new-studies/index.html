@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>P-0019-brain-charts-new-studies: pre-registration</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    :root { color-scheme: light dark; --muted: #6b7280; --line: #d1d5db; --accent: #2563eb; --soft: rgba(37,99,235,.07); }
+    html { color: CanvasText; background: Canvas; }
+    body { font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 42rem; margin: 2rem auto;
+           padding: 0 1.1rem 4rem; hyphens: auto; overflow-wrap: break-word; }
+    header#title-block-header h1.title { font-size: 1.9rem; line-height: 1.25; margin: .6rem 0 1rem; }
+    h1, h2, h3, h4 { line-height: 1.3; }
+    h1 { font-size: 1.55rem; margin-top: 2.6rem; }
+    h2 { font-size: 1.3rem; margin-top: 2.4rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+    h3 { font-size: 1.08rem; margin-top: 1.8rem; }
+    a { color: var(--accent); }
+    a:visited { color: var(--accent); }
+    blockquote { margin: 1.2rem 0; padding: .6rem 1rem; border-left: 3px solid var(--accent); background: var(--soft); color: inherit; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; display: block; overflow-x: auto; }
+    th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-weight: 600; color: var(--muted); }
+    img { max-width: 100%; height: auto; }
+    figure { margin: 1.5rem 0; } figcaption { color: var(--muted); font-size: .92rem; margin-top: .4rem; }
+    code { font-size: .9em; } pre { overflow-x: auto; padding: .8rem; border: 1px solid var(--line); border-radius: .4rem; }
+    .csl-entry { margin: .5rem 0; padding-left: 1.5em; text-indent: -1.5em; }
+    nav.ms { border: 1px solid var(--line); border-radius: .6rem; padding: .9rem 1rem; margin: 0 0 2rem; font-size: .95rem; line-height: 1.5; }
+    nav.ms p { margin: .45rem 0; }
+    nav.ms .crumb { color: var(--muted); font-size: .9rem; margin-top: 0; }
+    nav.ms .tags span { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                        background: var(--soft); font-size: .88rem; }
+    nav.ms .actions a { display: inline-block; margin: .2rem .35rem .2rem 0; padding: .5rem .8rem; min-height: 2.6rem;
+                        box-sizing: border-box; border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; }
+    nav.ms .actions a:hover, nav.ms .actions a:focus { background: var(--accent); color: #fff; }
+    nav.ms .tags a.badge { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                          border: 1px solid var(--accent); font-size: .88rem; text-decoration: none; }
+    nav.ms .how { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: .6rem 0; padding: .4rem 0; }
+    nav.ms .how-title { font-weight: 600; margin: .3rem 0; }
+    nav.ms .step { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .7rem; margin: .45rem 0; }
+    nav.ms .step a { display: inline-block; padding: .5rem .8rem; min-height: 2.6rem; box-sizing: border-box;
+                     border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; white-space: nowrap; }
+    nav.ms .step a:hover, nav.ms .step a:focus { background: var(--accent); color: #fff; }
+    nav.ms .step span { flex: 1 1 16rem; font-size: .9rem; }
+    nav.ms .meta, nav.ms details { color: var(--muted); font-size: .9rem; }
+    nav.ms details p { color: CanvasText; }
+    nav.ms summary { cursor: pointer; }
+    @media (max-width: 600px) { body { font-size: 16px; margin-top: 1rem; } header#title-block-header h1.title { font-size: 1.55rem; } }
+    @media print { nav.ms { display: none; } body { max-width: none; font-size: 11pt; } }
+  </style>
+</head>
+<body>
+<nav class="ms"><p class="crumb"><a href="../../../">Scientific Commons</a> · pre-registration by mmx76</p>
+<p><b>P-0019:</b> How should brain charts be used in new studies?</p>
+<p class="tags"><span>Planned</span><span>locked 2026-12-23</span></p>
+<p class="meta"><a href="https://github.com/sci-commons/public-test/tree/main/projects/mmx76/P-0019-brain-charts-new-studies">All files on GitHub</a> · <a href="https://github.com/sci-commons/public-test/commits/main/projects/mmx76/P-0019-brain-charts-new-studies/PREREGISTRATION.md">history</a>. The plan locked when it merged; changes come as dated amendments below it.</p></nav>
+<h1
+id="pre-registration-how-should-brain-charts-be-used-in-new-studies">Pre-registration:
+How should brain charts be used in new studies?</h1>
+<p>Question: <a
+href="https://github.com/sci-commons/public-test/blob/main/priorities/P-0019.md">P-0019</a>,
+“How should brain charts be used in new studies?”</p>
+<p>Written by: AI (drafted by Claude for the account that opens the pull
+request). Section 9 says which decisions a person made and which the AI
+made.</p>
+<p>Status of the data: no brain measure from the four test studies has
+been opened, and no chart has been applied to them. Section 10 lists
+everything looked at.</p>
+<h2 id="what-the-question-means-here">1. What the question means
+here</h2>
+<p><strong>Should a new study use a brain chart at all, or just adjust
+for age and sex itself?</strong> This plan is set up so that either
+answer can come out, and either is worth reporting.</p>
+<p>The answer covers one use of charts: comparing groups, and relating
+the brain to an outcome, in studies like the four tested here. The
+hypothesis on this question (H3) is about comparing groups in small
+studies. It says nothing about using a chart to describe one person,
+which is what charts were made for.</p>
+<p>A brain chart says what is usual for a brain measure at each age and
+sex, like a growth chart for height. It turns a person’s measure into a
+<strong>centile</strong>: 50 is typical, 2 is unusually low. The same
+information can be written as a <strong>z-score</strong> (also called a
+quantile residual), where 0 is typical and -2 is unusually low.</p>
+<p>New studies are often told to use those centiles in place of the
+measures themselves, for example to compare patients with controls, or
+to correlate the brain with a test score. The centile already accounts
+for age and sex, so age and sex are then often left out.</p>
+<p>This study asks whether that is safe when the chart was built
+elsewhere, and what works better. We compare four ways to run a
+study:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Use</th>
+<th>How it works</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Centiles, as advised</strong></td>
+<td>Turn each measure into a centile. Compare groups, or correlate, with
+no age or sex terms. Z-scores are shown beside them.</td>
+</tr>
+<tr>
+<td><strong>No chart</strong></td>
+<td>Use the measure itself, with the study’s own age and sex terms. Age
+is a straight line in one version and a curve (a spline) in the
+other.</td>
+</tr>
+<tr>
+<td><strong>Chart alone</strong></td>
+<td>Subtract what the chart expects from the measure, and include no age
+or sex terms.</td>
+</tr>
+<tr>
+<td><strong>Chart with local adjustments</strong></td>
+<td>Subtract what the chart expects, and also include the study’s own
+age and sex terms.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Local adjustments</strong> are the study’s own age and sex
+terms, added on top of the chart. They correct for how this study’s age
+and sex pattern differs from the chart’s. They can be <em>linear</em> (a
+straight line for age) or <em>non-linear</em> (a spline). They are not a
+person’s “deviation score”, and they are not the adjustment of the
+chart’s average and spread to a site, which section 5 describes.</p>
+<p><strong>An example.</strong> Patients are on average a few years
+older than controls, and the disease does nothing to the brain. Suppose
+the chart expects slightly too little shrinkage with age for this
+scanner. Then every older person looks a little low, and the patients
+look ill. Age terms would have caught it.</p>
+<h2 id="what-is-already-known">2. What is already known</h2>
+<p><strong>The advice.</strong></p>
+<ul>
+<li>Alyas N et al. (2025). Normative modelling in neuroimaging: a
+practical guide for researchers. arXiv 2509.07237. “Normative models are
+robust to demographic mismatches; even when control cohorts are age- or
+sex-biased, deviation scores remain reproducible.” It compares group
+effect sizes computed from chart scores.</li>
+<li>Rutherford S et al. (2023). Evidence for embracing normative
+modeling. <em>eLife</em> 12:e85082. Compares patients and controls with
+two-sample t-tests on chart scores. “Across all benchmarks, we show the
+advantage of using normative modeling features”.</li>
+<li>Bethlehem RAI et al. (2022). Brain charts for the human lifespan.
+<em>Nature</em> 604:525-533. Compares patients with controls, and
+relates birth measures to the brain, using centiles.</li>
+</ul>
+<p><strong>The advice is more careful than a slogan.</strong> None of
+these papers says in so many words to drop age and sex. The guide says
+that “covariate effects are reliably adjusted via the normative model”,
+and the group comparisons in the first two don’t add them again. The
+guide also says to check whether controls’ scores still change with age
+or sex, and prefers representative controls. Rutherford et al. write “we
+do not claim the superiority of normative modeling over case-control
+methods”, and they removed age, sex and site from the raw data before
+comparing. And some studies do keep age and sex in the model with chart
+scores. One gives the reason: “to account for any residual biases not
+fully captured by normative modeling” (Charting brain structure in
+22q11.2 deletion syndrome with clinical neuroimaging, medRxiv
+2025.11.25.25339898).</p>
+<p><strong>Which tests they used.</strong> Rutherford et al. used
+t-tests on z-scores. The 2022 paper used tests that don’t assume a
+normal distribution, on centiles. The guide computes effect sizes from
+z-scores and names no test. So the pairing used here, rank tests for
+centiles and regular tests for z-scores, is close to what is already
+done.</p>
+<p><strong>The statistics are old.</strong> Regressing on residuals is
+not the same as putting the covariate in the model, and can mislead
+(Freckleton RP 2002, <em>J Anim Ecol</em> 71:542-545).</p>
+<p>We found no study that measured false positives from chart scores in
+group comparisons or correlations. That comes from a few searches, not a
+systematic review.</p>
+<h2 id="what-theory-says">3. What theory says</h2>
+<p>These come from <code>code/</code>, with made-up people.</p>
+<p><strong>With a correct chart, centiles don’t cause false
+positives.</strong> This holds even if age is left in the outcome,
+because a correct centile carries no information about age. A
+correlation between a centile and an outcome is still not the same as
+the correlation given age. It is weaker, because the outcome keeps its
+age-related variation.</p>
+<p><strong>With a wrong chart, they can.</strong> What matters is how
+much of the centile still changes with age. The table gives the false
+positive rate of the rank tests, which should be 5%:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Share of the centile’s variation left to age</th>
+<th>Groups half an SD apart in age, 100 people</th>
+<th>200</th>
+<th>400</th>
+<th>An outcome with a quarter of its variation from age, 100 people</th>
+<th>200</th>
+<th>400</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0%</td>
+<td>5%</td>
+<td>5%</td>
+<td>5%</td>
+<td>5%</td>
+<td>5%</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>1%</td>
+<td>6%</td>
+<td>6%</td>
+<td>8%</td>
+<td>8%</td>
+<td>10%</td>
+<td>16%</td>
+</tr>
+<tr>
+<td>5%</td>
+<td>8%</td>
+<td>12%</td>
+<td>18%</td>
+<td>18%</td>
+<td>32%</td>
+<td>57%</td>
+</tr>
+<tr>
+<td>10%</td>
+<td>12%</td>
+<td>18%</td>
+<td>32%</td>
+<td>32%</td>
+<td>57%</td>
+<td>86%</td>
+</tr>
+</tbody>
+</table>
+<p>A bigger study makes it worse, not better.</p>
+<p><strong>Changing the test doesn’t fix it.</strong> The false
+positives come from the age left in the score, not from the choice of
+correlation or t-test. With 400 people and a wrong age slope:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Centiles, rank test</th>
+<th>Z-scores, regular test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Groups that differ in age</td>
+<td>16%</td>
+<td>16%</td>
+</tr>
+<tr>
+<td>An outcome that changes with age</td>
+<td>47%</td>
+<td>49%</td>
+</tr>
+</tbody>
+</table>
+<p>Adding the study’s own age term brought every case back to about 5%,
+for centiles and z-scores too.</p>
+<p><strong>Which mistake matters.</strong> Mostly the average. A wrong
+spread or skew alone gave 5% to 9% for centiles with rank tests.
+Z-scores can do worse: with a wrong spread and skewed values, they gave
+9% for groups and 22% for an outcome.</p>
+<p><strong>Finding real effects,</strong> when every method has the same
+age terms and there are 100 people per group:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Centiles</th>
+<th>Centile ranks</th>
+<th>Z-scores</th>
+<th>Offset</th>
+<th>No chart</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Everyone affected a little, normal data</td>
+<td>77%</td>
+<td>77%</td>
+<td>79%</td>
+<td>79%</td>
+<td>79%</td>
+</tr>
+<tr>
+<td>Everyone affected a little, data with outliers</td>
+<td>87%</td>
+<td>87%</td>
+<td>84%</td>
+<td>80%</td>
+<td>80%</td>
+</tr>
+<tr>
+<td>A fifth of patients affected a lot, normal data</td>
+<td>47%</td>
+<td>52%</td>
+<td>67%</td>
+<td>67%</td>
+<td>67%</td>
+</tr>
+<tr>
+<td>A fifth of patients affected a lot, data with outliers</td>
+<td>49%</td>
+<td>54%</td>
+<td>62%</td>
+<td>67%</td>
+<td>67%</td>
+</tr>
+</tbody>
+</table>
+<p>So centiles can win when data have outliers. They lose when a few
+patients are far from normal, because a centile can’t go below 0. Ranks
+don’t solve that.</p>
+<p><strong>Z-scores and the offset nearly tie.</strong> With normal data
+they are the same. With outliers, each wins by about 4 points on one
+kind of effect. When the spread changes with age and the chart has that
+right, z-scores win by up to 4 points. When the chart has it wrong, the
+offset wins by up to 4. So the offset’s advantage over centiles comes
+from not squashing the tails, and z-scores share it.</p>
+<p><strong>What local adjustments do to a chart.</strong> A chart can
+bend in many ways, because it was fitted with many parameters. A small
+study’s own terms can’t. So a chart might give a study a shape that it
+could not learn itself. We checked this with made-up people whose brains
+follow the 2022 charts’ own curves, over four age ranges (8 to 22, 21 to
+50, 21 to 89 and 6 to 85), with 15, 25 or 50 people per group and
+patients half an SD older. The table shows the squared error of the
+group difference, divided by the squared error with no chart and a
+straight line for age. Below 1 is better.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Chart right</th>
+<th>Slope wrong (4% left to age)</th>
+<th>Shape wrong (4% left)</th>
+<th>Shape wrong (16% left)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chart alone</td>
+<td>0.89</td>
+<td>1.05</td>
+<td>0.91</td>
+<td>0.98</td>
+</tr>
+<tr>
+<td>Chart with linear local adjustments</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.02</td>
+<td>1.08</td>
+</tr>
+<tr>
+<td>Chart with non-linear local adjustments</td>
+<td>1.04</td>
+<td>1.04</td>
+<td>1.04</td>
+<td>1.04</td>
+</tr>
+<tr>
+<td>No chart, spline</td>
+<td>1.04</td>
+<td>1.04</td>
+<td>1.04</td>
+<td>1.04</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><em>Non-linear local adjustments</em> give the same answer as a
+spline with no chart. The study’s spline can draw nearly the same curve
+as the chart, so it undoes whatever the chart did, right or wrong.</li>
+<li><em>Linear local adjustments</em> give the same answer as a straight
+line with no chart, unless the chart’s shape is wrong, and then they do
+a little worse. They repair a wrong slope but keep the chart’s shape.
+Within these ages the 2022 curves are nearly straight compared with how
+much people vary, so the right shape is worth little. This was also true
+for the ventricles and subcortical gray matter.</li>
+<li><em>The chart alone</em> is the only one that can clearly win or
+lose.</li>
+</ul>
+<p>So either local adjustment protects a study from a bad chart, and
+also takes away most of what a good one could give. A test of these
+against no chart could hardly come out in favor of the chart, whatever
+the data say. They are reported, and they are not a hypothesis.</p>
+<p><strong>When shape does matter.</strong> With no chart, a straight
+line fails over very wide ages when patients also differ from controls
+in how spread out their ages are. We made patients half an SD older and
+half as spread out. At ages 6 to 85 with 200 people per group, false
+positives were 9% for a typical measure and 26% for the worst. With 50
+per group they were 6% and 10%. At ages 21 to 89 and 200 per group they
+were 6% and 9%, and at narrower ages 5% to 7%. A right chart removes
+this problem, and so does a spline with no chart (5%).</p>
+<p><strong>The chart alone against no chart.</strong> A small study pays
+for estimating its own age pattern. With a right chart it doesn’t have
+to. With a wrong chart, nothing cleans up the mistake. This table uses
+the ages of the eight test cohorts:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Share of the measure’s variation left to age</th>
+<th>15 per group, against a straight line</th>
+<th>25</th>
+<th>50</th>
+<th>All three, against a straight line</th>
+<th>All three, against a spline</th>
+<th>False positives, chart alone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0%</td>
+<td>0.86</td>
+<td>0.90</td>
+<td>0.92</td>
+<td>0.89</td>
+<td>0.85</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>1%</td>
+<td>0.89</td>
+<td>0.92</td>
+<td>0.97</td>
+<td>0.92</td>
+<td>0.88</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>2%</td>
+<td>0.90</td>
+<td>0.95</td>
+<td>1.02</td>
+<td>0.96</td>
+<td>0.92</td>
+<td>6%</td>
+</tr>
+<tr>
+<td>4%</td>
+<td>0.93</td>
+<td>1.00</td>
+<td>1.11</td>
+<td>1.01</td>
+<td>0.97</td>
+<td>6%</td>
+</tr>
+<tr>
+<td>9%</td>
+<td>1.03</td>
+<td>1.14</td>
+<td>1.34</td>
+<td>1.16</td>
+<td>1.11</td>
+<td>7%</td>
+</tr>
+<tr>
+<td>16%</td>
+<td>1.15</td>
+<td>1.32</td>
+<td>1.67</td>
+<td>1.37</td>
+<td>1.31</td>
+<td>9%</td>
+</tr>
+</tbody>
+</table>
+<p>A ratio of 0.89 is about what a study would gain from 12% more
+people. With no chart, false positives stayed at 5%. A right chart found
+80% of real effects, against 76% with a straight line and 74% with a
+spline.</p>
+<p>So this comparison can go either way, and it depends on how well the
+chart fits real sites. That is what H3 tests.</p>
+<p><strong>The chart alone has most to offer with very few controls of a
+very different age.</strong> With 35 controls and 15 patients two SDs
+apart in age, a correct chart gives a typical error of 0.31 SD in the
+patients’ effect, against about 0.5 with the study’s own age terms. By a
+slope error of 0.2 SD per SD of age, that advantage is gone.</p>
+<h2 id="data">4. Data</h2>
+<p>One fixed chart is applied to new studies, as in real life.</p>
+<h3 id="the-two-charts">The two charts</h3>
+<p>Both are main tests.</p>
+<ul>
+<li><strong>The OpenBHB chart</strong> is built for this study from
+OpenBHB’s public healthy people (3,984 people, 64 sites). It is a
+generalized gamma GAMLSS with a smooth age term, sex and a random site
+effect in both the average and the spread, fitted with the code of <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0008-calibrate-brain-chart/PREREGISTRATION.md">P-0008</a>.
+It has seen none of the test studies.</li>
+<li><strong>The 2022 charts</strong> (Bethlehem et al.) are the ones
+people use. We use the authors’ refitted release of February 2025 for
+every measure (github.com/brainchart/Lifespan, commit
+<code>4a6faa1</code>, folder <code>RefittedModels</code>). The regional
+charts rest on about 58,000 to 61,000 scans. Below, “2022 charts” means
+this release.</li>
+</ul>
+<p><strong>Why the refitted release.</strong> It is the only one with
+charts for regional thickness and area. The files don’t say what
+changed, so we compared the two releases where both exist
+(<code>code/compare_refits.R</code>, no brain data). The curves for
+total cortical, subcortical and white matter volume and the ventricles
+are the same. For regional volume they are close: if one release were
+right, a centile from the other would have about 0.2% of its variation
+left to age and sex in a typical region, and 0.9% in the worst, the
+temporal pole. That region differs most in children (3% at ages 5 to
+22). Regional volume is run again with the original release, to see if
+it changes the answer. Thickness and area have no original regional
+charts to compare with, but taken together they follow the charts for
+the whole cortex with age to within about 1%.</p>
+<p><strong>The 2022 charts have already seen most of the test
+people.</strong> The regional files list BHRC, CCNP, HBN, PNC, CNP and
+DLBS, but not NKI or IDEAS. Some of the charts for global volumes list
+NKI too. This favors them. We don’t use the effects stored for those
+studies: each is treated as new. NKI and IDEAS are also reported on
+their own.</p>
+<p>The 2022 files are licensed CC BY-NC-ND 4.0. We read them where they
+are and share no copy or modified version. They have a term for
+FreeSurfer version, which we leave at its average, because the
+adjustment to each new study absorbs it.</p>
+<h3 id="the-four-test-studies">The four test studies</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Study</th>
+<th>People to test on</th>
+<th>Ages</th>
+<th>Scanners</th>
+<th>FreeSurfer</th>
+<th>Terms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reproducible Brain Charts (RBC): BHRC, CCNP, HBN, NKI, PNC</td>
+<td>4,649 at 8 sites</td>
+<td>5 to 86</td>
+<td>one or more per site</td>
+<td>6.0.1</td>
+<td>CC BY-NC-SA</td>
+</tr>
+<tr>
+<td>UCLA Consortium for Neuropsychiatric Phenomics (CNP)</td>
+<td>130 healthy; 50 with schizophrenia</td>
+<td>21 to 50</td>
+<td>2</td>
+<td>6.0</td>
+<td>CC0, with OpenNeuro’s statement</td>
+</tr>
+<tr>
+<td>Dallas Lifespan Brain Study (DLBS), first wave</td>
+<td>464 healthy</td>
+<td>21 to 89</td>
+<td>1</td>
+<td>5.3, with manual edits</td>
+<td>CC0, with OpenNeuro’s statement</td>
+</tr>
+<tr>
+<td>IDEAS</td>
+<td>100 controls; 442 with epilepsy</td>
+<td>not confirmed for controls</td>
+<td>2</td>
+<td>7.3.2</td>
+<td>CC0</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>None of the terms read mentions AI tools. OpenNeuro asks a
+downloader to state that they have their institution’s permission to
+receive de-identified data and won’t try to identify anyone. A person
+accepts that before CNP or DLBS is downloaded.</li>
+<li>RBC counts are people whose scan passed RBC’s quality check, one
+scan each. Many HBN children have a diagnosis. That doesn’t matter for
+false positives, because the groups are made up at random.</li>
+<li>FreeSurfer versions differ between studies. That is part of the
+misfit a real user meets, so it is reported by study and not
+corrected.</li>
+<li>Most of these people are under 23. NKI, CNP, DLBS and IDEAS cover
+adults, and NKI and DLBS older adults.</li>
+</ul>
+<p><strong>Overlap with OpenBHB.</strong> None of the four is a source
+of OpenBHB. But OpenBHB includes CoRR, and CoRR has scans from the
+Nathan Kline Institute, which also runs NKI. No Nathan Kline site was
+among the public OpenBHB sites when P-0008 named them. That naming used
+site totals, and a few names are uncertain. So any CoRR site that could
+be Nathan Kline is left out of the chart, along with every site from
+UCLA and from the Institute of Psychology in Beijing, which run CNP and
+CCNP. People are never matched across datasets.</p>
+<h3 id="sample-and-measures">Sample and measures</h3>
+<ul>
+<li>Age and sex recorded, all measures present and above zero, one scan
+per person (the earliest).</li>
+<li>RBC: quality check passed. CNP: people the study lists as having a
+scan artifact are left out.</li>
+<li>Ages inside the range of the chart in use. OpenBHB has few people
+over 65, so results are also shown by age: under 23, 23 to 59, and 60 or
+older.</li>
+<li>A test site needs at least 80 people. HBN’s CUNY site (64) is left
+out. CNP and IDEAS each count as one site, with scanner handled in every
+method: the chart is adjusted per scanner, and the other models have a
+scanner term.</li>
+<li><strong>Main measures (101):</strong> thickness, surface area and
+gray matter volume of the 34 Desikan regions, averaged over the two
+hemispheres, as in the 2022 charts. Those have no surface area chart for
+the entorhinal cortex, so it is left out.</li>
+<li><strong>Global measures, shown apart as easy examples.</strong> They
+don’t count toward the hypotheses.
+<ul>
+<li><em>Both charts, all four studies (3):</em> total cortical volume,
+mean thickness and total surface area, built from the regions.</li>
+<li><em>2022 charts only; RBC, CNP and DLBS only (4):</em> subcortical
+gray matter, white matter, the ventricles, and cortical gray plus white
+matter. OpenBHB’s and IDEAS’s tables hold cortical regions only, so they
+can’t cover these. The 2022 files don’t name the FreeSurfer fields they
+used, so the match is ours.</li>
+</ul></li>
+</ul>
+<p>The number of people per site is posted in an amendment before any
+rate is computed. If IDEAS gives its controls’ ages only in 5-year
+bands, the middle of the band is used. If it gives none, its controls
+are left out of the hypotheses.</p>
+<h2 id="methods">5. Methods</h2>
+<p><strong>Centiles.</strong> The chart’s site effect is unknown for a
+new study, so the average and spread are first adjusted to the study’s
+controls, or to everyone when there are no groups, by maximum
+likelihood, as the 2022 paper describes. This is the main version. We
+also report centiles with no adjustment, and with the penalty that the
+2022 code adds, which pulls the adjustment toward zero.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Centiles (these decide H1 and H2)</th>
+<th>Z-scores (shown beside them)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Groups</td>
+<td>Wilcoxon rank-sum test</td>
+<td>Welch’s t-test</td>
+</tr>
+<tr>
+<td>Outcome</td>
+<td>Spearman correlation</td>
+<td>Pearson correlation</td>
+</tr>
+</tbody>
+</table>
+<p>Centiles are spread evenly between 0 and 100 and stop at both ends,
+so they get rank tests. Z-scores follow a normal curve if the chart is
+right, so they get the regular tests. A rank test gives the same answer
+on centiles and on z-scores, so it is run once. Z-scores are computed
+from the logarithm of the tail probability, so that a very extreme
+person still gets a finite score. A t-test or Pearson correlation on raw
+centiles is reported only because people do it.</p>
+<p><strong>Chart with local adjustments (the offset).</strong> With y
+the measure, M the chart’s expected value for that age and sex, and x
+the group or the outcome:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mi>y</mi><mo>−</mo><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mi>M</mi><mo>=</mo><msub><mi>b</mi><mn>0</mn></msub><mo>+</mo><msub><mi>b</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi></mrow><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>b</mi><mn>2</mn></msub><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi></mrow><mo>+</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">
+\log y - \log M = b_0 + b_1 x + s(\mathrm{age}) + b_2 \, \mathrm{sex} + e
+</annotation></semantics></math></p>
+<p>For non-linear local adjustments, s is a natural cubic spline with 3
+degrees of freedom. For linear ones, it is a straight line. The test is
+on the coefficient of x. Where this plan says “the offset” without more,
+it means the non-linear version. The chart’s average and spread don’t
+need adjusting to the site here, because the constant absorbs it. The
+p-value is the same whether the brain is called the outcome or the
+predictor.</p>
+<p><strong>No chart.</strong> The same two models with log y alone.</p>
+<p><strong>Chart alone.</strong> The offset with no local adjustments:
+Welch’s t-test on log y minus log M for groups, and Pearson correlation
+for an outcome.</p>
+<p><strong>Centiles and z-scores with age and sex.</strong> The same
+model with the centile on the left. The same is also run with the ranks
+of the centiles, and with z-scores.</p>
+<h3 id="made-up-groups-and-outcomes-in-real-people">Made-up groups and
+outcomes in real people</h3>
+<p>The false positive rate can only be measured when the truth is known.
+So we give real people a made-up label that has nothing to do with their
+brain, except through age.</p>
+<ul>
+<li><strong>Groups:</strong> two equal halves, at random, with the
+“patients” older by half the site’s SD of age. This is a moderate
+mismatch, milder than the guide’s own example, which set patients under
+40 against controls of 40 and over.</li>
+<li><strong>Outcome:</strong> a made-up score with a quarter of its
+variation from age, in a straight line, and the rest random.</li>
+<li><strong>Study size:</strong> for H1 and H2, everyone at the site, up
+to 400 people. For H3, small studies of 15, 25 and 50 people per group,
+drawn from the site. Each is sampled again each time.</li>
+<li><strong>Repeats:</strong> 1,000 per site, the same for every method,
+measure and chart.</li>
+</ul>
+<p>A result with p below 0.05 is a false positive.</p>
+<h3 id="made-up-case-effects">Made-up case effects</h3>
+<p>The same groups, with the patients’ measures shifted: down in half of
+the repeats and up in the other half, so that a chart that is wrong in
+one direction gets no credit for it. There are two kinds:</p>
+<ul>
+<li><strong>Everyone a little:</strong> every patient is shifted by the
+same amount, set so that an ideal test finds it 80% of the time.</li>
+<li><strong>A few a lot:</strong> a random fifth of patients is shifted
+by five times that amount.</li>
+</ul>
+<p>These show how often each method finds a real effect. They have no
+hypothesis attached.</p>
+<h2 id="hypotheses-and-decision-rules">6. Hypotheses and decision
+rules</h2>
+<ul>
+<li><strong>H1. Comparing groups.</strong> Centiles, used as advised,
+give more than 7.5% false positives when groups differ in age by half an
+SD.</li>
+<li><strong>H2. Correlating.</strong> Centiles, used as advised, give
+more than 7.5% false positives when the outcome changes with age.</li>
+<li><strong>H3. Chart or no chart.</strong> In small studies, the chart
+alone gives a more accurate group difference than no chart and the
+study’s own age and sex terms.</li>
+</ul>
+<p><strong>Centiles and z-scores.</strong> H1 and H2 are decided by the
+rank tests on centiles. The z-score versions are scored by the same
+rule, for both charts, and shown beside them. They can’t change the
+verdict. If they disagree, we say so in the same sentence as the
+verdict:</p>
+<ul>
+<li><em>Centiles fail and z-scores don’t:</em> the problem is shown for
+centiles only, and we don’t extend it to z-scores.</li>
+<li><em>Z-scores fail and centiles don’t:</em> the advice is safer with
+centiles and rank tests, and we say that z-scores are the risk.</li>
+</ul>
+<p><strong>The line</strong> is one and a half times the 5% that a test
+promises. It is the outer limit of Bradley’s “liberal” criterion for a
+robust test (Bradley JV 1978, <em>Br J Math Stat Psychol</em>
+31:144-152).</p>
+<p><strong>Averaging.</strong> For H1 and H2, rates are averaged over
+the 101 measures within a site, over the sites of a cohort, and then
+over the 8 cohorts (BHRC, CCNP, HBN, NKI, PNC, CNP, DLBS, IDEAS) with
+equal weight. So a large study doesn’t outvote a small one, and RBC’s
+five cohorts count as five. The 95% interval is a t interval over the
+cohorts.</p>
+<p><strong>H3’s measure</strong> is the ratio in section 3. The groups
+are made up, so the true difference is zero and the estimate is the
+error, in SDs of the measure. Errors are squared and averaged over
+repeats and measures. The average for the chart alone is divided by the
+average for no chart, for each site and study size. This is done twice,
+against no chart with a straight line and against no chart with a
+spline. The logs of these ratios are averaged over the three sizes and
+then as above. One number is used because it counts both ways to be
+wrong: a biased answer and a noisy one.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Supported if</th>
+<th>Contradicted if</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1, H2</td>
+<td>the whole interval is above 7.5%</td>
+<td>the whole interval is at or below 7.5%</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>the whole interval for the ratio is below 1 against both no-chart
+versions: the chart is better</td>
+<td>the whole interval is above 1 against both: no chart is better</td>
+</tr>
+</tbody>
+</table>
+<p>Anything else is inconclusive.</p>
+<p><strong>Two charts, one verdict.</strong> Each hypothesis is scored
+with both charts. It is supported or contradicted only if both charts
+say so. If they disagree, the verdict is “depends on the chart”, and we
+say which. No correction is made across the three hypotheses, and all
+are reported.</p>
+<p><strong>What H3 will be taken to mean.</strong></p>
+<p>The chart has to beat both no-chart versions to win, and lose to both
+to lose. A straight line costs a small study little but can miss a
+curve. A spline costs more but follows it. Using both means the chart
+isn’t set against a rival that is needlessly crude or needlessly costly,
+and nobody can pick the easier rival afterwards. In made-up data the
+straight line was the harder one to beat.</p>
+<ul>
+<li><em>Supported (the chart beats both):</em> yes, use a chart alone in
+small studies like these. We also report the size at which that stops
+being true.</li>
+<li><em>Contradicted (the chart loses to both):</em> no, adjust for age
+and sex yourself. Either way of doing it is more accurate than the chart
+alone, and a chart with local adjustments brings you back to about the
+same place as no chart.</li>
+<li><em>Inconclusive:</em> anything else. This includes a chart that
+beats the spline but not the straight line, or the other way round. Then
+the answer depends on how the study adjusts for age, and we say which
+way each comparison went.</li>
+<li><em>The two charts disagree:</em> the answer depends on the chart,
+and we say which one helped.</li>
+</ul>
+<p>H3 supported and H1 supported can both be true. A small study can
+gain from a chart while a large one gets false positives from it,
+because noise shrinks with size and the chart’s mistake doesn’t. In
+every case the false positive rate is shown beside the ratio, and a
+chart that is more accurate but gives more than 7.5% false positives is
+not recommended.</p>
+<p><strong>Can these come out either way?</strong> Yes. The chance of
+each verdict for one chart, if the leftover age effect is as listed:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Share of the centile’s variation left to age</th>
+<th>H1 average</th>
+<th>H1 supported / inconclusive / contradicted</th>
+<th>H2 average</th>
+<th>H2 supported / inconclusive / contradicted</th>
+<th>H3 supported / inconclusive / contradicted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0%</td>
+<td>5%</td>
+<td>0 / 0 / 100</td>
+<td>5%</td>
+<td>0 / 0 / 100</td>
+<td>100 / 0 / 0</td>
+</tr>
+<tr>
+<td>1%</td>
+<td>7%</td>
+<td>0 / 78 / 22</td>
+<td>13%</td>
+<td>36 / 64 / 0</td>
+<td>99 / 1 / 0</td>
+</tr>
+<tr>
+<td>2%</td>
+<td>10%</td>
+<td>5 / 95 / 0</td>
+<td>20%</td>
+<td>87 / 13 / 0</td>
+<td>71 / 29 / 0</td>
+</tr>
+<tr>
+<td>4%</td>
+<td>13%</td>
+<td>40 / 60 / 0</td>
+<td>28%</td>
+<td>99 / 1 / 0</td>
+<td>18 / 82 / 0</td>
+</tr>
+<tr>
+<td>9%</td>
+<td>20%</td>
+<td>91 / 9 / 0</td>
+<td>40%</td>
+<td>100 / 0 / 0</td>
+<td>0 / 95 / 5</td>
+</tr>
+</tbody>
+</table>
+<p>H1 may well be inconclusive. For H3, a chart with 16% left to age
+gives 0 / 54 / 46 (supported / inconclusive / contradicted), and one
+with 25% gives 0 / 16 / 84.</p>
+<h2 id="what-the-field-could-say-and-what-would-show-it-is-right">7.
+What the field could say, and what would show it is right</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Objection</th>
+<th>How it is tested</th>
+<th>The field is right if</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Charts also model how the spread changes with age and sex, which a
+plain model ignores.</td>
+<td>Offset for the average only, against two others: the same with
+robust standard errors, and one that also divides by the chart’s
+spread.</td>
+<td>Using the spread finds at least 5 points more real effects, or the
+plain offset passes 7.5% false positives and the version with the spread
+doesn’t.</td>
+</tr>
+<tr>
+<td>Good charts need tens of thousands of people, and a small study
+can’t learn the age curve itself.</td>
+<td>The OpenBHB chart fitted to a tenth, a quarter, a half and all of
+its people, beside the 2022 charts. H3’s ratio with 10, 15, 25, 50, 100
+and 200 people per group, over narrow and wide ages.</td>
+<td>False positives from centiles fall steadily with chart size and the
+2022 charts end at 7.5% or below, or H3 is supported.</td>
+</tr>
+<tr>
+<td>Centiles rescue studies with badly matched controls.</td>
+<td>35 controls and 15 made-up patients, with ages 0, 1 and 2 SDs apart:
+how far each method’s estimate is from the truth, in SDs. The chart
+alone is scored with z-scores, which have a scale in SDs.</td>
+<td>The chart alone has the smallest error.</td>
+</tr>
+<tr>
+<td>Users check the chart first.</td>
+<td>H1 and H2 again, only where controls’ centiles show no link with age
+(Spearman, p above 0.05).</td>
+<td>The rates drop to 7.5% or below.</td>
+</tr>
+</tbody>
+</table>
+<p>These are estimates with intervals. They have no hypothesis
+attached.</p>
+<h2 id="other-analyses-limits-and-deviations">8. Other analyses, limits
+and deviations</h2>
+<p>Reported without a verdict:</p>
+<ol type="1">
+<li><strong>False positive rates for all methods,</strong> including the
+chart alone, the chart with linear and with non-linear local
+adjustments, no chart with a straight line and with a spline, a t-test
+and Pearson correlation on raw centiles, and centiles, their ranks and
+z-scores with age and sex added. All of those with age and sex should be
+near 5%. The same table shows how many made-up case effects each finds,
+and H3’s ratio for each.</li>
+<li><strong>Study size and mismatch:</strong> 50, 100, 200 and 400
+people; ages 0, 0.25, 0.5 and 1 SD apart; groups that differ in sex;
+patients whose ages are half as spread out as controls’; linear in place
+of non-linear terms, in every method that has age terms.</li>
+<li><strong>Which part of the chart is wrong.</strong> A simulation
+breaks the average, the spread and the skew one at a time. It explains
+the result and doesn’t test it.</li>
+<li><strong>By study, age group, type of measure and FreeSurfer
+version,</strong> and with each cohort left out in turn.</li>
+<li><strong>A Box-Cox t chart</strong> in place of the generalized gamma
+one, from OpenBHB.</li>
+<li><strong>Regional volume with the original 2022 release</strong> in
+place of the refitted one.</li>
+<li><strong>A real outcome,</strong> as an illustration: RBC’s p-factor
+(below).</li>
+<li><strong>Real patients,</strong> as an illustration: 50 people with
+schizophrenia against CNP’s healthy people, and left temporal lobe
+epilepsy (122 people) against IDEAS controls. We show the effect in each
+region under every method (Wilcoxon for centiles, Welch for z-scores),
+and how many regions pass a 5% false discovery rate.</li>
+</ol>
+<p><strong>The real outcome.</strong> The p-factor is a score for
+overall mental health symptoms. RBC built it from 22 questionnaire items
+matched across its five cohorts. “Harmonized” in its name refers to that
+matching. The RBC documents we read don’t mention any adjustment for age
+or sex. P-0001 counted about 3,550 people aged 5 to 22 with a score and
+a usable scan. We haven’t checked whether older people have one.</p>
+<ul>
+<li><strong>What is run:</strong> each method within each site (Spearman
+for centiles, Pearson for z-scores), then sites are combined by
+inverse-variance weights. We show the association for every measure, and
+how many of the 101 pass a 5% false discovery rate, by cohort and
+combined. The p-factor’s own link with age and sex is shown first.</li>
+<li><strong>What to expect:</strong> centiles can only give false alarms
+here if the p-factor changes with age or sex in these cohorts and the
+centiles do too. If the p-factor doesn’t, the methods should agree, and
+that is informative as well.</li>
+<li><strong>How it is read:</strong> a region found with centiles and
+not by the methods with age and sex terms is probably a false alarm. We
+can’t be sure, because the truth isn’t known.</li>
+<li><strong>It is not a clean null.</strong> The person who chose this
+outcome expects it to have little real link with the brain. RBC’s own
+paper supports that for thickness, where links largely disappeared after
+site differences were removed. But it still found less surface area and
+gray matter volume in people with higher scores (Reproducible Brain
+Charts, PMC11888297). So thickness, area and volume are shown
+separately, and only thickness is read as close to a null.</li>
+</ul>
+<p><strong>What the real patients can’t show.</strong> Nobody knows the
+true answer there, so a method that finds more isn’t shown to be better.
+With 50 patients and 130 controls, a single region needs a difference of
+about 0.47 SD to be found 80% of the time, before any correction for
+many regions. It is one center, so nothing can be said about
+schizophrenia in general.</p>
+<p><strong>Limits.</strong> There are only 8 cohorts, and five come from
+one project that processed them the same way. Two cohorts have one site
+of about 100 people. The 101 measures are related, so they don’t count
+as separate evidence. The results are about the cortex and T1 scans. H3
+is about small studies with a moderate age mismatch, and a chart could
+do better or worse with a different one.</p>
+<p><strong>Deviations.</strong> Changes go in a dated
+<code>AMENDMENT-YYYY-MM-DD.md</code> beside this file before the
+affected analysis is run. The analysis code is written and tested on
+made-up people before any brain measure is opened. The main numbers are
+then computed a second time with separate code.</p>
+<p><strong>What will be shared.</strong> One <code>RESULTS.md</code>,
+the code, and summary tables by site, with each dataset’s terms beside
+them. No table has a row for a person.</p>
+<h2 id="who-decided-what">9. Who decided what</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Made by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The question, and testing the advice to use centiles in two-sample
+and correlation tests</td>
+<td>A person</td>
+</tr>
+<tr>
+<td>The idea that a wrong chart inflates false positives</td>
+<td>A person, from earlier work (section 10)</td>
+</tr>
+<tr>
+<td>The point that a test given age only equals a correlation of
+residuals, and that the outcome is not being adjusted</td>
+<td>A colleague of that person</td>
+</tr>
+<tr>
+<td>The offset with age and sex terms kept, and natural splines for
+age</td>
+<td>A person</td>
+</tr>
+<tr>
+<td>Putting “should we be using charts at all” up front, and comparing
+the chart with no chart in H3. This person is fine with either
+answer</td>
+<td>A person</td>
+</tr>
+<tr>
+<td>The point that a chart has many degrees of freedom and a study’s own
+terms have few, and testing both linear and non-linear terms</td>
+<td>A person</td>
+</tr>
+<tr>
+<td>The name “local adjustments”</td>
+<td>Suggested by AI, chosen by a person</td>
+</tr>
+<tr>
+<td>Testing the chart alone in H3, because made-up data showed that a
+chart with local adjustments could hardly win</td>
+<td>Proposed by AI, chosen by a person</td>
+</tr>
+<tr>
+<td>Measuring accuracy, and scoring no chart with both a straight line
+and a spline</td>
+<td>AI</td>
+</tr>
+<tr>
+<td>Rank tests for centiles and regular tests for z-scores</td>
+<td>A person. Letting the centiles decide the verdict, and what to
+conclude if the two disagree: AI</td>
+</tr>
+<tr>
+<td>The objections about extra parameters and tens of thousands of
+people, and that charts also put age and sex in the spread</td>
+<td>A person</td>
+</tr>
+<tr>
+<td>The spread as part of the main test, and the skew as secondary</td>
+<td>A person</td>
+</tr>
+<tr>
+<td>Fixing the chart and varying the test site; building it in OpenBHB
+and applying it to these four studies</td>
+<td>A person. The AI found and checked the four</td>
+</tr>
+<tr>
+<td>Using the 2022 charts too, and making both charts main tests</td>
+<td>A person</td>
+</tr>
+<tr>
+<td>Using the refitted release for every measure, and adding global
+volumes</td>
+<td>A person. The AI compared the releases and matched the volumes</td>
+</tr>
+<tr>
+<td>Made-up case effects, with real schizophrenia cases if open</td>
+<td>A person</td>
+</tr>
+<tr>
+<td>RBC’s p-factor as the real outcome, expecting little real link</td>
+<td>A person. How it is run and read: AI</td>
+</tr>
+<tr>
+<td>Three hypotheses at most</td>
+<td>A person, for earlier plans, kept here</td>
+</tr>
+<tr>
+<td>The wording of H1 to H3, the 7.5% line, the half-SD age gap, the
+quarter of variation, the two kinds of case effect, equal weight per
+cohort, and the verdict rules</td>
+<td>AI</td>
+</tr>
+<tr>
+<td>The theory, the simulations, the literature search, the measures and
+the sample rules</td>
+<td>AI</td>
+</tr>
+<tr>
+<td>What would show the field is right (section 7)</td>
+<td>AI</td>
+</tr>
+</tbody>
+</table>
+<h2 id="work-done-before-registration">10. Work done before
+registration</h2>
+<ul>
+<li><strong>The inflation was seen before.</strong> The person who asked
+for this study had already found inflated false positives from centiles
+in two-sample tests, when the chart was misspecified, in another
+collection, not named here. So H1 is not a blind guess. That collection
+is not used as a test study, and no number from it was used here.</li>
+<li><strong>The view held beforehand</strong> is that the advice is
+wrong and that an offset is the likely fix. On whether charts should be
+used at all, the same person is fine with either answer. The rules above
+were fixed before any test study was opened, so that this view can’t
+change how the results are judged.</li>
+<li><strong>How H3 got here.</strong> Earlier drafts compared the offset
+with centiles, and then the offset with no chart. Made-up data showed
+that the first mostly tested how centiles squash the tails, and that the
+second had its answer in advance. Both changes were made before any real
+data were seen.</li>
+<li><strong>Earlier studies by this account.</strong> <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0007-verify-reference-interval/RESULTS.md">P-0007</a>
+and <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0008-calibrate-brain-chart/RESULTS.md">P-0008</a>
+measured how many healthy people OpenBHB charts flag at new sites within
+OpenBHB. Their results were known. P-0001 used RBC’s global and
+subcortical measures, in people aged 5 to 22, for a different question.
+It also reported, without a hypothesis, that the p-factor was associated
+with 14 of those 20 measures at p below 0.05, so a link with some brain
+measures was already known. It did not look at regions, centiles or
+charts.</li>
+<li><strong>The test studies.</strong> Read: their papers, licenses,
+variable lists and file lists, and RBC’s documents on the p-factor. From
+RBC, ages, sites and quality ratings were counted, and one person’s
+table was opened to read its column and region names. No brain value and
+no p-factor score was used.</li>
+<li><strong>The 2022 charts.</strong> Their parameters were read and
+checked. The refitted and original releases were compared, as section 4
+says. Our reader gives the same average, spread and skew as the
+repository’s own code for all 149 chart files on made-up people, and the
+same ages of peak cortical volume, area and thickness as the paper. The
+<em>gamlss</em> package could not be installed, so its link functions
+and distribution were replaced by small stand-ins, and the distribution
+was checked by numerical integration.</li>
+<li><strong>Literature.</strong> Alyas et al. was read in most of its
+text. The key passages of Rutherford et al. were read in the original.
+Bethlehem et al. and the 22q11.2 paper were read through automated
+summaries that quote them. Bradley and Freckleton were checked only
+through papers that cite them. No person has checked the
+references.</li>
+</ul>
+</body>
+</html>
