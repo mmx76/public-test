@@ -1,0 +1,7 @@
+stream	rule	healthy_flagged_after_500	unhealthy_flagged_after_500
+healthy	all	0.2086	0.26124
+healthy	restart	0.2449	0.29827
+healthy	window	0.3915	0.44674
+contaminated_20	all	0.20422	0.2519
+contaminated_20	restart	0.23979	0.28808
+contaminated_20	window	0.38593	0.43664

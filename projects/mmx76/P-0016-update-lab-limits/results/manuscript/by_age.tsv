@@ -1,0 +1,5 @@
+limits	group	20-39	40-59	60-79
+with age	healthy	0.045876	0.041641	0.051197
+with age	unhealthy	0.069271	0.073079	0.077449
+sex only	healthy	0.03951	0.034057	0.045334
+sex only	unhealthy	0.058032	0.064317	0.07416
