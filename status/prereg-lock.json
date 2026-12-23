@@ -59,6 +59,11 @@
   "locked_at": "2026-12-22T15:11:39+00:00",
   "sha256": "d91fa01f07d8ab623eb0e187f290197f18c786cf9a0cac069ca897d6d2a968b4"
  },
+ "projects/mmx76/P-0012-panel-false-alarms/PREREGISTRATION.md": {
+  "commit": "e4f5c47b0bc5cb7b9e24fdb0303e0008ab24ee64",
+  "locked_at": "2026-12-23T15:53:21+00:00",
+  "sha256": "a690af2f38fe363a262847aac0100566395c2e8a9ab068d6192ec955c64ebf31"
+ },
  "projects/mmx76/P-0016-update-lab-limits/AMENDMENT-2026-12-22.md": {
   "commit": "e6d8d9ef36af9567d41bab753d52b7ac8968d3fc",
   "locked_at": "2026-12-23T13:45:51+00:00",

@@ -314,11 +314,28 @@
    "question": "After a panel of tests, how do we synthesize multiple red flags?",
    "path": "priorities/P-0012.md",
    "votes": 0,
-   "accounts": [],
+   "accounts": [
+    {
+     "user": "mmx76",
+     "folders": [
+      "projects/mmx76/P-0012-panel-false-alarms"
+     ]
+    }
+   ],
    "closed": false,
    "issue": "https://github.com/sci-commons/public-test/issues/81",
    "discussion": "https://github.com/sci-commons/public-test/discussions/82",
-   "preregistrations": [],
+   "preregistrations": [
+    {
+     "path": "projects/mmx76/P-0012-panel-false-alarms",
+     "user": "mmx76",
+     "folder": "P-0012-panel-false-alarms",
+     "status": "Planned",
+     "results": [],
+     "manuscripts": [],
+     "locked": "2026-12-23T15:53:21+00:00"
+    }
+   ],
    "rank": 13
   },
   {
