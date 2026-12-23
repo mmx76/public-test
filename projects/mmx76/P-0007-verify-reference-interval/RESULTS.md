@@ -36,6 +36,24 @@ The brackets are 95% intervals. For H1 and H3, we call a prediction supported or
 | **H2** | Blood test intervals end up further from 5% when the lab and machine change than when they don't | Typically 2.6 percentage points away, against 0.8 (p = 0.001) | p below 0.05 | **Supported** |
 | **H3** | The same as H1, for brain charts | Median of 61 people (46 to 124) | 40 people | **Supported**, but it depends on two choices below |
 
+## Looking at one side only
+
+An interval has two ends, and 2.5% of healthy people should fall outside each. One end can go wrong while the total hides it, for example when more people fall below and fewer fall above.
+
+- **To tell 2.5% from 5% on one side, you need at least 336 people.** This is the same mathematics as the 164 people for the total, and it was in the plan. The smaller the share you look for, the more people it takes.
+- **Some intervals failed on one side only.** In 9 of the 114 blood test intervals and 5 of the 21 brain charts, one side had clearly doubled, to 5% or more, though the total had not clearly doubled. The 40 and 60 people above leave these out. We planned to count them.
+
+The next table is exploratory, because we decided on it after seeing the results. It shows how many people the best check of a fixed size needs to notice the side that went wrong, with an 80% chance. These are medians, with the range in brackets.
+
+| | Intervals | If you know which side to check | If you check both sides |
+|---|---|---|---|
+| Blood tests, total also doubled | 11 | 24 (14 to 58) | 29 (19 to 75) |
+| Blood tests, one side only | 9 | 176 (70 to 304) | 217 (85 to 385) |
+| Brain charts, total also doubled | 9 | 37 (12 to 80) | 44 (15 to 104) |
+| Brain charts, one side only | 5 | 100 (40 to 186) | 127 (47 to 237) |
+
+You would rarely know the side beforehand, so the last column is the more realistic one. Checking both sides means being stricter on each, to keep the same 5% risk of rejecting a good interval. None of this changes the verdicts on H1 to H3, which are about the total.
+
 ## How sure we are
 
 **Blood tests**

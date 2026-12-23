@@ -114,9 +114,24 @@ People needed in each group, with the best check of a fixed size (Box-Cox t for 
 
 An interval with almost exactly 5% outside has nothing to catch, so no number of people is enough.
 
-**One side only.** In 9 of the 114 blood test intervals and 5 of the 21 brain charts (8 with the generalized gamma), one side had clearly doubled from 2.5% to 5% or more, though the total had not clearly doubled.
+**One side only.** In 9 of the 114 blood test intervals and 5 of the 21 brain charts (8 with the generalized gamma), one side had clearly doubled from 2.5% to 5% or more, though the total had not clearly doubled. The plan's mathematics says that telling 2.5% from 5% on one side takes at least 336 people, or 423 if both sides are checked.
 
 People needed treats the measured percentage as the truth. In small samples that percentage is itself uncertain.
+
+## Exploratory: people needed for one side
+
+Not planned in advance. For every interval with a clearly doubled side, this takes the side with more people outside and finds the smallest number that gives the best one-sided check of a fixed size an 80% chance of telling it from 2.5%. Knowing the side beforehand uses a 5% risk of rejecting a good interval. Checking both sides uses 2.5% on each. Medians, with ranges in brackets.
+
+| | Intervals | Side known beforehand | Both sides checked |
+|---|---|---|---|
+| Blood tests, total also doubled | 11 | 24 (14 to 58) | 29 (19 to 75) |
+| Blood tests, one side only | 9 | 176 (70 to 304) | 217 (85 to 385) |
+| Brain charts (Box-Cox t), total also doubled | 9 | 37 (12 to 80) | 44 (15 to 104) |
+| Brain charts (Box-Cox t), one side only | 5 | 100 (40 to 186) | 127 (47 to 237) |
+| Brain charts (generalized gamma), total also doubled | 9 | 29 (10 to 64) | 37 (10 to 79) |
+| Brain charts (generalized gamma), one side only | 8 | 124 (54 to 308) | 156 (66 to 391) |
+
+Every interval is in `one_tail.tsv`. A separate calculation in R gave the same number for each one.
 
 ## Checks on H1 and H2 (blood tests)
 
@@ -153,6 +168,10 @@ Blood tests:
 - `nhanes_converted.tsv`, `nhanes_no_medicines.tsv`, `nhanes_unweighted.tsv`: the same for the other planned versions.
 - `nhanes_people_needed.tsv`, `nhanes_summary.tsv`, `nhanes_h1_h2.tsv`: people needed by each kind of check, counts by group, and the verdicts.
 - `nhanes_check_r.tsv`: the second route.
+
+Both:
+
+- `one_tail.tsv`: the exploratory numbers for one side.
 
 Brain charts:
 

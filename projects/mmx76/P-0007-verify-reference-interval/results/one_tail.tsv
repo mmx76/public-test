@@ -1,0 +1,52 @@
+data	family	where	what	tail	tail_share	total	total_also_doubled	n_known	n_both
+blood tests		T1	Chloride, female	below	0.060365	0.063762	False	185	235
+blood tests		T2	ALT, female	below	0.097008	0.11446	True	58	75
+blood tests		T2	ALT, male	below	0.11387	0.14384	True	44	54
+blood tests		T2	Albumin, female	below	0.15888	0.15888	True	24	29
+blood tests		T2	Albumin, male	below	0.16997	0.16997	True	22	24
+blood tests		T2	Alkaline phosphatase, male	above	0.07764	0.090113	False	98	122
+blood tests		T2	AST, female	below	0.20222	0.224	True	14	19
+blood tests		T2	AST, male	below	0.1349	0.15964	True	30	39
+blood tests		T2	Bicarbonate, female	above	0.090676	0.095374	False	70	85
+blood tests		T2	Bicarbonate, male	above	0.15832	0.16214	True	24	29
+blood tests		T2	Chloride, male	below	0.061102	0.061296	False	181	222
+blood tests		T2	GGT, male	above	0.051505	0.069689	False	304	385
+blood tests		T2	LDH, female	above	0.18213	0.18276	True	19	22
+blood tests		T2	LDH, male	above	0.13575	0.13762	True	30	38
+blood tests		T2	Potassium, female	above	0.085697	0.099345	False	76	98
+blood tests		T2	Potassium, male	above	0.060795	0.078842	False	183	230
+blood tests		T2	Sodium, female	above	0.17551	0.18749	True	21	23
+blood tests		T2	Sodium, male	above	0.20347	0.21018	True	14	19
+blood tests		T3	Bicarbonate, female	below	0.061898	0.065228	False	176	217
+blood tests		T3	Calcium, male	above	0.066094	0.073434	False	147	183
+brain charts	BCT	site 13	cortical_gmv	below	0.15465	0.15569	True	25	31
+brain charts	BCT	site 3	cortical_gmv	below	0.1083	0.1083	True	48	59
+brain charts	BCT	site 30	cortical_gmv	above	0.24	0.24	True	12	15
+brain charts	BCT	site 36	cortical_gmv	below	0.072072	0.092342	False	118	145
+brain charts	BCT	site 38	cortical_gmv	above	0.076596	0.080851	False	100	127
+brain charts	BCT	site 55	cortical_gmv	above	0.1506	0.15663	True	26	33
+brain charts	BCT	site 13	mean_thickness	below	0.1233	0.1233	True	37	44
+brain charts	BCT	site 3	mean_thickness	below	0.11913	0.11913	True	41	49
+brain charts	BCT	site 30	mean_thickness	above	0.12	0.14	True	40	47
+brain charts	BCT	site 36	mean_thickness	above	0.083333	0.10586	True	80	104
+brain charts	BCT	site 55	mean_thickness	above	0.18072	0.18072	True	20	22
+brain charts	BCT	site 30	rh_entorhinal_thickness	below	0.12	0.12	False	40	47
+brain charts	BCT	site 38	rh_entorhinal_thickness	below	0.093617	0.093617	False	65	80
+brain charts	BCT	site 55	rh_entorhinal_thickness	above	0.060241	0.072289	False	186	237
+brain charts	GG	site 13	cortical_gmv	below	0.16301	0.16405	True	23	26
+brain charts	GG	site 3	cortical_gmv	below	0.12274	0.12274	True	37	44
+brain charts	GG	site 30	cortical_gmv	above	0.24	0.24	True	12	15
+brain charts	GG	site 36	cortical_gmv	below	0.065315	0.09009	False	151	187
+brain charts	GG	site 38	cortical_gmv	above	0.085106	0.089362	False	77	99
+brain charts	GG	site 41	cortical_gmv	above	0.075758	0.10606	False	102	130
+brain charts	GG	site 55	cortical_gmv	above	0.18072	0.18675	True	20	22
+brain charts	GG	site 13	mean_thickness	below	0.13898	0.14107	True	29	37
+brain charts	GG	site 3	mean_thickness	below	0.13718	0.13718	True	30	38
+brain charts	GG	site 30	mean_thickness	above	0.12	0.14	True	40	47
+brain charts	GG	site 36	mean_thickness	above	0.094595	0.10811	True	64	79
+brain charts	GG	site 55	mean_thickness	above	0.27711	0.27711	True	10	10
+brain charts	GG	site 13	rh_entorhinal_thickness	above	0.051202	0.060606	False	308	391
+brain charts	GG	site 30	rh_entorhinal_thickness	below	0.1	0.1	False	54	66
+brain charts	GG	site 36	rh_entorhinal_thickness	below	0.056306	0.083333	False	231	288
+brain charts	GG	site 38	rh_entorhinal_thickness	below	0.093617	0.093617	False	65	80
+brain charts	GG	site 55	rh_entorhinal_thickness	above	0.066265	0.072289	False	146	182
