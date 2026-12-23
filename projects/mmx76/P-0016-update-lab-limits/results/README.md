@@ -74,6 +74,16 @@ The plan fixed these comparisons and the rules for the advice in advance, but th
 - **In made-up data** with age and sex, refitting took about 90 samples to get under 10%, against 20 for moving a borrowed range of the right shape. Refitting on only the last 79 samples never stayed under 10%.
 - **When the borrowed range has the wrong shape over age,** moving it still gave 5% overall. With skewed values, though, 8.2% of the youngest third and 3.0% of the middle third were outside.
 
+**Refitting in the real blood tests,** with ranges that depend on age. All numbers are averages over the 19 tests, and sample counts are every 10th.
+
+| | Moved, restart | Refitted, all samples | Refitted, restart | Refitted, last 79 |
+|---|---|---|---|---|
+| Sample counts after the change with an average rate over 10% | 0.7% | 2.8% | 2.9% | 3.6% |
+| Healthy people outside after 500 samples, no change | 4.5% | 5.1% | 5.5% | 8.5% |
+| Unhealthy people flagged after 500 samples, 20% unhealthy | 6.4% | 7.1% | 7.7% | 11.8% |
+
+So refitting was slower after a change, and on the last 79 samples it flagged too many people of every kind. For ranges that don't depend on age, moving and refitting were almost the same, as the plan's theory says.
+
 ## Age
 
 With healthy people only, after 500 samples, keeping all of them:
@@ -149,6 +159,7 @@ The locked plan's code was run on 2026-12-22 and 23, after the plan merged. Thin
 - `nhanes_hypotheses.tsv`: the three hypotheses and the distance from 5%.
 - `nhanes_by_blood_test.tsv`: every blood test, for each rule.
 - `nhanes_planned_comparisons.tsv`: the comparisons in section 9.1 of the plan.
+- `nhanes_refitted.tsv`: refitted ranges against moved ones, with age and without.
 - `nhanes_counts.tsv`: how many people there were, by blood test, sex and survey.
 - `simulated_streams_*.tsv` and `simulated_refits.tsv`: the made-up data, without age and sex and with normal or skewed values.
 - `ixi_summary.tsv` and `ixi_blocks.tsv`: the brain scans, in total and in blocks of 20 people.

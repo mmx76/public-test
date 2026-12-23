@@ -96,6 +96,37 @@ def by_test(R):
     return rows
 
 
+def refitted(R, F):
+    """Refitted ranges with age against moved ones (section 9.2, item 3), averaged over blood tests and both sexes, in
+    the streams and at the sample counts where limits were refitted. Then the same for sex-only ranges, at every sample."""
+    rows = []
+    for st in nhanes.REPS_REFIT:
+        g = next((v["grid"] for k, v in F.d.items() if k[2] == st), None)
+        if g is None:
+            continue
+        for kind, nm in (("age_grid", "moved"), ("refit", "refitted")):
+            for rule in nhanes.REFIT_RULES:
+                c = F.curves(st, kind, rule, "average")
+                m = lambda f, what="average": float(np.mean([[f(x) for x in v] for v in F.curves(st, kind, rule, what).values()]))
+                late = g >= (200 if st == "timeline" else 20)
+                r = dict(stream=st, limits=nm, rule=rule, blood_tests=len(c), rate_at_end=m(lambda x: x[-1]),
+                         share_of_counts_over_10=m(lambda x: np.mean(x[late][:-1] > sim.learn.TOO_HIGH)),
+                         age_gap_at_end=m(lambda x: x[-1], "age_gap"))
+                if st != "timeline":
+                    r["unhealthy_flagged_at_end"] = m(lambda x: x[-1], "unwell_flagged")
+                rows.append(dict(ranges="with age", **r))
+        for pre, nm in (("", "moved"), ("refit_", "refitted")):
+            for rule in nhanes.REFIT_RULES:
+                m = lambda f, what="average": float(np.mean([[f(x) for x in v] for v in R.curves(st, "sex", pre + rule, what).values()]))
+                late = 200 if st == "timeline" else 20
+                r = dict(ranges="sex only", stream=st, limits=nm, rule=rule, blood_tests=len(R.analytes), rate_at_end=m(lambda x: x[-1]),
+                         share_of_counts_over_10=m(lambda x: np.mean(x[late:-1] > sim.learn.TOO_HIGH)), age_gap_at_end=m(lambda x: x[-1], "age_gap"))
+                if st != "timeline":
+                    r["unhealthy_flagged_at_end"] = m(lambda x: x[-1], "unwell_flagged")
+                rows.append(r)
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True); ap.add_argument("--tables")
     a = ap.parse_args()
@@ -112,6 +143,7 @@ def main():
         write(os.path.join(a.tables, "nhanes_hypotheses.tsv"), [flat(k, v) for k, v in main_r.items() if k != "answer"])
         write(os.path.join(a.tables, "nhanes_planned_comparisons.tsv"), [flat(k, v) for k, v in plan.items() if not k.startswith("_")])
         write(os.path.join(a.tables, "nhanes_by_blood_test.tsv"), by_test(R))
+        write(os.path.join(a.tables, "nhanes_refitted.tsv"), refitted(R, F))
 
 
 if __name__ == "__main__":
