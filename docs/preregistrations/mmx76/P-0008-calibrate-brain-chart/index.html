@@ -213,7 +213,8 @@
 <body>
 <nav class="ms"><p class="crumb"><a href="../../../">Scientific Commons</a> · pre-registration by mmx76</p>
 <p><b>P-0008:</b> How many samples does it take to calibrate a brain chart?</p>
-<p class="tags"><span>Planned</span><span>locked 2026-12-22</span></p>
+<p class="tags"><span>Results posted</span><span>locked 2026-12-22</span></p>
+<p><a href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0008-calibrate-brain-chart/RESULTS.md">results by mmx76</a></p>
 <p class="meta"><a href="https://github.com/sci-commons/public-test/tree/main/projects/mmx76/P-0008-calibrate-brain-chart">All files on GitHub</a> · <a href="https://github.com/sci-commons/public-test/commits/main/projects/mmx76/P-0008-calibrate-brain-chart/PREREGISTRATION.md">history</a>. The plan locked when it merged; changes come as dated amendments below it.</p></nav>
 <h1
 id="pre-registration-how-many-samples-does-it-take-to-calibrate-a-brain-chart">Pre-registration:
@@ -1085,6 +1086,191 @@ at every n. The account owner judged location alone not worth a
 hypothesis and dropped it on 22 December 2026, after simulations
 suggested the test would be inconclusive and before any OpenBHB file was
 opened. Location alone is still reported (section 8).</li>
+</ul>
+<h2 id="amendment-2026-12-22">Amendment, 2026-12-22</h2>
+<h1 id="p-0008-amendment-22-december-2026-the-actual-site-counts">P-0008
+amendment, 22 December 2026: the actual site counts</h1>
+<p>Written by: AI (Claude, for the account that opens the pull
+request).</p>
+<p>Written after the OpenBHB files were downloaded and before any chart
+was fitted or any rate was computed. The hypotheses, methods and
+decision rules are unchanged.</p>
+<h2 id="what-had-been-looked-at">What had been looked at</h2>
+<p>The column names, the number of people per study and site, ages, sex,
+field strength and scanner setting, the lowest Euler number, and whether
+every measure is present and above zero. No brain measure had been
+compared with a chart, an interval or another measure.</p>
+<h2 id="counts">Counts</h2>
+<p>The public files hold 3,984 people at 64 sites. All pass the plan’s
+sample rules on completeness and quality. The age rule leaves out 102,
+so 3,882 people are scored.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Use</th>
+<th>Controls a site needs</th>
+<th>Expected</th>
+<th>Actual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Part 1, uncalibrated rate</td>
+<td>20</td>
+<td>40 to 50</td>
+<td>44 sites in 29 groups</td>
+</tr>
+<tr>
+<td>Part 2, main analysis (5 to 50 local controls)</td>
+<td>70</td>
+<td>12 to 17</td>
+<td>10 sites in 7 groups</td>
+</tr>
+<tr>
+<td>80 local controls</td>
+<td>100</td>
+<td>10 to 12</td>
+<td>7</td>
+</tr>
+<tr>
+<td>120 local controls</td>
+<td>140</td>
+<td>5 to 7</td>
+<td>7</td>
+</tr>
+<tr>
+<td>199 local controls</td>
+<td>219</td>
+<td>3 to 6</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>At least 5 sites qualify for part 2, so H2 to H4 are tested as
+planned. There are fewer sites than expected.</p>
+<p>The sites for part 2, after the age rule:</p>
+<table>
+<thead>
+<tr>
+<th>Site label</th>
+<th>Study</th>
+<th>People</th>
+<th>Fold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>GSP</td>
+<td>957</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>GSP</td>
+<td>277</td>
+<td>0</td>
+</tr>
+<tr>
+<td>25</td>
+<td>GSP</td>
+<td>73</td>
+<td>0</td>
+</tr>
+<tr>
+<td>10</td>
+<td>IXI</td>
+<td>244</td>
+<td>1</td>
+</tr>
+<tr>
+<td>24</td>
+<td>IXI</td>
+<td>150</td>
+<td>1</td>
+</tr>
+<tr>
+<td>17</td>
+<td>MPI-Leipzig</td>
+<td>235</td>
+<td>3</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Narratives</td>
+<td>166</td>
+<td>2</td>
+</tr>
+<tr>
+<td>16</td>
+<td>ABIDE I and II (Kennedy Krieger)</td>
+<td>153</td>
+<td>4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>CoRR (Pittsburgh)</td>
+<td>91</td>
+<td>2</td>
+</tr>
+<tr>
+<td>13</td>
+<td>ABIDE I and II (NYU)</td>
+<td>90</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>The band and the distance from 5% need at least 60 people left to
+test. That leaves 10 sites up to 12 controls, 9 from 15 to 30, and 7 at
+40 and 50.</p>
+<p><strong>What this means for the confidence intervals.</strong> The
+bootstrap resamples groups, and part 2 has only 7. Percentile intervals
+from so few groups tend to be too narrow. The decision rules stay as
+registered, and the results will say this beside every verdict from part
+2. As a check, the estimate will also be shown with each group left out
+in turn.</p>
+<h2 id="how-sites-were-named">How sites were named</h2>
+<p>OpenBHB gives studies and sites as numbers, with no key. The plan
+groups ABIDE I, ABIDE II and CoRR by institution, so names were
+needed.</p>
+<ul>
+<li><strong>Studies</strong> were identified by their number of sites,
+scanner settings and people, which are unique in OpenBHB’s published
+table.</li>
+<li><strong>Sites</strong> in ABIDE I, ABIDE II and CoRR were identified
+by order, since the codes run alphabetically by name, and by comparing
+site totals (people, age range, share of men) with the studies’ public
+site tables. No person was matched to another dataset.</li>
+<li>All 20 ABIDE I sites agree with their public table. In ABIDE II, two
+small sites (codes 59 and 62, 13 and 9 people) are most likely both
+UCLA, and are treated so. Some CoRR sites have no public ages and rest
+on order and size alone. None of these uncertain sites is large enough
+for part 2, except that a wrong name could let one stay in the charts
+for a site of its own institution.</li>
+</ul>
+<p>The result is in <code>code/institutions.csv</code>. Different
+scanners at one institution are in one group. A site that appears in
+both ABIDE I and II is one site, as in OpenBHB’s label.</p>
+<h2 id="details-the-plan-left-open">Details the plan left open</h2>
+<ul>
+<li><strong>99% interval.</strong> Sizes the real sites can’t support
+are run on simulated sites: one site of 500 people for each measure and
+family, with ages and sexes drawn from the people in the target fold,
+values drawn from the fitted chart, and site offsets drawn from the
+chart’s own spread between sites.</li>
+<li><strong>A second check of the numbers.</strong> The main averages
+will be recomputed with separate code that shares none of the
+calibration functions.</li>
+<li><strong>Speed.</strong> The calibration code may be made faster. The
+faster version must give the same rates as the tested one on made-up
+data before it is used.</li>
 </ul>
 </body>
 </html>
