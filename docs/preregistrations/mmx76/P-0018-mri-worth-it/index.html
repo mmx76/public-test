@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>P-0018-mri-worth-it: pre-registration</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    :root { color-scheme: light dark; --muted: #6b7280; --line: #d1d5db; --accent: #2563eb; --soft: rgba(37,99,235,.07); }
+    html { color: CanvasText; background: Canvas; }
+    body { font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 42rem; margin: 2rem auto;
+           padding: 0 1.1rem 4rem; hyphens: auto; overflow-wrap: break-word; }
+    header#title-block-header h1.title { font-size: 1.9rem; line-height: 1.25; margin: .6rem 0 1rem; }
+    h1, h2, h3, h4 { line-height: 1.3; }
+    h1 { font-size: 1.55rem; margin-top: 2.6rem; }
+    h2 { font-size: 1.3rem; margin-top: 2.4rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+    h3 { font-size: 1.08rem; margin-top: 1.8rem; }
+    a { color: var(--accent); }
+    a:visited { color: var(--accent); }
+    blockquote { margin: 1.2rem 0; padding: .6rem 1rem; border-left: 3px solid var(--accent); background: var(--soft); color: inherit; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; display: block; overflow-x: auto; }
+    th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-weight: 600; color: var(--muted); }
+    img { max-width: 100%; height: auto; }
+    figure { margin: 1.5rem 0; } figcaption { color: var(--muted); font-size: .92rem; margin-top: .4rem; }
+    code { font-size: .9em; } pre { overflow-x: auto; padding: .8rem; border: 1px solid var(--line); border-radius: .4rem; }
+    .csl-entry { margin: .5rem 0; padding-left: 1.5em; text-indent: -1.5em; }
+    nav.ms { border: 1px solid var(--line); border-radius: .6rem; padding: .9rem 1rem; margin: 0 0 2rem; font-size: .95rem; line-height: 1.5; }
+    nav.ms p { margin: .45rem 0; }
+    nav.ms .crumb { color: var(--muted); font-size: .9rem; margin-top: 0; }
+    nav.ms .tags span { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                        background: var(--soft); font-size: .88rem; }
+    nav.ms .actions a { display: inline-block; margin: .2rem .35rem .2rem 0; padding: .5rem .8rem; min-height: 2.6rem;
+                        box-sizing: border-box; border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; }
+    nav.ms .actions a:hover, nav.ms .actions a:focus { background: var(--accent); color: #fff; }
+    nav.ms .tags a.badge { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                          border: 1px solid var(--accent); font-size: .88rem; text-decoration: none; }
+    nav.ms .how { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: .6rem 0; padding: .4rem 0; }
+    nav.ms .how-title { font-weight: 600; margin: .3rem 0; }
+    nav.ms .step { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .7rem; margin: .45rem 0; }
+    nav.ms .step a { display: inline-block; padding: .5rem .8rem; min-height: 2.6rem; box-sizing: border-box;
+                     border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; white-space: nowrap; }
+    nav.ms .step a:hover, nav.ms .step a:focus { background: var(--accent); color: #fff; }
+    nav.ms .step span { flex: 1 1 16rem; font-size: .9rem; }
+    nav.ms .meta, nav.ms details { color: var(--muted); font-size: .9rem; }
+    nav.ms details p { color: CanvasText; }
+    nav.ms summary { cursor: pointer; }
+    @media (max-width: 600px) { body { font-size: 16px; margin-top: 1rem; } header#title-block-header h1.title { font-size: 1.55rem; } }
+    @media print { nav.ms { display: none; } body { max-width: none; font-size: 11pt; } }
+  </style>
+</head>
+<body>
+<nav class="ms"><p class="crumb"><a href="../../../">Scientific Commons</a> · pre-registration by mmx76</p>
+<p><b>P-0018:</b> For a given budget and fixed outcome, what data should be collected to maximally explain the outcome?</p>
+<p class="tags"><span>Planned</span><span>not locked yet</span></p>
+<p class="meta"><a href="https://github.com/sci-commons/public-test/tree/main/projects/mmx76/P-0018-mri-worth-it">All files on GitHub</a> · <a href="https://github.com/sci-commons/public-test/commits/main/projects/mmx76/P-0018-mri-worth-it/PREREGISTRATION.md">history</a>. The plan locked when it merged; changes come as dated amendments below it.</p></nav>
+<h1
+id="pre-registration-for-a-given-budget-and-fixed-outcome-what-data-should-be-collected-to-maximally-explain-the-outcome">Pre-registration:
+For a given budget and fixed outcome, what data should be collected to
+maximally explain the outcome?</h1>
+<p>Question: <a
+href="https://github.com/sci-commons/public-test/blob/main/priorities/P-0018.md">P-0018</a>,
+“For a given budget and fixed outcome, what data should be collected to
+maximally explain the outcome?”</p>
+<p>Written by: AI (drafted by Claude). A human contributor, who stays
+anonymous, chose the question and approved the direction. The two
+sections after “In short” say what came from each.</p>
+<p>Contributor: mmx76</p>
+<p>Status of the data: people and variables have been counted. No
+measure has been related to any outcome. Section 8 lists everything
+looked at.</p>
+<h2 id="in-short">In short</h2>
+<p><strong>Is an MRI worth it, or would the same money on cheap tests
+and more people explain more of the outcome?</strong></p>
+<p>A scan adds information about each person, but it raises the cost of
+a person by about 70%. So a study that scans everyone has fewer people,
+and fewer people means a noisier model.</p>
+<p>Both effects can be put on one scale. For any budget and price list
+there is a <strong>break-even share</strong>: the smallest part of the
+still unexplained variation that a scan must explain to be worth buying.
+Below it, skip the scan and recruit more people.</p>
+<p>We measure what a scan really adds in two open studies, and compare
+it with the break-even share.</p>
+<ul>
+<li><strong>Intelligence test scores</strong> in healthy young adults.
+This is the test.</li>
+<li><strong>Disability after a stroke.</strong> Here a scan is already
+known to help. This checks that the method can say yes.</li>
+</ul>
+<p>Two predictions, both about intelligence:</p>
+<ol type="1">
+<li><strong>Small studies ($100,000) should skip the scan.</strong> The
+same money explains more when it buys more people.</li>
+<li><strong>Large studies ($1,000,000) should scan.</strong> They
+already have enough people, so the scan is the better buy.</li>
+</ol>
+<p>If both hold, small studies like these would do better to put the
+scan money into more people. Either prediction can fail. “Skip the scan”
+and “the scan is worth it” are both possible answers, though not equally
+easy to reach at both budgets (section 6).</p>
+<h2 id="what-came-from-the-human-contributor">What came from the human
+contributor</h2>
+<ul>
+<li><strong>The choice of question.</strong> They asked what to
+pre-register next, turned down two other ideas (noticing a scanner
+change, and AI agents that find things that aren’t there), and picked
+this one.</li>
+<li><strong>A yes to this version of it:</strong> whether an MRI is
+worth it, or whether the same money on cheaper tests would explain
+more.</li>
+<li><strong>Data nobody here had analyzed.</strong> They wanted fewer
+papers built on data already looked at. That ruled out several datasets
+with earlier results.</li>
+<li><strong>These two sections,</strong> first asked for in another
+plan.</li>
+</ul>
+<h2 id="what-came-from-ai">What came from AI</h2>
+<ul>
+<li><strong>The MRI version of the question,</strong> which the
+contributor then approved.</li>
+<li><strong>The design.</strong> The break-even share, the outcomes, the
+measures, the prices, both budgets and the stroke check (sections 2 to
+5).</li>
+<li><strong>The predictions,</strong> the lines, and what counts as
+supported or contradicted (section 5).</li>
+<li><strong>The data.</strong> The search and the choice of both
+datasets (section 3).</li>
+<li><strong>The checks.</strong> The simulations, and a review by a
+second AI agent that made the first prediction harder to support
+(sections 6 and 8).</li>
+<li><strong>The literature search, the code and the text.</strong></li>
+</ul>
+<p>No human check of the numbers or the code is on record yet.</p>
+<h2 id="what-is-already-known">1. What is already known</h2>
+<p><strong>Accuracy has been compared. Money has not.</strong></p>
+<ul>
+<li><strong>Simple facts often beat fMRI.</strong> In UK Biobank, age,
+sex and head size predicted behavior better than resting-state fMRI
+(Omidvarnia et al. 2024). Head size itself came from the scan, and
+adding fMRI sometimes helped. In the same resource, education was the
+best predictor of fluid intelligence, and brain images added a small but
+real gain (Dadi et al. 2021). Neither study asked what the gain
+costs.</li>
+<li><strong>Scan time against people.</strong> For fMRI, scans of about
+30 minutes give the most accuracy per dollar (Ooi et al. 2025). That
+study compares longer scans with more scans. It never compares scanning
+with not scanning, and it has no cheap measures.</li>
+<li><strong>Measures against people.</strong> Economists have solved
+this trade-off for randomized trials, by choosing survey questions and
+sample size together under one budget (Carneiro et al. 2020). Their
+examples have no imaging.</li>
+<li><strong>More people against more predictors.</strong> Formulas exist
+for how well a model will do in new people (Tipton 2026 is the latest).
+They don’t include prices. Work on two-phase sampling asks who should
+get a costly measure, but we found none that applies it to this
+choice.</li>
+</ul>
+<p>We found no study that asks whether a dollar spent on MRI explains
+more than a dollar spent on people or on cheaper tests. This rests on a
+targeted search, not a systematic review.</p>
+<h2 id="the-break-even-share">2. The break-even share</h2>
+<p><strong>What “explain” means.</strong> We use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math>
+in new people: the share of the variation in the outcome that a model
+built on the study would explain in people it has not seen.</p>
+<p><strong>What fewer people cost.</strong> Take a regression fitted on
+a study. Its average squared error in new people is larger than that of
+a perfect model by the factor</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>,</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>p</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+k(n, p) = \frac{(n + 1)(n - 2)}{n (n - p - 2)}
+</annotation></semantics></math></p>
+<p>where</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+is the number of people in the study, and</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+is the number of predictors.</li>
+</ul>
+<p>This is a standard result, exact for normally distributed
+predictors.</p>
+<p><strong>What the scan adds.</strong> Its share of the variation that
+the cheap measures leave unexplained is the partial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mfrac><mrow><msubsup><mi>R</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">h</mi></mrow><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>R</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">p</mi></mrow><mn>2</mn></msubsup></mrow><mrow><mn>1</mn><mo>−</mo><msubsup><mi>R</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">p</mi></mrow><mn>2</mn></msubsup></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+s = \frac{R^2_{\mathrm{both}} - R^2_{\mathrm{cheap}}}{1 - R^2_{\mathrm{cheap}}}
+</annotation></semantics></math></p>
+<p>where</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>R</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">p</mi></mrow><mn>2</mn></msubsup><annotation encoding="application/x-tex">R^2_{\mathrm{cheap}}</annotation></semantics></math>
+is the share of the outcome explained by the cheap measures alone,
+and</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>R</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">h</mi></mrow><mn>2</mn></msubsup><annotation encoding="application/x-tex">R^2_{\mathrm{both}}</annotation></semantics></math>
+is the share explained by the cheap measures and the scan together, each
+for a perfect model.</li>
+</ul>
+<p><strong>When the scan is worth it.</strong> One budget can pay for
+either of two studies. Study A gives everyone the cheap measures. Study
+B adds a scan, so it has fewer people. Study B explains more when</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>&gt;</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mi>k</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>n</mi><mi>A</mi></msub><mo>,</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>k</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>n</mi><mi>B</mi></msub><mo>,</mo><mi>p</mi><mo>+</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+s &gt; 1 - \frac{k(n_A, p)}{k(n_B, p + q)}
+</annotation></semantics></math></p>
+<p>where</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi>A</mi></msub><annotation encoding="application/x-tex">n_A</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi>B</mi></msub><annotation encoding="application/x-tex">n_B</annotation></semantics></math>
+are the numbers of people that the budget pays for in study A and study
+B,</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+is the number of cheap measures, and</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+is the number of measures from the scan.</li>
+</ul>
+<p>The left side doesn’t depend on the budget. The right side is the
+break-even share. It depends on the prices, the budget, the number of
+measures and how the model is fitted.</p>
+<p><strong>Prices.</strong> Each has a source, and each is varied.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Main value</th>
+<th>Range</th>
+<th>Where it comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A person</strong></td>
+<td>$450</td>
+<td>$100 to $1,000</td>
+<td>$409 is the median cost of recruiting one patient in a review of
+trials, where it ran from $41 to $6,990 (Speich et al. 2018). We add 1.5
+hours of a research assistant at the US median wage of $27.11. Ooi et
+al. (2025) use $500 and $1,000.</td>
+</tr>
+<tr>
+<td><strong>A scan</strong></td>
+<td>$325</td>
+<td>$250 to $800</td>
+<td>Half an hour of 3T time at $650 an hour. The public prices of six US
+universities run from $500 to $800 an hour (Utah, Florida Atlantic,
+Kentucky, Wayne State, Iowa, Penn). The top of the range is a full hour
+at the highest price.</td>
+</tr>
+</tbody>
+</table>
+<p>The budget is the money for collecting data, not a whole grant.
+$100,000 and $1,000,000 are two of the budgets used by Ooi et al.</p>
+<p><strong>The break-even share at the main prices,</strong> for
+ordinary regression:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Budget</th>
+<th>People, no scan</th>
+<th>People, with scan</th>
+<th>Intelligence (12 cheap, 4 scan measures)</th>
+<th>Stroke (3 cheap, 1 scan measure)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>$100,000</strong></td>
+<td>222</td>
+<td>129</td>
+<td><strong>7.9%</strong></td>
+<td>2.1%</td>
+</tr>
+<tr>
+<td>$250,000</td>
+<td>555</td>
+<td>322</td>
+<td>3.0%</td>
+<td>0.8%</td>
+</tr>
+<tr>
+<td>$500,000</td>
+<td>1,111</td>
+<td>645</td>
+<td>1.5%</td>
+<td>0.4%</td>
+</tr>
+<tr>
+<td><strong>$1,000,000</strong></td>
+<td>2,222</td>
+<td>1,290</td>
+<td><strong>0.7%</strong></td>
+<td>0.2%</td>
+</tr>
+</tbody>
+</table>
+<p>So the line falls about as fast as the budget grows. Turned around, a
+scan that explains 2% of what is left starts to pay at about $370,000,
+and one that explains 4% at about $190,000.</p>
+<p>Other prices move the line. Over the whole range it runs from 4.7% to
+21.1% at $100,000, and from 0.5% to 1.8% at $1,000,000
+(<code>code/simulated/break_even.tsv</code>).</p>
+<p><strong>A better method lowers the line for small studies.</strong>
+Ordinary regression struggles with 16 measures in 129 people. Ridge
+regression, which shrinks the coefficients, needs fewer people. In
+made-up studies it moved the $100,000 line from 7.9% to 5.8%, if the
+cheap measures explain a quarter of the outcome (4.2% to 6.6% if they
+explain 10% to 40%). At $1,000,000 it made no real difference. So in a
+small study, “skip” has to clear the lower line and “worth it” the
+higher one.</p>
+<h2 id="data">3. Data</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>People</th>
+<th>Outcome</th>
+<th>Cheap measures</th>
+<th>From the scan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AOMIC ID1000</strong> (OpenNeuro ds003097)</td>
+<td>917 of 928 healthy adults aged 19 to 26, Amsterdam</td>
+<td>Total score on the Intelligence Structure Test</td>
+<td>Age, sex, education (3 levels), parents’ income and education, body
+mass index, five personality scores (NEO-FFI), trait anxiety (STAI)</td>
+<td>Total cortical surface area, mean cortical thickness, subcortical
+gray matter volume, white matter volume</td>
+</tr>
+<tr>
+<td><strong>SOOP</strong> (OpenNeuro ds004889)</td>
+<td>620 people with acute ischemic stroke, South Carolina</td>
+<td>Modified Rankin score at discharge, 0 (no symptoms) to 6
+(death)</td>
+<td>Age, sex, stroke severity from a bedside exam (NIHSS)</td>
+<td>Volume of the new stroke, on a log scale</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why intelligence.</strong> It gives the scan a fair chance.
+Of the many traits that Ooi et al. predicted from fMRI, a cognitive
+score was predicted best. The link with brain volume is well
+established, at a correlation of about 0.24 (Pietschnig et al. 2015).
+That is 6% of the variation, before sex and education take their share.
+If a scan doesn’t pay here, it is less likely to pay for a questionnaire
+score.</p>
+<p><strong>Three choices favor the scan:</strong></p>
+<ul>
+<li>It is charged at the shortest slot, with no cost for staff,
+processing or failed scans.</li>
+<li>The study took three T1-weighted images of each person, which is
+more than most studies get in that slot.</li>
+<li>A short thinking test would be the obvious cheap rival. It is left
+out, because it would be too close to the outcome.</li>
+</ul>
+<p><strong>One goes against it.</strong> Twelve cheap measures raise the
+line. With six it would be 5.6% at $100,000. That is another reason for
+the lower line above.</p>
+<p><strong>Terms.</strong> Both are CC0, with no agreement and no
+required co-authors. OpenNeuro’s documentation doesn’t mention AI tools,
+and neither dataset’s own files do. Neither is on this repository’s
+restricted or no-AI list. OpenNeuro asks people who download from its
+website to accept a statement, and a person does that. No data are
+committed.</p>
+<p><strong>Neither has been analyzed for this question,</strong> here or
+in earlier work by this account, but section 8 has two caveats.</p>
+<h2 id="sample-and-variables">4. Sample and variables</h2>
+<p><strong>Who is included.</strong> Everyone with the outcome, all
+cheap measures and all scan measures. Nobody is left out for an unusual
+value, unless the value is impossible.</p>
+<ul>
+<li><strong>AOMIC:</strong> the authors had already removed people with
+unusable scans. Four of the 928 lack a score or a questionnaire. Seven
+more have a body mass index of 0, which can only mean that it is
+missing, so they are left out too.</li>
+<li><strong>SOOP:</strong> 1,106 people have clinical data, 738 of them
+have a Rankin score, and 620 of those also have an outline of the new
+stroke.</li>
+</ul>
+<p><strong>How measures enter.</strong> Each is one straight line, with
+no interactions and no adjustment for head size. Sex is 0 or 1, and
+education is three groups.</p>
+<ul>
+<li><strong>AOMIC scan measures</strong> come from the study’s own
+FreeSurfer 6.0.1 tables: <code>WhiteSurfArea</code> summed over both
+hemispheres, <code>MeanThickness</code> averaged over them with those
+areas as weights, <code>SubCortGrayVol</code> and
+<code>CerebralWhiteMatterVol</code>.</li>
+<li><strong>The new stroke</strong> is counted from the
+<code>desc-lesionAcute</code> outlines released with the data, which
+people drew by hand. It enters as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\log(1 + v)</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+is its volume in cubic centimeters and the logarithm is natural. An
+empty outline counts as 0.</li>
+<li><strong>SOOP ages</strong> given as “89+” (16 of the 620) enter as
+89, and the Rankin score is treated as a number.</li>
+</ul>
+<p><strong>Left out on purpose.</strong> AOMIC’s questions on religion,
+sexual attraction and gender identity, race in SOOP, and the cause of
+stroke, which can come from the scan. AOMIC’s motivation scales
+(BIS/BAS) are left out to keep the list short.</p>
+<h2 id="hypotheses">5. Hypotheses</h2>
+<p>The estimate is the adjusted version of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>,
+the partial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math>
+of the scan measures given all the cheap ones. Its 95% interval inverts
+the distribution of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math>
+for normally distributed predictors, and section 6 checks it with skewed
+ones.</p>
+<ul>
+<li><strong>H1. A small study should skip the scan.</strong> With
+$100,000, the scan’s share of the leftover variation in intelligence is
+below the break-even share.</li>
+<li><strong>H2. A large study should scan.</strong> With $1,000,000,
+that share is above the break-even share.</li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Supported if</th>
+<th>Contradicted if</th>
+<th>Otherwise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>H1</strong></td>
+<td>the whole interval is below <strong>5.8%</strong></td>
+<td>the whole interval is above <strong>7.9%</strong></td>
+<td>unclear</td>
+</tr>
+<tr>
+<td><strong>H2</strong></td>
+<td>the whole interval is above <strong>0.7%</strong></td>
+<td>the whole interval is below <strong>0.7%</strong></td>
+<td>unclear</td>
+</tr>
+</tbody>
+</table>
+<p>The exact lines are 5.80%, 7.85% and 0.74%, as set in
+<code>code/</code>. Both predictions are reported, with no correction
+across them. If H1 is contradicted, H2 is supported too, because it is
+the same interval. When something is unclear, we say which budget is
+unsettled and give the range of budgets that the data allow.</p>
+<p><strong>Check: stroke at $100,000.</strong> The scan has to come out
+as worth it, with the whole interval above 2.1%. This is not a
+prediction. Another group has already shown in these patients that
+stroke volume improves prediction beyond age, sex and severity (Jin et
+al. 2026). If the check fails, the intelligence result is called
+provisional until we know why.</p>
+<h2 id="can-these-fail">6. Can these fail?</h2>
+<p>We made up 1,000 studies of each dataset’s size for each true share
+(924 and 620 people, the first counted before seven were dropped), with
+skewed, yes-or-no and rounded measures like the real ones
+(<code>code/simulated/</code>). The table shows how often each verdict
+comes out.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Share the scan really explains</th>
+<th>$100,000: skip / unclear / worth it</th>
+<th>$1,000,000: skip / unclear / worth it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0%</td>
+<td>100 / 0 / 0</td>
+<td>28 / 72 / 0</td>
+</tr>
+<tr>
+<td>1%</td>
+<td>99 / 2 / 0</td>
+<td>1 / 93 / 7</td>
+</tr>
+<tr>
+<td>2%</td>
+<td>87 / 13 / 0</td>
+<td>0 / 65 / 36</td>
+</tr>
+<tr>
+<td>3%</td>
+<td>54 / 46 / 0</td>
+<td>0 / 25 / 75</td>
+</tr>
+<tr>
+<td>4%</td>
+<td>24 / 77 / 0</td>
+<td>0 / 9 / 91</td>
+</tr>
+<tr>
+<td>6%</td>
+<td>2 / 98 / 0</td>
+<td>0 / 0 / 100</td>
+</tr>
+<tr>
+<td>8%</td>
+<td>0 / 97 / 3</td>
+<td>0 / 0 / 100</td>
+</tr>
+<tr>
+<td>12%</td>
+<td>0 / 43 / 57</td>
+<td>0 / 0 / 100</td>
+</tr>
+<tr>
+<td>15%</td>
+<td>0 / 4 / 96</td>
+<td>0 / 0 / 100</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>H1 is a real test.</strong> Earlier work points to a share
+under 6%, and 2% to 4% is a fair guess. There, “skip” comes out in 87%
+down to 24% of studies, and “unclear” in the rest. “Worth it” needs a
+share about twice what earlier work suggests.</li>
+<li><strong>H2 is lopsided.</strong> 917 people are too few to show that
+a share is below 0.7%. If a scan adds nothing at all, H2 is contradicted
+in only 28% of studies. So “unclear” at $1,000,000 will mean that nobody
+can yet say the scan pays, and we will word it that way.</li>
+<li><strong>The stroke check</strong> passes 85% of the time if stroke
+volume explains 7%, and 99% if it explains 10%.</li>
+<li><strong>The interval</strong> held the true value in 93% to 98% of
+studies in every setting.</li>
+</ul>
+<h2 id="reported-as-estimates-without-a-test">7. Reported as estimates,
+without a test</h2>
+<ol type="1">
+<li><strong>The budget where a scan starts to pay,</strong> with its
+interval, over the range of prices and for both outcomes. The interval
+has no upper end if the scan may add nothing.</li>
+<li><strong>Forms or scan?</strong> Start with what a person can state
+in a minute: age, sex, education, parents’ background and body mass
+index. That person costs $425. Then add the questionnaires for $25 or
+the scan for $325. Which one explains more at the same budget?</li>
+<li><strong>A richer scan.</strong> Area and thickness of all 68
+cortical regions and seven subcortical volumes, with ridge regression
+for both designs (measures standardized, one penalty for all, chosen by
+generalized cross-validation). We draw 129 scanned and 222 unscanned
+people 1,000 times, and test each model on the people not drawn. The
+same draws check the lines in section 2.</li>
+<li><strong>Other people.</strong> The nearest possible comparison in
+AOMIC’s two smaller studies, with 208 and 224 people and Raven’s
+matrices. They lack parents’ background and trait anxiety and have two
+education groups, so the ordinary line at $100,000 is 6.7%.</li>
+<li><strong>The stroke check again,</strong> weighting for who has a
+Rankin score, given age, sex, severity and stroke volume. A third of
+patients have none, and the earlier paper found that they had smaller
+strokes.</li>
+</ol>
+<p>Anything else is exploratory and labelled so.</p>
+<p><strong>What this can’t show.</strong></p>
+<ul>
+<li><em>One kind of scan.</em> These are simple measures from a
+T1-weighted image. Functional or diffusion MRI may explain more, but it
+needs a longer slot and many more measures, and both raise the
+line.</li>
+<li><em>One kind of person.</em> The adults are young, healthy and
+Dutch, and were scanned on one machine. Age hardly varies, so nothing
+here covers aging or dementia, where a scan may do better.</li>
+<li><em>Scanning only some people.</em> We don’t test it. It could be
+cheaper, though a first check on made-up people found no gain at
+$100,000.</li>
+<li><em>Other reasons to scan.</em> This is only about explaining an
+outcome. A scan can be worth its price for finding where something
+happens, or how.</li>
+</ul>
+<h2 id="code-checks-and-what-had-been-seen">8. Code, checks, and what
+had been seen</h2>
+<p><strong>Code.</strong> <code>code/breakeven.py</code> holds the
+formulas and <code>code/test_code.py</code> checks them. The error
+formula matched brute-force simulation in four settings, and the
+distribution of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math>
+matched a separate calculation from Fisher’s 1928 formula. The script
+that reads the real files is written and tested on made-up people, and
+first run on the real ones after this plan locks. After the results, the
+main numbers are computed again with separate code. Only summary tables
+are shared. Any change goes in a dated
+<code>AMENDMENT-YYYY-MM-DD.md</code> before the affected analysis is
+run.</p>
+<p><strong>What had been seen before registration.</strong></p>
+<ul>
+<li><strong>AOMIC:</strong> the documentation, the participant table and
+the FreeSurfer tables, taken from OpenNeuro’s public storage and used
+only to list columns and count complete people. The age range and the
+number of men, women and people at each education level were printed. So
+were the lowest and highest values of the cheap measures, which is how
+the seven zeros were found. The scores were checked for missing values
+and zeros, no brain measure was summarized, and nothing was related to
+anything.</li>
+<li><strong>SOOP:</strong> the documentation, the participant table and
+the list of outline files, used the same way. The number of men and
+women, the range of the severity score and the list of Rankin grades in
+use were printed. No outline was opened.</li>
+<li><strong>Published results on the same people.</strong> A preprint
+relates brain volumes to the intelligence score in AOMIC (Dumoulin
+2026). We read which data and measures it uses, and not its results,
+though its title says that white matter is related to cognition. The
+stroke result of Jin et al. was read, which is why stroke is a check and
+not a prediction.</li>
+<li><strong>Earlier use of the brain measures.</strong> AOMIC’s volumes
+were part of a larger pool of scans that this account used to study
+brain charts. Its test scores and questionnaires were not.</li>
+<li><strong>Simulations.</strong> Section 6 came before the lines were
+fixed. It showed that H2 is hard to contradict. A second AI session
+checked the first draft and showed that H1 was too easy to support, so
+its line for “skip” was lowered from 7.9% to 5.8%.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Absher J et al. (2024). The stroke outcome optimization project:
+acute ischemic strokes from a comprehensive stroke center.
+<em>Scientific Data</em> 11:839, doi 10.1038/s41597-024-03667-5.</li>
+<li>Carneiro P, Lee S, Wilhelm D (2020). Optimal data collection for
+randomized control trials. <em>The Econometrics Journal</em> 23(1):1-31.
+arXiv 1603.03675.</li>
+<li>Dadi K et al. (2021). Population modeling with machine learning can
+enhance measures of mental health. <em>GigaScience</em> 10, doi
+10.1093/gigascience/giab071.</li>
+<li>Dumoulin B (2026). Cerebellum-white-matter proportionality is
+associated with cognition but not explained by lobular anatomy. Research
+Square preprint rs-11566084.</li>
+<li>Jin S et al. (2026). Infarct-volume prognostic value depends on
+outcome ascertainment and validation design in public stroke MRI
+datasets. <em>European Journal of Radiology</em> 205:113200, doi
+10.1016/j.ejrad.2026.113200.</li>
+<li>Omidvarnia A et al. (2024). Individual characteristics outperform
+resting-state fMRI for the prediction of behavioral phenotypes.
+<em>Communications Biology</em>, doi 10.1038/s42003-024-06438-5.</li>
+<li>Ooi LQR et al. (2025). Longer scans boost prediction and cut costs
+in brain-wide association studies. <em>Nature</em> 644:731-740, doi
+10.1038/s41586-025-09250-1.</li>
+<li>Pietschnig J et al. (2015). Meta-analysis of associations between
+human brain volume and intelligence differences. <em>Neuroscience and
+Biobehavioral Reviews</em> 57:411-432, doi
+10.1016/j.neubiorev.2015.09.017.</li>
+<li>Snoek L et al. (2021). The Amsterdam Open MRI Collection, a set of
+multimodal MRI datasets for individual difference analyses.
+<em>Scientific Data</em> 8:85, doi 10.1038/s41597-021-00870-6.</li>
+<li>Speich B et al. (2018). Systematic review on costs and resource use
+of randomized clinical trials shows a lack of transparent and
+comprehensive data. <em>Journal of Clinical Epidemiology</em> 96:1-11,
+doi 10.1016/j.jclinepi.2017.12.018.</li>
+<li>Tipton E (2026). Designing for prediction: planning formulas for
+expected out-of-sample
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>.
+arXiv 2610.18781.</li>
+<li>Scan prices, read on 23 December 2026:
+medicine.utah.edu/radiology/research/ucair/mri-recharge,
+fau.edu/research/ihealth/neuroinnovate,
+research.uky.edu/mrisc/rates-policies, mrc.wayne.edu/pricing,
+mri.medicine.uiowa.edu/node/46, med.upenn.edu/camris/rates.html.</li>
+<li>Wage: US Bureau of Labor Statistics, social science research
+assistants, May 2023, bls.gov/oes/2023/May/oes194061.htm.</li>
+</ul>
+</body>
+</html>
