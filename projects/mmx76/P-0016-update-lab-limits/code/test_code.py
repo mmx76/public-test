@@ -303,6 +303,18 @@ def test_nhanes_streams():
         nhanes.MIN_PEOPLE = old; nhanes.STREAMS.update(streams)
 
 
+def test_values_equal_to_a_limit_are_not_outside():
+    rng, n = np.random.default_rng(3), 300                          # coarse values, so many people sit on the limits
+    t = dict(cycle=np.full(n, "2013-2014"), value=rng.integers(3, 9, n) / 10, weight=rng.uniform(1, 2, n),
+             age=rng.integers(20, 80, n), group=np.full(n, "healthy"))
+    p = nhanes.People(t, "2013-2014", "healthy")
+    exact = [0.4, 0.7]                                              # limits that miss these values by rounding error only
+    for off in (-1e-15, 0, 1e-15):
+        start = np.array([np.full(60, exact[0] + off), np.full(60, exact[1] - off)])
+        want = p.w[(t["value"] < .35) | (t["value"] > .75)].sum()
+        assert near(p.outside_fit(start)[0], want) and near(p.against(start)(np.zeros((1, 2)))[0, 0], want)
+
+
 def test_planned_comparisons():
     grid = np.array([20, 30, 40, 50])
     never, late, early = [.2] * 4, [.2, .2, .2, .05], [.05] * 4
