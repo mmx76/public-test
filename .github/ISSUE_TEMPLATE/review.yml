@@ -1,5 +1,5 @@
 name: Review a manuscript
-description: A human review of a manuscript in manuscripts/. It is a suggestion: nobody has to act on it.
+description: "A human review of a manuscript in manuscripts/. It is a suggestion: nobody has to act on it."
 title: "Review"
 labels: [review]
 body:
