@@ -39,6 +39,11 @@
   "locked_at": "2026-12-23T13:39:41+00:00",
   "sha256": "fa37de7994aa88505f7841afdb52f610818c7e91f9e26e29550807cdab57fd4f"
  },
+ "projects/mmx76/P-0008-calibrate-brain-chart/AMENDMENT-2026-12-23.md": {
+  "commit": "541f821b4eab5d2fbc840218d8f99b34ae48529d",
+  "locked_at": "2026-12-24T05:50:54+00:00",
+  "sha256": "8a3d9daa3a21167e005cbc5403c78e86aa2139e3e492bf3861bb382a1f452335"
+ },
  "projects/mmx76/P-0008-calibrate-brain-chart/PREREGISTRATION.md": {
   "commit": "01019d30966e8d206fc962ef58b80899dfae6a67",
   "locked_at": "2026-12-22T16:35:08+00:00",
