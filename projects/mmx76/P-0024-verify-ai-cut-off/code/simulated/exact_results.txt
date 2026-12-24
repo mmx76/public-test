@@ -1,0 +1,16 @@
+misses: 10% promised, 20% clearly short
+  fixed: 135 patients, short at 20 or more
+  looks at [50, 100, 150, 200], short at [10, 17, 24, 29] or more, close at [4, 12, 20, 28] or fewer
+  true 0.05 | one by one: short 0.000 close 1.000 mean 40 median 33 p90 60 | looks: short 0.000 mean 55 | fixed: short 0.000
+  true 0.10 | one by one: short 0.037 close 0.963 mean 77 median 60 p90 143 | looks: short 0.048 mean 86 | fixed: short 0.048
+  true 0.15 | one by one: short 0.558 close 0.442 mean 120 median 91 p90 246 | looks: short 0.564 mean 109 | fixed: short 0.561
+  true 0.20 | one by one: short 0.955 close 0.045 mean 67 median 53 p90 132 | looks: short 0.950 mean 80 | fixed: short 0.951
+  true 0.30 | one by one: short 1.000 close 0.000 mean 26 median 22 p90 46 | looks: short 1.000 mean 52 | fixed: short 1.000
+false alarms: 30% promised, 40% clearly short
+  fixed: 248 patients, short at 87 or more
+  looks at [82, 164, 246, 328], short at [34, 62, 90, 115] or more, close at [23, 52, 82, 114] or fewer
+  true 0.15 | one by one: short 0.000 close 1.000 mean 35 median 31 p90 49 | looks: short 0.000 mean 82 | fixed: short 0.000
+  true 0.30 | one by one: short 0.043 close 0.957 mean 130 median 103 p90 246 | looks: short 0.048 mean 154 | fixed: short 0.048
+  true 0.35 | one by one: short 0.514 close 0.486 mean 215 median 163 p90 442 | looks: short 0.513 mean 202 | fixed: short 0.513
+  true 0.40 | one by one: short 0.956 close 0.044 mean 126 median 100 p90 244 | looks: short 0.952 mean 150 | fixed: short 0.951
+  true 0.50 | one by one: short 1.000 close 0.000 mean 47 median 42 p90 75 | looks: short 1.000 mean 86 | fixed: short 1.000
