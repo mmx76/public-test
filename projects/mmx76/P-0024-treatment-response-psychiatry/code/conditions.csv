@@ -1,0 +1,15 @@
+condition,studied,words,not
+Schizophrenia,yes,schizo|psychosis|psychotic,
+Depression,yes,depress|mdd,bipolar|respirat|myocard|cortical|marrow|immun
+Bipolar disorder,yes,bipolar|\b(hypo)?mania\b|\bmanic\b,
+Anxiety disorders,no,anxiety disorder|social anxiety|social phobia|panic disorder|generali[sz]ed anxiety,
+Post-traumatic stress disorder,no,\bptsd\b|post.?traumatic stress|stress disorders?. post.?traumatic,
+ADHD,no,\badhd\b|attention.deficit,
+Autism,yes,autis|asperger,
+Alcohol use disorder,no,alcohol,hepat|liver|cirrhosis|fetal|foetal|intoxication|pancreat|neuropath
+Cocaine and stimulant use disorder,no,cocaine|methamphetamine|amphetamine[^;]*(depend|use|abuse|addict),
+Nicotine dependence and smoking,no,smok|nicotine|tobacco,copd|pulmonary|lung|cancer|inhalation
+Opioid use disorder,no,(opioid|opiate)[^;]*(depend|use dis|addict|withdraw|abuse|related dis)|heroin,pain
+Insomnia,no,insomnia|sleep initiation,
+Eating disorders,no,bulimia|binge.?eating|anorexia nervosa,
+Other psychiatric conditions,mixed,obsessive|\bocd\b|tourette|\btics?\b|cannabis|marijuana|\banxiety\b|agitation|borderline personality|substance.*(use|abuse|related)|gambling|conduct disorder|irritability|trichotillomania,
