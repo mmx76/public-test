@@ -1,0 +1,7 @@
+group	r	share_known_limits	share_charts	share_main_method	share_averages_only	flagged_charts	flagged_main_method	flagged_averages_only
+same scanner	0.83	0.478	0.483	0.496	0.501	0.051	0.052	0.050
+other scanner	0.78	0.410	0.387	0.402	0.333	0.050	0.051	0.051
+same scanner	0.93	0.652	0.659	0.665	0.672	0.051	0.051	0.050
+other scanner	0.9	0.587	0.547	0.574	0.452	0.051	0.052	0.052
+same scanner	0.97	0.767	0.771	0.776	0.777	0.051	0.051	0.050
+other scanner	0.97	0.770	0.700	0.756	0.553	0.051	0.052	0.053
