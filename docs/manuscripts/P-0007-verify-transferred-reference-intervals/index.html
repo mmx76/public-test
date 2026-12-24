@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Sample size requirements for verifying transferred reference intervals in laboratory medicine and neuroimaging</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+      margin-bottom: 0em;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <style>
+    :root { color-scheme: light dark; --muted: #6b7280; --line: #d1d5db; --accent: #2563eb; --soft: rgba(37,99,235,.07); }
+    html { color: CanvasText; background: Canvas; }
+    body { font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 42rem; margin: 2rem auto;
+           padding: 0 1.1rem 4rem; hyphens: auto; overflow-wrap: break-word; }
+    header#title-block-header h1.title { font-size: 1.9rem; line-height: 1.25; margin: .6rem 0 1rem; }
+    h1, h2, h3, h4 { line-height: 1.3; }
+    h1 { font-size: 1.55rem; margin-top: 2.6rem; }
+    h2 { font-size: 1.3rem; margin-top: 2.4rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+    h3 { font-size: 1.08rem; margin-top: 1.8rem; }
+    a { color: var(--accent); }
+    a:visited { color: var(--accent); }
+    blockquote { margin: 1.2rem 0; padding: .6rem 1rem; border-left: 3px solid var(--accent); background: var(--soft); color: inherit; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; display: block; overflow-x: auto; }
+    th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-weight: 600; color: var(--muted); }
+    img { max-width: 100%; height: auto; }
+    figure { margin: 1.5rem 0; } figcaption { color: var(--muted); font-size: .92rem; margin-top: .4rem; }
+    code { font-size: .9em; } pre { overflow-x: auto; padding: .8rem; border: 1px solid var(--line); border-radius: .4rem; }
+    .csl-entry { margin: .5rem 0; padding-left: 1.5em; text-indent: -1.5em; }
+    nav.ms { border: 1px solid var(--line); border-radius: .6rem; padding: .9rem 1rem; margin: 0 0 2rem; font-size: .95rem; line-height: 1.5; }
+    nav.ms p { margin: .45rem 0; }
+    nav.ms .crumb { color: var(--muted); font-size: .9rem; margin-top: 0; }
+    nav.ms .tags span { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                        background: var(--soft); font-size: .88rem; }
+    nav.ms .actions a { display: inline-block; margin: .2rem .35rem .2rem 0; padding: .5rem .8rem; min-height: 2.6rem;
+                        box-sizing: border-box; border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; }
+    nav.ms .actions a:hover, nav.ms .actions a:focus { background: var(--accent); color: #fff; }
+    nav.ms .tags a.badge { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                          border: 1px solid var(--accent); font-size: .88rem; text-decoration: none; }
+    nav.ms .how { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: .6rem 0; padding: .4rem 0; }
+    nav.ms .how-title { font-weight: 600; margin: .3rem 0; }
+    nav.ms .step { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .7rem; margin: .45rem 0; }
+    nav.ms .step a { display: inline-block; padding: .5rem .8rem; min-height: 2.6rem; box-sizing: border-box;
+                     border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; white-space: nowrap; }
+    nav.ms .step a:hover, nav.ms .step a:focus { background: var(--accent); color: #fff; }
+    nav.ms .step span { flex: 1 1 16rem; font-size: .9rem; }
+    nav.ms .meta, nav.ms details { color: var(--muted); font-size: .9rem; }
+    nav.ms details p { color: CanvasText; }
+    nav.ms summary { cursor: pointer; }
+    @media (max-width: 600px) { body { font-size: 16px; margin-top: 1rem; } header#title-block-header h1.title { font-size: 1.55rem; } }
+    @media print { nav.ms { display: none; } body { max-width: none; font-size: 11pt; } }
+  </style>
+</head>
+<body>
+<nav class="ms">
+<p class="crumb"><a href="../../">Scientific Commons</a> · Question P-0007</p>
+<p class="tags"><span>Living draft, rebuilt on every merge</span><span>AI-written</span><span>Pending human review</span></p>
+<div class="how"><p class="how-title">How this manuscript works</p>
+<div class="step"><a href="https://github.com/sci-commons/public-test/edit/main/manuscripts/P-0007-verify-transferred-reference-intervals/manuscript.md">Suggest an edit</a><span><b>Edit:</b> Anyone can suggest an edit. It merges once the checks pass, and anyone can undo a merged change with /revert.</span></div>
+<div class="step"><a href="https://github.com/sci-commons/public-test/new/main/manuscripts/P-0007-verify-transferred-reference-intervals/versions?filename=v1.md&amp;value=What%20v1%20holds%2C%20in%20a%20sentence%20or%20two%2C%20and%20what%20changed%20since%20the%20version%20before.%0A">Release this draft as v1</a><span><b>Release:</b> Anyone can propose a version; it&#x27;s released once another contributor says yes.</span></div>
+</div>
+<p class="actions"><a href="manuscript.docx" download="P-0007-verify-transferred-reference-intervals.docx">DOCX</a> <a href="manuscript.pdf">PDF</a> <a href="https://github.com/sci-commons/public-test/issues/new?template=review.yml&amp;manuscript=P-0007-verify-transferred-reference-intervals">Add a review</a></p>
+<p class="meta">Versions: <a href="">living draft</a> · <a href="https://github.com/sci-commons/public-test/commits/main/manuscripts/P-0007-verify-transferred-reference-intervals/manuscript.md">every edit</a></p>
+<details><summary>How editing and reviews work</summary><p>Suggest an edit opens the text in GitHub's editor: keep one sentence per line, press Propose changes, and fill in the Written by line. Edits merge once the checks pass; a person's very first change to the repository waits for a yes from another contributor, or 7 days with no objection. Anyone can undo a merged change by commenting /revert on its pull request. Cite as [@key] with the entry in references.bib. Nobody owns a manuscript: a version is released once another contributor says yes. Reviews are suggestions: nobody has to act on one. A review is filed with your name, GitHub account and email, all public, as text or a DOCX or PDF with comments. Disagree with a passage? Say so on the discussion board. To build any past state, comment <code>/build P-0007-verify-transferred-reference-intervals &lt;commit, tag or date&gt;</code> on any issue.</p></details>
+</nav>
+<header id="title-block-header">
+<h1 class="title">Sample size requirements for verifying transferred
+reference intervals in laboratory medicine and neuroimaging</h1>
+</header>
+<h2 id="signed-human-reviews-and-checks">Signed human reviews and
+checks</h2>
+<p>Reviews are suggestions: nobody has to act on them, and they never
+block a change. A name is optional; each person below signed a review or
+a check of the numbers with theirs.</p>
+<p>None yet.</p>
+<h2 id="reviews-and-verifications">Reviews and verifications</h2>
+<p>None yet.</p>
+<blockquote>
+<p>Living draft (AI-written), rebuilt on every merge. Anyone can edit it
+by pull request; every edit is in the git history.</p>
+</blockquote>
+<h1
+id="sample-size-requirements-for-verifying-transferred-reference-intervals-in-laboratory-medicine-and-neuroimaging">Sample
+size requirements for verifying transferred reference intervals in
+laboratory medicine and neuroimaging</h1>
+<p><em>Written by AI (Claude); see Use of AI.</em></p>
+<h2 id="abstract">Abstract</h2>
+<p>Laboratories and imaging sites often transfer reference intervals
+from an external source, and can verify them by counting how many local
+healthy individuals fall outside. Guidelines for laboratories describe a
+procedure that starts with about 20 people. However, the sample size
+that verification requires, and the errors that it needs to detect in
+practice, remain unclear. Here, we derived the smallest sample for
+verifying a 95% interval, which is correct if it has a false positive
+rate (FPR) of 5%, meaning that 5% of healthy individuals fall outside
+it. We then measured the FPR of 114 blood test intervals transferred
+between cycles of a United States health survey and 21 brain chart
+intervals transferred between imaging sites. Detecting an FPR of 10%
+with 80% power requires at least 164 people with a fixed sample size,
+and an average of 96 with a sequential procedure. The 20-person
+procedure, with its usual second round, detects it 13% of the time. No
+blood test interval doubled its FPR while the survey kept its
+laboratory, but 11 of 38 did when the laboratory and make of analyzer
+changed. Brain charts did so at a new site in 9 of 21 cases. Detecting
+errors of the size found in these intervals would require a median of 40
+people for blood tests and 61 for brain charts, although the latter
+rests on only 5 sites. The 20-person procedure would reject these
+intervals only about half of the time. We recommend choosing the sample
+size from the smallest error that matters, testing sequentially where
+practical, and prioritizing verification after a change of laboratory,
+analyzer make or imaging site.</p>
+<p><strong>Keywords:</strong> reference intervals; verification; false
+positive rate; sample size; sequential testing; brain charts</p>
+<h2 id="introduction">1 Introduction</h2>
+<p>A reference interval is the range expected to hold the central 95% of
+healthy individuals, and it is how most laboratory results are judged.
+Establishing one takes at least 120 healthy individuals for each group,
+such as women and men <span class="citation"
+data-cites="clsi2010 ozarda2019">(Clinical and Laboratory Standards
+Institute 2010; Ozarda, Higgins, and Adeli 2019)</span>, so most
+laboratories transfer an interval from a manufacturer, a study or
+another laboratory. Brain charts, which give the interval of a brain
+measure for a person’s age and sex, are transferred in the same way.</p>
+<p>However, a transferred interval can be incorrect for its new setting.
+Populations, instruments and methods differ, and each can change the
+false positive rate (FPR), the proportion of healthy individuals who
+fall outside the interval. A correct 95% interval has an FPR of 5%. At
+10%, it flags twice as many healthy individuals as intended. In one
+example from brain imaging, an interval built from one study’s scanner
+flagged more than half of the healthy individuals scanned at a higher
+field strength in another <span class="citation"
+data-cites="chen2026">(Chen et al. 2026)</span>.</p>
+<p>Laboratories are therefore advised to verify a transferred interval
+in local healthy individuals. The guideline of the Clinical and
+Laboratory Standards Institute (CLSI) offers a judgment that the two
+settings are comparable, a test in about 20 people, or a larger sample
+of fewer than 120 <span class="citation"
+data-cites="clsi2010 ozarda2019">(Clinical and Laboratory Standards
+Institute 2010; Ozarda, Higgins, and Adeli 2019)</span>. Routine
+laboratories mostly use the 20-person procedure <span class="citation"
+data-cites="ozarda2019">(Ozarda, Higgins, and Adeli 2019)</span>. The
+interval is accepted if at most 2 of 20 people fall outside it. If 3 or
+4 do, another 20 are tested under the same limit, and if 5 or more do,
+the interval is rejected. CLSI’s more recent implementation guide shows
+a single round, in which more than 2 outside means that the interval is
+not verified <span class="citation" data-cites="clsi2022">(Clinical and
+Laboratory Standards Institute 2022)</span>.</p>
+<p>Larger samples can improve on this procedure. Goossens and colleagues
+drew its power curves, showed that the second round lowers power, and
+suggested samples of 60 or 100 instead <span class="citation"
+data-cites="goossens2014">(Goossens et al. 2014)</span>. In simulations,
+it rejected an interval that covers only 80% of healthy individuals 71%
+of the time, and never rejected one that covers 99.8% <span
+class="citation" data-cites="beck2026">(Beck et al. 2026)</span>. A
+recent review called its power inadequate and put the sample needed for
+shifted or narrow intervals at close to 100 <span class="citation"
+data-cites="hoffmann2026">(Hoffmann et al. 2026)</span>. These studies
+examined particular procedures and assumed errors. To our knowledge,
+none has determined the sample size that the most powerful procedure
+requires, or how large the errors are when intervals are transferred
+between real settings.</p>
+<p>Here, we derived the smallest number of healthy individuals that a
+procedure needs to distinguish an FPR of 5% from any other, with a fixed
+sample size or sequentially. We then measured the FPR of transferred
+intervals in two public datasets, one of blood tests and one of brain
+charts, and estimated the sample size needed to detect the incorrect
+ones. We found that at least 164 people are required to detect a doubled
+FPR with a fixed sample size, and that sequential testing reduces this
+by about 40% on average. Errors of this size were common after a change
+of laboratory or imaging site, which indicates when verification matters
+most. The 20-person procedure would have rejected only about half of the
+intervals with such errors, and no rule for judging a count of 20 or 40
+people detects a doubled FPR reliably.</p>
+<h2 id="methods">2 Methods</h2>
+<h3 id="verification-of-a-transferred-interval">2.1 Verification of a
+transferred interval</h3>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+be the FPR at the new setting, counting healthy individuals both below
+and above the interval. The interval is correct if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>5</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">p = 5\%</annotation></semantics></math>,
+and our main comparison is with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>10</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">p = 10\%</annotation></semantics></math>.
+Doubling is a judgment, as in our study of calibrating brain charts
+<span class="citation" data-cites="calibrateplan">(mmx76 2026b)</span>,
+and the 20-person procedure itself allows up to 10% outside. Unless
+stated otherwise, a procedure may reject a correct interval at most 5%
+of the time and must reject an incorrect one at least 80% of the time
+(80% power).</p>
+<p>The procedures we consider count how many people fall outside. A
+procedure could also use the measured values, and needs fewer people
+when the whole distribution has moved in a way that it is built to
+detect. This requires the distribution behind the transferred interval,
+and not only its two limits. A new population can also differ from the
+old one only in how many people fall outside. In that case, the count
+holds all the information about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>,
+and no procedure can do better (Appendix A). The sample sizes below are
+therefore the smallest for two kinds of procedure: those that count
+people outside, and those of any kind that must detect a given FPR
+however it arises.</p>
+<h3 id="fixed-size-procedures">2.2 Fixed-size procedures</h3>
+<p>If the incorrect FPR is specified beforehand, the most powerful
+procedure rejects when the count is too high, or too low for an FPR
+below 5%. We report the smallest number of people at which it reaches
+80% power, allowing the decision at its limit to be randomized so that
+its error rate is exactly 5%. If no FPR is specified, we report the
+uniformly most powerful unbiased two-sided test.</p>
+<p>We compared these with the 20-person procedure in two forms, the two
+rounds that Ozarda and colleagues describe <span class="citation"
+data-cites="ozarda2019">(Ozarda, Higgins, and Adeli 2019)</span> and the
+single round of the CLSI implementation guide <span class="citation"
+data-cites="clsi2022">(Clinical and Laboratory Standards Institute
+2022)</span>.</p>
+<h3 id="sequential-procedures">2.3 Sequential procedures</h3>
+<p>A sequential procedure evaluates the result after every person and
+stops when the evidence is sufficient. If the incorrect FPR is
+specified, Wald’s sequential probability ratio test needs the fewest
+people on average among tests with the same error rates <span
+class="citation" data-cites="wald1945 wald1948">(Wald 1945; Wald and
+Wolfowitz 1948)</span>. We chose its two limits by exact calculation
+from a grid of values, keeping the pair that met both error rates with
+the smallest average size. The result is close to the best possible
+(Supplementary Section S1).</p>
+<p>If no FPR is specified, we used a likelihood ratio averaged over the
+possible rates. After
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+people with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+outside, it is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>S</mi><mo>,</mo><mspace width="0.222em"></mspace><mn>19</mn><mo>+</mo><mi>n</mi><mo>−</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>19</mn><mo stretchy="false" form="postfix">)</mo><mspace width="0.222em"></mspace><msubsup><mi>p</mi><mn>0</mn><mi>S</mi></msubsup><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mn>0</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>n</mi><mo>−</mo><mi>S</mi></mrow></msup></mrow></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">
+E_n(p_0) = \frac{B(1+S,\ 19+n-S)}{B(1,19)\ p_0^{S}\ (1-p_0)^{n-S}},
+</annotation></semantics></math></p>
+<p>where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mn>0</mn></msub><annotation encoding="application/x-tex">p_0</annotation></semantics></math>
+is the rate being tested and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+is the beta function. The weights are those of a Beta(1, 19)
+distribution, which has a mean of 5% and counts as much as 20 earlier
+people with 1 outside. The procedure rejects the interval when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mi>%</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">E_n(5\%)</annotation></semantics></math>
+reaches 20, which by Ville’s inequality happens at most 5% of the time
+for a correct interval, however often it is examined. On a correct
+interval it would rarely stop, so it can also end by verifying the
+interval: when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>10</mn><mi>%</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">E_n(10\%)</annotation></semantics></math>
+reaches 20 with fewer than 10% outside, an FPR of 10% or more is ruled
+out with the same error rate.</p>
+<h3 id="blood-test-data">2.4 Blood test data</h3>
+<p>The National Health and Nutrition Examination Survey (NHANES) runs
+the same biochemistry profile on a new national sample in each cycle
+<span class="citation" data-cites="nhanes">(National Center for Health
+Statistics 2024)</span>. We transferred intervals from each cycle to the
+next in three steps. From 2013-2014 to 2015-2016, the laboratory and
+methods stayed the same, and a second analyzer of the same make was
+added. From 2015-2016 to 2017-2018, the laboratory changed, and so did
+the make of analyzer, from Beckman Coulter to Roche. From 2017-2018 to
+August 2021-August 2023, a newer Roche analyzer was used.</p>
+<p>We included the 19 measured analytes that NHANES supports using from
+this profile, for women and men separately, which gave 114 transferred
+intervals. Healthy individuals were adults aged 20-79 who were not
+pregnant, reported no diabetes, cardiovascular, lung, kidney or current
+liver disease or cancer, and rated their health as good or better. There
+were 1,005 to 1,671 of them per sex, analyte and cycle. Each interval
+ran from the survey-weighted 2.5th to the 97.5th percentile of the
+earlier cycle, and a value exactly on a limit counted as inside. Many
+analytes are reported in rounded values, so an interval had a median of
+4.0% of healthy individuals outside in its own cycle (range 1.1-4.9%).
+We estimated its FPR in the later cycle with a Korn-Graubard confidence
+interval, which adapts the exact binomial interval to the survey design
+<span class="citation" data-cites="korn1998">(Korn and Graubard
+1998)</span>. NHANES publishes equations that convert values between
+analyzers, and we also applied them to the limits where they exist.</p>
+<h3 id="brain-chart-data">2.5 Brain chart data</h3>
+<p>OpenBHB combines brain scans of healthy individuals from ten studies,
+processed with one pipeline <span class="citation"
+data-cites="dufumier2022 holmes2015">(Dufumier et al. 2022; Holmes et
+al. 2015)</span>. Its public parts include 3,984 people. We used three
+measures: total cortical gray matter volume, mean cortical thickness and
+right entorhinal thickness.</p>
+<p>At each of the 7 sites with at least 100 people, we fitted a chart to
+the other studies and applied its 95% interval to that site, which gave
+21 transferred intervals. Charts were generalized additive models for
+location, scale and shape <span class="citation"
+data-cites="rigby2005">(Rigby and Stasinopoulos 2005)</span>, fitted
+with the R package <em>gamlss2</em> <span class="citation"
+data-cites="gamlss2">(Umlauf et al. 2026)</span>. The location and scale
+each had a smooth term for age, a fixed effect of sex and a random
+effect of site. The site effect was set to zero at the new site. People
+outside the 1st to 99th percentile of the chart’s training ages were not
+counted. The main charts used a Box-Cox t distribution, and we repeated
+the analysis with a generalized gamma distribution. Confidence intervals
+for the FPR were Clopper-Pearson.</p>
+<h3 id="statistical-analysis">2.6 Statistical analysis</h3>
+<p>An interval was classified as having <em>doubled</em> its FPR if the
+estimate was at least 10% and its lower 95% confidence limit was above
+5%. It was classified as having <em>halved</em> its FPR if the estimate
+was at most 2.5% and its upper limit was below 5%. For each doubled
+interval, we took the estimated FPR as the true one and calculated how
+many people the best fixed-size procedure needs and how often the
+20-person procedure would reject the interval. Confidence intervals (CI)
+for the median number of people are 95% intervals from 10,000 bootstrap
+samples of analytes or sites.</p>
+<p>We tested three hypotheses. The first and third were that this median
+exceeds 40, the most that the 20-person procedure ever tests, for blood
+tests and for brain charts. Each was supported only if the whole CI lay
+above 40, and needed at least 5 analytes or sites with a doubled
+interval. The second was that the FPRs of blood test intervals deviate
+more from 5% when the laboratory and make of analyzer change than in the
+step before, tested over the 19 analytes with a one-sided Wilcoxon
+signed-rank test.</p>
+<p>The study was pre-registered before any data were opened. A dated
+amendment then added random site effects to the charts, because the plan
+had described the source model incorrectly. It was made before the brain
+data were opened, but after the blood test results were known. The plan
+did not settle two details of the brain chart analysis. Two site numbers
+appear in two studies each, and we treated each number as one site and
+left out both of its studies. We also applied the minimum of 100 people
+before the age limits, which left 50 and 66 people to count at these two
+sites. The brain chart hypothesis was not blind, because we had seen the
+results of an earlier study of the same question in restricted data,
+which also shaped what we expected of the blood tests. The second
+hypothesis had an expected answer, because the published conversion
+equations show which analytes moved. An earlier draft of ours derived
+the same kind of bound for one end of an interval, and compared
+procedures by simulation <span class="citation"
+data-cites="earlierdraft">(mmx76 2026d)</span>. We use none of its
+simulations here. Analyses that were not planned are called
+exploratory.</p>
+<p>The same survey is used in our study of updating laboratory limits
+<span class="citation" data-cites="updatelimits">(mmx76 2026c)</span>,
+and the same brain scans in our study of calibrating brain charts <span
+class="citation" data-cites="calibratecharts">(sci-commons 2026)</span>,
+so the three are not independent. This study analyzed only de-identified
+data that are already public.</p>
+<h2 id="results">3 Results</h2>
+<h3 id="sample-size-requirements">3.1 Sample size requirements</h3>
+<p>With a fixed number of people, at least 164 are needed to detect an
+FPR of 10% with 80% power, and 294 with 95% power (Table 1,
+Supplementary Table S1). Larger errors require fewer, down to 26 people
+at an FPR of 20% (Figure 1a). Intervals that are too wide also require
+large samples. Even if no one falls outside, no fixed-size procedure
+based on the count reaches 80% power with fewer than 55 people.</p>
+<p>The 20-person procedure rejects an interval with an FPR of 10% 13.4%
+of the time with two rounds and 32.3% with one (Figure 1b). The single
+round has higher power but more false rejections, rejecting 7.5% of
+correct intervals against 0.8% with two rounds. A more powerful
+procedure of the same size would offer little improvement: the best one
+detects an FPR of 10% only 24% of the time with 20 people and 38% with
+40.</p>
+<p><strong>Table 1. Sample sizes for verifying a 95% interval, by the
+false positive rate (FPR) to be detected.</strong> Both procedures have
+80% power and are built for the FPR shown. The last column shows how
+often the 20-person procedure, with two rounds, rejects such an
+interval. Supplementary Table S1 gives more rates and procedures.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>FPR to detect</th>
+<th>Fixed sample size</th>
+<th>Sequential, average</th>
+<th>Rejected by the 20-person procedure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.5%</td>
+<td>359</td>
+<td>243</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>7.5%</td>
+<td>565</td>
+<td>338</td>
+<td>4.6%</td>
+</tr>
+<tr>
+<td><strong>10%</strong></td>
+<td><strong>164</strong></td>
+<td><strong>96</strong></td>
+<td><strong>13.4%</strong></td>
+</tr>
+<tr>
+<td>15%</td>
+<td>50</td>
+<td>28</td>
+<td>42.3%</td>
+</tr>
+<tr>
+<td>20%</td>
+<td>26</td>
+<td>15</td>
+<td>70.7%</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<img src="figures/fig1-sample-size.png"
+alt="Figure 1. Sample size and power for verifying a 95% interval. (a) Healthy individuals required for 80% power, by the false positive rate (FPR) at the new setting: a procedure of a fixed size, and the average sizes of two sequential procedures. The solid line is the FPR of a correct interval (5%), and the gray band is the range that the 20-person procedure tests. (b) Probability of rejecting the interval, for the best procedure of 164 people and for the 20-person procedure with one round or two. The vertical dotted line is double the correct FPR, and the horizontal one is 80% power." />
+<figcaption aria-hidden="true"><strong>Figure 1. Sample size and power
+for verifying a 95% interval.</strong> (a) Healthy individuals required
+for 80% power, by the false positive rate (FPR) at the new setting: a
+procedure of a fixed size, and the average sizes of two sequential
+procedures. The solid line is the FPR of a correct interval (5%), and
+the gray band is the range that the 20-person procedure tests. (b)
+Probability of rejecting the interval, for the best procedure of 164
+people and for the 20-person procedure with one round or two. The
+vertical dotted line is double the correct FPR, and the horizontal one
+is 80% power.</figcaption>
+</figure>
+<h3 id="false-positive-rates-of-transferred-blood-test-intervals">3.2
+False positive rates of transferred blood test intervals</h3>
+<p>None of the 76 intervals transferred within one laboratory, on the
+same make of analyzer, had doubled its FPR (Figure 2). After the change
+of laboratory and make of analyzer, 11 of 38 had (Figure 2b). They
+covered 6 of the 19 analytes: alanine and aspartate aminotransferase,
+albumin, bicarbonate, lactate dehydrogenase and sodium (Supplementary
+Table S2). Another 9 of the 114 had halved their FPR, 7 of them without
+a change of laboratory, and the 20-person procedure would almost never
+reject these.</p>
+<p>Deviations from 5% were also larger after that change, with a median
+of 2.6 percentage points against 0.8 in the step before (p = 0.001),
+which supports our second hypothesis. It was also supported without
+people who took prescription medicines and without survey weights.</p>
+<p>For example, the lactate dehydrogenase interval for women was 88-178
+U/L before the change. Afterward, 18.3% of healthy women fell outside
+it, nearly all of them above. The 20-person procedure would reject this
+interval 62% of the time.</p>
+<p>Converting the limits with the published equations corrected most of
+the intervals for which equations existed. These were 8 of the 11
+doubled intervals, and after conversion 6 had an FPR shown to be below
+10%, 1 was still doubled and 1 was undecided. The other 3, for
+bicarbonate and sodium, had no equation because NHANES recommends no
+adjustment for them. Conversion could also increase error: in the last
+step, where no interval had doubled, it raised the FPR for alanine
+aminotransferase in women from 6.4% to 15.3%. This analyte is reported
+in whole numbers, and conversion moved its lower limit from 8 to 9.2,
+past two common values.</p>
+<figure>
+<img src="figures/fig2-blood-tests.png"
+alt="Figure 2. False positive rates of transferred blood test intervals. Each interval was transferred from one survey cycle to the next: (a) from 2013-2014 to 2015-2016, (b) from 2015-2016 to 2017-2018 and (c) from 2017-2018 to August 2021-August 2023. Bars are 95% confidence intervals. The solid line is the 5% target and the dotted line is double the target. Colors show the intervals that had doubled or halved their rate, as defined in Section 2.6." />
+<figcaption aria-hidden="true"><strong>Figure 2. False positive rates of
+transferred blood test intervals.</strong> Each interval was transferred
+from one survey cycle to the next: (a) from 2013-2014 to 2015-2016, (b)
+from 2015-2016 to 2017-2018 and (c) from 2017-2018 to August 2021-August
+2023. Bars are 95% confidence intervals. The solid line is the 5% target
+and the dotted line is double the target. Colors show the intervals that
+had doubled or halved their rate, as defined in Section
+2.6.</figcaption>
+</figure>
+<h3 id="false-positive-rates-of-transferred-brain-chart-intervals">3.3
+False positive rates of transferred brain chart intervals</h3>
+<p>At a new site, 9 of 21 brain chart intervals had doubled their FPR,
+at 5 of the 7 sites (Figure 3, Supplementary Table S3). Four had an FPR
+shown to be below 10%, and 8 were undecided.</p>
+<figure>
+<img src="figures/fig3-brain-charts.png"
+alt="Figure 3. False positive rates of transferred brain chart intervals. Each row is an imaging site that was left out of the chart, with the number of people within the chart’s age limits. Bars are 95% confidence intervals. The solid line is the 5% target and the dotted line is double the target." />
+<figcaption aria-hidden="true"><strong>Figure 3. False positive rates of
+transferred brain chart intervals.</strong> Each row is an imaging site
+that was left out of the chart, with the number of people within the
+chart’s age limits. Bars are 95% confidence intervals. The solid line is
+the 5% target and the dotted line is double the target.</figcaption>
+</figure>
+<h3
+id="verification-of-the-intervals-that-had-doubled-their-false-positive-rate">3.4
+Verification of the intervals that had doubled their false positive
+rate</h3>
+<p>With two rounds, the 20-person procedure would reject the doubled
+blood test intervals 52% of the time on average, and the doubled brain
+charts 40% of the time (Figure 4b, Supplementary Table S4). With one
+round, it would reject 66% and 56%. It rarely rejected intervals with an
+FPR shown to be below 10%: 0.9% of the time for blood tests and 0.4% for
+brain charts with two rounds, and 7% and 3% with one.</p>
+<p>For blood tests, the best fixed-size procedure needs a median of 40
+people (CI 29-54). This is exactly the most that the 20-person procedure
+ever tests, so our first hypothesis was inconclusive (Figure 4a). It
+stayed inconclusive without people who took prescription medicines (47,
+CI 28-56) and without survey weights (70, CI 40-113). Intervals that had
+not doubled would require far more people (Supplementary Table S5).</p>
+<p>For brain charts, the median was 61 people (CI 46-124), which
+supports our third hypothesis, but this rests on three choices. With
+generalized gamma charts the median was 60 (CI 30-86), and with each
+study’s part of a shared site number treated as its own site, an
+analysis that was not planned, it was 62 (CI 35-118). Both are
+inconclusive. Exactly 5 sites had a doubled interval, the fewest that
+the hypothesis allowed, and one of them was a site with 50 people left
+after the age limits. If the minimum of 100 people applied after the age
+limits, that site would drop out and the hypothesis could not be
+tested.</p>
+<figure>
+<img src="figures/fig4-doubled-intervals.png"
+alt="Figure 4. Sample size and power for the intervals that had doubled their false positive rate (FPR). Each dot is one interval, 11 for blood tests and 9 for brain charts. (a) Healthy individuals required by each procedure, with 80% power unless stated. Sequential sizes are averages, and the sequential procedure with no FPR specified also stops when it verifies the interval. Numbers on the right are medians. (b) Probability of rejecting each interval. Numbers on the right are means." />
+<figcaption aria-hidden="true"><strong>Figure 4. Sample size and power
+for the intervals that had doubled their false positive rate
+(FPR).</strong> Each dot is one interval, 11 for blood tests and 9 for
+brain charts. (a) Healthy individuals required by each procedure, with
+80% power unless stated. Sequential sizes are averages, and the
+sequential procedure with no FPR specified also stops when it verifies
+the interval. Numbers on the right are medians. (b) Probability of
+rejecting each interval. Numbers on the right are means.</figcaption>
+</figure>
+<h3 id="sequential-procedures-1">3.5 Sequential procedures</h3>
+<p>If the incorrect FPR is specified beforehand, a sequential procedure
+needs about 40% fewer people on average: 96 instead of 164 when the FPR
+is 10%, and 82 when the interval is correct. For the doubled intervals,
+the medians were 24 instead of 40 for blood tests and 34 instead of 61
+for brain charts (Figure 4a). These are averages, and at an FPR of 10%
+about 1 run in 7 requires more people than the fixed-size procedure. For
+an FPR between the two rates the average is higher, up to 121 people at
+7.5%.</p>
+<p>If no FPR is specified, the procedure can both reject and verify, and
+it verified a correct interval 99% of the time after an average of 215
+people. However, it no longer reduces the sample size. For the doubled
+intervals it needed a median of 63 people instead of 55 for blood tests
+and 88 instead of 79 for brain charts, and it had at least a 97% chance
+of rejecting each one, against 80% for the fixed-size procedure. The
+comparison with fixed-size procedures on the real intervals is
+exploratory.</p>
+<h3 id="failures-at-one-end-of-the-interval">3.6 Failures at one end of
+the interval</h3>
+<p>Each end of a correct interval has 2.5% of healthy individuals beyond
+it. In 9 of the 114 blood test intervals and 5 of the 21 brain charts,
+one end had clearly doubled this rate although the total had not doubled
+(8 with generalized gamma charts; Supplementary Figure S1).
+Distinguishing 5% from 2.5% at one end requires at least 336 people if
+the end is specified in advance, and 423 if both are tested.</p>
+<p>In an exploratory analysis, detecting the failed end of these
+intervals took a median of 217 people for blood tests and 127 for brain
+charts when both ends were tested (Supplementary Table S6).</p>
+<h2 id="discussion">4 Discussion</h2>
+<p>We determined the sample sizes required to verify a transferred
+reference interval by counting the healthy individuals outside it.
+Detecting an FPR of 10% requires at least 164 people with a fixed-size
+procedure and an average of 96 with a sequential one. Many errors in
+practice were larger than that and could be detected with smaller
+samples: 40 people would give the best procedure 80% power for 6 of the
+11 incorrect blood test intervals but only 2 of the 9 incorrect brain
+charts. The 20-person procedure would have rejected about half of these
+intervals with two rounds, and about 6 in 10 with one. Its power is
+limited by the number of people and not by the rule for judging the
+count, so a larger sample is the way to improve it.</p>
+<p>These results extend earlier work on the low power of the 20-person
+procedure <span class="citation"
+data-cites="goossens2014 beck2026 hoffmann2026">(Goossens et al. 2014;
+Beck et al. 2026; Hoffmann et al. 2026)</span>, and at an FPR of 20% our
+calculation gives the same rejection rate of 71% as earlier simulations
+<span class="citation" data-cites="beck2026">(Beck et al. 2026)</span>.
+What we add is the smallest sample that counting allows, and evidence on
+the size of the errors in transferred intervals. The bound is a standard
+result about binomial counts, applied to this question. Appendix A of
+the CLSI guideline (EP28-A3c) also covers how well statistical tests
+detect an incorrect interval <span class="citation"
+data-cites="clsi2010">(Clinical and Laboratory Standards Institute
+2010)</span>. We have not read that appendix, because only an excerpt of
+the guideline is public, so part of our calculation may already be
+there.</p>
+<p>Within one laboratory, no blood test interval doubled its FPR from
+one survey cycle to the next, even with a newer analyzer, although some
+became too wide. Doubling came with a new laboratory and make of
+analyzer, and with new imaging sites. These changes are known in
+advance, so laboratories and imaging sites can plan verification around
+them.</p>
+<p>In every doubled interval, most people outside were at one end, as
+they would be if the whole distribution had shifted. A procedure that
+uses the measured values can detect a shift with far fewer people. For a
+normal measure with a known mean and standard deviation, a shift that
+raises the FPR to 10% can be detected with 83% power in 20 people. Such
+a procedure needs more than the two limits that laboratories usually
+transfer, and one designed for shifts can miss other changes. We did not
+test it on real intervals.</p>
+<p>We suggest the following for laboratories and imaging sites.</p>
+<ul>
+<li><strong>Choose the sample size from the smallest error that
+matters</strong> (Table 1). Without randomization, testing 191 people
+and rejecting the interval when 16 or more fall outside has 80% power
+for an FPR of 10%.</li>
+<li><strong>Consider sequential testing where it is practical.</strong>
+The same comparison then requires about 80 to 120 people on average, and
+sometimes many more. Supplementary Section S2 gives the rule.</li>
+<li><strong>Prioritize verification after a change of laboratory,
+analyzer make or imaging site.</strong> Convert the limits if a
+comparison between the two methods is available, and verify the
+converted interval too, above all for analytes reported in coarse
+units.</li>
+<li><strong>Treat the 20-person procedure as a screen for large errors
+only.</strong> With two rounds it rejects 13% of intervals with an FPR
+of 10%. A rejection is informative, because fewer than 1% of correct
+intervals are rejected.</li>
+</ul>
+<p>Alternatives exist when few healthy individuals are available.
+Procedures that use routine patient results need no healthy volunteers
+and can reject intervals that are too wide <span class="citation"
+data-cites="beck2026 hoffmann2026">(Beck et al. 2026; Hoffmann et al.
+2026)</span>. Calibration moves the interval toward local people whether
+or not it was incorrect, and we study how many people that takes in
+companion papers <span class="citation"
+data-cites="updatelimits calibratecharts">(mmx76 2026c; sci-commons
+2026)</span>.</p>
+<p>There are several limitations. First, all 11 doubled blood test
+intervals come from one change of laboratory and cover 6 analytes, and
+another change could look different. Second, we treated each estimated
+FPR as the true one. Intervals classed as doubled probably include some
+whose FPR was overestimated, so the number of people needed may be
+larger than we report. Third, the brain chart result rests on 5 of only
+7 imaging sites, the fewest that the hypothesis allowed, and depended on
+the choices described above. Fourth, an interval can be incorrect for a
+subgroup, such as an age range, while its overall FPR is 5%, and we did
+not study this. Fifth, we judged one interval at a time, while a
+laboratory verifies many. How red flags add up over a whole panel of
+tests is the subject of a separate plan <span class="citation"
+data-cites="panelplan">(mmx76 2026a)</span>.</p>
+<p>Altogether, reference intervals can be verified by counting local
+healthy individuals outside them, provided that the sample size matches
+the error that matters. A laboratory or imaging site that wants to rule
+out a doubled FPR in this way should plan for 200 to 300 people, or for
+fewer on average with a sequential procedure. A sample of 20 can detect
+large errors, but an interval that is not rejected may still be
+incorrect.</p>
+<h2 id="data-and-code-availability">Data and Code Availability</h2>
+<p>NHANES data are openly available from the National Center for Health
+Statistics at https://wwwn.cdc.gov/nchs/nhanes/. OpenBHB is openly
+available at https://huggingface.co/datasets/benoit-dufumier/openBHB
+under CC BY-NC-SA 3.0 and the terms of its source studies. The <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0007-verify-reference-interval/PREREGISTRATION.md">pre-registration</a>
+(P-0007), its amendment, the analysis code and summary tables are in the
+folder projects/mmx76/P-0007-verify-reference-interval at
+https://github.com/sci-commons/public-test. No data from individual
+people are shared. Figures and tables with brain chart results derive
+from OpenBHB and carry its license, and the Open Access Data Use Terms
+of the Brain Genomics Superstruct Project also apply to them.</p>
+<h2 id="use-of-ai">Use of AI</h2>
+<p>An AI system (Claude) wrote the plan, code, analyses, figures and
+this text at the direction of a person. That person chose the question,
+the comparison of 5% with 10%, its extension to other rates and to
+sequential tests, the two datasets and the chart types. They also
+decided that charts should have random site effects, approved the plan
+before the data were opened, and asked for the results at each end.
+Separate code recomputed the sample sizes and the blood test results,
+and other software refitted the brain charts (Supplementary Section S1).
+The CLSI documents were read only in the publisher’s public excerpts,
+without Appendix A of EP28-A3c, and the review by Hoffmann and
+colleagues only as its abstract. No person has yet verified the
+numbers.</p>
+<h2 id="acknowledgements">Acknowledgements</h2>
+<p>Data were provided in part by the Brain Genomics Superstruct Project
+of Harvard University and the Massachusetts General Hospital, (Principal
+Investigators: Randy Buckner, Joshua Roffman, and Jordan Smoller), with
+support from the Center for Brain Science Neuroinformatics Research
+Group, the Athinoula A. Martinos Center for Biomedical Imaging, and the
+Center for Human Genetic Research. 20 individual investigators at
+Harvard and MGH generously contributed data to the overall project <span
+class="citation" data-cites="holmes2015">(Holmes et al.
+2015)</span>.</p>
+<h2 id="appendix-a.-derivation-of-the-sample-size-bounds">Appendix A.
+Derivation of the sample size bounds</h2>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+be the population in which the interval is correct, so that a proportion
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>0</mn></msub><mo>=</mo><mn>5</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">p_0 = 5\%</annotation></semantics></math>
+falls outside. For another rate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mn>1</mn></msub><annotation encoding="application/x-tex">p_1</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+be the population that draws from the part of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+outside the interval with probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mn>1</mn></msub><annotation encoding="application/x-tex">p_1</annotation></semantics></math>
+and from the part inside it otherwise.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+has an FPR of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mn>1</mn></msub><annotation encoding="application/x-tex">p_1</annotation></semantics></math>,
+and differs from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+in nothing else.</p>
+<p><strong>Sufficiency of the count.</strong> The density of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+relative to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mi>/</mi><msub><mi>p</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">p_1/p_0</annotation></semantics></math>
+outside the interval and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1-p_1)/(1-p_0)</annotation></semantics></math>
+inside it. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+independent people with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+outside, the likelihood ratio is therefore</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>n</mi></msub><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msub><mi>p</mi><mn>1</mn></msub><msub><mi>p</mi><mn>0</mn></msub></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>S</mi></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msub><mi>p</mi><mn>1</mn></msub></mrow><mrow><mn>1</mn><mo>−</mo><msub><mi>p</mi><mn>0</mn></msub></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>n</mi><mo>−</mo><mi>S</mi></mrow></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">
+L_n = \left(\frac{p_1}{p_0}\right)^{S} \left(\frac{1-p_1}{1-p_0}\right)^{n-S},
+</annotation></semantics></math></p>
+<p>which depends on the measured values only through
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>.</p>
+<p><strong>Fixed size.</strong> Take any procedure that rejects a
+correct interval at most 5% of the time, whatever it does with the
+measured values. It is a test of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+against
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+at the 5% level, so by the Neyman-Pearson lemma its power against
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+is at most that of the test that rejects for extreme values of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>n</mi></msub><annotation encoding="application/x-tex">L_n</annotation></semantics></math>,
+and hence of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>.
+This is the best fixed-size procedure of Section 2.2, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+binomial. A procedure that detects every population with an FPR of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mn>1</mn></msub><annotation encoding="application/x-tex">p_1</annotation></semantics></math>
+must detect
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>,
+and so needs at least as many people. A procedure that detects only some
+of them, such as a shift of the whole distribution, can need fewer.</p>
+<p><strong>Sequential.</strong> Let a sequential procedure stop after
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+people, reject a correct interval with probability at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+and accept
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+with probability at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>+</mo><mi>β</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\alpha + \beta &lt; 1</annotation></semantics></math>.
+Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>a</mi><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mi>/</mi><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\mathrm{kl}(a,b) = a\log(a/b) + (1-a)\log\{(1-a)/(1-b)\}</annotation></semantics></math>.
+By Wald’s identity the average of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi>log</mi><mo>&#8289;</mo></mrow><msub><mi>L</mi><mi>N</mi></msub></mrow><annotation encoding="application/x-tex">\log L_N</annotation></semantics></math>
+under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>Q</mi></msub><mo stretchy="false" form="prefix">[</mo><mi>N</mi><mo stretchy="false" form="postfix">]</mo><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mn>1</mn></msub><mo>,</mo><msub><mi>p</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">E_Q[N]\,\mathrm{kl}(p_1,p_0)</annotation></semantics></math>,
+and it is at least the divergence between the two distributions of the
+final decision, so</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>Q</mi></msub><mo stretchy="false" form="prefix">[</mo><mi>N</mi><mo stretchy="false" form="postfix">]</mo><mo>≥</mo><mfrac><mrow><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>β</mi><mo>,</mo><mspace width="0.167em"></mspace><mi>α</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mn>1</mn></msub><mo>,</mo><mspace width="0.167em"></mspace><msub><mi>p</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mspace width="2.0em"></mspace><mtext mathvariant="normal">and</mtext><mspace width="2.0em"></mspace><msub><mi>E</mi><mi>P</mi></msub><mo stretchy="false" form="prefix">[</mo><mi>N</mi><mo stretchy="false" form="postfix">]</mo><mo>≥</mo><mfrac><mrow><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mo>,</mo><mspace width="0.167em"></mspace><mn>1</mn><mo>−</mo><mi>β</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mn>0</mn></msub><mo>,</mo><mspace width="0.167em"></mspace><msub><mi>p</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+E_{Q}[N] \ge \frac{\mathrm{kl}(1-\beta,\,\alpha)}{\mathrm{kl}(p_1,\,p_0)}
+\qquad \text{and} \qquad
+E_{P}[N] \ge \frac{\mathrm{kl}(\alpha,\,1-\beta)}{\mathrm{kl}(p_0,\,p_1)}.
+</annotation></semantics></math></p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mn>10</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">p_1 = 10\%</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>5</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\alpha = 5\%</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>20</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\beta = 20\%</annotation></semantics></math>,
+these floors are 92 people if the interval is incorrect and 80 if it is
+correct. The sequential procedure in Table 1 needs 96 and 82, and the
+best limits we found need 93 and 81. A procedure that specifies no rate
+and is certain to reject an incorrect interval in the end has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\beta = 0</annotation></semantics></math>,
+and the first floor becomes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mn>1</mn></msub><mo>,</mo><msub><mi>p</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\log(1/\alpha)/\mathrm{kl}(p_1,p_0)</annotation></semantics></math>,
+or 145 people at 10% <span class="citation"
+data-cites="agrawal2025">(Agrawal, Ram, and Ramdas 2025)</span>. No
+single procedure reaches this floor at every rate close to 5% <span
+class="citation" data-cites="agrawal2025">(Agrawal, Ram, and Ramdas
+2025)</span>, and ours needs 233.</p>
+<h2 id="supplementary-material">Supplementary Material</h2>
+<h3 id="s1.-verification-of-the-numerical-results">S1. Verification of
+the numerical results</h3>
+<p>Separate code in R rebuilt the blood test results from the public
+survey files. Separate code in Python later did the same, and also
+rebuilt the results without people taking medicines, without weights and
+after conversion, with the conversion equations read from the survey’s
+web pages. Both matched all 114 FPRs, their classes and the verdicts on
+the first two hypotheses. After conversion only 2 analytes still had a
+doubled interval, too few to test the first hypothesis there.</p>
+<p>The fixed sample sizes and rejection rates in Table 1 and
+Supplementary Table S1 were recomputed with separate code and matched
+exactly. Simulations of 20,000 runs at five of the rates agreed with the
+averages of the sequential procedure with no FPR specified, and with its
+results for a correct interval. The averages of the sequential procedure
+with a specified FPR depend slightly on how finely its limits are
+searched. A finer search lowered them by at most 4 people, to 93 at an
+FPR of 10% and 334 at 7.5%, and the registered plan, which used a
+coarser one, gave values up to 5 people away from those here.</p>
+<p>The brain charts were refitted with the original <em>gamlss</em>
+software. The median number of people needed was 67 (CI 43-108), with
+the same verdict, and 18 of the 21 intervals fell in the same class.</p>
+<h3 id="s2.-decision-rules-for-laboratories">S2. Decision rules for
+laboratories</h3>
+<p><strong>Fixed size.</strong> In practice, the decision would not be
+randomized. Without randomization, power rises and falls as people are
+added. For an FPR of 10%, it first reaches 80% at 169 people, rejecting
+when 14 or more fall outside, and stays above 80% from 191 people,
+rejecting when 16 or more do.</p>
+<p><strong>Sequential.</strong> To distinguish an FPR of 10% from 5%,
+count the people outside,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>,
+after each person
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.
+Reject the interval as soon as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>≥</mo><mn>3.48</mn><mo>+</mo><mn>0.0724</mn><mspace width="0.167em"></mspace><mi>n</mi></mrow><annotation encoding="application/x-tex">S \ge 3.48 + 0.0724\,n</annotation></semantics></math>,
+and accept it as soon as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>≤</mo><mn>0.0724</mn><mspace width="0.167em"></mspace><mi>n</mi><mo>−</mo><mn>2.07</mn></mrow><annotation encoding="application/x-tex">S \le 0.0724\,n - 2.07</annotation></semantics></math>.
+The earliest possible decisions are to reject after 4 people with 4
+outside, and to accept after 29 with none. This rule rejects a correct
+interval 4.7% of the time and one with an FPR of 10% 80.2% of the time,
+after an average of 82 and 96 people. About 1 run in 5 requires more
+than 112 people for a correct interval, and more than 141 for one with
+an FPR of 10%.</p>
+<h3 id="s3.-supplementary-figure-and-tables">S3. Supplementary figure
+and tables</h3>
+<figure>
+<img src="figures/figS1-two-ends.png"
+alt="Figure S1. False positive rates at the two ends of each interval. Each dot is one interval. Solid lines are the target of 2.5% at each end, and dotted lines are double the target." />
+<figcaption aria-hidden="true"><strong>Figure S1. False positive rates
+at the two ends of each interval.</strong> Each dot is one interval.
+Solid lines are the target of 2.5% at each end, and dotted lines are
+double the target.</figcaption>
+</figure>
+<p><strong>Table S1. Sample sizes required to distinguish a false
+positive rate (FPR) of 5% from other rates.</strong> Sequential columns
+give averages when the FPR is the one shown. “Specified” means that the
+procedure is built for that FPR beforehand. Power is 80% unless stated,
+and the sequential procedure with no FPR specified runs here until it
+rejects. The last two columns show how often the 20-person procedure
+rejects the interval.</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>True FPR</th>
+<th>Fixed, specified</th>
+<th>Fixed, specified, 95% power</th>
+<th>Fixed, not specified</th>
+<th>Sequential, specified</th>
+<th>Sequential, not specified</th>
+<th>20-person procedure, two rounds</th>
+<th>20-person procedure, one round</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1%</td>
+<td>113</td>
+<td>175</td>
+<td>135</td>
+<td>80</td>
+<td>160</td>
+<td>0.0%</td>
+<td>0.1%</td>
+</tr>
+<tr>
+<td>2.5%</td>
+<td>359</td>
+<td>611</td>
+<td>454</td>
+<td>243</td>
+<td>498</td>
+<td>0.0%</td>
+<td>1.3%</td>
+</tr>
+<tr>
+<td>7.5%</td>
+<td>565</td>
+<td>1,007</td>
+<td>725</td>
+<td>338</td>
+<td>837</td>
+<td>4.6%</td>
+<td>18.6%</td>
+</tr>
+<tr>
+<td><strong>10%</strong></td>
+<td><strong>164</strong></td>
+<td><strong>294</strong></td>
+<td><strong>211</strong></td>
+<td><strong>96</strong></td>
+<td><strong>233</strong></td>
+<td><strong>13.4%</strong></td>
+<td><strong>32.3%</strong></td>
+</tr>
+<tr>
+<td>12.5%</td>
+<td>80</td>
+<td>148</td>
+<td>106</td>
+<td>46</td>
+<td>118</td>
+<td>26.7%</td>
+<td>46.5%</td>
+</tr>
+<tr>
+<td>15%</td>
+<td>50</td>
+<td>92</td>
+<td>66</td>
+<td>28</td>
+<td>75</td>
+<td>42.3%</td>
+<td>59.5%</td>
+</tr>
+<tr>
+<td>20%</td>
+<td>26</td>
+<td>49</td>
+<td>37</td>
+<td>15</td>
+<td>42</td>
+<td>70.7%</td>
+<td>79.4%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table S2. Blood test intervals that had doubled their
+FPR.</strong> All were transferred from 2015-2016 for 2017-2018.
+Brackets hold 95% confidence intervals. Limits are in the units NHANES
+reports: U/L for the enzymes, g/dL for albumin and mmol/L for
+bicarbonate and sodium. People needed are for the best fixed-size
+procedure with 80% power.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Analyte</th>
+<th>Sex</th>
+<th>Interval</th>
+<th>FPR</th>
+<th>People needed</th>
+<th>Rejected by the 20-person procedure, two rounds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alanine aminotransferase</td>
+<td>Women</td>
+<td>10-50</td>
+<td>11.4% (9.1-14.1)</td>
+<td>105</td>
+<td>21%</td>
+</tr>
+<tr>
+<td>Alanine aminotransferase</td>
+<td>Men</td>
+<td>14-73</td>
+<td>14.4% (11.4-17.8)</td>
+<td>54</td>
+<td>38%</td>
+</tr>
+<tr>
+<td>Albumin</td>
+<td>Women</td>
+<td>3.8-4.9</td>
+<td>15.9% (12.0-20.4)</td>
+<td>44</td>
+<td>48%</td>
+</tr>
+<tr>
+<td>Albumin</td>
+<td>Men</td>
+<td>4-5.1</td>
+<td>17.0% (11.7-23.5)</td>
+<td>38</td>
+<td>55%</td>
+</tr>
+<tr>
+<td>Aspartate aminotransferase</td>
+<td>Women</td>
+<td>15-42</td>
+<td>22.4% (18.7-26.4)</td>
+<td>22</td>
+<td>80%</td>
+</tr>
+<tr>
+<td>Aspartate aminotransferase</td>
+<td>Men</td>
+<td>17-54</td>
+<td>16.0% (12.3-20.1)</td>
+<td>44</td>
+<td>48%</td>
+</tr>
+<tr>
+<td>Bicarbonate</td>
+<td>Men</td>
+<td>20-28</td>
+<td>16.2% (10.2-23.9)</td>
+<td>40</td>
+<td>50%</td>
+</tr>
+<tr>
+<td>Lactate dehydrogenase</td>
+<td>Women</td>
+<td>88-178</td>
+<td>18.3% (14.9-22.1)</td>
+<td>33</td>
+<td>62%</td>
+</tr>
+<tr>
+<td>Lactate dehydrogenase</td>
+<td>Men</td>
+<td>89-181</td>
+<td>13.8% (9.9-18.4)</td>
+<td>63</td>
+<td>34%</td>
+</tr>
+<tr>
+<td>Sodium</td>
+<td>Women</td>
+<td>135-142</td>
+<td>18.7% (11.2-28.6)</td>
+<td>29</td>
+<td>64%</td>
+</tr>
+<tr>
+<td>Sodium</td>
+<td>Men</td>
+<td>135-142</td>
+<td>21.0% (12.9-31.3)</td>
+<td>24</td>
+<td>75%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table S3. Brain chart intervals at each site.</strong>
+Box-Cox t charts. Site numbers are those of OpenBHB, and people are
+those within the chart’s age limits. Brackets hold 95% confidence
+intervals. An interval is close enough if its upper confidence limit is
+below 10%, and undecided if it is neither that nor doubled.</p>
+<table>
+<thead>
+<tr>
+<th>Site</th>
+<th>Measure</th>
+<th>People</th>
+<th>FPR (95% CI)</th>
+<th>Class</th>
+<th>People needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>Gray matter volume</td>
+<td>277</td>
+<td>10.8% (7.4-15.1)</td>
+<td>Doubled</td>
+<td>124</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Mean thickness</td>
+<td>277</td>
+<td>11.9% (8.3-16.3)</td>
+<td>Doubled</td>
+<td>93</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Entorhinal thickness</td>
+<td>277</td>
+<td>2.9% (1.3-5.6)</td>
+<td>Close enough</td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Gray matter volume</td>
+<td>957</td>
+<td>15.6% (13.3-18.0)</td>
+<td>Doubled</td>
+<td>47</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Mean thickness</td>
+<td>957</td>
+<td>12.3% (10.3-14.6)</td>
+<td>Doubled</td>
+<td>84</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Entorhinal thickness</td>
+<td>957</td>
+<td>5.6% (4.3-7.3)</td>
+<td>Close enough</td>
+<td></td>
+</tr>
+<tr>
+<td>30</td>
+<td>Gray matter volume</td>
+<td>50</td>
+<td>24.0% (13.1-38.2)</td>
+<td>Doubled</td>
+<td>17</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Mean thickness</td>
+<td>50</td>
+<td>14.0% (5.8-26.7)</td>
+<td>Doubled</td>
+<td>61</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Entorhinal thickness</td>
+<td>50</td>
+<td>12.0% (4.5-24.3)</td>
+<td>Undecided</td>
+<td></td>
+</tr>
+<tr>
+<td>36</td>
+<td>Gray matter volume</td>
+<td>444</td>
+<td>9.2% (6.7-12.3)</td>
+<td>Undecided</td>
+<td></td>
+</tr>
+<tr>
+<td>36</td>
+<td>Mean thickness</td>
+<td>444</td>
+<td>10.6% (7.9-13.8)</td>
+<td>Doubled</td>
+<td>135</td>
+</tr>
+<tr>
+<td>36</td>
+<td>Entorhinal thickness</td>
+<td>444</td>
+<td>7.2% (5.0-10.0)</td>
+<td>Undecided</td>
+<td></td>
+</tr>
+<tr>
+<td>38</td>
+<td>Gray matter volume</td>
+<td>235</td>
+<td>8.1% (4.9-12.3)</td>
+<td>Undecided</td>
+<td></td>
+</tr>
+<tr>
+<td>38</td>
+<td>Mean thickness</td>
+<td>235</td>
+<td>2.6% (0.9-5.5)</td>
+<td>Close enough</td>
+<td></td>
+</tr>
+<tr>
+<td>38</td>
+<td>Entorhinal thickness</td>
+<td>235</td>
+<td>9.4% (6.0-13.8)</td>
+<td>Undecided</td>
+<td></td>
+</tr>
+<tr>
+<td>41</td>
+<td>Gray matter volume</td>
+<td>66</td>
+<td>9.1% (3.4-18.7)</td>
+<td>Undecided</td>
+<td></td>
+</tr>
+<tr>
+<td>41</td>
+<td>Mean thickness</td>
+<td>66</td>
+<td>6.1% (1.7-14.8)</td>
+<td>Undecided</td>
+<td></td>
+</tr>
+<tr>
+<td>41</td>
+<td>Entorhinal thickness</td>
+<td>66</td>
+<td>1.5% (0.0-8.2)</td>
+<td>Close enough</td>
+<td></td>
+</tr>
+<tr>
+<td>55</td>
+<td>Gray matter volume</td>
+<td>166</td>
+<td>15.7% (10.5-22.1)</td>
+<td>Doubled</td>
+<td>46</td>
+</tr>
+<tr>
+<td>55</td>
+<td>Mean thickness</td>
+<td>166</td>
+<td>18.1% (12.5-24.8)</td>
+<td>Doubled</td>
+<td>34</td>
+</tr>
+<tr>
+<td>55</td>
+<td>Entorhinal thickness</td>
+<td>166</td>
+<td>7.2% (3.8-12.3)</td>
+<td>Undecided</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table S4. Sample size requirements and probabilities of
+rejection for the intervals that had doubled their FPR.</strong> Values
+are medians with ranges, except the last two rows, which are averages.
+The fixed-size procedures have 80% power unless stated. The sequential
+procedure with no FPR specified also stops when it verifies the
+interval. FPR, false positive rate.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Blood tests</th>
+<th>Brain charts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Doubled intervals</td>
+<td>11 of 114</td>
+<td>9 of 21</td>
+</tr>
+<tr>
+<td>Estimated FPR</td>
+<td>16.2% (11.4-22.4)</td>
+<td>14.0% (10.6-24.0)</td>
+</tr>
+<tr>
+<td>People needed, fixed, FPR specified</td>
+<td>40 (22-105)</td>
+<td>61 (17-135)</td>
+</tr>
+<tr>
+<td>People needed, fixed, FPR specified, 95% power</td>
+<td>77 (38-188)</td>
+<td>108 (34-243)</td>
+</tr>
+<tr>
+<td>People needed, fixed, FPR not specified</td>
+<td>55 (29-136)</td>
+<td>79 (26-176)</td>
+</tr>
+<tr>
+<td>Average people needed, sequential, FPR specified</td>
+<td>24 (11-61)</td>
+<td>34 (10-77)</td>
+</tr>
+<tr>
+<td>Average people needed, sequential, FPR not specified</td>
+<td>63 (34-148)</td>
+<td>88 (30-186)</td>
+</tr>
+<tr>
+<td>Rejected by the 20-person procedure, two rounds</td>
+<td>52%</td>
+<td>40%</td>
+</tr>
+<tr>
+<td>Rejected by the 20-person procedure, one round</td>
+<td>66%</td>
+<td>56%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table S5. Sample sizes required to detect the error, by class
+of interval.</strong> Medians with ranges, for the best fixed-size
+procedure with 80% power. An interval with an FPR close to 5% has
+nothing to detect, so some have no limit.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Class</th>
+<th>Blood tests: intervals</th>
+<th>Blood tests: people</th>
+<th>Brain charts: intervals</th>
+<th>Brain charts: people</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Doubled</td>
+<td>11</td>
+<td>40 (22-105)</td>
+<td>9</td>
+<td>61 (17-135)</td>
+</tr>
+<tr>
+<td>Halved</td>
+<td>9</td>
+<td>231 (119-330)</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>Undecided</td>
+<td>5</td>
+<td>240 (167-433)</td>
+<td>8</td>
+<td>307 (92-2,839)</td>
+</tr>
+<tr>
+<td>Close enough</td>
+<td>89</td>
+<td>2,471 (363-no limit)</td>
+<td>4</td>
+<td>455 (160-7,493)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table S6. Sample sizes required to detect a failure at one
+end of an interval (exploratory).</strong> Medians with ranges, for the
+best fixed-size procedure with 80% power.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Intervals</th>
+<th>End known beforehand</th>
+<th>Both ends checked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blood tests, total also doubled</td>
+<td>11</td>
+<td>24 (14-58)</td>
+<td>29 (19-75)</td>
+</tr>
+<tr>
+<td>Blood tests, one end only</td>
+<td>9</td>
+<td>176 (70-304)</td>
+<td>217 (85-385)</td>
+</tr>
+<tr>
+<td>Brain charts, total also doubled</td>
+<td>9</td>
+<td>37 (12-80)</td>
+<td>44 (15-104)</td>
+</tr>
+<tr>
+<td>Brain charts, one end only</td>
+<td>5</td>
+<td>100 (40-186)</td>
+<td>127 (47-237)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent"
+data-entry-spacing="0" role="list">
+<div id="ref-agrawal2025" class="csl-entry" role="listitem">
+Agrawal, Shubhada, Ashwin Ram, and Aaditya Ramdas. 2025. <span>“On
+Stopping Times of Power-One Sequential Tests: Tight Lower and Upper
+Bounds.”</span> arXiv 2504.19952.
+</div>
+<div id="ref-beck2026" class="csl-entry" role="listitem">
+Beck, M., F. Dufey, T. Ammer, A. Schützenmeister, J. Zierk, C. M. Rank,
+and M. Rauh. 2026. <span>“<span>VeRUS</span>: Verification of Reference
+Intervals Based on the Uncertainty of Sampling.”</span> <em>Clinical
+Chemistry and Laboratory Medicine</em> 64 (3): 688–97. <a
+href="https://doi.org/10.1515/cclm-2025-0728">https://doi.org/10.1515/cclm-2025-0728</a>.
+</div>
+<div id="ref-chen2026" class="csl-entry" role="listitem">
+Chen, Andrew A., Jakob Seidlitz, Margaret Gardner, Richard A. I.
+Bethlehem, Lena Dorfschmidt, Eren Kafadar, Andreana Benitez, et al.
+2026. <span>“Calibration of <span>MRI</span>-Based Reference Intervals
+to New Samples.”</span> <em>Imaging Neuroscience</em> 4: IMAG.a.1290. <a
+href="https://doi.org/10.1162/IMAG.a.1290">https://doi.org/10.1162/IMAG.a.1290</a>.
+</div>
+<div id="ref-clsi2010" class="csl-entry" role="listitem">
+Clinical and Laboratory Standards Institute. 2010. <span>“Defining,
+Establishing, and Verifying Reference Intervals in the Clinical
+Laboratory; Approved Guideline, Third Edition
+(<span>EP28-A3c</span>).”</span> <span>Clinical and Laboratory Standards
+Institute</span>.
+</div>
+<div id="ref-clsi2022" class="csl-entry" role="listitem">
+———. 2022. <span>“Verification of Reference Intervals in the Medical
+Laboratory Implementation Guide (<span>EP28IG</span>).”</span>
+<span>Clinical and Laboratory Standards Institute</span>.
+</div>
+<div id="ref-dufumier2022" class="csl-entry" role="listitem">
+Dufumier, B., A. Grigis, J. Victor, C. Ambroise, V. Frouin, and E.
+Duchesnay. 2022. <span>“<span>OpenBHB</span>: A Large-Scale Multi-Site
+Brain <span>MRI</span> Data-Set for Age Prediction and
+Debiasing.”</span> <em>NeuroImage</em> 263: 119637. <a
+href="https://doi.org/10.1016/j.neuroimage.2022.119637">https://doi.org/10.1016/j.neuroimage.2022.119637</a>.
+</div>
+<div id="ref-goossens2014" class="csl-entry" role="listitem">
+Goossens, K., L. A. C. De Grande, T. Keller, S. Weber, and L. M.
+Thienpont. 2014. <span>“Verification of Reference Intervals by the
+<span>C28</span> Protocol: The Alpha Error/Power Trade-Off.”</span>
+<em>Clinica Chimica Acta</em> 436: 18–19. <a
+href="https://doi.org/10.1016/j.cca.2014.04.032">https://doi.org/10.1016/j.cca.2014.04.032</a>.
+</div>
+<div id="ref-hoffmann2026" class="csl-entry" role="listitem">
+Hoffmann, G., I. Trulson, J. Adler, S. Klawitter, S. Holdenrieder, and
+F. Klawonn. 2026. <span>“Indirect Methods for the Verification of
+Reference Intervals in Laboratory Medicine.”</span> <em>Critical Reviews
+in Clinical Laboratory Sciences</em> 63 (8): 796–812. <a
+href="https://doi.org/10.1080/10408363.2026.2687513">https://doi.org/10.1080/10408363.2026.2687513</a>.
+</div>
+<div id="ref-holmes2015" class="csl-entry" role="listitem">
+Holmes, Avram J. et al. 2015. <span>“<span>Brain Genomics Superstruct
+Project</span> Initial Data Release with Structural, Functional, and
+Behavioral Measures.”</span> <em>Scientific Data</em> 2: 150031. <a
+href="https://doi.org/10.1038/sdata.2015.31">https://doi.org/10.1038/sdata.2015.31</a>.
+</div>
+<div id="ref-korn1998" class="csl-entry" role="listitem">
+Korn, E. L., and B. I. Graubard. 1998. <span>“Confidence Intervals for
+Proportions with Small Expected Number of Positive Counts Estimated from
+Survey Data.”</span> <em>Survey Methodology</em> 24 (2): 193–201.
+</div>
+<div id="ref-panelplan" class="csl-entry" role="listitem">
+mmx76. 2026a. <span>“Pre-Registration: After a Panel of Tests, How Do We
+Synthesize Multiple Red Flags?”</span>
+https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0012-panel-false-alarms/PREREGISTRATION.md.
+</div>
+<div id="ref-calibrateplan" class="csl-entry" role="listitem">
+———. 2026b. <span>“Pre-Registration: How Many Samples Does It Take to
+Calibrate a Brain Chart?”</span>
+https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0008-calibrate-brain-chart/PREREGISTRATION.md.
+</div>
+<div id="ref-updatelimits" class="csl-entry" role="listitem">
+———. 2026c. <span>“Results: Should We Continually Update Lab Limits as
+Samples Come In?”</span>
+https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0016-update-lab-limits/RESULTS.md.
+</div>
+<div id="ref-earlierdraft" class="csl-entry" role="listitem">
+———. 2026d. <span>“Verifying a Transferred Reference Interval Takes
+Hundreds of Local Individuals.”</span> Unpublished draft,
+https://github.com/mmx76/public-test/tree/claude/recheck-3-reference-interval/manuscripts/P-0008-reference-interval-verification.
+</div>
+<div id="ref-nhanes" class="csl-entry" role="listitem">
+National Center for Health Statistics. 2024. <span>“National Health and
+Nutrition Examination Survey: Standard Biochemistry Profile,
+Demographics and Questionnaire Files, 2013–2018 and August 2021–August
+2023.”</span> https://wwwn.cdc.gov/nchs/nhanes/.
+</div>
+<div id="ref-ozarda2019" class="csl-entry" role="listitem">
+Ozarda, Yesim, Victoria Higgins, and Khosrow Adeli. 2019.
+<span>“Verification of Reference Intervals in Routine Clinical
+Laboratories: Practical Challenges and Recommendations.”</span>
+<em>Clinical Chemistry and Laboratory Medicine</em> 57 (1): 30–37. <a
+href="https://doi.org/10.1515/cclm-2018-0059">https://doi.org/10.1515/cclm-2018-0059</a>.
+</div>
+<div id="ref-rigby2005" class="csl-entry" role="listitem">
+Rigby, R. A., and D. M. Stasinopoulos. 2005. <span>“Generalized Additive
+Models for Location, Scale and Shape.”</span> <em>Journal of the Royal
+Statistical Society: Series C (Applied Statistics)</em> 54 (3): 507–54.
+<a
+href="https://doi.org/10.1111/j.1467-9876.2005.00510.x">https://doi.org/10.1111/j.1467-9876.2005.00510.x</a>.
+</div>
+<div id="ref-calibratecharts" class="csl-entry" role="listitem">
+sci-commons. 2026. <span>“Brain Charts Can Be Calibrated to a New Site
+with Few Local Controls.”</span>
+https://github.com/sci-commons/public-test/tree/main/manuscripts/P-0008-calibrate-brain-charts-few-controls.
+</div>
+<div id="ref-gamlss2" class="csl-entry" role="listitem">
+Umlauf, Nikolaus, Mikis Stasinopoulos, Robert Rigby, Achim Zeileis, Reto
+Stauffer, Gillian Heller, Fernanda de Bastiani, Thomas Kneib, and
+Andreas Mayr. 2026. <span>“Gamlss2: Flexible Distributional Regression
+Using Generalized Additive Models for Location, Scale, and
+Shape.”</span> https://github.com/gamlss-dev/gamlss2, commit f34c742.
+</div>
+<div id="ref-wald1945" class="csl-entry" role="listitem">
+Wald, A. 1945. <span>“Sequential Tests of Statistical
+Hypotheses.”</span> <em>Annals of Mathematical Statistics</em> 16 (2):
+117–86. <a
+href="https://doi.org/10.1214/aoms/1177731118">https://doi.org/10.1214/aoms/1177731118</a>.
+</div>
+<div id="ref-wald1948" class="csl-entry" role="listitem">
+Wald, A., and J. Wolfowitz. 1948. <span>“Optimum Character of the
+Sequential Probability Ratio Test.”</span> <em>Annals of Mathematical
+Statistics</em> 19 (3): 326–39. <a
+href="https://doi.org/10.1214/aoms/1177730197">https://doi.org/10.1214/aoms/1177730197</a>.
+</div>
+</div>
+<p><a
+href="https://github.com/sci-commons/public-test/commits/main/manuscripts/P-0007-verify-transferred-reference-intervals/manuscript.md">Recent
+changes to this text</a>: every edit, who made it and when.</p>
+</body>
+</html>

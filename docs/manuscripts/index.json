@@ -108,6 +108,29 @@
     "manuscript.pdf"
    ],
    "built": []
+  },
+  {
+   "name": "P-0007-verify-transferred-reference-intervals",
+   "title": "Sample size requirements for verifying transferred reference intervals in laboratory medicine and neuroimaging",
+   "category": "Pending human review",
+   "question": "P-0007",
+   "versions": [],
+   "written": "AI-written",
+   "discussion": "",
+   "discussions": [],
+   "reviewers": [],
+   "date": "",
+   "venue": "",
+   "link": "",
+   "badges": [],
+   "started": "2026-12-24T05:26:39Z",
+   "updated": "2026-12-24T05:26:39Z",
+   "files": [
+    "index.html",
+    "manuscript.docx",
+    "manuscript.pdf"
+   ],
+   "built": []
   }
  ]
 }
