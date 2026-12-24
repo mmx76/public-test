@@ -1,0 +1,16 @@
+panel	held_out	people_in_table	tests	effective	share_of_separate_tests	nyholt	li_ji	galwey	typical_location	typical_scale
+blood	2013-2014	7527	19	17.883	0.94122	18.567	17	17.133	0.35634	0.064853
+blood	2015-2016	7763	19	17.843	0.93909	18.555	17	17.085	0.38995	0.068372
+blood	2017-2018	8056	19	17.618	0.92727	18.564	17	17.121	0.3863	0.057919
+blood	2021-2023	8289	19	17.612	0.92696	18.567	17	17.131	0.38285	0.068691
+blood	false alarms with nyholt			0.042125						
+blood	false alarms with li_ji			0.044812						
+blood	false alarms with galwey			0.04475						
+brain	0	2642	204	141.02	0.69128	190.85	109	100.95		
+brain	1	3322	204	143.19	0.70189	192.08	112	103.08		
+brain	2	3321	204	144.43	0.70801	191.6	111	102.55		
+brain	3	3321	204	142.01	0.6961	191.62	111	102.31		
+brain	4	3330	204	143.85	0.70515	191.6	112	102.09		
+brain	false alarms with nyholt			0.036363						
+brain	false alarms with li_ji			0.055909						
+brain	false alarms with galwey			0.05938						

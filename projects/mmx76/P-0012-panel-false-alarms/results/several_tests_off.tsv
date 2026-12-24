@@ -1,0 +1,43 @@
+panel	tests_pushed	method	caught	share_of_flags_false	any_false_flag
+blood	1	Ordinary flags	0.82625	0.29722	0.45525
+blood	1	Bonferroni	0.46262	0.030585	0.039187
+blood	1	Benjamini-Hochberg	0.46875	0.039914	0.057688
+blood	1	Borrowed correlations	0.47062	0.032137	0.041312
+blood	1	Conformal	0.45275	0.036087	0.0485
+blood	1	Nudged correlations	0.47256	0.032637	0.041937
+blood	1	Nudged scores	0.48206	0.035364	0.046625
+blood	2	Ordinary flags	0.82197	0.21174	0.44106
+blood	2	Bonferroni	0.45434	0.023653	0.03775
+blood	2	Benjamini-Hochberg	0.50697	0.036768	0.070563
+blood	2	Borrowed correlations	0.46253	0.024936	0.039812
+blood	2	Conformal	0.45241	0.02725	0.046062
+blood	2	Nudged correlations	0.46456	0.025077	0.04025
+blood	2	Nudged scores	0.47431	0.027225	0.044375
+blood	3	Ordinary flags	0.82171	0.15971	0.422
+blood	3	Bonferroni	0.45679	0.017444	0.034062
+blood	3	Benjamini-Hochberg	0.54671	0.033273	0.081313
+blood	3	Borrowed correlations	0.46488	0.018206	0.03575
+blood	3	Conformal	0.44952	0.020433	0.042937
+blood	3	Nudged correlations	0.46729	0.018373	0.036312
+blood	3	Nudged scores	0.47617	0.02008	0.040562
+brain	1	Ordinary flags	0.83217	0.84114	0.97052
+brain	1	Bonferroni	0.20919	0.031481	0.034832
+brain	1	Benjamini-Hochberg	0.21409	0.039651	0.046339
+brain	1	Borrowed correlations	0.23941	0.040468	0.045368
+brain	1	Conformal	0.22117	0.043281	0.049268
+brain	1	Nudged correlations	0.24265	0.041389	0.046519
+brain	1	Nudged scores	0.24334	0.043545	0.049015
+brain	3	Ordinary flags	0.83162	0.68724	0.97059
+brain	3	Bonferroni	0.21071	0.025706	0.034632
+brain	3	Benjamini-Hochberg	0.2475	0.039287	0.061145
+brain	3	Borrowed correlations	0.23936	0.032399	0.045103
+brain	3	Conformal	0.21916	0.033996	0.049009
+brain	3	Nudged correlations	0.24235	0.033297	0.046217
+brain	3	Nudged scores	0.24396	0.034255	0.04867
+brain	20	Ordinary flags	0.83236	0.2988	0.96475
+brain	20	Bonferroni	0.21033	0.0096725	0.033032
+brain	20	Benjamini-Hochberg	0.432	0.04059	0.21306
+brain	20	Borrowed correlations	0.23856	0.011461	0.0429
+brain	20	Conformal	0.2217	0.011986	0.047372
+brain	20	Nudged correlations	0.2418	0.011676	0.044052
+brain	20	Nudged scores	0.24377	0.011848	0.046095

@@ -1,0 +1,97 @@
+panel	local	case	sites	method	false_alarms	sites_above_10_percent	caught	se_caught
+brain	19	The new site is like the reference	120	shared	0.053	0.00	0.219	0.0019
+brain	19	The new site is like the reference	120	conformal	0.051	0.17	0.184	0.0083
+brain	19	The new site is like the reference	120	nudged correlations	0.057	0.00	0.225	0.0017
+brain	19	The new site is like the reference	120	nudged scores	0.058	0.12	0.221	0.0051
+brain	19	The chart's tails are too light everywhere	120	shared	0.209	1.00	0.209	0.0021
+brain	19	The chart's tails are too light everywhere	120	conformal	0.053	0.15	0.047	0.0048
+brain	19	The chart's tails are too light everywhere	120	nudged correlations	0.215	1.00	0.214	0.0019
+brain	19	The chart's tails are too light everywhere	120	nudged scores	0.096	0.40	0.092	0.0059
+brain	19	The tails are heavier at every second site	120	shared	0.187	0.50	0.210	0.0023
+brain	19	The tails are heavier at every second site	120	conformal	0.050	0.15	0.095	0.0094
+brain	19	The tails are heavier at every second site	120	nudged correlations	0.192	0.50	0.215	0.0021
+brain	19	The tails are heavier at every second site	120	nudged scores	0.080	0.28	0.129	0.0095
+brain	19	Spread is off by 8% at some sites	120	shared	0.061	0.13	0.222	0.0040
+brain	19	Spread is off by 8% at some sites	120	conformal	0.060	0.21	0.196	0.0082
+brain	19	Spread is off by 8% at some sites	120	nudged correlations	0.065	0.17	0.227	0.0039
+brain	19	Spread is off by 8% at some sites	120	nudged scores	0.064	0.16	0.222	0.0056
+brain	19	Tests move together more at the new sites	120	shared	0.030	0.00	0.223	0.0037
+brain	19	Tests move together more at the new sites	120	conformal	0.052	0.17	0.243	0.0107
+brain	19	Tests move together more at the new sites	120	nudged correlations	0.041	0.00	0.260	0.0033
+brain	19	Tests move together more at the new sites	120	nudged scores	0.041	0.04	0.250	0.0062
+brain	19	Correlations differ from site to site	120	shared	0.039	0.01	0.221	0.0030
+brain	19	Correlations differ from site to site	120	conformal	0.051	0.12	0.219	0.0099
+brain	19	Correlations differ from site to site	120	nudged correlations	0.047	0.00	0.247	0.0029
+brain	19	Correlations differ from site to site	120	nudged scores	0.047	0.04	0.236	0.0055
+brain	39	The new site is like the reference	120	shared	0.054	0.03	0.239	0.0019
+brain	39	The new site is like the reference	120	conformal	0.056	0.13	0.226	0.0062
+brain	39	The new site is like the reference	120	nudged correlations	0.055	0.03	0.242	0.0017
+brain	39	The new site is like the reference	120	nudged scores	0.060	0.08	0.243	0.0038
+brain	39	The chart's tails are too light everywhere	120	shared	0.217	1.00	0.228	0.0022
+brain	39	The chart's tails are too light everywhere	120	conformal	0.055	0.12	0.048	0.0035
+brain	39	The chart's tails are too light everywhere	120	nudged correlations	0.219	1.00	0.231	0.0020
+brain	39	The chart's tails are too light everywhere	120	nudged scores	0.103	0.49	0.102	0.0045
+brain	39	The tails are heavier at every second site	120	shared	0.192	0.52	0.230	0.0024
+brain	39	The tails are heavier at every second site	120	conformal	0.054	0.13	0.120	0.0109
+brain	39	The tails are heavier at every second site	120	nudged correlations	0.193	0.52	0.232	0.0022
+brain	39	The tails are heavier at every second site	120	nudged scores	0.081	0.32	0.140	0.0102
+brain	39	Spread is off by 8% at some sites	120	shared	0.057	0.06	0.240	0.0031
+brain	39	Spread is off by 8% at some sites	120	conformal	0.056	0.12	0.223	0.0062
+brain	39	Spread is off by 8% at some sites	120	nudged correlations	0.058	0.07	0.243	0.0031
+brain	39	Spread is off by 8% at some sites	120	nudged scores	0.057	0.10	0.238	0.0043
+brain	39	Tests move together more at the new sites	120	shared	0.027	0.00	0.241	0.0031
+brain	39	Tests move together more at the new sites	120	conformal	0.052	0.12	0.293	0.0077
+brain	39	Tests move together more at the new sites	120	nudged correlations	0.036	0.00	0.277	0.0029
+brain	39	Tests move together more at the new sites	120	nudged scores	0.037	0.00	0.272	0.0043
+brain	39	Correlations differ from site to site	120	shared	0.037	0.00	0.240	0.0027
+brain	39	Correlations differ from site to site	120	conformal	0.052	0.13	0.267	0.0077
+brain	39	Correlations differ from site to site	120	nudged correlations	0.043	0.00	0.264	0.0029
+brain	39	Correlations differ from site to site	120	nudged scores	0.045	0.03	0.260	0.0043
+brain	59	The new site is like the reference	120	shared	0.056	0.01	0.251	0.0019
+brain	59	The new site is like the reference	120	conformal	0.056	0.10	0.239	0.0054
+brain	59	The new site is like the reference	120	nudged correlations	0.056	0.01	0.253	0.0018
+brain	59	The new site is like the reference	120	nudged scores	0.058	0.03	0.253	0.0034
+brain	59	The chart's tails are too light everywhere	120	shared	0.223	1.00	0.240	0.0022
+brain	59	The chart's tails are too light everywhere	120	conformal	0.054	0.09	0.047	0.0031
+brain	59	The chart's tails are too light everywhere	120	nudged correlations	0.224	1.00	0.241	0.0021
+brain	59	The chart's tails are too light everywhere	120	nudged scores	0.099	0.46	0.098	0.0038
+brain	59	The tails are heavier at every second site	120	shared	0.199	0.51	0.242	0.0024
+brain	59	The tails are heavier at every second site	120	conformal	0.055	0.12	0.125	0.0112
+brain	59	The tails are heavier at every second site	120	nudged correlations	0.199	0.51	0.243	0.0023
+brain	59	The tails are heavier at every second site	120	nudged scores	0.079	0.25	0.141	0.0107
+brain	59	Spread is off by 8% at some sites	120	shared	0.057	0.05	0.252	0.0029
+brain	59	Spread is off by 8% at some sites	120	conformal	0.053	0.09	0.235	0.0055
+brain	59	Spread is off by 8% at some sites	120	nudged correlations	0.057	0.05	0.254	0.0029
+brain	59	Spread is off by 8% at some sites	120	nudged scores	0.054	0.03	0.249	0.0033
+brain	59	Tests move together more at the new sites	120	shared	0.027	0.00	0.253	0.0033
+brain	59	Tests move together more at the new sites	120	conformal	0.051	0.10	0.308	0.0074
+brain	59	Tests move together more at the new sites	120	nudged correlations	0.036	0.00	0.288	0.0030
+brain	59	Tests move together more at the new sites	120	nudged scores	0.036	0.02	0.284	0.0044
+brain	59	Correlations differ from site to site	120	shared	0.036	0.00	0.252	0.0029
+brain	59	Correlations differ from site to site	120	conformal	0.052	0.11	0.279	0.0077
+brain	59	Correlations differ from site to site	120	nudged correlations	0.042	0.00	0.275	0.0031
+brain	59	Correlations differ from site to site	120	nudged scores	0.043	0.03	0.269	0.0046
+brain	79	The new site is like the reference	120	shared	0.055	0.03	0.259	0.0017
+brain	79	The new site is like the reference	120	conformal	0.055	0.07	0.250	0.0047
+brain	79	The new site is like the reference	120	nudged correlations	0.055	0.02	0.260	0.0016
+brain	79	The new site is like the reference	120	nudged scores	0.056	0.04	0.260	0.0028
+brain	79	The chart's tails are too light everywhere	120	shared	0.226	1.00	0.247	0.0020
+brain	79	The chart's tails are too light everywhere	120	conformal	0.054	0.11	0.046	0.0024
+brain	79	The chart's tails are too light everywhere	120	nudged correlations	0.226	1.00	0.248	0.0019
+brain	79	The chart's tails are too light everywhere	120	nudged scores	0.100	0.44	0.102	0.0035
+brain	79	The tails are heavier at every second site	120	shared	0.202	0.51	0.249	0.0022
+brain	79	The tails are heavier at every second site	120	conformal	0.056	0.06	0.130	0.0117
+brain	79	The tails are heavier at every second site	120	nudged correlations	0.203	0.51	0.249	0.0021
+brain	79	The tails are heavier at every second site	120	nudged scores	0.081	0.25	0.146	0.0108
+brain	79	Spread is off by 8% at some sites	120	shared	0.054	0.02	0.256	0.0024
+brain	79	Spread is off by 8% at some sites	120	conformal	0.057	0.10	0.253	0.0050
+brain	79	Spread is off by 8% at some sites	120	nudged correlations	0.054	0.02	0.257	0.0023
+brain	79	Spread is off by 8% at some sites	120	nudged scores	0.055	0.04	0.259	0.0029
+brain	79	Tests move together more at the new sites	120	shared	0.026	0.00	0.258	0.0035
+brain	79	Tests move together more at the new sites	120	conformal	0.050	0.07	0.328	0.0061
+brain	79	Tests move together more at the new sites	120	nudged correlations	0.033	0.00	0.294	0.0032
+brain	79	Tests move together more at the new sites	120	nudged scores	0.033	0.00	0.292	0.0039
+brain	79	Correlations differ from site to site	120	shared	0.035	0.01	0.258	0.0029
+brain	79	Correlations differ from site to site	120	conformal	0.052	0.11	0.295	0.0065
+brain	79	Correlations differ from site to site	120	nudged correlations	0.042	0.01	0.281	0.0031
+brain	79	Correlations differ from site to site	120	nudged scores	0.042	0.02	0.278	0.0039

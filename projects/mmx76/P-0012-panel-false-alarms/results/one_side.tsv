@@ -1,0 +1,21 @@
+panel	side	method	false_alarms	caught_3_sd
+blood	high side only	Ordinary flags	0.48962	0.89867
+blood	high side only	Bonferroni	0.0355	0.55521
+blood	high side only	Benjamini-Hochberg	0.0385	0.56131
+blood	high side only	Borrowed correlations	0.03925	0.56558
+blood	high side only	Conformal	0.049187	0.56769
+blood	low side only	Ordinary flags	0.45469	0.88692
+blood	low side only	Bonferroni	0.038562	0.52583
+blood	low side only	Benjamini-Hochberg	0.040063	0.53188
+blood	low side only	Borrowed correlations	0.041	0.53613
+blood	low side only	Conformal	0.053125	0.52949
+brain	high side only	Ordinary flags	0.93341	0.90467
+brain	high side only	Bonferroni	0.029328	0.26938
+brain	high side only	Benjamini-Hochberg	0.033909	0.27588
+brain	high side only	Borrowed correlations	0.042502	0.31055
+brain	high side only	Conformal	0.048013	0.29704
+brain	low side only	Ordinary flags	0.92132	0.9008
+brain	low side only	Bonferroni	0.034103	0.2672
+brain	low side only	Benjamini-Hochberg	0.038517	0.27437
+brain	low side only	Borrowed correlations	0.047928	0.30912
+brain	low side only	Conformal	0.049209	0.29467

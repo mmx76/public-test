@@ -1,0 +1,22 @@
+hypothesis	panel	local_people	estimate	low	high	line	verdict	borrowed_false_alarms_before	conformal_false_alarms_before	borrowed_cutoff_raised	conformal_cutoff_raised	borrowed_caught	learned_caught	difference_before_fair_step	quick_version	note
+H1	blood	19	0.46944	0.45974	0.47912	0.5										
+H2	blood	19	0.052993	0.038396	0.056329	0		0.043562	0.050188	0	0.005	0.45773	0.40474	0.047505	0.072328	
+H1	blood	39	0.47087	0.45991	0.48205	0.5	contradicted									
+H2	blood	39	0.020128	0.01145	0.02618	0	supported	0.043687	0.050563	0	0.005	0.46323	0.4431	0.014201	0.032565	
+H1	blood	59	0.46656	0.4556	0.47778	0.5										
+H2	blood	59	0.006051	-0.0032984	0.010053	0		0.043937	0.049375	0	0	0.46512	0.45907	0.006051	0.021304	
+H1	blood	79	0.46613	0.45531	0.47702	0.5										
+H2	blood	79	-0.0036727	-0.012585	-1.5624e-05	0		0.043375	0.048312	0	0	0.46603	0.4697	-0.0036727	0.015296	
+H1	brain	19	0.96947	0.95834	0.97827		no test									
+H2	brain	19	0.033291	-0.0036456	0.070967	0		0.045306	0.051111	0	0.005	0.22314	0.18985	0.028561		
+H1	brain	39	0.97099	0.96247	0.97733		no test									
+H2	brain	39	0.019956	-0.016445	0.059115	0	can only take away a supported	0.045507	0.04924	0	0	0.23907	0.21912	0.019956		
+H1	brain	59	0.97864				no test									
+H2	brain	59	0.008373			0		0.050264	0.049979	0.005	0	0.24565	0.23728	0.014093		
+H1	brain	79	0.97747				no test									
+H2	brain	79	0.011815			0		0.052155	0.049581	0.005	0	0.24996	0.23815	0.017596		
+H3	brain	39	0.060181	0.049851	0.071949	0	supported									mean edge 0.0354 related, -0.0248 unrelated; share 0.62 and 0.98; distinct panels 42 and 39
+H3	brain	19	0.058958	0.044954	0.076	0										mean edge -0.0066 related, -0.0656 unrelated; share 0.62 and 0.98; distinct panels 42 and 39
+H3	brain	59	0.060849	0.051322	0.071011	0										mean edge 0.0481 related, -0.0127 unrelated; share 0.62 and 0.98; distinct panels 42 and 39
+H3	brain	79	0.061653	0.052345	0.070621	0										mean edge 0.0551 related, -0.0066 unrelated; share 0.62 and 0.98; distinct panels 42 and 39
+H3	brain	39	0.061132	0.050457	0.072639	0										each distinct panel once
