@@ -37,7 +37,7 @@ An example shows both sides. Suppose the published limit flags 1% of healthy peo
 | ALZpath, Simoa | Above 0.42 positive | One cutoff from the same people | Ashton et al. 2024 |
 | ALZpath, Simoa | 0.372 or less negative, above 0.920 positive | 92% sensitivity and 96% specificity for amyloid on PET, in 427 people with mild impairment or mild dementia (median age 78) | Figdore et al. 2024 |
 | ALZpath, Simoa | 97.5% of healthy people below 0.36 under age 70, 0.51 at 70 to 80, and 0.93 over 80 | A **healthy range**, from 360 cognitively unimpaired people without amyloid on PET. Of them, 1.7% were above 0.63 | 2026 article, doi 10.1002/alz.71532 |
-| Lumipulse | 0.185 or less negative, 0.325 or more positive | The same people and the same two targets. The lab says that performance in people without symptoms isn't established | Figdore et al. 2024; Mayo Clinic Laboratories, test page |
+| Lumipulse | 0.185 or less negative, 0.325 or more positive | The same 427 people and targets as for the ALZpath limit of 0.920. The lab says that performance in people without symptoms isn't established | Figdore et al. 2024; Mayo Clinic Laboratories, test page |
 | Lumipulse | Above 0.18 positive | Against amyloid PET. In 73 cognitively unimpaired people without amyloid, 4.1% were above it | Labcorp, test page; doi 10.1002/alz.71532 |
 | Lumipulse, p-tau217 divided by Aβ42 | 0.00370 or less negative, 0.00738 or more positive | Cleared by the FDA for people with signs of cognitive decline. Of 240 cognitively normal people, 17.9% were positive: 2.2% at ages 51 to 65, and 60% at 81 to 84 | FDA decision summary K242706 |
 
