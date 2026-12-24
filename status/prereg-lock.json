@@ -98,5 +98,10 @@
   "commit": "1047d4b6e9fed1d87e7df7ea339cb81edac022a1",
   "locked_at": "2026-12-23T16:04:52+00:00",
   "sha256": "d7c360aacac4f6298a8408beed10ac8f4ec278cc4191ed96348feb3600f8159c"
+ },
+ "projects/mmx76/P-0022-red-flags-rescan/PREREGISTRATION.md": {
+  "commit": "4427cb92df8f396e7fb09ee18007592a87bcb730",
+  "locked_at": "2026-12-24T06:00:40+00:00",
+  "sha256": "c98e314435387032c0752e7aca89105d9b3d56cae06f36e1c93cb4c9b2a30ef6"
  }
 }
