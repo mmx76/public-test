@@ -1,0 +1,142 @@
+"""Turn the downloaded records into one row per trial and drug, words first and numbers second.
+  python extract.py words  trials.jsonl joins.csv choices.csv    picks groups and outcomes; writes no average or SD
+  python extract.py sample choices.csv check.csv [round]         100 random choices to check by reading, with a fixed seed
+  python extract.py values trials.jsonl choices.csv rows.csv     reads the numbers for those choices
+joins.csv has the columns name,use and lists drug names that mean the same drug. It starts empty, is filled
+in from the names in choices.csv, and must be committed, with `words` run again, before the last step."""
+import collections, csv, json, math, random, re, sys
+from names import assign, is_change, is_log, outcome_kind, pick_values, trial_drugs
+
+MIN_ARM = 10
+OUT = re.compile(r'cluster(?!\w* headache)|crossover|cross-over|randomi[sz]ed[\s\-]withdrawal|withdrawal (study|trial|design)|relapse prevention', re.I)
+
+
+def records(path):
+    with open(path) as f:
+        for line in f:
+            yield json.loads(line)
+
+
+def area(s):
+    b = s.get('derivedSection', {}).get('conditionBrowseModule', {}).get('browseBranches', [])
+    b = [x['name'] for x in b if x.get('name') not in ('All Conditions', 'Rare Diseases', 'Symptoms and General Pathology')]
+    return b[0] if b else 'none'
+
+
+def present(o, c, ids):
+    """Was a value posted for every group? Looks only at whether it is there."""
+    m = {x['groupId']: x for x in o['classes'][c]['categories'][0].get('measurements', [])}
+    return all(i in m and m[i].get('value') not in (None, '', 'NA') and m[i].get('spread') not in (None, '', 'NA') for i in ids)
+
+
+def words(src, joins, out):
+    use = {r['name']: r['use'] for r in csv.DictReader(open(joins))}
+    why, n = collections.Counter(), 0
+    with open(out, 'w', newline='') as f:
+        w = csv.writer(f)
+        w.writerow('nct,posted,area,conditions,drug,outcome,set,type,title,unit,time_frame,set_title,n_sets,kind,change,log,placebo,arms,placebo_title,arm_titles,placebo_text,arm_texts,outcome_text'.split(','))
+        for s in records(src):
+            p = s['protocolSection']
+            ident = p['identificationModule']
+            if OUT.search(' '.join([ident.get('briefTitle', ''), ident.get('officialTitle', '')])):
+                why['trials left out: cluster, crossover or withdrawal design'] += 1
+                continue
+            drugs, done, reasons = trial_drugs(s, use), set(), collections.Counter()
+            posted = p['statusModule'].get('resultsFirstPostDateStruct', {}).get('date', '')
+            res = s.get('resultsSection', {}).get('outcomeMeasuresModule', {}).get('outcomeMeasures', [])
+            for i in sorted(range(len(res)), key=lambda i: res[i].get('type') != 'PRIMARY'):   # primary first, then secondary
+                o = res[i]
+                if o.get('type') not in ('PRIMARY', 'SECONDARY') or not o.get('classes'):
+                    continue
+                if o.get('paramType') != 'MEAN' or o.get('dispersionType') != 'Standard Deviation' or re.search(r'adjusted|least.squares|\bls\b', o.get('title', ''), re.I):
+                    reasons['no plain average with an SD'] += 1
+                    continue
+                c = pick_values(o)
+                if c is None:
+                    reasons['several sets of values that are not time points'] += 1
+                    continue
+                a, reason = assign(o.get('groups', []), drugs)
+                if not a:
+                    reasons[reason] += 1
+                    continue
+                name = {g['id']: g.get('title', '') for g in o['groups']}
+                text = {g['id']: g.get('description', '') for g in o['groups']}
+                for drug, arms in a[1].items():
+                    if drug in done or not present(o, c, [a[0]] + arms):
+                        continue
+                    done.add(drug)
+                    ct = o['classes'][c].get('title', '')
+                    w.writerow([ident['nctId'], posted, area(s), '; '.join(p.get('conditionsModule', {}).get('conditions', [])), drug, i, c, o['type'], o.get('title', ''), o.get('unitOfMeasure', ''),
+                                o.get('timeFrame', ''), ct, len(o['classes']), outcome_kind(o), int(is_change(o, ct)), int(is_log(o)),
+                                a[0], '|'.join(arms), name[a[0]], '|'.join(name[x].replace('|', ' ') for x in arms),
+                                text[a[0]], '|'.join(text[x] for x in arms), o.get('description', '')])
+                    n += 1
+            if not done:
+                why['trials left out: ' + (reasons.most_common(1)[0][0] if reasons else 'no outcome')] += 1
+    print(n, 'choices')
+    for k, v in why.most_common():
+        print(v, k)
+
+
+def sample(choices, out, rnd=1):
+    rows = list(csv.DictReader(open(choices)))
+    pick = random.Random(20261223 + int(rnd)).sample(rows, min(100, len(rows)))
+    with open(out, 'w', newline='') as f:
+        w = csv.DictWriter(f, ['wrong', 'what'] + list(rows[0]))
+        w.writeheader()
+        w.writerows(dict(r, wrong='', what='') for r in pick)
+
+
+def num(x):
+    try:
+        return float(str(x).replace(',', ''))
+    except ValueError:
+        return math.nan
+
+
+def finished(s):
+    """Share of each group that finished the first period, matched on the group's title."""
+    m = s.get('resultsSection', {}).get('participantFlowModule', {})
+    title, start, end = {g['id']: g.get('title', '').strip().lower() for g in m.get('groups', [])}, {}, {}
+    for p in m.get('periods', [])[:1]:
+        for ms in p.get('milestones', []):
+            tgt = {'STARTED': start, 'COMPLETED': end}.get(ms.get('type'))
+            if tgt is not None:
+                for a in ms.get('achievements', []):
+                    tgt[title.get(a['groupId'])] = num(a.get('numSubjects'))
+    return lambda ts: sum(end.get(t, math.nan) for t in ts) / sum(start[t] for t in ts) if all(start.get(t) for t in ts) else math.nan
+
+
+def values(src, choices, out):
+    want = collections.defaultdict(list)
+    for r in csv.DictReader(open(choices)):
+        want[r['nct']].append(r)
+    kept = 0
+    with open(out, 'w', newline='') as f:
+        w = csv.writer(f)
+        w.writerow('nct,posted,area,conditions,drug,type,kind,change,log,n_sets,n1,m1,s1,df1,n0,m0,s0,size_lo,size_hi,digits,done1,done0'.split(','))
+        for s in records(src):
+            for r in want.get(s['protocolSection']['identificationModule']['nctId'], []):
+                o = s['resultsSection']['outcomeMeasuresModule']['outcomeMeasures'][int(r['outcome'])]
+                c = o['classes'][int(r['set'])]
+                den = {x['groupId']: num(x['value']) for x in ((c.get('denoms') or o.get('denoms') or [{}])[0]).get('counts', [])}
+                m = {x['groupId']: x for x in c['categories'][0]['measurements']}
+                g = lambda i: (den.get(i, math.nan), num(m[i]['value']), num(m[i]['spread']))
+                n0, m0, s0 = g(r['placebo'])
+                arms = [a for a in map(g, r['arms'].split('|')) if a[0] >= MIN_ARM and a[2] > 0]
+                if not (n0 >= MIN_ARM and s0 > 0 and arms):
+                    continue
+                n1, df1 = sum(a[0] for a in arms), sum(a[0] - 1 for a in arms)
+                m1 = sum(a[0] * a[1] for a in arms) / n1
+                s1 = math.sqrt(sum((a[0] - 1) * a[2] ** 2 for a in arms) / df1)   # spread within dose groups
+                digits = min(len(str(m[i]['spread']).replace('.', '').lstrip('0')) for i in [r['placebo']] + r['arms'].split('|'))
+                fin = finished(s)
+                w.writerow([r['nct'], r['posted'], r['area'], r['conditions'], r['drug'], r['type'], r['kind'], r['change'], r['log'], r['n_sets'],
+                            n1, m1, s1, df1, n0, m0, s0, min(a[0] for a in arms) / n0, max(a[0] for a in arms) / n0, digits,
+                            fin([t.strip().lower() for t in r['arm_titles'].split('|')]), fin([r['placebo_title'].strip().lower()])])
+                kept += 1
+    print(kept, 'rows')
+
+
+if __name__ == '__main__':
+    {'words': words, 'sample': sample, 'values': values}[sys.argv[1]](*sys.argv[2:])
