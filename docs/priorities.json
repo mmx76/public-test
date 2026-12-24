@@ -576,6 +576,35 @@
     }
    ],
    "rank": 22
+  },
+  {
+   "id": "P-0023",
+   "question": "For which treatments can we show that people respond differently?",
+   "path": "priorities/P-0023.md",
+   "votes": 0,
+   "accounts": [
+    {
+     "user": "mmx76",
+     "folders": [
+      "projects/mmx76/P-0023-treatment-response"
+     ]
+    }
+   ],
+   "closed": false,
+   "issue": "https://github.com/sci-commons/public-test/issues/151",
+   "discussion": "https://github.com/sci-commons/public-test/discussions/152",
+   "preregistrations": [
+    {
+     "path": "projects/mmx76/P-0023-treatment-response",
+     "user": "mmx76",
+     "folder": "P-0023-treatment-response",
+     "status": "Planned",
+     "results": [],
+     "manuscripts": [],
+     "locked": "2026-12-24T14:16:24+00:00"
+    }
+   ],
+   "rank": 23
   }
  ]
 }

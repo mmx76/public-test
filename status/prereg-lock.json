@@ -118,5 +118,10 @@
   "commit": "4427cb92df8f396e7fb09ee18007592a87bcb730",
   "locked_at": "2026-12-24T06:00:40+00:00",
   "sha256": "c98e314435387032c0752e7aca89105d9b3d56cae06f36e1c93cb4c9b2a30ef6"
+ },
+ "projects/mmx76/P-0023-treatment-response/PREREGISTRATION.md": {
+  "commit": "3b1255cfbd1dfac5f682aaaa57d31831c7cbcda5",
+  "locked_at": "2026-12-24T14:16:24+00:00",
+  "sha256": "635fdc83f14cee083cde8f63dc6c31675807b67300c430020a5b7d0dfc8c2475"
  }
 }
