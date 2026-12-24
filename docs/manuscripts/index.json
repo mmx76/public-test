@@ -51,7 +51,7 @@
    "link": "",
    "badges": [],
    "started": "2026-12-23T15:50:31Z",
-   "updated": "2026-12-23T17:21:38Z",
+   "updated": "2026-12-24T05:50:24Z",
    "files": [
     "index.html",
     "manuscript.docx",
@@ -116,8 +116,10 @@
    "question": "P-0007",
    "versions": [],
    "written": "AI-written",
-   "discussion": "",
-   "discussions": [],
+   "discussion": "https://github.com/sci-commons/public-test/discussions/137",
+   "discussions": [
+    "https://github.com/sci-commons/public-test/discussions/137"
+   ],
    "reviewers": [],
    "date": "",
    "venue": "",

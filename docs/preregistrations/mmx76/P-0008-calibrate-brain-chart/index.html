@@ -1273,5 +1273,272 @@ calibration functions.</li>
 faster version must give the same rates as the tested one on made-up
 data before it is used.</li>
 </ul>
+<h2 id="amendment-2026-12-23">Amendment, 2026-12-23</h2>
+<h1 id="p-0008-amendment-23-december-2026-the-worst-region">P-0008
+amendment, 23 December 2026: the worst region</h1>
+<p>Written by: AI (Claude, for the account that opens the pull
+request).</p>
+<p>The registered plan judges each method by its false positive rate
+(FPR) averaged over 204 regional measures. An average can hide a region
+where a method fails. A reviewer of the manuscript raised this, with an
+Alzheimer’s disease researcher who studies the entorhinal cortex or the
+hippocampus as the example. This amendment adds two secondary targets,
+the FPR of the worst region and of the worst 5% of regions, and reports
+those two structures by name.</p>
+<h2 id="what-had-been-seen">What had been seen</h2>
+<p><strong>This amendment comes after the results.</strong> The averages
+over regions, by type of measure and by site, were known for every
+method and number of controls, and so was the finding that shrinkage
+does worse where a site’s spread is unusually large. The uncalibrated
+rate of every region was also known. It runs from 5% to 21% with GG
+charts, and the highest is the thickness of the right pericalcarine
+cortex. Calibrated rates had not been compared between regions, and no
+table of them was published. One had been reported as an example: at one
+site, the chart for left pericalcarine thickness went from 60% to 5%
+with 10 local controls and either prediction cutoff. Checks of the code
+also computed calibrated rates for 24 and 16 of the regions, and
+reported only their averages. The targets below are therefore secondary
+and exploratory, and no registered hypothesis or verdict changes.</p>
+<h2 id="definitions">Definitions</h2>
+<p>A <strong>region</strong> here is one of the 204 measures: the
+thickness, area or volume of one of 68 cortical regions. For method
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+local controls, region
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+and site
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mrow><mi>j</mi><mi>s</mi></mrow></msub><annotation encoding="application/x-tex">p_{js}</annotation></semantics></math>
+be the FPR averaged over the 1,000 calibration samples, as in the plan.
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>p</mi><mo accent="true">‾</mo></mover><mi>j</mi></msub><annotation encoding="application/x-tex">\bar p_j</annotation></semantics></math>
+be its average over sites, with equal weight.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Target</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Worst region</strong></td>
+<td>The largest
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>p</mi><mo accent="true">‾</mo></mover><mi>j</mi></msub><annotation encoding="application/x-tex">\bar p_j</annotation></semantics></math>
+of the 204</td>
+</tr>
+<tr>
+<td><strong>Worst 5% of regions</strong></td>
+<td>The mean of the 10 largest
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>p</mi><mo accent="true">‾</mo></mover><mi>j</mi></msub><annotation encoding="application/x-tex">\bar p_j</annotation></semantics></math>
+(5% of 204 is 10.2)</td>
+</tr>
+<tr>
+<td>95th percentile</td>
+<td>The 95th percentile of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>p</mi><mo accent="true">‾</mo></mover><mi>j</mi></msub><annotation encoding="application/x-tex">\bar p_j</annotation></semantics></math>,
+the rate that 1 region in 20 exceeds</td>
+</tr>
+</tbody>
+</table>
+<p>These average over sites first, as the paper does. A real site has
+only itself, so two more numbers are reported: the worst region at each
+site, averaged over sites, and the single highest
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mrow><mi>j</mi><mi>s</mi></mrow></msub><annotation encoding="application/x-tex">p_{js}</annotation></semantics></math>.</p>
+<p>All six methods of the main analysis, all ten sizes from 5 to 50, and
+both chart types are reported. For each target, <strong>the answer for a
+method is the smallest
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+at which it is at most 10%, there and at every larger
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+tested.</strong> This is the plan’s rule and limit, applied to the worst
+regions instead of the average.</p>
+<h2 id="the-entorhinal-cortex-and-the-hippocampus">The entorhinal cortex
+and the hippocampus</h2>
+<p>A researcher with one region in mind doesn’t need the average or the
+worst of 204, but that region’s own rate.</p>
+<ul>
+<li><strong>Entorhinal cortex.</strong> Its thickness, area and volume,
+left and right, are six of the 204 measures. Each is reported by name
+before and after calibration, for every method at 5, 10, 20 and 50
+controls: the average over sites with its confidence interval, the
+highest site, and the range that holds 90% of single calibration
+samples.</li>
+<li><strong>Hippocampus.</strong> OpenBHB’s FreeSurfer tables cover the
+cortex only, so it is not among the 204. OpenBHB does have left and
+right hippocampal gray matter volumes from other software (CAT12), which
+the plan set aside. They are now run through the same charts, sites and
+calibration samples, and reported separately. They never enter the
+averages, the worst region or the by-luck values. If they can’t be read
+or fitted, that is reported and nothing replaces them.</li>
+</ul>
+<p>The uncalibrated rates of the six entorhinal measures were already
+public. They average 8% to 11%, near the middle of the 204, but reached
+85% for one of them at one site. No hippocampal rate had been
+computed.</p>
+<h2 id="the-worst-of-204-looks-bad-by-luck">The worst of 204 looks bad
+by luck</h2>
+<p>If every region had the same true rate, the highest of 204 estimates
+would still sit above it, because each site has a limited number of
+people. Each target is therefore shown beside the value that luck alone
+would give.</p>
+<ul>
+<li><strong>By luck.</strong> Made-up people replace the real ones at
+each site, in the same numbers and with the same calibration samples.
+Their z-scores are normal, and the correlation between regions is the
+one observed within sites. The chart is right in every region. Each
+method is applied to them, and the gap between the target and the
+average region is recorded over 200 repeats. The by-luck value is the
+method’s real average plus the mean gap, with the range that holds 90%
+of repeats.</li>
+<li><strong>In other sites.</strong> The worst region is picked using
+all groups of sites but one and its rate is read in the group left out,
+for each group in turn. Picking and measuring on different people
+removes most of the upward bias. The same is done for the worst 10.</li>
+</ul>
+<p>A target above the 90% range is evidence that some regions really do
+worse than others.</p>
+<p><strong>What luck alone should give.</strong> This was simulated
+before calibrated rates were compared between regions, with GG charts
+and the real site sizes. The correlation between regions came from 567
+ABIDE I controls processed with another FreeSurfer version, and the
+spread between sites from section 6 of the plan. Some of those people
+are also in OpenBHB, but only the correlation was used, and no rate was
+computed from them.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Worst of 204 regions, by luck alone</th>
+<th>5 controls</th>
+<th>10</th>
+<th>20</th>
+<th>50</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MLE</td>
+<td>19.1% (average 18.6%)</td>
+<td>11.6% (average 11.1%)</td>
+<td>8.5% (average 7.9%)</td>
+<td>6.9% (average 6.1%)</td>
+</tr>
+<tr>
+<td>MLE + prediction</td>
+<td>5.7% (average 5.2%)</td>
+<td>5.8% (average 5.2%)</td>
+<td>5.8% (average 5.2%)</td>
+<td>5.9% (average 5.1%)</td>
+</tr>
+<tr>
+<td>Shrinkage</td>
+<td>8.2% (average 6.8%)</td>
+<td>7.7% (average 6.4%)</td>
+<td>7.2% (average 6.1%)</td>
+<td>6.7% (average 5.6%)</td>
+</tr>
+<tr>
+<td>Shrinkage + prediction</td>
+<td>5.9% (average 4.8%)</td>
+<td>6.0% (average 4.9%)</td>
+<td>6.1% (average 5.0%)</td>
+<td>6.1% (average 5.0%)</td>
+</tr>
+<tr>
+<td>ReForm</td>
+<td>33.8% (average 33.3%)</td>
+<td>18.5% (average 18.2%)</td>
+<td>9.7% (average 9.5%)</td>
+<td>4.0% (average 3.9%)</td>
+</tr>
+</tbody>
+</table>
+<p>So a method can’t be asked for a worst region of exactly 5%. For
+shrinkage with the prediction cutoff and 10 controls, about 6% is what
+perfect charts would show. At a single site luck does more: the worst of
+the 204 regions would read 8.4% on average. The final by-luck values
+will use OpenBHB’s own correlation and each chart’s own spread between
+sites.</p>
+<p>Confidence intervals resample the 7 groups of sites, as in the plan,
+and pick the worst region again each time. With 7 groups they may be too
+narrow, and for a maximum they also lean upward. The range with each
+group left out is given beside them.</p>
+<h2 id="what-would-count-against-the-papers-advice">What would count
+against the paper’s advice</h2>
+<p>The paper suggests shrinkage with the prediction cutoff, with at
+least 10 controls, and says that 5 met its limit. For each of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">n=5</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">n=10</annotation></semantics></math>,
+and for both chart types:</p>
+<ul>
+<li><strong>The advice holds in every region</strong> if the worst
+region is at most 10%.</li>
+<li><strong>It holds in most regions</strong> if the worst region is
+above 10% and the worst 5% are at most 10%.</li>
+<li><strong>It fails in some regions</strong> if the worst 5% are above
+10%.</li>
+</ul>
+<p>If GG and BCT charts disagree, the worse verdict is the one reported.
+The reviewer’s standard is stricter: a worst case still far above 5%
+means that the methods aren’t good enough. It has no number, so the
+answer gives three: how far the worst region is above 5%, how much of
+that luck explains, and how many region and site pairs stay above 10%.
+Whatever the verdict, the abstract and recommendations will give the
+worst region beside the average.</p>
+<h2 id="which-regions-and-why">Which regions, and why</h2>
+<p>For each region and site, two things are measured from all of the
+site’s people:</p>
+<ul>
+<li><strong>How unusual the site is:</strong> its offsets in location
+and scale, divided by the standard deviation of the chart’s random
+effects, as in the plan’s secondary analysis 2.</li>
+<li><strong>How badly the shape fits:</strong> the share of people
+outside the interval once both offsets are estimated from all of them,
+minus 5%. If only location and scale differ, this is near zero.</li>
+</ul>
+<p>Rank correlations across regions say which of the two goes with a
+high rate for each method. The ten worst regions are named for each
+method at 10 controls.</p>
+<h2 id="what-the-plan-promised-for-regions">What the plan promised for
+regions</h2>
+<p>Part 1 promised the uncalibrated rate of each region, with the same
+summaries as for sites. The published table gives the mean, median and
+highest site only. The quartiles, the 90th percentile and the number of
+sites above 10% were left out, and will be added. Part 2 promised no
+results by region.</p>
+<h2 id="who-did-what">Who did what</h2>
+<ul>
+<li><strong>People:</strong> the point that an average can hide regional
+failures, the two targets (the worst region and the worst 5%), and the
+entorhinal cortex and hippocampus as the examples to report.</li>
+<li><strong>AI (Claude):</strong> the exact definitions, the by-luck
+comparison, the verdict rule, the two explanations tested, the use of
+CAT12 for the hippocampus, the code and this text. No person has checked
+them yet.</li>
+</ul>
+<h2 id="code">Code</h2>
+<p><code>regions.py</code> reads the output that <code>run.py</code>
+already saves for each region and site, so none of the 204 regions is
+refitted or recalibrated. It stops if the averages it gets are not the
+published ones to within 0.001 percentage points.
+<code>regions_luck.py</code> and <code>regions_why.py</code> need the
+charts as well. <code>regions_named.py</code> reports the named regions,
+and <code>hippocampus.py</code> prepares the CAT12 volumes for
+<code>fit_charts.R</code>, which refits nothing else.
+<code>test_regions.py</code> runs all of them on made-up sites where two
+regions are built to fail. No individual-level data are saved.</p>
 </body>
 </html>
