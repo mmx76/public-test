@@ -1,0 +1,361 @@
+cohort,chart,method,type,measures,found,median_r
+all,no chart,none|lin,thickness,34,0,0.0108
+all,no chart,none|lin,area,33,31,-0.0678
+all,no chart,none|lin,volume,34,31,-0.0568
+all,no chart,none|spl,thickness,34,0,0.0099
+all,no chart,none|spl,area,33,31,-0.0681
+all,no chart,none|spl,volume,34,30,-0.0569
+all,openbhb,centile|rank,thickness,34,3,0.0048
+all,openbhb,centile|rank,area,33,31,-0.0709
+all,openbhb,centile|rank,volume,34,29,-0.0591
+all,openbhb,z|plain,thickness,34,3,0.0055
+all,openbhb,z|plain,area,33,31,-0.0715
+all,openbhb,z|plain,volume,34,30,-0.0599
+all,openbhb,chart|none,thickness,34,3,0.007
+all,openbhb,chart|none,area,33,31,-0.072
+all,openbhb,chart|none,volume,34,30,-0.0596
+all,openbhb,chart|lin,thickness,34,0,0.0102
+all,openbhb,chart|lin,area,33,31,-0.0669
+all,openbhb,chart|lin,volume,34,31,-0.0571
+all,openbhb,crank|lin,thickness,34,0,0.008
+all,openbhb,crank|lin,area,33,31,-0.0668
+all,openbhb,crank|lin,volume,34,30,-0.0577
+all,openbhb,z|lin,thickness,34,0,0.0101
+all,openbhb,z|lin,area,33,31,-0.067
+all,openbhb,z|lin,volume,34,31,-0.0571
+all,openbhb,chart|spl,thickness,34,0,0.0099
+all,openbhb,chart|spl,area,33,31,-0.0681
+all,openbhb,chart|spl,volume,34,30,-0.0569
+all,openbhb,crank|spl,thickness,34,0,0.0069
+all,openbhb,crank|spl,area,33,31,-0.0675
+all,openbhb,crank|spl,volume,34,30,-0.0572
+all,openbhb,z|spl,thickness,34,0,0.01
+all,openbhb,z|spl,area,33,31,-0.0667
+all,openbhb,z|spl,volume,34,30,-0.0567
+all,2022,centile|rank,thickness,34,1,0.0019
+all,2022,centile|rank,area,33,31,-0.0686
+all,2022,centile|rank,volume,34,30,-0.0589
+all,2022,z|plain,thickness,34,2,0.003
+all,2022,z|plain,area,33,31,-0.0704
+all,2022,z|plain,volume,34,31,-0.0607
+all,2022,chart|none,thickness,34,1,0.0008
+all,2022,chart|none,area,33,31,-0.0709
+all,2022,chart|none,volume,34,31,-0.0603
+all,2022,chart|lin,thickness,34,0,0.0091
+all,2022,chart|lin,area,33,31,-0.0665
+all,2022,chart|lin,volume,34,31,-0.0574
+all,2022,crank|lin,thickness,34,0,0.0081
+all,2022,crank|lin,area,33,31,-0.0666
+all,2022,crank|lin,volume,34,30,-0.0588
+all,2022,z|lin,thickness,34,0,0.011
+all,2022,z|lin,area,33,31,-0.0675
+all,2022,z|lin,volume,34,31,-0.0573
+all,2022,chart|spl,thickness,34,0,0.0098
+all,2022,chart|spl,area,33,31,-0.068
+all,2022,chart|spl,volume,34,30,-0.0569
+all,2022,crank|spl,thickness,34,0,0.0076
+all,2022,crank|spl,area,33,31,-0.0675
+all,2022,crank|spl,volume,34,30,-0.0578
+all,2022,z|spl,thickness,34,0,0.0117
+all,2022,z|spl,area,33,31,-0.0681
+all,2022,z|spl,volume,34,30,-0.0569
+BHRC,no chart,none|lin,thickness,34,0,0.0154
+BHRC,no chart,none|lin,area,33,0,0.0007
+BHRC,no chart,none|lin,volume,34,0,0.0118
+BHRC,no chart,none|spl,thickness,34,0,0.0174
+BHRC,no chart,none|spl,area,33,0,-0.0076
+BHRC,no chart,none|spl,volume,34,0,0.0086
+BHRC,openbhb,centile|rank,thickness,34,0,0.0212
+BHRC,openbhb,centile|rank,area,33,0,-0.0004
+BHRC,openbhb,centile|rank,volume,34,0,0.0141
+BHRC,openbhb,z|plain,thickness,34,0,0.0172
+BHRC,openbhb,z|plain,area,33,0,0.0006
+BHRC,openbhb,z|plain,volume,34,0,0.0168
+BHRC,openbhb,chart|none,thickness,34,0,0.0181
+BHRC,openbhb,chart|none,area,33,0,-0.0011
+BHRC,openbhb,chart|none,volume,34,0,0.0157
+BHRC,openbhb,chart|lin,thickness,34,0,0.0149
+BHRC,openbhb,chart|lin,area,33,0,0.0004
+BHRC,openbhb,chart|lin,volume,34,0,0.0117
+BHRC,openbhb,crank|lin,thickness,34,0,0.0222
+BHRC,openbhb,crank|lin,area,33,0,-0.0059
+BHRC,openbhb,crank|lin,volume,34,0,0.0117
+BHRC,openbhb,z|lin,thickness,34,0,0.0166
+BHRC,openbhb,z|lin,area,33,0,-0.0026
+BHRC,openbhb,z|lin,volume,34,0,0.0138
+BHRC,openbhb,chart|spl,thickness,34,0,0.0174
+BHRC,openbhb,chart|spl,area,33,0,-0.0076
+BHRC,openbhb,chart|spl,volume,34,0,0.0086
+BHRC,openbhb,crank|spl,thickness,34,0,0.0263
+BHRC,openbhb,crank|spl,area,33,0,-0.014
+BHRC,openbhb,crank|spl,volume,34,0,0.0066
+BHRC,openbhb,z|spl,thickness,34,0,0.0209
+BHRC,openbhb,z|spl,area,33,0,-0.0074
+BHRC,openbhb,z|spl,volume,34,0,0.011
+BHRC,2022,centile|rank,thickness,34,0,0.0234
+BHRC,2022,centile|rank,area,33,0,-0.0013
+BHRC,2022,centile|rank,volume,34,0,0.0104
+BHRC,2022,z|plain,thickness,34,0,0.0222
+BHRC,2022,z|plain,area,33,0,0.0003
+BHRC,2022,z|plain,volume,34,0,0.0132
+BHRC,2022,chart|none,thickness,34,0,0.0212
+BHRC,2022,chart|none,area,33,0,-0.0003
+BHRC,2022,chart|none,volume,34,0,0.0136
+BHRC,2022,chart|lin,thickness,34,0,0.0158
+BHRC,2022,chart|lin,area,33,0,-0.0003
+BHRC,2022,chart|lin,volume,34,0,0.0114
+BHRC,2022,crank|lin,thickness,34,0,0.023
+BHRC,2022,crank|lin,area,33,0,-0.0045
+BHRC,2022,crank|lin,volume,34,0,0.0086
+BHRC,2022,z|lin,thickness,34,0,0.017
+BHRC,2022,z|lin,area,33,0,-0.0027
+BHRC,2022,z|lin,volume,34,0,0.0112
+BHRC,2022,chart|spl,thickness,34,0,0.0173
+BHRC,2022,chart|spl,area,33,0,-0.0075
+BHRC,2022,chart|spl,volume,34,0,0.0087
+BHRC,2022,crank|spl,thickness,34,0,0.0263
+BHRC,2022,crank|spl,area,33,0,-0.0123
+BHRC,2022,crank|spl,volume,34,0,0.0031
+BHRC,2022,z|spl,thickness,34,0,0.0214
+BHRC,2022,z|spl,area,33,0,-0.0085
+BHRC,2022,z|spl,volume,34,0,0.009
+CCNP,no chart,none|lin,thickness,34,0,0.0355
+CCNP,no chart,none|lin,area,33,0,-0.0227
+CCNP,no chart,none|lin,volume,34,0,0.0006
+CCNP,no chart,none|spl,thickness,34,0,0.0406
+CCNP,no chart,none|spl,area,33,0,-0.0248
+CCNP,no chart,none|spl,volume,34,0,0.0025
+CCNP,openbhb,centile|rank,thickness,34,0,-0.0106
+CCNP,openbhb,centile|rank,area,33,0,-0.0273
+CCNP,openbhb,centile|rank,volume,34,0,-0.0123
+CCNP,openbhb,z|plain,thickness,34,0,-0.0105
+CCNP,openbhb,z|plain,area,33,0,-0.0143
+CCNP,openbhb,z|plain,volume,34,0,-0.0104
+CCNP,openbhb,chart|none,thickness,34,0,-0.0067
+CCNP,openbhb,chart|none,area,33,0,-0.0132
+CCNP,openbhb,chart|none,volume,34,0,-0.0078
+CCNP,openbhb,chart|lin,thickness,34,0,0.0338
+CCNP,openbhb,chart|lin,area,33,0,-0.0246
+CCNP,openbhb,chart|lin,volume,34,0,-0.0005
+CCNP,openbhb,crank|lin,thickness,34,0,0.0244
+CCNP,openbhb,crank|lin,area,33,0,-0.0419
+CCNP,openbhb,crank|lin,volume,34,0,-0.0054
+CCNP,openbhb,z|lin,thickness,34,0,0.0343
+CCNP,openbhb,z|lin,area,33,0,-0.0242
+CCNP,openbhb,z|lin,volume,34,0,0.0001
+CCNP,openbhb,chart|spl,thickness,34,0,0.0404
+CCNP,openbhb,chart|spl,area,33,0,-0.0248
+CCNP,openbhb,chart|spl,volume,34,0,0.0026
+CCNP,openbhb,crank|spl,thickness,34,0,0.0222
+CCNP,openbhb,crank|spl,area,33,0,-0.039
+CCNP,openbhb,crank|spl,volume,34,0,-0.0078
+CCNP,openbhb,z|spl,thickness,34,0,0.0366
+CCNP,openbhb,z|spl,area,33,0,-0.0278
+CCNP,openbhb,z|spl,volume,34,0,0.0049
+CCNP,2022,centile|rank,thickness,34,0,-0.0085
+CCNP,2022,centile|rank,area,33,0,-0.0201
+CCNP,2022,centile|rank,volume,34,0,-0.0015
+CCNP,2022,z|plain,thickness,34,0,-0.0029
+CCNP,2022,z|plain,area,33,0,-0.0153
+CCNP,2022,z|plain,volume,34,0,0.0033
+CCNP,2022,chart|none,thickness,34,0,0.0024
+CCNP,2022,chart|none,area,33,0,-0.0119
+CCNP,2022,chart|none,volume,34,0,0.0064
+CCNP,2022,chart|lin,thickness,34,0,0.0363
+CCNP,2022,chart|lin,area,33,0,-0.0252
+CCNP,2022,chart|lin,volume,34,0,0.0008
+CCNP,2022,crank|lin,thickness,34,0,0.0249
+CCNP,2022,crank|lin,area,33,0,-0.0444
+CCNP,2022,crank|lin,volume,34,0,-0.0055
+CCNP,2022,z|lin,thickness,34,0,0.0344
+CCNP,2022,z|lin,area,33,0,-0.0255
+CCNP,2022,z|lin,volume,34,0,-0.0012
+CCNP,2022,chart|spl,thickness,34,0,0.0405
+CCNP,2022,chart|spl,area,33,0,-0.0244
+CCNP,2022,chart|spl,volume,34,0,0.0027
+CCNP,2022,crank|spl,thickness,34,0,0.0212
+CCNP,2022,crank|spl,area,33,0,-0.0422
+CCNP,2022,crank|spl,volume,34,0,-0.0091
+CCNP,2022,z|spl,thickness,34,0,0.0358
+CCNP,2022,z|spl,area,33,0,-0.0255
+CCNP,2022,z|spl,volume,34,0,0.0033
+HBN,no chart,none|lin,thickness,34,0,0.0241
+HBN,no chart,none|lin,area,33,0,-0.0565
+HBN,no chart,none|lin,volume,34,0,-0.0439
+HBN,no chart,none|spl,thickness,34,0,0.0266
+HBN,no chart,none|spl,area,33,1,-0.0558
+HBN,no chart,none|spl,volume,34,1,-0.0373
+HBN,openbhb,centile|rank,thickness,34,0,0.0199
+HBN,openbhb,centile|rank,area,33,1,-0.0562
+HBN,openbhb,centile|rank,volume,34,1,-0.0468
+HBN,openbhb,z|plain,thickness,34,0,0.0227
+HBN,openbhb,z|plain,area,33,0,-0.0557
+HBN,openbhb,z|plain,volume,34,0,-0.0428
+HBN,openbhb,chart|none,thickness,34,0,0.0249
+HBN,openbhb,chart|none,area,33,0,-0.0565
+HBN,openbhb,chart|none,volume,34,0,-0.0426
+HBN,openbhb,chart|lin,thickness,34,0,0.026
+HBN,openbhb,chart|lin,area,33,0,-0.0566
+HBN,openbhb,chart|lin,volume,34,0,-0.0433
+HBN,openbhb,crank|lin,thickness,34,0,0.0203
+HBN,openbhb,crank|lin,area,33,1,-0.0552
+HBN,openbhb,crank|lin,volume,34,1,-0.046
+HBN,openbhb,z|lin,thickness,34,0,0.0239
+HBN,openbhb,z|lin,area,33,0,-0.0561
+HBN,openbhb,z|lin,volume,34,0,-0.0428
+HBN,openbhb,chart|spl,thickness,34,0,0.0265
+HBN,openbhb,chart|spl,area,33,1,-0.0558
+HBN,openbhb,chart|spl,volume,34,1,-0.0374
+HBN,openbhb,crank|spl,thickness,34,0,0.0238
+HBN,openbhb,crank|spl,area,33,1,-0.0529
+HBN,openbhb,crank|spl,volume,34,1,-0.0432
+HBN,openbhb,z|spl,thickness,34,0,0.0243
+HBN,openbhb,z|spl,area,33,1,-0.0551
+HBN,openbhb,z|spl,volume,34,1,-0.0379
+HBN,2022,centile|rank,thickness,34,0,0.0188
+HBN,2022,centile|rank,area,33,1,-0.0548
+HBN,2022,centile|rank,volume,34,1,-0.0467
+HBN,2022,z|plain,thickness,34,0,0.0244
+HBN,2022,z|plain,area,33,0,-0.0536
+HBN,2022,z|plain,volume,34,0,-0.0415
+HBN,2022,chart|none,thickness,34,0,0.0227
+HBN,2022,chart|none,area,33,0,-0.0545
+HBN,2022,chart|none,volume,34,0,-0.0416
+HBN,2022,chart|lin,thickness,34,0,0.0226
+HBN,2022,chart|lin,area,33,0,-0.0547
+HBN,2022,chart|lin,volume,34,0,-0.0429
+HBN,2022,crank|lin,thickness,34,0,0.0198
+HBN,2022,crank|lin,area,33,1,-0.0537
+HBN,2022,crank|lin,volume,34,1,-0.0446
+HBN,2022,z|lin,thickness,34,0,0.0244
+HBN,2022,z|lin,area,33,0,-0.0539
+HBN,2022,z|lin,volume,34,0,-0.0429
+HBN,2022,chart|spl,thickness,34,0,0.0266
+HBN,2022,chart|spl,area,33,1,-0.0558
+HBN,2022,chart|spl,volume,34,1,-0.0373
+HBN,2022,crank|spl,thickness,34,0,0.0244
+HBN,2022,crank|spl,area,33,1,-0.053
+HBN,2022,crank|spl,volume,34,1,-0.0429
+HBN,2022,z|spl,thickness,34,0,0.026
+HBN,2022,z|spl,area,33,1,-0.0562
+HBN,2022,z|spl,volume,34,1,-0.0373
+NKI,no chart,none|lin,thickness,34,0,0.0891
+NKI,no chart,none|lin,area,33,3,-0.1559
+NKI,no chart,none|lin,volume,34,0,-0.0833
+NKI,no chart,none|spl,thickness,34,1,0.0785
+NKI,no chart,none|spl,area,33,16,-0.1692
+NKI,no chart,none|spl,volume,34,2,-0.1056
+NKI,openbhb,centile|rank,thickness,34,1,0.0873
+NKI,openbhb,centile|rank,area,33,1,-0.1308
+NKI,openbhb,centile|rank,volume,34,0,-0.0548
+NKI,openbhb,z|plain,thickness,34,0,0.0798
+NKI,openbhb,z|plain,area,33,1,-0.1406
+NKI,openbhb,z|plain,volume,34,0,-0.0824
+NKI,openbhb,chart|none,thickness,34,0,0.0797
+NKI,openbhb,chart|none,area,33,1,-0.1433
+NKI,openbhb,chart|none,volume,34,0,-0.0821
+NKI,openbhb,chart|lin,thickness,34,1,0.0889
+NKI,openbhb,chart|lin,area,33,7,-0.1568
+NKI,openbhb,chart|lin,volume,34,0,-0.0862
+NKI,openbhb,crank|lin,thickness,34,1,0.0946
+NKI,openbhb,crank|lin,area,33,8,-0.156
+NKI,openbhb,crank|lin,volume,34,1,-0.0753
+NKI,openbhb,z|lin,thickness,34,1,0.0866
+NKI,openbhb,z|lin,area,33,4,-0.1549
+NKI,openbhb,z|lin,volume,34,0,-0.0895
+NKI,openbhb,chart|spl,thickness,34,1,0.0785
+NKI,openbhb,chart|spl,area,33,16,-0.1692
+NKI,openbhb,chart|spl,volume,34,2,-0.1056
+NKI,openbhb,crank|spl,thickness,34,1,0.0816
+NKI,openbhb,crank|spl,area,33,13,-0.1659
+NKI,openbhb,crank|spl,volume,34,2,-0.0882
+NKI,openbhb,z|spl,thickness,34,1,0.0761
+NKI,openbhb,z|spl,area,33,15,-0.1661
+NKI,openbhb,z|spl,volume,34,2,-0.1068
+NKI,2022,centile|rank,thickness,34,1,0.0905
+NKI,2022,centile|rank,area,33,1,-0.1289
+NKI,2022,centile|rank,volume,34,0,-0.0597
+NKI,2022,z|plain,thickness,34,1,0.0893
+NKI,2022,z|plain,area,33,4,-0.1545
+NKI,2022,z|plain,volume,34,0,-0.0901
+NKI,2022,chart|none,thickness,34,1,0.0846
+NKI,2022,chart|none,area,33,4,-0.1534
+NKI,2022,chart|none,volume,34,0,-0.0878
+NKI,2022,chart|lin,thickness,34,1,0.0946
+NKI,2022,chart|lin,area,33,9,-0.1611
+NKI,2022,chart|lin,volume,34,0,-0.0851
+NKI,2022,crank|lin,thickness,34,1,0.1068
+NKI,2022,crank|lin,area,33,9,-0.1581
+NKI,2022,crank|lin,volume,34,0,-0.0716
+NKI,2022,z|lin,thickness,34,1,0.0925
+NKI,2022,z|lin,area,33,9,-0.1618
+NKI,2022,z|lin,volume,34,0,-0.087
+NKI,2022,chart|spl,thickness,34,1,0.0785
+NKI,2022,chart|spl,area,33,16,-0.1689
+NKI,2022,chart|spl,volume,34,2,-0.1053
+NKI,2022,crank|spl,thickness,34,1,0.0846
+NKI,2022,crank|spl,area,33,13,-0.166
+NKI,2022,crank|spl,volume,34,2,-0.0871
+NKI,2022,z|spl,thickness,34,1,0.0784
+NKI,2022,z|spl,area,33,16,-0.1676
+NKI,2022,z|spl,volume,34,2,-0.1066
+PNC,no chart,none|lin,thickness,34,2,-0.0184
+PNC,no chart,none|lin,area,33,31,-0.1006
+PNC,no chart,none|lin,volume,34,32,-0.1066
+PNC,no chart,none|spl,thickness,34,7,-0.0195
+PNC,no chart,none|spl,area,33,30,-0.0986
+PNC,no chart,none|spl,volume,34,32,-0.1043
+PNC,openbhb,centile|rank,thickness,34,6,-0.0127
+PNC,openbhb,centile|rank,area,33,30,-0.1034
+PNC,openbhb,centile|rank,volume,34,30,-0.1061
+PNC,openbhb,z|plain,thickness,34,8,-0.0198
+PNC,openbhb,z|plain,area,33,31,-0.1074
+PNC,openbhb,z|plain,volume,34,31,-0.1097
+PNC,openbhb,chart|none,thickness,34,8,-0.0187
+PNC,openbhb,chart|none,area,33,31,-0.1081
+PNC,openbhb,chart|none,volume,34,31,-0.1099
+PNC,openbhb,chart|lin,thickness,34,6,-0.0212
+PNC,openbhb,chart|lin,area,33,30,-0.1
+PNC,openbhb,chart|lin,volume,34,32,-0.1049
+PNC,openbhb,crank|lin,thickness,34,6,-0.0203
+PNC,openbhb,crank|lin,area,33,30,-0.0999
+PNC,openbhb,crank|lin,volume,34,31,-0.1029
+PNC,openbhb,z|lin,thickness,34,6,-0.0197
+PNC,openbhb,z|lin,area,33,30,-0.0994
+PNC,openbhb,z|lin,volume,34,32,-0.1044
+PNC,openbhb,chart|spl,thickness,34,6,-0.0193
+PNC,openbhb,chart|spl,area,33,30,-0.0986
+PNC,openbhb,chart|spl,volume,34,32,-0.1041
+PNC,openbhb,crank|spl,thickness,34,9,-0.0199
+PNC,openbhb,crank|spl,area,33,30,-0.0972
+PNC,openbhb,crank|spl,volume,34,31,-0.1029
+PNC,openbhb,z|spl,thickness,34,6,-0.0193
+PNC,openbhb,z|spl,area,33,30,-0.0988
+PNC,openbhb,z|spl,volume,34,32,-0.1038
+PNC,2022,centile|rank,thickness,34,9,-0.0371
+PNC,2022,centile|rank,area,33,30,-0.099
+PNC,2022,centile|rank,volume,34,31,-0.1073
+PNC,2022,z|plain,thickness,34,10,-0.0369
+PNC,2022,z|plain,area,33,31,-0.1006
+PNC,2022,z|plain,volume,34,32,-0.1118
+PNC,2022,chart|none,thickness,34,11,-0.0413
+PNC,2022,chart|none,area,33,31,-0.1011
+PNC,2022,chart|none,volume,34,32,-0.1111
+PNC,2022,chart|lin,thickness,34,6,-0.0221
+PNC,2022,chart|lin,area,33,30,-0.0986
+PNC,2022,chart|lin,volume,34,32,-0.1066
+PNC,2022,crank|lin,thickness,34,7,-0.0222
+PNC,2022,crank|lin,area,33,30,-0.0985
+PNC,2022,crank|lin,volume,34,31,-0.1047
+PNC,2022,z|lin,thickness,34,6,-0.019
+PNC,2022,z|lin,area,33,30,-0.0979
+PNC,2022,z|lin,volume,34,32,-0.1064
+PNC,2022,chart|spl,thickness,34,7,-0.0194
+PNC,2022,chart|spl,area,33,30,-0.0987
+PNC,2022,chart|spl,volume,34,32,-0.1043
+PNC,2022,crank|spl,thickness,34,9,-0.0196
+PNC,2022,crank|spl,area,33,30,-0.0986
+PNC,2022,crank|spl,volume,34,31,-0.1049
+PNC,2022,z|spl,thickness,34,6,-0.0183
+PNC,2022,z|spl,area,33,30,-0.098
+PNC,2022,z|spl,volume,34,32,-0.1047

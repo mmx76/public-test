@@ -1,0 +1,89 @@
+chart,type,cohort,site,percent_left_to_age_line,percent_left_to_age_spline_and_sex
+OpenBHB chart,all 101,BHRC,BHRC-1,0.305,1.21
+2022 charts,all 101,BHRC,BHRC-1,0.127,0.345
+OpenBHB chart,all 101,BHRC,BHRC-2,0.267,0.91
+2022 charts,all 101,BHRC,BHRC-2,0.338,0.537
+OpenBHB chart,all 101,CCNP,Colornest,2.9,3.71
+2022 charts,all 101,CCNP,Colornest,2.2,2.42
+OpenBHB chart,all 101,HBN,HBNsiteSI,2.52,3.35
+2022 charts,all 101,HBN,HBNsiteSI,2.6,3.03
+OpenBHB chart,all 101,HBN,HBNsiteCBIC,1.04,1.68
+2022 charts,all 101,HBN,HBNsiteCBIC,0.744,1.77
+OpenBHB chart,all 101,HBN,HBNsiteRU,1.18,1.7
+2022 charts,all 101,HBN,HBNsiteRU,1.1,1.4
+OpenBHB chart,all 101,NKI,NKI,1.23,2.98
+2022 charts,all 101,NKI,NKI,1.61,3.22
+OpenBHB chart,all 101,PNC,PNC1,0.983,1.18
+2022 charts,all 101,PNC,PNC1,0.763,1.49
+OpenBHB chart,all 101,CNP,CNP,0.638,0.473
+2022 charts,all 101,CNP,CNP,1.25,1.26
+OpenBHB chart,all 101,DLBS,DLBS,2.61,3.26
+2022 charts,all 101,DLBS,DLBS,2.66,3.91
+OpenBHB chart,all 101,IDEAS,IDEAS,0.285,0.526
+2022 charts,all 101,IDEAS,IDEAS,1.11,1.91
+OpenBHB chart,thickness,BHRC,BHRC-1,1.04,2.65
+OpenBHB chart,area,BHRC,BHRC-1,0.00234,0.245
+OpenBHB chart,volume,BHRC,BHRC-1,-0.137,0.697
+2022 charts,thickness,BHRC,BHRC-1,0.505,1.43
+2022 charts,area,BHRC,BHRC-1,-0.241,-0.404
+2022 charts,volume,BHRC,BHRC-1,0.105,-0.0115
+OpenBHB chart,thickness,BHRC,BHRC-2,0.459,1.07
+OpenBHB chart,area,BHRC,BHRC-2,0.185,0.588
+OpenBHB chart,volume,BHRC,BHRC-2,0.154,1.06
+2022 charts,thickness,BHRC,BHRC-2,0.635,0.869
+2022 charts,area,BHRC,BHRC-2,0.356,0.432
+2022 charts,volume,BHRC,BHRC-2,0.0246,0.306
+OpenBHB chart,thickness,CCNP,Colornest,5.57,7.83
+OpenBHB chart,area,CCNP,Colornest,0.882,0.458
+OpenBHB chart,volume,CCNP,Colornest,2.2,2.73
+2022 charts,thickness,CCNP,Colornest,4.52,6.1
+2022 charts,area,CCNP,Colornest,0.389,-0.353
+2022 charts,volume,CCNP,Colornest,1.64,1.44
+OpenBHB chart,thickness,HBN,HBNsiteSI,6.89,8.93
+OpenBHB chart,area,HBN,HBNsiteSI,0.253,0.589
+OpenBHB chart,volume,HBN,HBNsiteSI,0.364,0.457
+2022 charts,thickness,HBN,HBNsiteSI,7.65,9.25
+2022 charts,area,HBN,HBNsiteSI,-0.00961,-0.419
+2022 charts,volume,HBN,HBNsiteSI,0.0891,0.148
+OpenBHB chart,thickness,HBN,HBNsiteCBIC,2.08,2.9
+OpenBHB chart,area,HBN,HBNsiteCBIC,0.734,1.04
+OpenBHB chart,volume,HBN,HBNsiteCBIC,0.296,1.08
+2022 charts,thickness,HBN,HBNsiteCBIC,1.17,3.34
+2022 charts,area,HBN,HBNsiteCBIC,0.6,0.514
+2022 charts,volume,HBN,HBNsiteCBIC,0.461,1.41
+OpenBHB chart,thickness,HBN,HBNsiteRU,1.61,2.39
+OpenBHB chart,area,HBN,HBNsiteRU,0.732,1.31
+OpenBHB chart,volume,HBN,HBNsiteRU,1.2,1.39
+2022 charts,thickness,HBN,HBNsiteRU,1.14,1.65
+2022 charts,area,HBN,HBNsiteRU,0.662,1.06
+2022 charts,volume,HBN,HBNsiteRU,1.47,1.48
+OpenBHB chart,thickness,NKI,NKI,1.52,3.73
+OpenBHB chart,area,NKI,NKI,0.279,1.39
+OpenBHB chart,volume,NKI,NKI,1.85,3.77
+2022 charts,thickness,NKI,NKI,2.26,5.1
+2022 charts,area,NKI,NKI,0.418,0.989
+2022 charts,volume,NKI,NKI,2.13,3.49
+OpenBHB chart,thickness,PNC,PNC1,0.863,1.23
+OpenBHB chart,area,PNC,PNC1,1.37,1.54
+OpenBHB chart,volume,PNC,PNC1,0.731,0.784
+2022 charts,thickness,PNC,PNC1,0.998,1.91
+2022 charts,area,PNC,PNC1,0.836,1.4
+2022 charts,volume,PNC,PNC1,0.458,1.15
+OpenBHB chart,thickness,CNP,CNP,-0.101,-0.2
+OpenBHB chart,area,CNP,CNP,1.47,1.37
+OpenBHB chart,volume,CNP,CNP,0.566,0.272
+2022 charts,thickness,CNP,CNP,1.77,2.51
+2022 charts,area,CNP,CNP,1.51,1.02
+2022 charts,volume,CNP,CNP,0.475,0.237
+OpenBHB chart,thickness,DLBS,DLBS,4.93,5.6
+OpenBHB chart,area,DLBS,DLBS,1.0,1.26
+OpenBHB chart,volume,DLBS,DLBS,1.84,2.86
+2022 charts,thickness,DLBS,DLBS,5.51,7.49
+2022 charts,area,DLBS,DLBS,0.489,0.612
+2022 charts,volume,DLBS,DLBS,1.91,3.53
+OpenBHB chart,thickness,IDEAS,IDEAS,0.0538,0.429
+OpenBHB chart,area,IDEAS,IDEAS,0.336,0.374
+OpenBHB chart,volume,IDEAS,IDEAS,0.466,0.769
+2022 charts,thickness,IDEAS,IDEAS,1.85,2.27
+2022 charts,area,IDEAS,IDEAS,0.363,0.963
+2022 charts,volume,IDEAS,IDEAS,1.09,2.46

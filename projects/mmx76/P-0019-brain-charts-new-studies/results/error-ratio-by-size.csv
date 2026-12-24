@@ -1,0 +1,49 @@
+ages,per_group,chart,cohorts,against_line,against_line_low,against_line_high,against_spline,against_spline_low,against_spline_high,false_positives_chart_alone,false_positives_line
+all sites,10,OpenBHB chart,8,0.8467,0.8141,0.8807,0.7413,0.7118,0.772,4.974,4.89
+all sites,10,2022 charts,8,0.8487,0.8196,0.8788,0.743,0.7183,0.7686,4.972,4.89
+"wide ages (NKI, DLBS)",10,OpenBHB chart,2,0.8716,0.3948,1.924,0.7673,0.4559,1.291,4.966,4.67
+"wide ages (NKI, DLBS)",10,2022 charts,2,0.8769,0.4185,1.837,0.7719,0.4833,1.233,4.955,4.67
+narrower ages (the other six cohorts),10,OpenBHB chart,6,0.8386,0.8099,0.8683,0.7329,0.6993,0.7681,4.976,4.963
+narrower ages (the other six cohorts),10,2022 charts,6,0.8395,0.8198,0.8596,0.7336,0.71,0.7581,4.978,4.963
+all sites,100,OpenBHB chart,5,1.131,0.9382,1.363,1.134,0.9394,1.369,7.377,4.946
+all sites,100,2022 charts,5,1.132,0.9466,1.354,1.135,0.9451,1.364,7.36,4.946
+"wide ages (NKI, DLBS)",100,OpenBHB chart,2,1.248,0.1898,8.2,1.267,0.2338,6.861,9.005,5.1
+"wide ages (NKI, DLBS)",100,2022 charts,2,1.264,0.2686,5.954,1.284,0.3307,4.982,9.055,5.1
+narrower ages (the other six cohorts),100,OpenBHB chart,3,1.059,0.8577,1.308,1.054,0.8431,1.317,6.292,4.844
+narrower ages (the other six cohorts),100,2022 charts,3,1.051,0.8643,1.279,1.046,0.8485,1.29,6.23,4.844
+ages 23 to 59 only,100,OpenBHB chart,1,1.188,,,1.18,,,7.917,4.989
+ages 23 to 59 only,100,2022 charts,1,1.291,,,1.283,,,9.137,4.989
+ages 23 to 59 only,10,OpenBHB chart,4,0.8145,0.779,0.8516,0.7123,0.6781,0.7482,5.026,5.216
+ages 23 to 59 only,10,2022 charts,4,0.824,0.7892,0.8603,0.7206,0.6866,0.7563,5.109,5.216
+all sites,15,OpenBHB chart,8,0.9008,0.8732,0.9292,0.839,0.8092,0.8699,5.097,4.861
+all sites,15,2022 charts,8,0.9021,0.8837,0.9209,0.8403,0.8182,0.8629,5.102,4.861
+"wide ages (NKI, DLBS)",15,OpenBHB chart,2,0.9159,0.6544,1.282,0.8678,0.771,0.9767,5.244,4.863
+"wide ages (NKI, DLBS)",15,2022 charts,2,0.9175,0.6869,1.225,0.8693,0.8093,0.9338,5.222,4.863
+narrower ages (the other six cohorts),15,OpenBHB chart,6,0.8958,0.8601,0.933,0.8296,0.7918,0.8694,5.047,4.86
+narrower ages (the other six cohorts),15,2022 charts,6,0.897,0.8764,0.9182,0.8308,0.8067,0.8556,5.062,4.86
+ages 23 to 59 only,15,OpenBHB chart,4,0.8733,0.8349,0.9134,0.8034,0.7684,0.8399,5.017,5.041
+ages 23 to 59 only,15,2022 charts,4,0.8854,0.8417,0.9314,0.8145,0.7761,0.8549,5.1,5.041
+all sites,200,OpenBHB chart,4,1.354,0.9582,1.914,1.368,0.9643,1.94,10.0,4.851
+all sites,200,2022 charts,4,1.342,0.9449,1.907,1.356,0.9458,1.944,9.796,4.851
+"wide ages (NKI, DLBS)",200,OpenBHB chart,2,1.531,0.1177,19.92,1.563,0.1365,17.9,11.89,4.775
+"wide ages (NKI, DLBS)",200,2022 charts,2,1.568,0.2134,11.52,1.601,0.2475,10.36,12.12,4.775
+narrower ages (the other six cohorts),200,OpenBHB chart,2,1.198,1.192,1.203,1.197,1.161,1.234,8.112,4.927
+narrower ages (the other six cohorts),200,2022 charts,2,1.149,1.101,1.199,1.148,1.063,1.241,7.474,4.927
+ages 23 to 59 only,200,OpenBHB chart,1,1.462,,,1.455,,,11.11,4.943
+ages 23 to 59 only,200,2022 charts,1,1.646,,,1.637,,,13.2,4.943
+all sites,25,OpenBHB chart,8,0.9503,0.9062,0.9966,0.9179,0.8725,0.9657,5.417,4.932
+all sites,25,2022 charts,8,0.9549,0.9183,0.9931,0.9224,0.8834,0.9631,5.464,4.932
+"wide ages (NKI, DLBS)",25,OpenBHB chart,2,0.9821,0.3891,2.479,0.9762,0.5023,1.897,5.741,4.912
+"wide ages (NKI, DLBS)",25,2022 charts,2,0.9878,0.4412,2.212,0.9818,0.5697,1.692,5.731,4.912
+narrower ages (the other six cohorts),25,OpenBHB chart,6,0.9399,0.8987,0.983,0.8993,0.8575,0.9431,5.31,4.939
+narrower ages (the other six cohorts),25,2022 charts,6,0.9442,0.9158,0.9736,0.9034,0.8751,0.9327,5.376,4.939
+ages 23 to 59 only,25,OpenBHB chart,4,0.9211,0.8556,0.9917,0.8796,0.8185,0.9453,5.195,4.912
+ages 23 to 59 only,25,2022 charts,4,0.9396,0.8619,1.024,0.8972,0.8262,0.9743,5.332,4.912
+all sites,50,OpenBHB chart,8,1.021,0.9479,1.099,1.005,0.9331,1.081,6.014,4.903
+all sites,50,2022 charts,8,1.028,0.9681,1.091,1.011,0.9532,1.072,6.049,4.903
+"wide ages (NKI, DLBS)",50,OpenBHB chart,2,1.096,0.3491,3.443,1.088,0.4235,2.793,6.806,4.772
+"wide ages (NKI, DLBS)",50,2022 charts,2,1.101,0.4158,2.916,1.092,0.5044,2.365,6.761,4.772
+narrower ages (the other six cohorts),50,OpenBHB chart,6,0.9969,0.9252,1.074,0.9783,0.9062,1.056,5.751,4.946
+narrower ages (the other six cohorts),50,2022 charts,6,1.004,0.9557,1.055,0.9854,0.9371,1.036,5.812,4.946
+ages 23 to 59 only,50,OpenBHB chart,2,0.9846,0.4481,2.164,0.9636,0.4227,2.196,5.673,4.981
+ages 23 to 59 only,50,2022 charts,2,1.007,0.3402,2.982,0.9857,0.3209,3.027,5.877,4.981

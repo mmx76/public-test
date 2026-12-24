@@ -1,0 +1,13 @@
+test,chart,what,estimate,low,high,cohorts
+groups,OpenBHB chart,share of studies and measures that pass the check,77.33,66.35,88.3,8
+groups,OpenBHB chart,"centiles, false positives where the check passed",6.658,5.57,7.745,8
+groups,OpenBHB chart,"z-scores, false positives where the check passed",6.833,5.556,8.109,8
+groups,2022 charts,share of studies and measures that pass the check,77.39,68.25,86.53,8
+groups,2022 charts,"centiles, false positives where the check passed",6.695,5.768,7.621,8
+groups,2022 charts,"z-scores, false positives where the check passed",6.858,5.682,8.035,8
+outcome,OpenBHB chart,share of studies and measures that pass the check,66.82,50.02,83.62,8
+outcome,OpenBHB chart,"centiles, false positives where the check passed",5.317,4.902,5.732,8
+outcome,OpenBHB chart,"z-scores, false positives where the check passed",5.528,4.703,6.352,8
+outcome,2022 charts,share of studies and measures that pass the check,64.4,49.9,78.89,8
+outcome,2022 charts,"centiles, false positives where the check passed",5.226,4.946,5.506,8
+outcome,2022 charts,"z-scores, false positives where the check passed",5.416,4.995,5.837,8

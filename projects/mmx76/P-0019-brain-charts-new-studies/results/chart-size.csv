@@ -1,0 +1,41 @@
+chart,what,estimate,low,high,cohorts
+"OpenBHB, a tenth","groups: false positives, centiles, rank test",8.798,6.035,11.56,8
+"OpenBHB, a tenth","groups: false positives, z-scores, regular test",8.845,6.283,11.41,8
+"OpenBHB, a tenth","groups: false positives, chart alone",9.606,4.932,14.28,8
+"OpenBHB, a tenth","groups: false positives, chart with non-linear local adjustments",5.001,4.822,5.18,8
+"OpenBHB, a tenth","outcome: false positives, centiles, rank test",17.79,9.152,26.44,8
+"OpenBHB, a tenth","outcome: false positives, z-scores, regular test",17.71,9.237,26.19,8
+"OpenBHB, a tenth","outcome: false positives, chart alone",19.91,8.274,31.55,8
+"OpenBHB, a tenth","outcome: false positives, chart with non-linear local adjustments",5.012,4.919,5.104,8
+"OpenBHB, a tenth","small studies: chart alone, error ratio against a line",0.9811,0.9142,1.053,8
+"OpenBHB, a tenth","small studies: chart alone, error ratio against a spline",0.9416,0.8743,1.014,8
+"OpenBHB, a quarter","groups: false positives, centiles, rank test",8.826,5.583,12.07,8
+"OpenBHB, a quarter","groups: false positives, z-scores, regular test",8.96,5.653,12.27,8
+"OpenBHB, a quarter","groups: false positives, chart alone",9.373,4.73,14.02,8
+"OpenBHB, a quarter","groups: false positives, chart with non-linear local adjustments",4.999,4.823,5.176,8
+"OpenBHB, a quarter","outcome: false positives, centiles, rank test",18.34,7.757,28.93,8
+"OpenBHB, a quarter","outcome: false positives, z-scores, regular test",18.4,7.543,29.25,8
+"OpenBHB, a quarter","outcome: false positives, chart alone",19.49,6.9,32.08,8
+"OpenBHB, a quarter","outcome: false positives, chart with non-linear local adjustments",5.011,4.913,5.11,8
+"OpenBHB, a quarter","small studies: chart alone, error ratio against a line",0.9725,0.9033,1.047,8
+"OpenBHB, a quarter","small studies: chart alone, error ratio against a spline",0.9334,0.8634,1.009,8
+"OpenBHB, half","groups: false positives, centiles, rank test",7.898,5.902,9.893,8
+"OpenBHB, half","groups: false positives, z-scores, regular test",8.045,5.951,10.14,8
+"OpenBHB, half","groups: false positives, chart alone",8.461,4.995,11.93,8
+"OpenBHB, half","groups: false positives, chart with non-linear local adjustments",5.002,4.823,5.18,8
+"OpenBHB, half","outcome: false positives, centiles, rank test",15.69,8.461,22.92,8
+"OpenBHB, half","outcome: false positives, z-scores, regular test",15.94,8.118,23.76,8
+"OpenBHB, half","outcome: false positives, chart alone",16.91,7.023,26.79,8
+"OpenBHB, half","outcome: false positives, chart with non-linear local adjustments",5.018,4.921,5.114,8
+"OpenBHB, half","small studies: chart alone, error ratio against a line",0.9571,0.9047,1.013,8
+"OpenBHB, half","small studies: chart alone, error ratio against a spline",0.9186,0.8655,0.975,8
+OpenBHB chart,"groups: false positives, centiles, rank test",7.813,5.934,9.691,8
+OpenBHB chart,"groups: false positives, z-scores, regular test",7.994,5.971,10.02,8
+OpenBHB chart,"groups: false positives, chart alone",8.274,5.244,11.3,8
+OpenBHB chart,"groups: false positives, chart with non-linear local adjustments",5.007,4.832,5.182,8
+OpenBHB chart,"outcome: false positives, centiles, rank test",15.65,8.464,22.84,8
+OpenBHB chart,"outcome: false positives, z-scores, regular test",15.99,8.022,23.96,8
+OpenBHB chart,"outcome: false positives, chart alone",16.68,7.194,26.17,8
+OpenBHB chart,"outcome: false positives, chart with non-linear local adjustments",5.017,4.919,5.116,8
+OpenBHB chart,"small studies: chart alone, error ratio against a line",0.951,0.9052,0.999,8
+OpenBHB chart,"small studies: chart alone, error ratio against a spline",0.9127,0.8654,0.9626,8

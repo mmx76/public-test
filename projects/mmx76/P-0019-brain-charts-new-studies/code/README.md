@@ -1,26 +1,25 @@
-# Code for the plan: how should brain charts be used in new studies?
+# Code
 
-Written by: AI (Claude). These scripts made the planning numbers in [`../PREREGISTRATION.md`](../PREREGISTRATION.md). None of them reads data about people.
+Everything runs in this order. `DATA`, `OUT`, `PART` and `TAB` are folders outside the repository, because the inputs have a row for each person.
 
-- `theory.py`: false positives and real effects found, on made-up studies, for each way of using a chart, with rank tests for centiles and regular tests for z-scores (tables 1 to 4).
-- `planning.py`: how often the decision rules reach each verdict, when the chart alone should win, and whether the chart's spread helps (tables 5 to 7).
-- `chart_or_not.py`: what H3 can and can't tell apart, on made-up people whose brains follow the 2022 charts' curves (tables 8 and 9).
-- `chart_terms.py`: what linear and non-linear local adjustments do to a right or wrong chart, and when a straight line for age is too simple (tables 10 and 11).
-- `export_curves.R`: writes those curves to a file outside this repository, for `chart_or_not.py` and `chart_terms.py`. Never commit that file.
-- `charts2022.R`: reads the 2022 Lifespan brain charts from a local clone of `github.com/brainchart/Lifespan`.
-- `check_charts2022.R`: compares that reader with the repository's own code on made-up people, for every chart file.
-- `compare_refits.R`: compares the refitted release of the charts with the original one, curve by curve and on made-up people.
+| Step | Command |
+|---|---|
+| 1. Check the code on made-up people | `python3 test_engine.py` |
+| 2. RBC's tables | `get_rbc.sh` from P-0001, then `bash get_regions.sh DATA/rbc` |
+| 3. The other studies | CNP's FreeSurfer stats from OpenNeuro's ds000030 (release 1.0.5), the first wave's FreeSurfer table from ds004856, and IDEAS's ten tables from Figshare, with the scan files' headers from ds005602 |
+| 4. One table of test people | `python3 load_tests.py DATA DATA/tests.csv` |
+| 5. The OpenBHB charts | `python3 openbhb_train.py ...`, then `Rscript fit_openbhb.R ...`. This calls the fitting code of P-0008 |
+| 6. The 2022 charts | `Rscript grid2022.R path_to_Lifespan DATA/charts/c2022` |
+| 7. Units | `python3 check_units.py DATA` |
+| 8. All runs | `python3 run.py DATA OUT main,small 4 1000`, then the other stages listed at the top of `run.py` |
+| 9. Which part of a chart does the harm | `python3 which_part.py DATA PART 4 300` |
+| 10. Real people, and age left in the centiles | `python3 real_people.py DATA TAB`, `python3 leftover_age.py DATA TAB` |
+| 11. Tables and figure | `python3 tables.py DATA OUT PART TAB`, `python3 share.py TAB OUT ../results`, `python3 figure.py TAB ../results/figure-1.svg` |
 
-```
-python3 theory.py 4000                       # or add one of: formula, mistakes, power, helps
-python3 planning.py                          # or add one of: rules, mismatch, spread
-Rscript check_charts2022.R PATH_TO_Lifespan
-Rscript compare_refits.R PATH_TO_Lifespan
-Rscript export_curves.R PATH_TO_Lifespan CURVES_CSV
-python3 chart_or_not.py CURVES_CSV 300
-python3 chart_terms.py CURVES_CSV 2000
-```
+Set `P0008_CODE` to the `code/` folder of P-0008. `made_up_study.py` makes a full set of made-up inputs, to try steps 8 to 11 with no data.
 
-Needs Python 3 with numpy and scipy, and R. The check uses the *gamlss* package if it is installed, and small stand-ins for its link functions if not.
+**Checks.** `test_engine.py` compares each test with scipy or an ordinary regression (largest difference about 1e-15), the site adjustment with a direct optimizer (1e-6), and the C code in `ggfit.c` with P-0008's own fit (1.5e-5). `charts2022.R` was compared with the 2022 authors' code, using the real *gamlss* package, for all 149 chart files (largest difference 3e-13).
 
-The 2022 charts are licensed CC BY-NC-ND 4.0. Nothing from their files is copied here: the scripts read them where you keep them. The code for the study itself is written and tested on made-up people before any brain measure is opened.
+**`second/`** is the second calculation. Another AI agent wrote it from the plan, without this code.
+
+**Versions** are in `versions-python.txt` and `versions-r.txt`. The *gamlss2* package is at commit `f34c742`.

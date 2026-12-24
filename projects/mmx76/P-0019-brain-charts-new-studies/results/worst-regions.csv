@@ -1,0 +1,21 @@
+test,chart,method,average,median,worst_5_of_101,worst,worst_measure,measures_above_7_5
+groups,OpenBHB chart,"centiles, rank test",7.813,7.41,13.24,13.62,CT_lateraloccipital,49
+groups,OpenBHB chart,"z-scores, regular test",7.994,7.685,13.18,13.58,CT_rostralmiddlefrontal,51
+groups,OpenBHB chart,chart alone,8.274,7.692,14.59,15.37,CT_lateralorbitofrontal,52
+groups,OpenBHB chart,chart with non-linear local adjustments,5.007,5.021,5.485,5.6,SA_lateralorbitofrontal,0
+groups,2022 charts,"centiles, rank test",7.915,7.375,14.38,15.46,CT_lateralorbitofrontal,49
+groups,2022 charts,"z-scores, regular test",8.036,7.635,14.05,14.98,CT_lateralorbitofrontal,53
+groups,2022 charts,chart alone,8.243,7.496,14.75,15.8,CT_lateralorbitofrontal,50
+groups,2022 charts,chart with non-linear local adjustments,5.007,5.054,5.479,5.615,SA_lateralorbitofrontal,0
+groups,no chart,"no chart, straight line",4.992,5.015,5.469,5.519,SA_lateralorbitofrontal,0
+groups,no chart,"no chart, spline",5.005,5.038,5.5,5.633,SA_lateralorbitofrontal,0
+outcome,OpenBHB chart,"centiles, rank test",15.65,14.83,33.56,34.49,CT_frontalpole,88
+outcome,OpenBHB chart,"z-scores, regular test",15.99,15.19,33.63,35.85,CT_rostralmiddlefrontal,86
+outcome,OpenBHB chart,chart alone,16.68,15.47,35.08,36.74,CT_frontalpole,86
+outcome,OpenBHB chart,chart with non-linear local adjustments,5.017,5.017,5.462,5.65,SA_parahippocampal,0
+outcome,2022 charts,"centiles, rank test",16.13,14.93,35.99,38.16,CT_lateraloccipital,84
+outcome,2022 charts,"z-scores, regular test",16.25,15.29,34.44,36.42,CT_lateralorbitofrontal,86
+outcome,2022 charts,chart alone,16.71,15.27,34.93,36.45,CT_lateralorbitofrontal,86
+outcome,2022 charts,chart with non-linear local adjustments,5.019,5.002,5.463,5.621,SA_parahippocampal,0
+outcome,no chart,"no chart, straight line",5.032,5.033,5.48,5.673,SA_parahippocampal,0
+outcome,no chart,"no chart, spline",5.013,5.002,5.463,5.638,SA_parahippocampal,0

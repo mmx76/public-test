@@ -1,0 +1,11 @@
+chart,what,estimate,low,high,cohorts
+"OpenBHB, Box-Cox t","groups: false positives, centiles, rank test",8.165,5.897,10.43,8
+"OpenBHB, Box-Cox t","groups: false positives, z-scores, regular test",8.339,5.925,10.75,8
+"OpenBHB, Box-Cox t","groups: false positives, chart alone",8.388,5.466,11.31,8
+"OpenBHB, Box-Cox t","groups: false positives, chart with non-linear local adjustments",5.005,4.827,5.184,8
+"OpenBHB, Box-Cox t","outcome: false positives, centiles, rank test",16.65,8.429,24.88,8
+"OpenBHB, Box-Cox t","outcome: false positives, z-scores, regular test",16.98,8.149,25.8,8
+"OpenBHB, Box-Cox t","outcome: false positives, chart alone",17.19,7.922,26.46,8
+"OpenBHB, Box-Cox t","outcome: false positives, chart with non-linear local adjustments",5.014,4.917,5.111,8
+"OpenBHB, Box-Cox t","small studies: chart alone, error ratio against a line",0.9535,0.9097,0.9995,8
+"OpenBHB, Box-Cox t","small studies: chart alone, error ratio against a spline",0.9152,0.8697,0.9631,8
