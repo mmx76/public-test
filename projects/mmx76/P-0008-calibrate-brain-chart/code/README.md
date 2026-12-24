@@ -15,9 +15,13 @@ Written by: AI. The code was written and tested on made-up data before the plan 
 | Tables in `results/` | `tables.py`, `secondary_tables.py` |
 | Figures of the article | `paper_figures.py` |
 | Recheck of the secondary results, in R | `third_check.R`, `compare_third.py`, `shape_limit.R` |
+| The worst region and the worst 5% (amendment of 23 December 2026) | `regions.py`, `regions_luck.py`, `regions_why.py`, `test_regions.py` |
+| The entorhinal cortex and hippocampus by name | `regions_named.py`, `hippocampus.py` |
+| Figures 4, 5 and S4 of the article | `regions_figure.py` |
+| Download OpenBHB, set up a fresh Linux machine, run the worst-region analysis | `get_openbhb.py`, `setup_cloud.sh`, `run_regions.sh` |
 | Figures 1 to 3 | `figures.py` |
 | Second calculation in R, and its comparison with the main one | `second_check.R`, `compare_second.py` |
-| Whether every chart fit converged | `check_convergence.R` |
+| Whether every chart fit converged | `check_convergence.R` looked for the wrong limit; `check_limit.R`, `check_limit_rates.py` and `check_small_fits.py` correct it |
 | Tests on made-up people | `test_simulated.py`, `test_pipeline.py`, `test_load.py` |
 | Checks against *gamlss2charts* and *ReForm*, and that offsets count once | `check_packages.R`, `check_packages.py`, `check_offsets.R`, `check_offsets.py` |
 | Predictions and checks quoted in the plan | `theory3.py`, `theory4.py`, `sim4.py`, `sim7.py` to `sim12.py` |
@@ -37,5 +41,7 @@ python3 report.py $D/out $D/ready/people.csv
 ```
 
 The charts take about 20 minutes and the main run about 80 minutes on four cores.
+
+`bash run_regions.sh $D` then does the worst-region analysis, or the whole study if its output isn't there yet. It stops if the averages differ from the published ones.
 
 Needs gcc, Python 3 with numpy, scipy, pandas and matplotlib, and R with *gamlss2* at commit `f34c742`, *gamlss*, *gamlss.dist*, *gamlss2charts* and *ReForm*. Run `python3 test_simulated.py` and `python3 test_pipeline.py` from this folder. Each takes one to two minutes on four cores.

@@ -1,0 +1,25 @@
+R version 4.3.3 (2024-02-29)
+Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: Ubuntu 24.04.5 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.0 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0
+
+locale:
+[1] C
+
+time zone: Etc/UTC
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] gamlss2_0.1-0           distributions3_0.3.1.99 mgcv_1.9-1             
+[4] nlme_3.1-164            gamlss.dist_6.1-12     
+
+loaded via a namespace (and not attached):
+ [1] MASS_7.3-60.0.1 compiler_4.3.3  Matrix_1.6-5    parallel_4.3.3 
+ [5] mvtnorm_1.2-4   splines_4.3.3   grid_4.3.3      Formula_1.2-5  
+ [9] rlang_1.1.3     lattice_0.22-5 
