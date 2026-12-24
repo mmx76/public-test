@@ -171,7 +171,8 @@
      ],
      "manuscripts": [
       "P-0007-verify-transferred-reference-intervals",
-      "P-0008-calibrate-brain-charts-few-controls"
+      "P-0008-calibrate-brain-charts-few-controls",
+      "P-0016-update-transferred-reference-intervals"
      ],
      "locked": "2026-12-22T00:40:54+00:00"
     }
@@ -208,7 +209,8 @@
       }
      ],
      "manuscripts": [
-      "P-0008-calibrate-brain-charts-few-controls"
+      "P-0008-calibrate-brain-charts-few-controls",
+      "P-0016-update-transferred-reference-intervals"
      ],
      "locked": "2026-12-22T16:35:08+00:00"
     }
@@ -333,9 +335,11 @@
      "path": "projects/mmx76/P-0012-panel-false-alarms",
      "user": "mmx76",
      "folder": "P-0012-panel-false-alarms",
-     "status": "Planned",
+     "status": "In progress",
      "results": [],
-     "manuscripts": [],
+     "manuscripts": [
+      "P-0016-update-transferred-reference-intervals"
+     ],
      "locked": "2026-12-23T15:53:21+00:00"
     }
    ],
@@ -395,7 +399,8 @@
       }
      ],
      "manuscripts": [
-      "P-0008-calibrate-brain-charts-few-controls"
+      "P-0008-calibrate-brain-charts-few-controls",
+      "P-0016-update-transferred-reference-intervals"
      ],
      "locked": "2026-12-22T17:59:19+00:00"
     }
