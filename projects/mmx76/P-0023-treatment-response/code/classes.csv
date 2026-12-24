@@ -1,0 +1,14 @@
+class,studied,words
+Antipsychotics,yes,olanzapine|quetiapine|aripiprazole|risperidone|paliperidone|lurasidone|ziprasidone|asenapine|cariprazine|brexpiprazole|iloperidone|lumateperone|haloperidol|xanomeline|clozapine|amisulpride|pimavanserin
+Antidepressants,yes,sertraline|citalopram|fluoxetine|paroxetine|fluvoxamine|venlafaxine|duloxetine|vortioxetine|bupropion|mirtazapine|vilazodone|milnacipran|trazodone|agomelatine|selegiline|nortriptyline|gepirone
+Stimulants and wakefulness drugs,no,methylphenidate|amfetamine|amphetamine|modafinil|mazindol|solriamfetol|centanafadine
+Non-stimulant ADHD drugs,no,atomoxetine|guanfacine|clonidine|viloxazine
+Anticonvulsants and lithium,no,topiramate|gabapentin|pregabalin|lamotrigine|valpro|zonisamide|levetiracetam|carbazepine|lithium|tiagabine|vigabatrin
+Opioid blockers,no,^(?!.*buprenorphine).*(naltrexone|nalmefene|samidorphan|naloxone)
+Varenicline and cytisinicline,no,varenicline|cytisin
+Sleep drugs,no,orexant|zolpidem|eszopiclone|zaleplon|ramelteon|tasimelteon|esmirtazapine|temazepam|melatonin|doxepin
+Ketamine and esketamine,no,ketamine
+Other glutamate drugs,no,memantine|cycloserine|acetyl[\s-]?cysteine|riluzole|acamprosate|iclepertin|sarcosine|bitopertin|glycine|dextromethorphan
+Oxytocin,yes,oxytocin
+Neurosteroids,no,zuranolone|sage217|brexanolone|ganaxolone|pregnenolone|allopregnanolone
+Cannabinoids,no,cannabidiol|dronabinol|nabilone|nabiximols|sativex|tetrahydrocannabinol

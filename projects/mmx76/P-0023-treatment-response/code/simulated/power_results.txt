@@ -1,0 +1,21 @@
+100 repeats per row. "usable" is the share of registered trials whose record gives a usable result.
+                                                 H1_drugs  H1_yes  H1_no  H2_drugs  H2_yes  H2_no  H3_drugs  H3_yes  H3_no     r   shown  wrong   any  percent  checkable
+usable world                                                                                                                                                             
+0.5    no differences at all                        96.76    0.04   0.51     47.80    0.04   0.22     24.16    0.06   0.17 -0.00    0.00   0.00  0.00     0.00       0.00
+0.8    no differences at all                       188.94    0.10   0.77     95.97    0.07   0.44     50.64    0.05   0.22  0.01    0.00   0.00  0.00     0.00       0.00
+0.5    messy trials, no pattern by drug             96.25    0.05   0.61     48.32    0.02   0.29     24.38    0.05   0.18 -0.02    0.06   0.06  0.04     0.01       0.01
+0.8    messy trials, no pattern by drug            188.58    0.04   0.82     96.71    0.05   0.42     51.75    0.05   0.30 -0.00    0.05   0.05  0.04     0.01       0.01
+0.5    typical drug differs by 5%                   97.22    0.57   0.02     48.79    0.27   0.07     25.02    0.25   0.04  0.19    1.06   0.05  0.53     0.18       0.45
+0.8    typical drug differs by 5%                  188.02    0.89   0.02     96.67    0.51   0.05     51.58    0.28   0.07  0.21    1.85   0.07  0.68     0.32       0.99
+0.5    typical drug differs by 10%                  96.58    1.00   0.00     48.37    0.92   0.00     24.60    0.59   0.01  0.48    8.26   0.04  0.97     0.86       3.65
+0.8    typical drug differs by 10%                 189.17    1.00   0.00     95.98    1.00   0.00     50.85    0.81   0.00  0.50   21.29   0.13  1.00     2.15       9.87
+0.5    typical drug differs by 10%, messy           95.99    0.90   0.00     48.16    0.52   0.01     24.89    0.31   0.02  0.30    1.59   0.02  0.63     0.14       0.67
+0.8    typical drug differs by 10%, messy          187.56    1.00   0.00     95.99    0.83   0.00     50.79    0.47   0.01  0.31    3.65   0.01  0.81     0.28       1.82
+0.5    one drug in ten differs by 30%               96.57    0.80   0.00     48.15    0.48   0.02     24.47    0.28   0.01  0.26    6.90   0.74  0.98     0.30       2.55
+0.8    one drug in ten differs by 30%              188.07    0.96   0.00     96.33    0.70   0.01     51.37    0.48   0.02  0.26   12.47   0.97  1.00     0.73       5.42
+0.5    same percentage cut for everyone             96.58    1.00   0.00     47.74    0.99   0.00     24.74    0.04   0.12  0.62   54.11   0.10  1.00    16.77      20.81
+0.8    same percentage cut for everyone            188.73    1.00   0.00     95.49    1.00   0.00     50.88    0.08   0.17  0.65  109.26   0.22  1.00    36.23      44.10
+0.5    half the drugs a percentage, half points     96.30    1.00   0.00     48.50    0.98   0.00     24.82    0.22   0.02  0.59   24.27   0.69  1.00     7.72       9.40
+0.8    half the drugs a percentage, half points    187.86    1.00   0.00     95.73    1.00   0.00     50.93    0.54   0.01  0.59   48.22   1.34  1.00    16.66      20.30
+0.5    a floor on rating scales only                96.55    0.95   0.00     48.37    0.03   0.19     25.03    0.04   0.14  0.35   10.59  10.59  0.99     0.27       0.83
+0.8    a floor on rating scales only               188.17    1.00   0.00     97.28    0.04   0.48     50.69    0.08   0.18  0.35   23.93  23.93  1.00     0.66       2.26
