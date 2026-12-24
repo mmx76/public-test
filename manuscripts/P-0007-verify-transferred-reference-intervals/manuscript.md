@@ -157,10 +157,14 @@ This study analyzed only de-identified data that are already public.
 
 With a fixed number of people, at least 164 are needed to detect an FPR of 10% with 80% power, and 294 with 95% power (Table 1, Supplementary Table S1).
 Larger errors require fewer, down to 26 people at an FPR of 20% (Figure 1a).
-Intervals that are too wide also require large samples.
+A sequential procedure reaches the same power with fewer people on average, 96 at an FPR of 10% and 15 at 20%.
+Single runs vary, however, and at an FPR of 10% the middle 80% of them require about 30 to 190 people.
+Intervals that are too wide also require large samples (Supplementary Figure S1).
 Even if no one falls outside, no fixed-size procedure based on the count reaches 80% power with fewer than 55 people.
 
-The 20-person procedure rejects an interval with an FPR of 10% 13.4% of the time with two rounds and 32.3% with one (Figure 1b).
+The 20-person procedure tests 20 or 40 people whatever the error, so its power depends on the FPR.
+It tests 26 people on average at an FPR of 10%, and 28 at 20%, where the best fixed-size procedure requires a similar number.
+It rejects an interval with an FPR of 10% 13.4% of the time with two rounds and 32.3% with one (Figure 1b).
 The single round has higher power but more false rejections, rejecting 7.5% of correct intervals against 0.8% with two rounds.
 A more powerful procedure of the same size would offer little improvement: the best one detects an FPR of 10% only 24% of the time with 20 people and 38% with 40.
 
@@ -174,7 +178,7 @@ A more powerful procedure of the same size would offer little improvement: the b
 | 15% | 50 | 28 | 42.3% |
 | 20% | 26 | 15 | 70.7% |
 
-![**Figure 1. Sample size and power for verifying a 95% interval.** (a) Healthy individuals required for 80% power, by the false positive rate (FPR) at the new setting: a procedure of a fixed size, and the average sizes of two sequential procedures. The solid line is the FPR of a correct interval (5%), and the gray band is the range that the 20-person procedure tests. (b) Probability of rejecting the interval, for the best procedure of 164 people and for the 20-person procedure with one round or two. The vertical dotted line is double the correct FPR, and the horizontal one is 80% power.](figures/fig1-sample-size.png)
+![**Figure 1. Sample size and power of the fixed-size, sequential and CLSI procedures.** (a) Healthy individuals tested, by the false positive rate (FPR) to be detected. The fixed-size and sequential procedures are built to detect the FPR shown with at least 80% power. Dots for the sequential procedure are averages, and bars hold the middle 80% of runs. The CLSI 20-person procedure, with two rounds, tests 20 or 40 people whatever the FPR (bars), so its size is not the number required for 80% power. The columns on the right give the average number of people and the power, in bold where it is below 80%. (b) Probability of rejecting the interval, for the fixed-size and sequential procedures built to detect an FPR of 10% and for the CLSI procedure with one round or two. The solid line is the FPR of a correct interval (5%), and the vertical dotted line is double that.](figures/fig1-sample-size.png)
 
 ### 3.2 False positive rates of transferred blood test intervals
 
@@ -226,7 +230,7 @@ If the minimum of 100 people applied after the age limits, that site would drop 
 
 ### 3.5 Sequential procedures
 
-If the incorrect FPR is specified beforehand, a sequential procedure needs about 40% fewer people on average: 96 instead of 164 when the FPR is 10%, and 82 when the interval is correct.
+If the incorrect FPR is specified beforehand, a sequential procedure needs about 40% fewer people on average (Figure 1a): 96 instead of 164 when the FPR is 10%, and 82 when the interval is correct.
 For the doubled intervals, the medians were 24 instead of 40 for blood tests and 34 instead of 61 for brain charts (Figure 4a).
 These are averages, and at an FPR of 10% about 1 run in 7 requires more people than the fixed-size procedure.
 For an FPR between the two rates the average is higher, up to 121 people at 7.5%.
@@ -239,7 +243,7 @@ The comparison with fixed-size procedures on the real intervals is exploratory.
 ### 3.6 Failures at one end of the interval
 
 Each end of a correct interval has 2.5% of healthy individuals beyond it.
-In 9 of the 114 blood test intervals and 5 of the 21 brain charts, one end had clearly doubled this rate although the total had not doubled (8 with generalized gamma charts; Supplementary Figure S1).
+In 9 of the 114 blood test intervals and 5 of the 21 brain charts, one end had clearly doubled this rate although the total had not doubled (8 with generalized gamma charts; Supplementary Figure S2).
 Distinguishing 5% from 2.5% at one end requires at least 336 people if the end is specified in advance, and 423 if both are tested.
 
 In an exploratory analysis, detecting the failed end of these intervals took a median of 217 people for blood tests and 127 for brain charts when both ends were tested (Supplementary Table S6).
@@ -379,9 +383,11 @@ The earliest possible decisions are to reject after 4 people with 4 outside, and
 This rule rejects a correct interval 4.7% of the time and one with an FPR of 10% 80.2% of the time, after an average of 82 and 96 people.
 About 1 run in 5 requires more than 112 people for a correct interval, and more than 141 for one with an FPR of 10%.
 
-### S3. Supplementary figure and tables
+### S3. Supplementary figures and tables
 
-![**Figure S1. False positive rates at the two ends of each interval.** Each dot is one interval. Solid lines are the target of 2.5% at each end, and dotted lines are double the target.](figures/figS1-two-ends.png)
+![**Figure S1. Required sample size over the full range of false positive rates (FPR).** Healthy individuals required for 80% power by a fixed-size procedure and two sequential ones, for which averages are shown. The solid line is the FPR of a correct interval (5%). The gray band is the number that the CLSI 20-person procedure tests, not the number required for 80% power.](figures/figS1-all-rates.png)
+
+![**Figure S2. False positive rates at the two ends of each interval.** Each dot is one interval. Solid lines are the target of 2.5% at each end, and dotted lines are double the target.](figures/figS2-two-ends.png)
 
 **Table S1. Sample sizes required to distinguish a false positive rate (FPR) of 5% from other rates.** Sequential columns give averages when the FPR is the one shown. "Specified" means that the procedure is built for that FPR beforehand. Power is 80% unless stated, and the sequential procedure with no FPR specified runs here until it rejects. The last two columns show how often the 20-person procedure rejects the interval.
 

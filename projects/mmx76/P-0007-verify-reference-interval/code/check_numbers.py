@@ -170,6 +170,17 @@ def pct(x, d=1):
     return f"{100 * x:.{d}f}"
 
 
+def runs(p):
+    """Sizes of the sequential procedure for 10% against 5%, from the rule as Section S2 prints it: chance of stopping at 1, 2, ..."""
+    f, stop = {0: 1.0}, []
+    for n in range(1, 3000):
+        g = {}
+        for k, w in f.items():
+            g[k] = g.get(k, 0) + w * (1 - p); g[k + 1] = g.get(k + 1, 0) + w * p
+        f = {k: w for k, w in g.items() if .0724 * n - 2.07 < k < 3.48 + .0724 * n}; stop.append(sum(g.values()) - sum(f.values()))
+    return np.array(stop)
+
+
 def expected(res):
     read = lambda f: pd.read_csv(f"{res}/{f}.tsv", sep="\t", dtype={"site": str})
     a, b, one, h3, h12 = read("nhanes_transfers"), read("openbhb_transfers"), read("one_tail"), read("openbhb_h3_checks"), read("nhanes_h1_h2")
@@ -220,6 +231,9 @@ def expected(res):
     can = lambda n: binom.sf(u10(n)[0] - 1, n, .10) >= .8
     first = next(n for n in range(100, 400) if can(n)); stays = max(n for n in range(100, 400) if not can(n)) + 1
     words = {4: "Four", 8: "8"}
+    stop = runs(.10); at = lambda q: int(np.searchsorted(np.cumsum(stop), q)) + 1
+    tested = lambda p: 20 + 20 * (binom.pmf(3, 20, p) + binom.pmf(4, 20, p))
+    E += [f"{(stop * np.arange(1, len(stop) + 1)).sum():.0f} at an FPR of 10% and {q1[.20]} at 20%", f"the middle 80% of them require about {round(at(.1), -1)} to {round(at(.9), -1)} people", f"tests {tested(.1):.0f} people on average at an FPR of 10%, and {tested(.2):.0f} at 20%"]
     E += [f"at least {f10} are needed to detect an FPR of 10% with 80% power, and {fixed(.10, .95)} with 95% power", f"down to {fixed(.20)} people at an FPR of 20%",
           f"fewer than {next(n for n in range(1, 99) if min(1, .05 / .95 ** n) >= .8)} people", f"{pct(1 - accepts(.1)[0])}% of the time with two rounds and {pct(1 - accepts(.1)[1])}% with one",
           f"rejecting {pct(1 - accepts(.05)[1])}% of correct intervals against {pct(1 - accepts(.05)[0])}% with two rounds",

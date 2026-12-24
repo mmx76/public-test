@@ -13,6 +13,7 @@ import pandas as pd
 from matplotlib.lines import Line2D
 from scipy.stats import binom
 
+import sequential
 import verify_bounds as vb
 
 INK, SOFT, GRID, REST = "#191919", "#5f5f5f", "#e4e4e4", "#a3a3a3"
@@ -45,33 +46,54 @@ def key(color, label, marker="o", size=6, **kw):
     return Line2D([], [], color=color, marker=marker, ls="none", ms=size, mec="white", mew=.6, label=label, **kw)
 
 
-def fig1(a, b, dst):
-    """Sample size and power against the FPR at the new setting."""
+def fig1(dst):
+    """People tested by the fixed, sequential and CLSI procedures, and the power that this gives."""
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(7.6, 4.3), layout="constrained", width_ratios=(1.25, 1))
+    rates = (.10, .125, .15, .20)
+    for i, p in enumerate(rates):
+        y = len(rates) - 1 - i
+        if i % 2 == 0:
+            ax.axhspan(y - .5, y + .5, color="#f6f6f6", lw=0, zorder=0)
+        n = vb.first_n(lambda n: vb.np_power(n, p), .8); r, stop, *_ = sequential.sprt(p); c = np.cumsum(stop); power, mean = vb.clsi(p, 2)
+        for dy, v, span, col, pw in ((.26, n, None, BLUE, vb.np_power(n, p)), (0, r["mean"], [np.searchsorted(c, q) for q in (.1, .9)], ORANGE, r["p_high"]), (-.26, mean, (20, 40), INK, power)):
+            if span:
+                ax.plot(span, [y + dy] * 2, color=col, lw=1.6, alpha=.6, zorder=2, solid_capstyle="butt")
+            ax.scatter([v], [y + dy], s=44, color="white" if col == INK else col, edgecolor=INK if col == INK else "white", linewidth=1.6 if col == INK else .8, zorder=3)
+            for x, t in ((1.13, f"{v:.0f}"), (1.29, f"{100 * pw:.0f}%")):
+                ax.text(x, y + dy, t, transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=8.5, color=INK, fontweight="bold" if "%" in t and pw < .795 else "normal")
+    for x, t in ((1.13, "People"), (1.29, "Power")):
+        ax.text(x, 3.62, t, transform=ax.get_yaxis_transform(), ha="right", va="bottom", fontsize=8.5, color=SOFT)
+    ax.set(xlim=(0, 200), ylim=(-.5, 3.6), xlabel="Healthy individuals tested", ylabel="FPR to be detected"); ax.set_xticks([0, 20, 40, 80, 120, 160, 200])
+    ax.set_yticks(range(4)); ax.set_yticklabels([f"{100 * p:g}%" for p in rates][::-1], color=INK); ax.tick_params(axis="y", length=0); ax.grid(axis="y", visible=False); ax.set_title("(a) Sample size", loc="left", fontsize=10)
+    Q = np.arange(0, .3001, .0025); _, _, low, high = sequential.sprt(.10); seq = [vb.walk(q, low, high, len(low) - 1)[0].sum() for q in Q]
+    for y, c, ls, nm in (([vb.np_power(164, q) if q > .0501 else upper(164, q) for q in Q], BLUE, "-", "Fixed, n = 164"), (seq, ORANGE, (0, (4, 2.5)), "Sequential"),
+                         ([vb.clsi(q, 1)[0] for q in Q], REST, (0, (5, 2)), "CLSI, one round"), ([vb.clsi(q, 2)[0] for q in Q], INK, "-", "CLSI, two rounds")):
+        bx.plot(100 * Q, 100 * np.array(y), color=c, lw=2, ls=ls, label=nm)
+    bx.axvline(5, color=INK, lw=1, zorder=1); bx.axvline(10, color=INK, lw=1, ls=DOT, zorder=1); bx.axhline(80, color=INK, lw=1, ls=DOT, zorder=1); bx.text(29.8, 78.5, "80% power", fontsize=8, color=SOFT, ha="right", va="top")
+    bx.set(ylim=(0, 102), xlim=(0, 30.4), xlabel="FPR at the new setting (%)", ylabel="Interval rejected (%)"); bx.set_yticks([0, 20, 40, 60, 80, 100])
+    bx.legend(frameon=True, framealpha=1, edgecolor="white", fontsize=7.5, loc="lower right", borderpad=.2, handlelength=1.6, labelspacing=.35); bx.set_title("(b) Probability of rejecting the interval", loc="left", fontsize=10)
+    fig.legend(handles=[key(BLUE, "Fixed size", size=7), key(ORANGE, "Sequential (average, and middle 80% of runs)", size=7), Line2D([], [], color=INK, marker="o", ls="none", ms=6.5, mfc="white", mew=1.6, label="CLSI 20-person procedure (average, and range)")],
+               loc="outside lower center", ncols=3, frameon=False, fontsize=8.5, handletextpad=.2, columnspacing=1.4)
+    save(fig, dst, "fig1-sample-size")
+
+
+def figs1(dst):
+    """Sample size against the FPR at the new setting, on both sides of 5%."""
     sides = (np.round(np.arange(.005, .0351, .0025), 4), np.round(np.arange(.07, .2501, .005), 4))
     lo, hi = vb.mixture_bounds(9000, 1, 19)
-    fig, (ax, bx) = plt.subplots(1, 2, figsize=(7.6, 3.8), layout="constrained")
-    ax.axhspan(20, 40, color="#ececec", lw=0, zorder=0); ax.text(5.5, 28, "20-person procedure", va="center", fontsize=8, color=SOFT)
+    fig, ax = plt.subplots(figsize=(5.2, 3.8), layout="constrained")
+    ax.axhspan(20, 40, color="#ececec", lw=0, zorder=0); ax.text(5.5, 28, "CLSI 20-person procedure", va="center", fontsize=8, color=SOFT)
     for i, P in enumerate(sides):
         fixed = [vb.first_n(lambda n: vb.np_power(n, p), .8) for p in P]
         named = [vb.sprt_exact(p, .2)[0] for p in P]
         free = [vb.summary(*vb.walk(p, lo, hi, 9000))["mean"] for p in P]
         for y, c, ls, nm in ((free, PURPLE, "-", "Sequential, FPR not specified"), (fixed, BLUE, "-", "Fixed size, FPR specified"), (named, ORANGE, (0, (5, 2)), "Sequential, FPR specified")):
             ax.plot(100 * P, y, color=c, lw=2, ls=ls, label=nm if i else None)
-    ax.scatter([10], [164], s=42, color=BLUE, edgecolor="white", linewidth=1.5, zorder=5)
-    ax.annotate("n = 164", (10, 164), (12, 330), fontsize=8.5, color=INK, arrowprops=dict(arrowstyle="-", color=SOFT, lw=.8))
     ax.axvline(5, color=INK, lw=1, zorder=1)
     ax.set(yscale="log", ylim=(8, 5200), xlim=(0, 25.4), xlabel="FPR at the new setting (%)", ylabel="Healthy individuals required")
     ax.set_yticks([10, 20, 40, 100, 200, 500, 1000]); ax.set_yticklabels(["10", "20", "40", "100", "200", "500", "1,000"]); ax.minorticks_off(); ax.set_xticks([0, 5, 10, 15, 20, 25])
-    ax.legend(frameon=False, fontsize=8, loc="upper right"); ax.set_title("(a) Required sample size", loc="left", fontsize=10)
-    Q = np.arange(0, .3001, .0025)
-    for y, c, ls, nm in (([vb.np_power(164, q) if q > .0501 else upper(164, q) for q in Q], BLUE, "-", "Best fixed size, n = 164"),
-                         ([vb.clsi(q, 1)[0] for q in Q], REST, (0, (5, 2)), "20-person, one round"), ([vb.clsi(q, 2)[0] for q in Q], INK, "-", "20-person, two rounds")):
-        bx.plot(100 * Q, 100 * np.array(y), color=c, lw=2, ls=ls, label=nm)
-    bx.axvline(5, color=INK, lw=1, zorder=1); bx.axvline(10, color=INK, lw=1, ls=DOT, zorder=1); bx.axhline(80, color=INK, lw=1, ls=DOT, zorder=1)
-    bx.text(12, 81.5, "80% power", fontsize=8, color=SOFT)
-    bx.set(ylim=(0, 102), xlim=(0, 30.4), xlabel="FPR at the new setting (%)", ylabel="Interval rejected (%)"); bx.set_yticks([0, 20, 40, 60, 80, 100])
-    bx.legend(frameon=True, framealpha=1, edgecolor="white", fontsize=8, loc="lower right", borderpad=.2, handlelength=1.6); bx.set_title("(b) Probability of rejecting the interval", loc="left", fontsize=10)
-    save(fig, dst, "fig1-sample-size")
+    ax.legend(frameon=False, fontsize=8, loc="upper right")
+    save(fig, dst, "figS1-all-rates")
 
 
 def whisker(ax, y, r, marker="o", size=30):
@@ -151,7 +173,7 @@ def fig4(a, b, s, dst):
     save(fig, dst, "fig4-doubled-intervals")
 
 
-def figs1(a, b, dst):
+def figs2(a, b, dst):
     """The two ends of every interval."""
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.7), layout="constrained", sharey=True)
     for ax, d, nm in zip(axes, (a, b), ("(a) Blood tests", "(b) Brain charts")):
@@ -163,11 +185,11 @@ def figs1(a, b, dst):
         ax.set(xlim=(0, 25), ylim=(0, 25), xlabel="Below the interval (%)"); ax.set_title(nm, loc="left", fontsize=10)
     axes[0].set_ylabel("Above the interval (%)")
     fig.legend(handles=[key(BLUE, "Total doubled"), key(ORANGE, "Only one end doubled"), key(REST, "Neither")], loc="outside lower center", ncols=3, frameon=False, fontsize=8.5, handletextpad=.2)
-    save(fig, dst, "figS1-two-ends"); return [int((d.tail_doubled.astype(bool) & (d.cls != "doubled")).sum()) for d in (a, b)]
+    save(fig, dst, "figS2-two-ends"); return [int((d.tail_doubled.astype(bool) & (d.cls != "doubled")).sum()) for d in (a, b)]
 
 
 if __name__ == "__main__":
     res, dst = sys.argv[1:3]
     os.makedirs(dst, exist_ok=True)
     a, b, s = load(res)
-    fig1(a, b, dst); fig2(a, dst); fig3(b, dst); fig4(a, b, s, dst); print("one end only:", figs1(a, b, dst))
+    fig1(dst); figs1(dst); fig2(a, dst); fig3(b, dst); fig4(a, b, s, dst); print("one end only:", figs2(a, b, dst))
