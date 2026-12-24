@@ -2,8 +2,6 @@
 
 Question: [P-0024](../../../priorities/P-0024.md), "For which psychiatric drugs and conditions can we show that people respond differently?"
 
-Written by: AI (drafted by Claude). A human contributor, who stays anonymous, asked for this side project. The two sections after "In short" say what came from each.
-
 Contributor: mmx76
 
 Status of the data: trials have been counted. No outcome value has been opened, and no spread has been computed. Section 6 lists everything looked at.
@@ -24,18 +22,6 @@ This has been checked for antipsychotics, antidepressants, drugs for mania, and 
 Two predictions: at least one of these drug classes, and at least one of these conditions, will show a difference in spread.
 
 A class that doesn't show one is "not shown", never "the same for everyone".
-
-## What came from the human contributor
-
-- **The side project itself:** a precision psychiatry angle on testing one person at a time, for psychiatric drugs.
-- **The same rules for the text and the data** as in P-0023.
-
-## What came from AI
-
-- **The question's wording, the choice of classes and conditions, the predictions and the checks.**
-- **The literature search, the counting of trials, the code, the made-up trials and the text.**
-
-No human check of the numbers or the code is on record yet.
 
 ## 1. What is already known
 
@@ -160,3 +146,17 @@ We made up studies with the numbers of trials above, assuming that half are usab
 - Siegel JS et al. (2025). Estimating heterogeneity of treatment effect in psychiatric clinical trials. *Journal of Psychiatric Research*, doi [10.1016/j.jpsychires.2025.09.070](https://doi.org/10.1016/j.jpsychires.2025.09.070). We read the abstract and the 2024 preprint, doi [10.1101/2024.04.23.24306211](https://doi.org/10.1101/2024.04.23.24306211).
 - Volkmann C, Volkmann A, Müller CA (2020). On the treatment effect heterogeneity of antidepressants in major depression: a Bayesian meta-analysis and simulation study. *PLoS One* 15(11):e0241497, doi [10.1371/journal.pone.0241497](https://doi.org/10.1371/journal.pone.0241497).
 - Winkelbeiner S et al. (2019). Evaluation of differences in individual treatment response in schizophrenia spectrum disorders: a meta-analysis. *JAMA Psychiatry* 76(10):1063-1073, doi [10.1001/jamapsychiatry.2019.1530](https://doi.org/10.1001/jamapsychiatry.2019.1530).
+
+## What came from the human contributor
+
+- **The side project itself:** a precision psychiatry angle on testing one person at a time, for psychiatric drugs.
+- **The same rules for the text and the data** as in P-0023.
+
+## What came from AI
+
+- **The question's wording, the choice of classes and conditions, the predictions and the checks.**
+- **The literature search, the counting of trials, the code, the made-up trials and the text.**
+
+No human check of the numbers or the code is on record yet.
+
+Written by: AI (drafted by Claude). A human contributor, who stays anonymous, asked for this side project. The two sections above say what came from each.
