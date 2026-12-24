@@ -41,3 +41,15 @@ python3 run_simulations.py --plan-merged --out OUT/sim --case healthy --truth no
 python3 analyse.py --out OUT --tables TABLES
 python3 analyse_simulations.py --sim OUT/sim --tables TABLES
 ```
+
+## The manuscript
+
+Added for the [manuscript](../../../../manuscripts/P-0016-update-transferred-reference-intervals/). The summary tables that the figures need are in `results/manuscript/`.
+
+```
+python3 run_figure_streams.py --code . --out OUT        # after run_nhanes.py
+python3 curves.py --code . --out OUT --tables ../results/manuscript
+python3 paper_figures.py --results ../results --curves ../results/manuscript --figures FIGURES
+python3 supplement_tables.py --results ../results --curves ../results/manuscript --text MANUSCRIPT
+python3 check_numbers.py --results ../results --curves ../results/manuscript --text MANUSCRIPT
+```
