@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>P-0022-red-flags-rescan: pre-registration</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    :root { color-scheme: light dark; --muted: #6b7280; --line: #d1d5db; --accent: #2563eb; --soft: rgba(37,99,235,.07); }
+    html { color: CanvasText; background: Canvas; }
+    body { font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 42rem; margin: 2rem auto;
+           padding: 0 1.1rem 4rem; hyphens: auto; overflow-wrap: break-word; }
+    header#title-block-header h1.title { font-size: 1.9rem; line-height: 1.25; margin: .6rem 0 1rem; }
+    h1, h2, h3, h4 { line-height: 1.3; }
+    h1 { font-size: 1.55rem; margin-top: 2.6rem; }
+    h2 { font-size: 1.3rem; margin-top: 2.4rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+    h3 { font-size: 1.08rem; margin-top: 1.8rem; }
+    a { color: var(--accent); }
+    a:visited { color: var(--accent); }
+    blockquote { margin: 1.2rem 0; padding: .6rem 1rem; border-left: 3px solid var(--accent); background: var(--soft); color: inherit; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; display: block; overflow-x: auto; }
+    th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-weight: 600; color: var(--muted); }
+    img { max-width: 100%; height: auto; }
+    figure { margin: 1.5rem 0; } figcaption { color: var(--muted); font-size: .92rem; margin-top: .4rem; }
+    code { font-size: .9em; } pre { overflow-x: auto; padding: .8rem; border: 1px solid var(--line); border-radius: .4rem; }
+    .csl-entry { margin: .5rem 0; padding-left: 1.5em; text-indent: -1.5em; }
+    nav.ms { border: 1px solid var(--line); border-radius: .6rem; padding: .9rem 1rem; margin: 0 0 2rem; font-size: .95rem; line-height: 1.5; }
+    nav.ms p { margin: .45rem 0; }
+    nav.ms .crumb { color: var(--muted); font-size: .9rem; margin-top: 0; }
+    nav.ms .tags span { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                        background: var(--soft); font-size: .88rem; }
+    nav.ms .actions a { display: inline-block; margin: .2rem .35rem .2rem 0; padding: .5rem .8rem; min-height: 2.6rem;
+                        box-sizing: border-box; border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; }
+    nav.ms .actions a:hover, nav.ms .actions a:focus { background: var(--accent); color: #fff; }
+    nav.ms .tags a.badge { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                          border: 1px solid var(--accent); font-size: .88rem; text-decoration: none; }
+    nav.ms .how { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: .6rem 0; padding: .4rem 0; }
+    nav.ms .how-title { font-weight: 600; margin: .3rem 0; }
+    nav.ms .step { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .7rem; margin: .45rem 0; }
+    nav.ms .step a { display: inline-block; padding: .5rem .8rem; min-height: 2.6rem; box-sizing: border-box;
+                     border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; white-space: nowrap; }
+    nav.ms .step a:hover, nav.ms .step a:focus { background: var(--accent); color: #fff; }
+    nav.ms .step span { flex: 1 1 16rem; font-size: .9rem; }
+    nav.ms .meta, nav.ms details { color: var(--muted); font-size: .9rem; }
+    nav.ms details p { color: CanvasText; }
+    nav.ms summary { cursor: pointer; }
+    @media (max-width: 600px) { body { font-size: 16px; margin-top: 1rem; } header#title-block-header h1.title { font-size: 1.55rem; } }
+    @media print { nav.ms { display: none; } body { max-width: none; font-size: 11pt; } }
+  </style>
+</head>
+<body>
+<nav class="ms"><p class="crumb"><a href="../../../">Scientific Commons</a> · pre-registration by mmx76</p>
+<p><b>P-0022:</b> Do MRI-based red flags hold up on rescans?</p>
+<p class="tags"><span>Planned</span><span>locked 2026-12-24</span></p>
+<p class="meta"><a href="https://github.com/sci-commons/public-test/tree/main/projects/mmx76/P-0022-red-flags-rescan">All files on GitHub</a> · <a href="https://github.com/sci-commons/public-test/commits/main/projects/mmx76/P-0022-red-flags-rescan/PREREGISTRATION.md">history</a>. The plan locked when it merged; changes come as dated amendments below it.</p></nav>
+<h1
+id="pre-registration-do-mri-based-red-flags-hold-up-on-rescans">Pre-registration:
+Do MRI-based red flags hold up on rescans?</h1>
+<p>Question: <a
+href="https://github.com/sci-commons/public-test/blob/main/priorities/P-0022.md">P-0022</a>,
+“Do MRI-based red flags hold up on rescans?”</p>
+<p>Written by: AI (drafted by Claude). A human contributor, who stays
+anonymous, chose the question and the direction. The two sections after
+“In short” say what came from each.</p>
+<p>Contributor: mmx76</p>
+<p>Status of the data: no image and no brain measure from the study in
+this plan has been opened by us. Section 8 lists what we had seen,
+including an earlier look at the same question in other people.</p>
+<h2 id="in-short">In short</h2>
+<p><strong>A brain scan is compared with a reference and a region is
+flagged as abnormal. If the same person is scanned again a few weeks
+later, is the flag still there?</strong></p>
+<p>We answer this in 210 adults scanned twice, 3 to 5 weeks apart, in a
+study we have never analyzed. Of these, 84 went back to the same scanner
+and 126 went to another one.</p>
+<ul>
+<li><strong>A red flag</strong> is a cortical region whose thickness
+falls outside the 95% reference interval for a person’s age and sex. It
+is a statistical flag, not a radiologist’s finding.</li>
+<li><strong>It holds up</strong> if the same region is flagged on the
+same side, too thin or too thick, on the person’s other scan.</li>
+<li><strong>The reference</strong> in the main test is not a brain
+chart. It is a simple model of age and sex, fitted to this study’s own
+people, with each scanner’s average and spread corrected. Published
+brain charts are used beside it (section 6).</li>
+<li><strong>The line</strong> is two in three. We predict that fewer
+than two in three red flags hold up, on the same scanner (H1) and on
+another one (H2).</li>
+</ul>
+<h2 id="what-came-from-the-human-contributor">What came from the human
+contributor</h2>
+<ul>
+<li><strong>The question,</strong> including its wording. It replaced
+their own earlier version, “Do imaging abnormalities replicate on
+subsequent scans of the same person?”</li>
+<li><strong>The fresh start.</strong> They shelved a paper on data that
+had already been looked at, and asked for the whole study to be redone
+on data that hadn’t.</li>
+<li><strong>The disclosure.</strong> They asked for a pre-registration
+that says in full what had been seen before.</li>
+<li><strong>The two kinds of rescan.</strong> They asked for a second
+dataset, either another scan and rescan or a change of scanner.</li>
+<li><strong>The limit of T1-weighted scans.</strong> They asked whether
+thickness from these scans alone is good enough, or whether adding FLAIR
+helps (section 5).</li>
+<li><strong>Several flags in one person, and single regions.</strong>
+They asked how several red flags in one person are handled, how the 68
+regions are analyzed together, and whether to narrow the study to single
+regions. The additions and the example in sections 6 and 7 answer
+this.</li>
+<li><strong>Published brain charts.</strong> They asked how the chart
+was fitted, approved adding published charts, and suggested the
+BrainChart software for them.</li>
+<li><strong>Each scanner’s spread.</strong> They approved correcting it
+in the main test.</li>
+<li><strong>Other plans here.</strong> They suggested learning from them
+and citing them, which sections 4 to 6 do.</li>
+<li><strong>These two sections.</strong></li>
+</ul>
+<h2 id="what-came-from-ai">What came from AI</h2>
+<ul>
+<li><strong>The data.</strong> The search, the comparison of datasets
+and the choice of this study (section 3).</li>
+<li><strong>The design.</strong> What counts as a red flag, the brain
+measure, the reference, and testing the same scanner and another scanner
+apart (sections 1 and 5).</li>
+<li><strong>The predictions,</strong> the line at two in three, and what
+counts as supported or contradicted (sections 2 and 6).</li>
+<li><strong>The sample and analysis.</strong> Who is left out, the
+interval, the estimates and the sensitivity analyses (sections 4, 6 and
+7).</li>
+<li><strong>Two late additions,</strong> proposed after the
+contributor’s questions and approved by them before any data were
+opened: the check in which every person counts equally (section 7), and
+the entorhinal cortex and hippocampus as named examples (section
+6).</li>
+<li><strong>How published charts are used</strong> beside the main test
+(section 6).</li>
+<li><strong>The correction for spread.</strong> AI found in simulations
+that an earlier version of this plan corrected only each scanner’s
+average, and that this could make H2 look supported when scans agree
+well. It proposed the fix and how it is done (sections 4 and 5).</li>
+<li><strong>The checks.</strong> The simulations, and a review by a
+second AI agent that changed the flag rule (sections 4 and 8).</li>
+<li><strong>The earlier look.</strong> The analyses listed in section 8
+were also run by AI agents.</li>
+<li><strong>The text</strong> of this plan, and the code so far.</li>
+</ul>
+<p>No human check of the numbers or the code is on record yet.</p>
+<h2 id="what-the-question-means-here">1. What the question means
+here</h2>
+<p>Studies now flag abnormal brain regions one person at a time [1-3].
+The flag comes from a single scan, which mixes a person’s anatomy with
+measurement error. Cortical thickness is reliable by the usual
+standards, with intraclass correlations of about 0.8 [4, 5]. That
+describes agreement over the whole range, and a flag depends on the
+tails.</p>
+<p><strong>What is already known.</strong> Scores on the best-known
+brain charts were reported to be highly reliable on repeated scans [6].
+In a large population study, a measure of how much of an outlier each
+person was held up well over two to three years for most brain measures
+[7]. Whole maps of abnormal thickness from repeated scans have been
+compared by an overall distance [8], and repeated scans have been used
+to separate real change in a score from measurement error [9]. Across 59
+sites, maps of the average difference between psychiatric patients and
+controls agreed poorly (median correlation at most 0.16) [10]. That
+compares groups of different people, not one person’s repeated scans. We
+found no study that reports how often a flagged region is flagged again.
+The search covered PubMed and the web on 21 and 23 December 2026, and
+can have missed recent preprints.</p>
+<p>We chose each part of the design for this question:</p>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 28%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Choice</th>
+<th style="text-align: left;">What we use</th>
+<th style="text-align: left;">Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Unit</strong></td>
+<td style="text-align: left;">One region in one person</td>
+<td style="text-align: left;">This is what a report shows and a reader
+reacts to. With 68 regions and 5% flagged, each scan has more than three
+flags on average, so “any flag at all” says little</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Flag</strong></td>
+<td style="text-align: left;">Outside the 95% reference interval, on
+either side</td>
+<td style="text-align: left;">It is the usual rule for a laboratory
+test, and it matches the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>&gt;</mo><mn>1.96</mn></mrow><annotation encoding="application/x-tex">\left\lvert z \right\rvert &gt; 1.96</annotation></semantics></math>
+rule for brain charts</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Brain measure</strong></td>
+<td style="text-align: left;">Mean thickness of 68 cortical regions</td>
+<td style="text-align: left;">It is widely used in studies that flag
+regions person by person [2, 3]. Volumes and surface area are reported
+as estimates</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Reference</strong></td>
+<td style="text-align: left;">A linear model of age and sex, fitted to
+the study’s own participants. <strong>This is not a brain
+chart</strong></td>
+<td style="text-align: left;">An outside chart would add differences in
+population and software to the answer. This one isolates the rescan.
+Published charts are used as a second reference, without a verdict</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Same or other
+scanner</strong></td>
+<td style="text-align: left;">Both, analyzed apart</td>
+<td style="text-align: left;">Patients are often rescanned
+elsewhere</td>
+</tr>
+</tbody>
+</table>
+<h2 id="hypotheses">2. Hypotheses</h2>
+<p><strong>H1. Same scanner.</strong> Fewer than two in three red flags
+hold up when a person is rescanned on the same scanner.</p>
+<p><strong>H2. Another scanner.</strong> Fewer than two in three red
+flags hold up when a person is rescanned on a different scanner.</p>
+<p><strong>Why two in three.</strong> At that rate, a flag that comes
+back outnumbers one that disappears by two to one. We consider this the
+least that a reader should expect before acting on one scan. Under a
+normal model it takes a scan-rescan correlation of about 0.93.</p>
+<p><strong>What we expect.</strong> We expect both to be supported. Our
+earlier look (section 8) found rates of 39% for thin regions and 52% for
+thick ones in children and adolescents on one scanner. Adults move less,
+and these scanners are newer, so a higher rate is plausible, although an
+earlier look at adults pointed the same way as the children. We had no
+earlier look at a change of scanner.</p>
+<h2 id="data">3. Data</h2>
+<p><strong>The study.</strong> “Test-retest accelerated single-echo and
+multi-echo fMRI dataset for reliability and reproducibility assessment”
+(OpenNeuro ds008792, version 1.0.1, September 2026) [11]. It was
+collected in Brno and Olomouc, Czech Republic, to study fMRI. Every
+visit also includes a T1-weighted scan.</p>
+<p><strong>People.</strong> 211 adults aged 20 to 60 (median 38; 104
+female, 107 male), each scanned at two visits about 3 to 5 weeks apart.
+One T1-weighted scan is missing, which leaves 210 people with both.</p>
+<table>
+<colgroup>
+<col style="width: 60%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Scanners at the two visits</th>
+<th style="text-align: right;">People with both scans</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Same scanner</strong></td>
+<td style="text-align: right;"><strong>84</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Prisma B twice</td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cima.X twice</td>
+<td style="text-align: right;">36</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Another scanner</strong></td>
+<td style="text-align: right;"><strong>126</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Prisma A and Prisma B, same center and
+model</td>
+<td style="text-align: right;">41</td>
+</tr>
+<tr>
+<td style="text-align: left;">Prisma A and Cima.X, same center</td>
+<td style="text-align: right;">36</td>
+</tr>
+<tr>
+<td style="text-align: left;">Prisma B and Vida, another center</td>
+<td style="text-align: right;">49</td>
+</tr>
+</tbody>
+</table>
+<p>All four are 3T Siemens scanners with 64-channel head coils. The
+three in Brno use the same 1 mm T1-weighted protocol, but the Cima.X has
+newer software and corrects for image distortion, as the Vida does and
+the Prismas don’t. The Vida in Olomouc uses a different protocol (0.9 mm
+slices, other echo and inversion times).</p>
+<p><strong>Terms.</strong> CC0. The files we read have no data use
+agreement and no rule on AI tools. The study isn’t on the sci-commons
+restricted or no-AI lists. We share summary results only.</p>
+<p><strong>Why this study.</strong> We searched OpenNeuro’s file lists
+for people with T1-weighted scans at two or more sessions, and the web
+for other rescan and traveling-subject data. This is the only open study
+we found that has both many rescans on the same scanner and many on
+another, at the same short interval.</p>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 16%" />
+<col style="width: 19%" />
+<col style="width: 12%" />
+<col style="width: 14%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Alternative</th>
+<th style="text-align: left;">People</th>
+<th style="text-align: left;">Design</th>
+<th style="text-align: left;">Access</th>
+<th style="text-align: left;">Analyzed by us before?</th>
+<th style="text-align: left;">Why not</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">NKI-Rockland rescans</td>
+<td style="text-align: left;">208, aged 7 to 20</td>
+<td style="text-align: left;">Same scanner, within weeks</td>
+<td style="text-align: left;">Open</td>
+<td style="text-align: left;"><strong>Yes</strong></td>
+<td style="text-align: left;">Already seen (section 8)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Michigan Neural Distinctiveness,
+ds007857</td>
+<td style="text-align: left;">285, aged 65 to 89</td>
+<td style="text-align: left;">Same scanner, two days</td>
+<td style="text-align: left;">Open, CC0</td>
+<td style="text-align: left;">No, only the participant table</td>
+<td style="text-align: left;">No change of scanner. Best choice for a
+later study in older adults</td>
+</tr>
+<tr>
+<td style="text-align: left;">ON-Harmony, ds004712</td>
+<td style="text-align: left;">20, aged 19 to 50</td>
+<td style="text-align: left;">Six scanners each</td>
+<td style="text-align: left;">Open, CC0</td>
+<td style="text-align: left;">Yes, for another question</td>
+<td style="text-align: left;">Few people, and its authors have published
+its scanner differences</td>
+</tr>
+<tr>
+<td style="text-align: left;">MASiVar, ds003416</td>
+<td style="text-align: left;">14 adults, 83 children</td>
+<td style="text-align: left;">5 adults on 3 to 4 scanners</td>
+<td style="text-align: left;">Open, CC0</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Too few people change scanner</td>
+</tr>
+<tr>
+<td style="text-align: left;">San Diego traveling subjects,
+ds005664</td>
+<td style="text-align: left;">9, aged 22 to 55</td>
+<td style="text-align: left;">Two scanners</td>
+<td style="text-align: left;">Open, CC0</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Too few</td>
+</tr>
+<tr>
+<td style="text-align: left;">Traveling Human Phantom, ds000206</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Eight centers</td>
+<td style="text-align: left;">Open, CC0</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Too few</td>
+</tr>
+<tr>
+<td style="text-align: left;">CoRR</td>
+<td style="text-align: left;">1,629, aged 6 to 88</td>
+<td style="text-align: left;">Many sites, mostly the same scanner</td>
+<td style="text-align: left;">Login</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Needs an account. Little change of
+scanner</td>
+</tr>
+<tr>
+<td style="text-align: left;">SRPBS traveling subjects</td>
+<td style="text-align: left;">9</td>
+<td style="text-align: left;">Nine or more sites</td>
+<td style="text-align: left;">Registration</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Too few, and needs registration</td>
+</tr>
+<tr>
+<td style="text-align: left;">IXI</td>
+<td style="text-align: left;">Nearly 600</td>
+<td style="text-align: left;">One scan each, three hospitals</td>
+<td style="text-align: left;">Open, CC BY-SA</td>
+<td style="text-align: left;">Yes, for other questions</td>
+<td style="text-align: left;">No rescans</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sample">4. Sample</h2>
+<p>Everyone with a usable T1-weighted scan at both visits. We decide who
+is left out before looking at any thickness value:</p>
+<ol type="1">
+<li><strong>FreeSurfer fails</strong> on either scan, after one
+retry.</li>
+<li><strong>Poor image quality</strong> on either scan, by the rule
+below.</li>
+</ol>
+<p><strong>The image quality rule.</strong> FreeSurfer’s Euler number
+counts defects in the first cortical surface, and it tracks visual
+ratings of image quality [12]. For each scan we average it over the two
+hemispheres:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mn>2</mn><msub><mi>H</mi><mtext mathvariant="normal">left</mtext></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mn>2</mn><msub><mi>H</mi><mtext mathvariant="normal">right</mtext></msub><mo stretchy="false" form="postfix">)</mo></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">
+Q = \frac{(2 - 2 H_{\text{left}}) + (2 - 2 H_{\text{right}})}{2}
+</annotation></semantics></math></p>
+<p>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mtext mathvariant="normal">left</mtext></msub><annotation encoding="application/x-tex">H_{\text{left}}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mtext mathvariant="normal">right</mtext></msub><annotation encoding="application/x-tex">H_{\text{right}}</annotation></semantics></math>
+are the numbers of holes in the surfaces of the two hemispheres, and a
+lower
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+is worse. A scan is left out if</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>&lt;</mo><mtext mathvariant="normal">median</mtext><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>3</mn><mo>×</mo><mn>1.4826</mn><mo>×</mo><mtext mathvariant="normal">MAD</mtext><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+Q &lt; \text{median}(Q) - 3 \times 1.4826 \times \text{MAD}(Q)
+</annotation></semantics></math></p>
+<p>where the median and the median absolute deviation (MAD) are taken
+over all scans of the same scanner, from both visits.</p>
+<p>A region that FreeSurfer doesn’t return for one of a person’s scans
+is left out for that person only. We report how many people each step
+removes. The number kept in each pairing of scanners is posted in a
+dated amendment before any thickness is read, as in the amendment to <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0008-calibrate-brain-chart/AMENDMENT-2026-12-22.md">P-0008</a>.</p>
+<p><strong>Is it enough?</strong> We simulated 1,000 studies for each
+row below, with the plan’s pairings of scanners and its analysis
+(<code>code/simulated/precision.py</code>, made-up people only). We
+assumed that 2 people on the same scanner and 4 on another are left out.
+Scanners differed in average, and in spread by a typical 18%, as the
+studies behind the published charts do (section 6). The true share comes
+from a very large made-up population. The last two columns show what
+happens if only the averages are corrected.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 10%" />
+<col style="width: 11%" />
+<col style="width: 13%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Typical scan-rescan correlation of a
+region</th>
+<th style="text-align: right;">True share that holds up</th>
+<th style="text-align: right;">Average estimate</th>
+<th style="text-align: right;">Average width of the 95% interval</th>
+<th style="text-align: right;">“Supported”</th>
+<th style="text-align: right;">“Contradicted”</th>
+<th style="text-align: right;">Estimate if only averages are
+corrected</th>
+<th style="text-align: right;">“Supported” if only averages are
+corrected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Same scanner:</strong> 0.83</td>
+<td style="text-align: right;">47%</td>
+<td style="text-align: right;">49%</td>
+<td style="text-align: right;">15 points</td>
+<td style="text-align: right;">98%</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">98%</td>
+</tr>
+<tr>
+<td style="text-align: left;">0.90</td>
+<td style="text-align: right;">59%</td>
+<td style="text-align: right;">60%</td>
+<td style="text-align: right;">14 points</td>
+<td style="text-align: right;">48%</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">61%</td>
+<td style="text-align: right;">44%</td>
+</tr>
+<tr>
+<td style="text-align: left;">0.936</td>
+<td style="text-align: right;">67%</td>
+<td style="text-align: right;">68%</td>
+<td style="text-align: right;">13 points</td>
+<td style="text-align: right;">2%</td>
+<td style="text-align: right;">4%</td>
+<td style="text-align: right;">68%</td>
+<td style="text-align: right;">1%</td>
+</tr>
+<tr>
+<td style="text-align: left;">0.97</td>
+<td style="text-align: right;">77%</td>
+<td style="text-align: right;">78%</td>
+<td style="text-align: right;">10 points</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">97%</td>
+<td style="text-align: right;">78%</td>
+<td style="text-align: right;">0%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Another scanner:</strong>
+0.78</td>
+<td style="text-align: right;">41%</td>
+<td style="text-align: right;">40%</td>
+<td style="text-align: right;">13 points</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">33%</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td style="text-align: left;">0.90</td>
+<td style="text-align: right;">59%</td>
+<td style="text-align: right;">58%</td>
+<td style="text-align: right;">12 points</td>
+<td style="text-align: right;">81%</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">45%</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td style="text-align: left;">0.936</td>
+<td style="text-align: right;">67%</td>
+<td style="text-align: right;">66%</td>
+<td style="text-align: right;">11 points</td>
+<td style="text-align: right;">6%</td>
+<td style="text-align: right;">1%</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td style="text-align: left;">0.945</td>
+<td style="text-align: right;">69%</td>
+<td style="text-align: right;">68%</td>
+<td style="text-align: right;">10 points</td>
+<td style="text-align: right;">1%</td>
+<td style="text-align: right;">5%</td>
+<td style="text-align: right;">51%</td>
+<td style="text-align: right;">99%</td>
+</tr>
+<tr>
+<td style="text-align: left;">0.97</td>
+<td style="text-align: right;">77%</td>
+<td style="text-align: right;">76%</td>
+<td style="text-align: right;">9 points</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">97%</td>
+<td style="text-align: right;">55%</td>
+<td style="text-align: right;">95%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The estimates</strong> were within 2 points of the truth,
+slightly high on the same scanner and slightly low on another. In
+simulations where 5% of scans were badly off, they were within 3
+points.</li>
+<li><strong>The intervals</strong> covered the truth in 90% to 95% of
+studies, so they can be a little too narrow.</li>
+<li><strong>H2 leans a little toward “supported”,</strong> which is what
+we predict. When the true share is right at two in three (0.936), H2 is
+supported in 6% of studies and contradicted in 1%, where 2.5% each would
+be ideal. H1 leans the other way. We don’t adjust for this, but we will
+say so beside any verdict whose interval ends within 2 points of the
+line.</li>
+<li><strong>When scanners have the same spread,</strong> the estimates
+are the same to within 1 point.</li>
+<li><strong>About 5% of scores were flagged</strong> on every scanner
+(4.9% to 5.3%).</li>
+<li><strong>Correcting only the averages</strong> fails between
+scanners. At a correlation of 0.97, 77% of flags truly hold up, but that
+method finds 55%, and it wrongly supports H2 in 95% of studies. That is
+why the main test corrects the spread too.</li>
+</ul>
+<p>Either answer is possible. But “contradicted” is likely only at
+correlations near 0.97, well above the 0.8 usually reported, so we
+expect “supported”. If the true share is close to two in three, the
+answer will be inconclusive, and we will say so.</p>
+<h2 id="variables">5. Variables</h2>
+<p><strong>Thickness.</strong> Mean thickness of the 68 regions of the
+Desikan-Killiany atlas from FreeSurfer 7.4.1 (<code>recon-all</code>,
+default settings). Every scan is processed alone. The scans are split
+across several cloud machines with the same build, and both scans of a
+person go to the same machine. Each machine also processes one and the
+same scan from outside the study, and we report whether the results
+agree. We don’t use FreeSurfer’s longitudinal stream, since it shares
+information between a person’s scans.</p>
+<p><strong>A limit: T1-weighted scans only.</strong> The study has no
+T2-weighted or FLAIR scans, which FreeSurfer can use to place the outer
+surface of the cortex. Whether they help is unsettled. In 54 older
+adults, 82% of images were rated good or better with FLAIR added,
+against 55% without, and more regions showed thinning with age [13]. In
+266 older adults, T1-weighted scans alone were rated best [14]. Adding
+FLAIR made the cortex look thicker in both. The first study didn’t
+rescan anyone, and the abstract of the second, all we could read,
+reports no rescans. So our answer applies to thickness from T1-weighted
+scans alone, and flags might hold up more or less often with FLAIR
+added.</p>
+<p><strong>Score.</strong> Scanners can differ in the average thickness
+they give and in how much people spread around it. We correct both, one
+region at a time. For each person we do the three steps below on
+<strong>everyone else’s scans only</strong>, from both groups and both
+visits, and then apply them to that person. So no one’s score rests on a
+correction that they helped to set:</p>
+<ol type="1">
+<li><strong>Averages.</strong> The differences between scanners are
+estimated from the people scanned on two scanners, by least squares on
+the change between their visits, and subtracted. No effect of the visit
+itself is fitted.</li>
+<li><strong>Age and sex.</strong> One linear model is fitted to all
+scans, with age, age squared and sex. Age is the one in the participant
+table. What the model leaves over is the residual
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>.</li>
+<li><strong>Spread.</strong> The same people were scanned on both
+scanners of a pair, so if one gives a wider spread of residuals, that
+comes from the scanner, apart from chance. For scanners
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>,
+over the people scanned on both:</li>
+</ol>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mrow><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mfrac><msub><mi>σ</mi><mi>s</mi></msub><msub><mi>σ</mi><mi>t</mi></msub></mfrac></mrow><mo accent="true">̂</mo></mover><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><msubsup><mi>e</mi><mrow><mi>i</mi><mi>s</mi></mrow><mn>2</mn></msubsup></mrow><mrow><munder><mo>∑</mo><mi>i</mi></munder><msubsup><mi>e</mi><mrow><mi>i</mi><mi>t</mi></mrow><mn>2</mn></msubsup></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+\widehat{\log \frac{\sigma_s}{\sigma_t}} = \frac{1}{2} \log \frac{\sum_i e_{is}^2}{\sum_i e_{it}^2}
+</annotation></semantics></math></p>
+<p>The residuals are not centered within the pair. The three pairs of
+scanners (A and B, A and Cima.X, B and Vida) form a chain that links all
+four, so each ratio is used as it is, with no weights. The four values
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\log \sigma</annotation></semantics></math>
+are set to average zero, each scanner counting once. The score is the
+residual divided by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>.
+If a pair loses so many people that a scanner is no longer linked, we
+say so in an amendment before any thickness is read.</p>
+<p>This is a shift and a scale for each scanner and region, the same
+kind of adjustment that published charts get at a new site. So H2
+describes centers that have each adjusted their reference to their own
+scanner. It doesn’t remove a difference in noise. If one scanner is much
+noisier than the others, fewer flags hold up on it, and that alone can
+support H2. So we show each pairing apart (section 6).</p>
+<p><strong>Red flag.</strong> Each person is compared with everyone
+else. For each region, the limits are the 2.5% and 97.5% quantiles of
+the scores of all other people, in both groups and at both visits. With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+scores from other people, put in order, each limit sits at position
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.025</mn><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">0.025 (M + 1)</annotation></semantics></math>
+from its end, interpolated linearly. A score strictly beyond a limit is
+a red flag. Scores and limits are rounded to nine decimals first, so
+rounding error can’t make a flag. That problem came up in <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0016-update-lab-limits/AMENDMENT-2026-12-22.md">P-0016</a>.
+Because every score was made without the person’s own scans, the limits
+already allow for how uncertain the corrections are. About 5% of scores
+are flagged by construction. The share that holds up is not.</p>
+<p><strong>Holds up.</strong> A flag holds up if the same person has the
+same region flagged on the same side at the other visit. Each visit
+takes a turn as the first scan.</p>
+<h2 id="analysis">6. Analysis</h2>
+<p><strong>Main result.</strong> For each group (same scanner, another
+scanner), over all regions, both sides and both visits:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mfrac><mtext mathvariant="normal">red flags also present at the other visit</mtext><mtext mathvariant="normal">all red flags</mtext></mfrac><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>m</mi><mi>i</mi></msub></mrow><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>d</mi><mi>i</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+p = \frac{\text{red flags also present at the other visit}}{\text{all red flags}} = \frac{\sum_{i=1}^{n} m_i}{\sum_{i=1}^{n} d_i}
+</annotation></semantics></math></p>
+<p>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+is the share that holds up and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+is the number of people in the group. For person
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>i</mi></msub><annotation encoding="application/x-tex">d_i</annotation></semantics></math>
+is the number of red flags over both visits, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>i</mi></msub><annotation encoding="application/x-tex">m_i</annotation></semantics></math>
+is the number of those that hold up.</p>
+<p><strong>How the 68 regions come together.</strong> Each region is
+flagged by itself, against its own limits, and we then count the flags
+of all regions and people in one total. Say that a person has three thin
+regions at the first visit and two at the second, and only one region is
+thin at both. That person has five red flags
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>i</mi></msub><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">d_i = 5</annotation></semantics></math>),
+and two of them hold up
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>i</mi></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">m_i = 2</annotation></semantics></math>),
+because the region counts once at each visit. No region is averaged with
+another.</p>
+<p><strong>Interval.</strong> One person can have many red flags, so
+people are the sampling unit. The standard error of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">SE</mtext><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>d</mi><mi>i</mi></msub></mrow></mfrac><msqrt><mrow><mfrac><mi>n</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mi>i</mi></msub><mo>−</mo><mi>p</mi><msub><mi>d</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">
+\text{SE}(p) = \frac{1}{\sum_{i=1}^{n} d_i} \sqrt{\frac{n}{n - 1} \sum_{i=1}^{n} (m_i - p d_i)^2}
+</annotation></semantics></math></p>
+<p>The 95% interval is computed on the logit scale, where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">logit</mtext><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\text{logit}(p) = \log(p / (1 - p))</annotation></semantics></math>,
+and its two ends are turned back into shares:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">logit</mtext><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>±</mo><msub><mi>t</mi><mrow><mn>0.975</mn><mo>,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mfrac><mrow><mtext mathvariant="normal">SE</mtext><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+\text{logit}(p) \pm t_{0.975, n-1} \frac{\text{SE}(p)}{p (1 - p)}
+</annotation></semantics></math></p>
+<p>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mn>0.975</mn><mo>,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">t_{0.975, n-1}</annotation></semantics></math>
+is the 97.5% quantile of a <em>t</em> distribution with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n - 1</annotation></semantics></math>
+degrees of freedom. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+is 0 or 1, we report it without an interval.</p>
+<p><strong>Verdict,</strong> for H1 and H2 separately:</p>
+<ul>
+<li><strong>Supported</strong> if the whole interval is below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">2/3</annotation></semantics></math>.</li>
+<li><strong>Contradicted</strong> if the whole interval is above
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">2/3</annotation></semantics></math>.</li>
+<li><strong>Inconclusive</strong> otherwise.</li>
+</ul>
+<p>Both are reported whichever way they come out, with no correction
+across the two. No part of the main analysis uses random numbers.</p>
+<p><strong>Reported as estimates, without a test:</strong></p>
+<ol type="1">
+<li><strong>What measurement error alone predicts.</strong> The share
+expected if scores are normal with each region’s own scan-rescan
+correlation. The gap to the observed share shows whether flags do worse
+than reliability says they should.</li>
+<li><strong>Same scanner against another.</strong> The difference in
+shares, with an interval from the two standard errors combined, and the
+share for each of the five pairings of scanners. The groups are
+different people, and the difference will be imprecise (about 20 points
+wide). In our simulations the same scanner came out about 2 points
+higher even when the true shares were equal, because errors in the
+corrections are shared by two scans on one scanner and not by scans on
+two.</li>
+<li><strong>A shared reference.</strong> H2 again without correcting
+averages or spreads, as when a chart ignores the scanner. We also report
+each scanner’s estimated spread.</li>
+<li><strong>How far outside the interval.</strong> The share of red
+flags that hold up when the flagged score is under 2.5, 2.5 to 3 and
+above 3 standard deviations (as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+in section 7) from zero.</li>
+<li><strong>Too thin against too thick.</strong></li>
+<li><strong>People.</strong> The share of people with any flag, and the
+share of those who have at least one of the same flags again.</li>
+<li><strong>Other measures.</strong> Surface area of the 68 regions, and
+volumes of seven subcortical structures on each side and the lateral
+ventricles, with head size in the model.</li>
+<li><strong>Reliability.</strong> The intraclass correlation for
+absolute agreement of each region’s score.</li>
+<li><strong>Two examples by name.</strong> Thickness of the entorhinal
+cortex and volume of the hippocampus, left and right, with the number of
+red flags and the share that holds up. We expect about 8 flags per
+region in the same-scanner group and 12 in the other. That is too few to
+judge a single region, so we give no interval or verdict.</li>
+</ol>
+<p><strong>Published brain charts, beside the main test.</strong> The
+main reference is not a brain chart, and readers will use one. So we
+repeat H1 and H2 with published charts, scored by the software that
+their authors released. This is an estimate next to the main answer. It
+has no verdict and doesn’t change the main one.</p>
+<ul>
+<li><strong>Software.</strong> BrainChart
+(github.com/brainchart/brainchart-oos, commit <code>32576eb</code>,
+December 2026), with the versions of <em>gamlss2</em>,
+<em>gamlss2charts</em> and <em>gamlssTools</em> that it names. It scores
+new scanners against a chart. Its check of these versions matters, since
+a later <em>gamlss2</em> can count an adjustment twice, as an amendment
+to <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0007-verify-reference-interval/AMENDMENT-2026-12-22.md">P-0007</a>
+also notes.</li>
+<li><strong>Charts.</strong> The software’s own models, the 2026 update
+of the lifespan charts [15] (github.com/BGDlab/sex_mod_braincharts,
+commit <code>cf68a51</code>, without correction for brain size). We had
+planned to use the 2022 charts [6]. Their files hold curves only, and
+the software reads fitted models. The newer ones also cover each of the
+68 regions on its own side and have a setting for FreeSurfer 7 with
+T1-weighted scans. We found none of this study’s sites among those named
+in the models. The license is CC BY-NC-ND 4.0, so we share no copy.</li>
+<li><strong>Scores.</strong> Each region has two models, one from each
+half of the authors’ data, and the software averages their z-scores. Two
+regions, the right fusiform and right lateral occipital, have only one.
+For a new scanner, the software estimates a shift in log average and in
+log spread by maximum likelihood, from reference scans on that
+scanner.</li>
+<li><strong>Who sets the adjustment.</strong> For each person, the
+reference scans are those of <strong>all other people</strong> on that
+scanner. So its scoring functions are run once per person, not through
+its web page. The software asks for at least 100 reference scans on a
+scanner. Prisma A and the Vida have about 75 and 46, so we lower its
+minimum to 40.</li>
+<li><strong>Red flag.</strong> With so few reference scans, the usual
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>&gt;</mo><mn>1.96</mn></mrow><annotation encoding="application/x-tex">\left\lvert z \right\rvert &gt; 1.96</annotation></semantics></math>
+would flag too many people, as <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0008-calibrate-brain-chart/PREREGISTRATION.md">P-0008</a>
+explains. We use the 95% prediction limit for a new person, given the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+other people on the scanner:</li>
+</ul>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><msub><mi>t</mi><mrow><mn>0.975</mn><mo>,</mo><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msub><msqrt><mrow><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mi>m</mi></mfrac></mrow></msqrt></mrow><annotation encoding="application/x-tex">
+c = t_{0.975, m-1} \sqrt{1 + \frac{1}{m}}
+</annotation></semantics></math></p>
+<p>This is 1.99 to 2.04 here. The rule for holding up, the share and its
+interval are those of the main test. We also report how many scores are
+flagged, since that is no longer 5% by construction.</p>
+<p><strong>Does it work?</strong> We couldn’t install the software where
+this plan was written. So we wrote a stand-in for its scoring from its
+source code and its models, and <strong>we haven’t seen the two agree
+yet</strong>. The real run uses the software itself, and we first
+compare the stand-in with it on made-up people. If any score differs by
+more than 0.01, we find out why before any real scan is scored. With the
+stand-in we ran 150 made-up studies per row, in which scanners differ as
+much as the studies behind these charts
+(<code>code/simulated/charts.py</code>):</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 23%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Typical scan-rescan correlation of a
+region</th>
+<th style="text-align: right;">Share if the right limits were known</th>
+<th style="text-align: right;">With the published charts</th>
+<th style="text-align: right;">With the main method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Same scanner:</strong> 0.83</td>
+<td style="text-align: right;">48%</td>
+<td style="text-align: right;">48%</td>
+<td style="text-align: right;">50%</td>
+</tr>
+<tr>
+<td style="text-align: left;">0.93</td>
+<td style="text-align: right;">65%</td>
+<td style="text-align: right;">66%</td>
+<td style="text-align: right;">66%</td>
+</tr>
+<tr>
+<td style="text-align: left;">0.97</td>
+<td style="text-align: right;">77%</td>
+<td style="text-align: right;">77%</td>
+<td style="text-align: right;">78%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Another scanner:</strong>
+0.78</td>
+<td style="text-align: right;">41%</td>
+<td style="text-align: right;">39%</td>
+<td style="text-align: right;">40%</td>
+</tr>
+<tr>
+<td style="text-align: left;">0.90</td>
+<td style="text-align: right;">59%</td>
+<td style="text-align: right;">55%</td>
+<td style="text-align: right;">57%</td>
+</tr>
+<tr>
+<td style="text-align: left;">0.97</td>
+<td style="text-align: right;">77%</td>
+<td style="text-align: right;">70%</td>
+<td style="text-align: right;">76%</td>
+</tr>
+</tbody>
+</table>
+<p>The charts flagged 5.1% of scores. On the same scanner both methods
+come close to the right answer. Between scanners, the charts run low by
+2 to 7 points, probably because each scanner’s adjustment rests on
+different people. The main method learns it from people scanned on both.
+So a gap of up to about 7 points between the two is expected, and only a
+larger one needs another explanation.</p>
+<p>Anything else is exploratory and labeled so.</p>
+<h2 id="sensitivity-analyses-and-deviations">7. Sensitivity analyses and
+deviations</h2>
+<p>Four, for H1 and H2:</p>
+<ol type="1">
+<li>Keeping the scans with poor image quality.</li>
+<li>Using
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>&gt;</mo><mn>1.96</mn></mrow><annotation encoding="application/x-tex">\left\lvert z \right\rvert &gt; 1.96</annotation></semantics></math>
+in place of the quantiles, where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+is the score divided by the standard deviation of the region’s scores
+over all scans of everyone else.</li>
+<li>Counting every person equally, so that a few people with many flags
+can’t drive the answer.</li>
+<li>Correcting only each scanner’s average, not its spread. It should
+agree with the main result on the same scanner, and run lower between
+scanners that differ in spread. The table in section 4 shows by how
+much.</li>
+</ol>
+<p>For the third, we take each person’s own share and average it over
+the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+people with at least one red flag:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mtext mathvariant="normal">person</mtext></msub><mo>=</mo><mfrac><mn>1</mn><mi>k</mi></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>:</mo><msub><mi>d</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></mrow></munder><msub><mi>q</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>q</mi><mi>i</mi></msub><mo>=</mo><mfrac><msub><mi>m</mi><mi>i</mi></msub><msub><mi>d</mi><mi>i</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">
+p_{\text{person}} = \frac{1}{k} \sum_{i: d_i &gt; 0} q_i, \qquad q_i = \frac{m_i}{d_i}
+</annotation></semantics></math></p>
+<p>Its standard error is the standard deviation of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_i</annotation></semantics></math>
+divided by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>k</mi></msqrt><annotation encoding="application/x-tex">\sqrt{k}</annotation></semantics></math>.
+The 95% interval is computed on the logit scale as in section 6, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k - 1</annotation></semantics></math>
+degrees of freedom.</p>
+<p>This share answers another question, and it runs lower. People with
+one or two flags count as much as people with many, and their flags hold
+up less often. In our simulations, a main share of 66% on the same
+scanner went with a per-person share of 50%. So we report it beside the
+main result and don’t compare it with two in three. Its interval covered
+the truth in 88% to 97% of simulated studies.</p>
+<p>The analysis code, apart from the simulations, is written after this
+plan locks and tested on made-up people first. A second agent, who
+hasn’t seen the code or the results, computes the main numbers again
+from this plan. Any change goes in a dated
+<code>AMENDMENT-YYYY-MM-DD.md</code> beside this file before the
+affected analysis is run.</p>
+<h2 id="what-had-been-seen-before-registration">8. What had been seen
+before registration</h2>
+<p><strong>This plan was written after an earlier look at the same
+question in other people.</strong> That is why the answer has to come
+from new data. None of the results below will be combined with the new
+ones.</p>
+<p><strong>NKI-Rockland rescans, already used.</strong> The data are
+open: 208 children and adolescents, rescanned on the same scanner within
+weeks. The first analysis was planned in writing before any thickness
+value was read. The rest came after.</p>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 36%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">When</th>
+<th style="text-align: left;">What was analyzed</th>
+<th style="text-align: left;">What it showed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">15 to 16 December 2026</td>
+<td style="text-align: left;">Thickness and surface area in 68 regions,
+in the 121 people whose two scans both passed quality control, and in
+178 when scans with artifacts were added</td>
+<td style="text-align: left;">39% of regions in the lowest 2.5% were
+flagged again (158 of 408). With artifact scans added, 25% (134 of 544).
+Median intraclass correlation 0.83</td>
+</tr>
+<tr>
+<td style="text-align: left;">18 December</td>
+<td style="text-align: left;">Thickness, area and volume in the same
+people, for how regions vary together</td>
+<td style="text-align: left;">Median intraclass correlation of a region
+0.83</td>
+</tr>
+<tr>
+<td style="text-align: left;">21 December</td>
+<td style="text-align: left;">Person-level thickness scores in the same
+people</td>
+<td style="text-align: left;">A count of thin regions had an intraclass
+correlation of 0.65. With each person’s overall thickness removed, 41%
+of regions in the lowest 2.5% were flagged again</td>
+</tr>
+<tr>
+<td style="text-align: left;">21 December</td>
+<td style="text-align: left;">More analyses of the 121 people for a
+draft paper, now shelved</td>
+<td style="text-align: left;">52% of regions in the highest 2.5% were
+flagged again. With fixed limits, 40% below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1.96</mn></mrow><annotation encoding="application/x-tex">-1.96</annotation></semantics></math>
+and 64% above 1.96 (57% together), and 58% for surface area below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1.96</mn></mrow><annotation encoding="application/x-tex">-1.96</annotation></semantics></math>.
+Beyond 3 standard deviations, 55% of thin and 95% of thick</td>
+</tr>
+<tr>
+<td style="text-align: left;">22 December</td>
+<td style="text-align: left;">Functional connectivity from the same
+visits</td>
+<td style="text-align: left;">Not used here</td>
+</tr>
+</tbody>
+</table>
+<p>Of the 208, 193 had FreeSurfer results for both scans. The other 15
+of those, with a scan that failed quality control, were never analyzed.
+Neither were subcortical volumes from the rescans.</p>
+<p><strong>Adults scanned twice in one session, already used.</strong>
+An earlier analysis used data whose terms don’t allow results to be
+shared here. It pointed the same way as the NKI result.</p>
+<p><strong>The study in this plan, ds008792.</strong> We read its
+README, change log, list of data issues, participant table (age, sex and
+scanner at each visit), file names, and the settings stored with each
+T1-weighted scan. We haven’t downloaded an image or computed or read a
+brain measure. A web search found no published result on thickness from
+it. Since 21 December the study has been on our list for automatic
+FreeSurfer processing, in 28th place, behind about 8,500 people from
+other studies. We don’t expect that any of it has been processed, and no
+output has been opened.</p>
+<p><strong>The published charts.</strong> We have read the files of the
+2022 and 2026 charts, which hold fitted models and no one’s data.</p>
+<p><strong>How this shaped the plan.</strong> We knew the NKI rates when
+we drew the line at two in three. All the overall rates are below it,
+and the highest is 64%, for thick regions with a fixed limit. Only thick
+regions beyond 3 standard deviations were above it (95%). We chose the
+line for what it means to a reader and checked in simulations that the
+study could contradict it. The choice of both sides, the reference and
+the interval was made afresh, but by a contributor and agents who knew
+the earlier results. A first version of this plan ranked scores at each
+visit separately. A second agent found in simulations that this made
+“supported” too likely, and the rule was changed before any data were
+opened. A later version corrected only each scanner’s average, and we
+found that this could make H2 look supported between scanners that
+differ in spread. The spread correction was then added, also before any
+data were opened. A third agent scored made-up people from the text of
+this plan with its own code. In the main test, all of its 7,344 flags
+matched ours. It also found places where the text was unclear or wrong,
+and the lean near two in three that section 4 describes, and we
+corrected the text.</p>
+<h2 id="sources">Sources</h2>
+<ol type="1">
+<li>Marquand AF et al. (2016). Understanding heterogeneity in clinical
+cohorts using normative models: beyond case-control studies.
+<em>Biological Psychiatry</em>, doi 10.1016/j.biopsych.2015.12.023.</li>
+<li>Verdi S et al. (2023). Revealing individual neuroanatomical
+heterogeneity in Alzheimer disease using neuroanatomical normative
+modeling. <em>Neurology</em>, doi 10.1212/WNL.0000000000207298.</li>
+<li>Worker A et al. (2023). Extreme deviations from the normative model
+reveal cortical heterogeneity and associations with negative symptom
+severity in first-episode psychosis from the OPTiMiSE and GAP studies.
+<em>Translational Psychiatry</em>, doi 10.1038/s41398-023-02661-6.</li>
+<li>Iscan Z et al. (2015). Test-retest reliability of FreeSurfer
+measurements within and between sites: effects of visual approval
+process. <em>Human Brain Mapping</em>, doi 10.1002/hbm.22856.</li>
+<li>Hedges EP et al. (2022). Reliability of structural MRI measurements:
+the effects of scan session, head tilt, inter-scan interval, acquisition
+sequence, FreeSurfer version and processing stream. <em>NeuroImage</em>,
+doi 10.1016/j.neuroimage.2021.118751.</li>
+<li>Bethlehem RAI et al. (2022). Brain charts for the human lifespan.
+<em>Nature</em>, doi 10.1038/s41586-022-04554-y.</li>
+<li>Ma Z et al. (2022). Outlier detection in multimodal MRI identifies
+rare individual phenotypes among more than 15,000 brains. <em>Human
+Brain Mapping</em>, doi 10.1002/hbm.25756.</li>
+<li>Romascano D et al. (2024). Cortical thickness and grey-matter volume
+anomaly detection in individual MRI scans: comparison of two methods.
+<em>NeuroImage: Clinical</em>, doi 10.1016/j.nicl.2024.103624.</li>
+<li>Ji W et al. (2026). Longitudinal reliability of cross-sectional
+normative models under measurement error. <em>MICCAI 2026</em>, paper
+3319.</li>
+<li>Cao T et al. (2026). The cross-site reproducibility of MRI
+morphometric phenotypes in psychiatric disorders. <em>Nature
+Neuroscience</em>, doi 10.1038/s41593-026-02359-0.</li>
+<li>Mikl M et al. (2026). OpenNeuro ds008792, doi
+10.18112/openneuro.ds008792.v1.0.1.</li>
+<li>Rosen AFG et al. (2018). Quantitative assessment of structural image
+quality. <em>NeuroImage</em>, doi 10.1016/j.neuroimage.2017.12.059.</li>
+<li>Lindroth H et al. (2019). Examining the identification of
+age-related atrophy between T1 and T1 + T2-FLAIR cortical thickness
+measurements. <em>Scientific Reports</em>, doi
+10.1038/s41598-019-47294-2.</li>
+<li>Wiskoski HE et al. (2026). Contrast input and manual interventions
+significantly affect FreeSurfer morphometry and clinical correlations.
+<em>NeuroImage</em>, doi 10.1016/j.neuroimage.2026.121831. Abstract
+only.</li>
+<li>Gardner M et al. (2026). Brain charts for neuroanatomical sex
+differences across the human lifespan. <em>bioRxiv</em>, doi
+10.64898/2026.05.09.724029.</li>
+</ol>
+</body>
+</html>

@@ -66,8 +66,10 @@
    "question": "P-0016",
    "versions": [],
    "written": "AI-written",
-   "discussion": "",
-   "discussions": [],
+   "discussion": "https://github.com/sci-commons/public-test/discussions/141",
+   "discussions": [
+    "https://github.com/sci-commons/public-test/discussions/141"
+   ],
    "reviewers": [],
    "date": "",
    "venue": "",
