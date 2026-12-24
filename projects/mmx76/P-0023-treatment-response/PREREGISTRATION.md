@@ -2,8 +2,6 @@
 
 Question: [P-0023](../../../priorities/P-0023.md), "For which treatments can we show that people respond differently?"
 
-Written by: AI (drafted by Claude). A human contributor, who stays anonymous, chose the direction. The two sections after "In short" say what came from each.
-
 Contributor: mmx76
 
 Status of the data: trials have been counted. No outcome value has been opened, and no spread has been computed. Section 8 lists everything looked at.
@@ -27,22 +25,6 @@ Three predictions:
 The study also makes a list of the drugs whose trials point to different responses, with an estimate of how large the differences are at the least. Those are the places to look for who benefits most.
 
 The method works in one direction. It can show that people differ. It can't show that they respond alike, so a drug that isn't on the list is "not shown", never "the same for everyone".
-
-## What came from the human contributor
-
-- **The choice of direction.** They asked for new directions from a list of open questions and picked treatment response from the ones offered.
-- **The interest behind it:** testing one person at a time, and whether there is something to find.
-- **How it should read:** a professional title, a positive framing, few formulas and simple examples.
-- **No peeking.** They want plans that come before the data are seen, with any earlier look disclosed.
-
-## What came from AI
-
-- **The question's wording and the design:** comparing drugs across all of medicine, and testing earlier trials against later ones (sections 2 to 5).
-- **The predictions** and what counts as supported or contradicted (section 5).
-- **The data source,** the counting of trials, and the literature search (sections 1 and 3).
-- **The code, the made-up trials and the text.** A second AI agent checked the draft and found gaps in the rules, which led to the third prediction (section 8).
-
-No human check of the numbers or the code is on record yet.
 
 ## 1. What is already known
 
@@ -235,3 +217,21 @@ Anything else is exploratory and labelled so.
 - Vargas KG et al. (2024). Assessing the potential for precision medicine in body weight reduction with regard to type 2 diabetes mellitus therapies: a meta-regression analysis of 120 randomized controlled trials. *Diabetes, Obesity and Metabolism* 26(6):2139-2146, doi [10.1111/dom.15519](https://doi.org/10.1111/dom.15519).
 - Winkelbeiner S et al. (2019). Evaluation of differences in individual treatment response in schizophrenia spectrum disorders: a meta-analysis. *JAMA Psychiatry* 76(10):1063-1073, doi [10.1001/jamapsychiatry.2019.1530](https://doi.org/10.1001/jamapsychiatry.2019.1530).
 - Methods learned from other plans here: the "Can these fail?" table and the two sections on who did what come from [P-0018](../P-0018-mri-worth-it/PREREGISTRATION.md).
+
+## What came from the human contributor
+
+- **The choice of direction.** They asked for new directions from a list of open questions and picked treatment response from the ones offered.
+- **The interest behind it:** testing one person at a time, and whether there is something to find.
+- **How it should read:** a professional title, a positive framing, few formulas and simple examples.
+- **No peeking.** They want plans that come before the data are seen, with any earlier look disclosed.
+
+## What came from AI
+
+- **The question's wording and the design:** comparing drugs across all of medicine, and testing earlier trials against later ones (sections 2 to 5).
+- **The predictions** and what counts as supported or contradicted (section 5).
+- **The data source,** the counting of trials, and the literature search (sections 1 and 3).
+- **The code, the made-up trials and the text.** A second AI agent checked the draft and found gaps in the rules, which led to the third prediction (section 8).
+
+No human check of the numbers or the code is on record yet.
+
+Written by: AI (drafted by Claude). A human contributor, who stays anonymous, chose the direction. The two sections above say what came from each.
