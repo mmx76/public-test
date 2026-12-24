@@ -342,7 +342,13 @@
      "user": "mmx76",
      "folder": "P-0012-panel-false-alarms",
      "status": "In progress",
-     "results": [],
+     "results": [
+      {
+       "path": "projects/mmx76/P-0012-panel-false-alarms/RESULTS.md",
+       "user": "mmx76",
+       "added": "2026-12-24T07:25:29Z"
+      }
+     ],
      "manuscripts": [
       "P-0016-update-transferred-reference-intervals"
      ],

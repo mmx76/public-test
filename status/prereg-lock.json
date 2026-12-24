@@ -64,6 +64,16 @@
   "locked_at": "2026-12-22T15:11:39+00:00",
   "sha256": "d91fa01f07d8ab623eb0e187f290197f18c786cf9a0cac069ca897d6d2a968b4"
  },
+ "projects/mmx76/P-0012-panel-false-alarms/AMENDMENT-2026-12-23-checks.md": {
+  "commit": "69cb13b20e4550f85640604c5728397e760da438",
+  "locked_at": "2026-12-24T07:25:53+00:00",
+  "sha256": "60e729508fc394397f09211600d00590e8a2d5e32facd540a054bce2898d0920"
+ },
+ "projects/mmx76/P-0012-panel-false-alarms/AMENDMENT-2026-12-23.md": {
+  "commit": "69cb13b20e4550f85640604c5728397e760da438",
+  "locked_at": "2026-12-24T07:25:53+00:00",
+  "sha256": "cda89795a334fb0961bb109555a5bb71e03d12e40e47d065e52cbf7f7e5e9705"
+ },
  "projects/mmx76/P-0012-panel-false-alarms/PREREGISTRATION.md": {
   "commit": "e4f5c47b0bc5cb7b9e24fdb0303e0008ab24ee64",
   "locked_at": "2026-12-23T15:53:21+00:00",
