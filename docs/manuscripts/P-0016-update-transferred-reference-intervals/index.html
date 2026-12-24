@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Continual updating of transferred reference intervals with local samples: evaluation in a national health survey</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+      margin-bottom: 0em;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <style>
+    :root { color-scheme: light dark; --muted: #6b7280; --line: #d1d5db; --accent: #2563eb; --soft: rgba(37,99,235,.07); }
+    html { color: CanvasText; background: Canvas; }
+    body { font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 42rem; margin: 2rem auto;
+           padding: 0 1.1rem 4rem; hyphens: auto; overflow-wrap: break-word; }
+    header#title-block-header h1.title { font-size: 1.9rem; line-height: 1.25; margin: .6rem 0 1rem; }
+    h1, h2, h3, h4 { line-height: 1.3; }
+    h1 { font-size: 1.55rem; margin-top: 2.6rem; }
+    h2 { font-size: 1.3rem; margin-top: 2.4rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+    h3 { font-size: 1.08rem; margin-top: 1.8rem; }
+    a { color: var(--accent); }
+    a:visited { color: var(--accent); }
+    blockquote { margin: 1.2rem 0; padding: .6rem 1rem; border-left: 3px solid var(--accent); background: var(--soft); color: inherit; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; display: block; overflow-x: auto; }
+    th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-weight: 600; color: var(--muted); }
+    img { max-width: 100%; height: auto; }
+    figure { margin: 1.5rem 0; } figcaption { color: var(--muted); font-size: .92rem; margin-top: .4rem; }
+    code { font-size: .9em; } pre { overflow-x: auto; padding: .8rem; border: 1px solid var(--line); border-radius: .4rem; }
+    .csl-entry { margin: .5rem 0; padding-left: 1.5em; text-indent: -1.5em; }
+    nav.ms { border: 1px solid var(--line); border-radius: .6rem; padding: .9rem 1rem; margin: 0 0 2rem; font-size: .95rem; line-height: 1.5; }
+    nav.ms p { margin: .45rem 0; }
+    nav.ms .crumb { color: var(--muted); font-size: .9rem; margin-top: 0; }
+    nav.ms .tags span { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                        background: var(--soft); font-size: .88rem; }
+    nav.ms .actions a { display: inline-block; margin: .2rem .35rem .2rem 0; padding: .5rem .8rem; min-height: 2.6rem;
+                        box-sizing: border-box; border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; }
+    nav.ms .actions a:hover, nav.ms .actions a:focus { background: var(--accent); color: #fff; }
+    nav.ms .tags a.badge { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                          border: 1px solid var(--accent); font-size: .88rem; text-decoration: none; }
+    nav.ms .how { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: .6rem 0; padding: .4rem 0; }
+    nav.ms .how-title { font-weight: 600; margin: .3rem 0; }
+    nav.ms .step { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .7rem; margin: .45rem 0; }
+    nav.ms .step a { display: inline-block; padding: .5rem .8rem; min-height: 2.6rem; box-sizing: border-box;
+                     border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; white-space: nowrap; }
+    nav.ms .step a:hover, nav.ms .step a:focus { background: var(--accent); color: #fff; }
+    nav.ms .step span { flex: 1 1 16rem; font-size: .9rem; }
+    nav.ms .meta, nav.ms details { color: var(--muted); font-size: .9rem; }
+    nav.ms details p { color: CanvasText; }
+    nav.ms summary { cursor: pointer; }
+    @media (max-width: 600px) { body { font-size: 16px; margin-top: 1rem; } header#title-block-header h1.title { font-size: 1.55rem; } }
+    @media print { nav.ms { display: none; } body { max-width: none; font-size: 11pt; } }
+  </style>
+</head>
+<body>
+<nav class="ms">
+<p class="crumb"><a href="../../">Scientific Commons</a> · Question P-0016</p>
+<p class="tags"><span>Living draft, rebuilt on every merge</span><span>AI-written</span><span>Pending human review</span></p>
+<div class="how"><p class="how-title">How this manuscript works</p>
+<div class="step"><a href="https://github.com/sci-commons/public-test/edit/main/manuscripts/P-0016-update-transferred-reference-intervals/manuscript.md">Suggest an edit</a><span><b>Edit:</b> Anyone can suggest an edit. It merges once the checks pass, and anyone can undo a merged change with /revert.</span></div>
+<div class="step"><a href="https://github.com/sci-commons/public-test/new/main/manuscripts/P-0016-update-transferred-reference-intervals/versions?filename=v1.md&amp;value=What%20v1%20holds%2C%20in%20a%20sentence%20or%20two%2C%20and%20what%20changed%20since%20the%20version%20before.%0A">Release this draft as v1</a><span><b>Release:</b> Anyone can propose a version; it&#x27;s released once another contributor says yes.</span></div>
+</div>
+<p class="actions"><a href="manuscript.docx" download="P-0016-update-transferred-reference-intervals.docx">DOCX</a> <a href="manuscript.pdf">PDF</a> <a href="https://github.com/sci-commons/public-test/issues/new?template=review.yml&amp;manuscript=P-0016-update-transferred-reference-intervals">Add a review</a></p>
+<p class="meta">Versions: <a href="">living draft</a> · <a href="https://github.com/sci-commons/public-test/commits/main/manuscripts/P-0016-update-transferred-reference-intervals/manuscript.md">every edit</a></p>
+<details><summary>How editing and reviews work</summary><p>Suggest an edit opens the text in GitHub's editor: keep one sentence per line, press Propose changes, and fill in the Written by line. Edits merge once the checks pass; a person's very first change to the repository waits for a yes from another contributor, or 7 days with no objection. Anyone can undo a merged change by commenting /revert on its pull request. Cite as [@key] with the entry in references.bib. Nobody owns a manuscript: a version is released once another contributor says yes. Reviews are suggestions: nobody has to act on one. A review is filed with your name, GitHub account and email, all public, as text or a DOCX or PDF with comments. Disagree with a passage? Say so on the discussion board. To build any past state, comment <code>/build P-0016-update-transferred-reference-intervals &lt;commit, tag or date&gt;</code> on any issue.</p></details>
+</nav>
+<header id="title-block-header">
+<h1 class="title">Continual updating of transferred reference intervals
+with local samples: evaluation in a national health survey</h1>
+</header>
+<h2 id="signed-human-reviews-and-checks">Signed human reviews and
+checks</h2>
+<p>Reviews are suggestions: nobody has to act on them, and they never
+block a change. A name is optional; each person below signed a review or
+a check of the numbers with theirs.</p>
+<p>None yet.</p>
+<h2 id="reviews-and-verifications">Reviews and verifications</h2>
+<p>None yet.</p>
+<blockquote>
+<p>Living draft (AI-written), rebuilt on every merge. Anyone can edit it
+by pull request; every edit is in the git history.</p>
+</blockquote>
+<h1
+id="continual-updating-of-transferred-reference-intervals-with-local-samples-evaluation-in-a-national-health-survey">Continual
+updating of transferred reference intervals with local samples:
+evaluation in a national health survey</h1>
+<p><em>Written by AI (Claude); see Use of AI.</em> <em>Items in square
+brackets are left for the people who submit it.</em></p>
+<p><em>Pre-registration: <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0016-update-lab-limits/PREREGISTRATION.md">P-0016</a>,
+with <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0016-update-lab-limits/AMENDMENT-2026-12-22.md">one
+amendment</a>. Related: <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0007-verify-reference-interval/PREREGISTRATION.md">P-0007</a>,
+<a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0008-calibrate-brain-chart/PREREGISTRATION.md">P-0008</a>,
+<a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0012-panel-false-alarms/PREREGISTRATION.md">P-0012</a>.
+(Temporary note, to move into its own section before
+submission.)</em></p>
+<h2 id="abstract">Abstract</h2>
+<p>Most laboratories adopt their reference intervals from elsewhere and
+keep them for years, although analyzers and populations change. An
+interval can instead be updated with every new local sample, but there
+is little evidence on how to do this safely. Here, we evaluated
+continual updating of transferred 95% reference intervals in three
+settings: after a change of analyzer, while nothing changes, and when
+some samples come from unhealthy people. We took age-specific intervals
+for 19 blood tests from one cycle of a United States health survey, and
+followed them as people were drawn one at a time from the next three
+cycles, which include a change of laboratory and analyzer. Updating
+began after 20 local samples, moved each limit to fit them by conformal
+prediction, and started afresh when a monitor detected a change. A
+correct interval has a false positive rate (FPR) of 5%, and we called a
+rate above 10% a problem. After the change, the average FPR of updated
+intervals was above 10% for only 0.5% of the samples, against 34% for
+intervals that were never updated, and every test was back at 10% or
+less within 22 healthy samples. While nothing changed, updating did
+little harm to a single laboratory. Updating depends on samples from
+healthy people. When one sample in five came from an unhealthy person,
+updated intervals flagged fewer unhealthy people, 6.4% against 7.8%, and
+leaving out the people whom the interval flagged made it far too narrow.
+We recommend that laboratories update their intervals continually with
+samples from people known to be healthy, and keep them fixed when only
+unscreened patient samples are available.</p>
+<p><strong>Keywords:</strong> reference intervals; transference; false
+positive rate; analyzer change; conformal prediction; change detection;
+laboratory medicine</p>
+<h2 id="introduction">1 Introduction</h2>
+<p>A reference interval is the range expected to hold the central 95% of
+healthy people, and most laboratory results are read against one. Few
+laboratories can establish their own, so most adopt, or transfer,
+intervals from manufacturers, publications or multicenter studies <span
+class="citation" data-cites="ozarda2019">(Ozarda, Higgins, and Adeli
+2019)</span>. A correct interval has a false positive rate (FPR) of 5%,
+meaning that 5% of healthy people fall outside it.</p>
+<p>However, an interval that was once correct may not stay correct. When
+one hospital laboratory changed its analyzers in 2022 and adopted the
+new manufacturer’s intervals, more results than expected were flagged
+for some tests, and it had to calculate its own <span class="citation"
+data-cites="martinriera2026">(Martin-Riera et al. 2026)</span>. The
+standard for medical laboratories, ISO 15189, asks that intervals be
+reviewed periodically <span class="citation"
+data-cites="diazgarzon2026">(Díaz-Garzón Marco, Prieto Arribas, et al.
+2026)</span>, but there is no agreement on how often <span
+class="citation" data-cites="ozarda2019">(Ozarda, Higgins, and Adeli
+2019)</span>. Between reviews, a wrong interval stays in use.</p>
+<p>Laboratories already watch their results as they arrive.
+Patient-based quality control follows the mean or median of patient
+results to detect analytical errors <span class="citation"
+data-cites="badrick2019">(Badrick et al. 2019)</span>, and the share of
+results flagged can be tracked in the same way <span class="citation"
+data-cites="thienpont2018 xiang2026">(Thienpont and Stöckl 2018; Xiang
+et al. 2026)</span>. These tools warn that something has moved, but they
+leave the interval as it was. Indirect methods estimate a new interval
+from routine patient results, usually from one large batch <span
+class="citation" data-cites="jones2019 ammer2021">(Jones et al. 2019;
+Ammer et al. 2021)</span>. Clinical prediction models face the same
+problem, and detecting when their calibration drifts has been proposed
+as the trigger for updating them <span class="citation"
+data-cites="davis2020">(Davis et al. 2020)</span>.</p>
+<p>The statistical tools for updating an interval exist. Conformal
+prediction adjusts the limits of an interval so that they hold for new
+people from the same population, without assuming a distribution <span
+class="citation" data-cites="romano2019">(Romano, Patterson, and Candès
+2019)</span>. ReForm uses it to move a transferred interval to a new
+site with one fixed set of local samples, and its authors note that the
+samples could stop being representative if data collection changes
+during a study <span class="citation" data-cites="chen2026">(Chen et al.
+2026)</span>. Other work adapts conformal prediction to data that change
+over time <span class="citation"
+data-cites="gibbs2021 han2024 liang2026">(Gibbs and Candès 2021; Han,
+Huang, and Wang 2024; Liang, Ren, and Chen 2026)</span>, or asks what
+happens when some samples come from another population <span
+class="citation" data-cites="clarkson2024">(Clarkson et al.
+2024)</span>. To our knowledge, no study has followed the FPR of a
+population reference interval that updates itself sample by sample.
+Personalized intervals, which use one person’s own earlier results <span
+class="citation" data-cites="roys2025">(Røys et al. 2025)</span>, answer
+a different question.</p>
+<p>Here, we asked whether a transferred reference interval should keep
+updating as local samples arrive. We used 19 blood tests from a survey
+that changed its laboratory and analyzer, and compared an updated
+interval with one that was never updated in three settings: after the
+change, while nothing changed, and with unhealthy people among the
+samples. We found that updating with healthy samples corrected the
+interval quickly after the change and did little harm before it. When
+some samples came from unhealthy people, however, updating hid part of
+their disease.</p>
+<h2 id="methods">2 Methods</h2>
+<h3 id="updating-an-interval">2.1 Updating an interval</h3>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L(x)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">U(x)</annotation></semantics></math>
+be the transferred limits for a person of age and sex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
+and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>y</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">y_1, \dots, y_n</annotation></semantics></math>
+be the local samples in use.</p>
+<p><strong>Moving the transferred interval.</strong> Our main method
+keeps the shape of the transferred limits over age and moves each one by
+a constant, as in ReForm <span class="citation"
+data-cites="chen2026">(Chen et al. 2026)</span>. The residuals of the
+local samples are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>e</mi><mi>i</mi><mi>L</mi></msubsup><mo>=</mo><mi>L</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>e</mi><mi>i</mi><mi>U</mi></msubsup><mo>=</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mi>U</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+e_i^{L} = L(x_i) - y_i, \qquad e_i^{U} = y_i - U(x_i)
+</annotation></semantics></math></p>
+<p>and each limit moves outward by the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-th
+smallest of its own residuals, or inward if that residual is negative,
+where</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mrow><mi>min</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">⌈</mo><mn>0.975</mn><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">⌉</mo></mrow><mo>,</mo><mspace width="0.222em"></mspace><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+k = \min\left(\left\lceil 0.975\,(n+1) \right\rceil,\ n\right)
+</annotation></semantics></math></p>
+<p>This is conformalized quantile regression with a separate correction
+for each limit <span class="citation" data-cites="romano2019">(Romano,
+Patterson, and Candès 2019)</span>. For a continuous measure in a stable
+population, its average FPR is at most 5% from 39 samples on, however
+often the limits have been updated, although this no longer holds
+exactly after a false alarm of the monitor described below. With fewer
+samples each limit rests on the most extreme one, and the average FPR is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2/(n+1)</annotation></semantics></math>,
+or 9.5% with 20 samples, as a companion study of brain charts with few
+local controls also describes <span class="citation"
+data-cites="calibratecharts">(<span>“Brain Charts Can Be Calibrated to a
+New Site with Few Local Controls. <span>Manuscript</span> for Question
+<span>P-0008</span>”</span> 2026)</span>. We therefore kept the
+transferred interval until 20 local samples had arrived.</p>
+<p><strong>Refitting the interval.</strong> For comparison, we also
+estimated the interval again from the local samples alone, by quantile
+regression on age. This learns the site’s own age pattern, but has more
+to estimate.</p>
+<p><strong>Three rules for which samples to use.</strong> The first rule
+uses every local sample so far. The second uses only the last 79, the
+size recommended for ReForm (80) less one, at which the average FPR is
+exactly 5%. The third starts afresh after a change, and uses every
+sample since the last change that a monitor detected. Unless stated
+otherwise, <em>updating</em> means moving the transferred interval under
+this third rule.</p>
+<p><strong>The monitor.</strong> Each new sample is ranked among the
+samples in use by its position within the transferred limits. While
+nothing changes, this rank is uniform whatever the distribution of the
+measure, which is the basis of conformal tests for a change <span
+class="citation" data-cites="vovk2021">(Vovk et al. 2021)</span>. We
+compared the rank with four patterns that a change would leave: values
+that move up, move down, spread out or draw together. The evidence for
+each pattern was updated after every sample with a Shiryaev-Roberts
+recursion, and the alarm sounded when the average of the four reached
+1,000. While nothing changes, the average wait for a false alarm is then
+at least 1,000 samples <span class="citation"
+data-cites="shin2023">(Shin, Ramdas, and Rinaldo 2023)</span>. At an
+alarm, the change was dated to the point where the evidence for the
+leading pattern began, and earlier samples were dropped, except that the
+last 20 were always used.</p>
+<h3 id="blood-tests">2.2 Blood tests</h3>
+<p>The National Health and Nutrition Examination Survey (NHANES)
+measures the same biochemistry profile in a new national sample in each
+cycle. We used the cycles 2013-2014, 2015-2016, 2017-2018 and August
+2021-August 2023. In 2017-2018 the laboratory changed and the analyzers
+went from Beckman Coulter to Roche <span class="citation"
+data-cites="biopro2017">(National Center for Health Statistics,
+n.d.a)</span>, and in 2021-2023 the same laboratory used a newer Roche
+analyzer <span class="citation" data-cites="biopro2021">(National Center
+for Health Statistics, n.d.b)</span>.</p>
+<p>We studied 19 blood tests, listed in Table S1, in women and men
+separately. Healthy people were adults aged 20-79 who were not pregnant,
+reported no diabetes, cardiovascular, lung, kidney or current liver
+disease or cancer, and rated their health as good or better. There were
+1,005 to 1,671 of them for each blood test, sex and cycle. Unhealthy
+people were the other adults of the same ages, without pregnant women,
+and there were 719 to 1,147 of them. No blood test was used to define
+health.</p>
+<p>The transferred limits were the 2.5% and 97.5% limits in healthy
+people in 2013-2014. We fitted them by survey-weighted quantile
+regression <span class="citation" data-cites="wei2006">(Wei et al.
+2006)</span> on a natural cubic spline of age with two degrees of
+freedom.</p>
+<h3 id="streams-of-samples">2.3 Streams of samples</h3>
+<p>NHANES does not release the date of each visit, so the order of the
+cycles is real and the order of people within a cycle is not. We treated
+each cycle’s survey-weighted distribution as the truth for that period,
+and drew people from it at random, one at a time, with replacement. This
+also let us calculate the FPR of the interval in use exactly after every
+sample. Each stream was drawn 2,000 times for each blood test and sex,
+or 200 to 500 times where limits were refitted.</p>
+<ul>
+<li><strong>After a change:</strong> 200 healthy people from 2015-2016,
+then 500 from 2017-2018 and 500 from 2021-2023.</li>
+<li><strong>No change:</strong> 500 healthy people from 2015-2016.</li>
+<li><strong>Unhealthy people among the samples:</strong> the same, with
+20% of the samples from unhealthy people in that cycle. We also used 5%,
+10% and 50%.</li>
+</ul>
+<h3 id="outcomes-and-tests">2.4 Outcomes and tests</h3>
+<p>The FPR counts healthy people outside either limit. The target was
+5%, and we called a rate above 10%, double the target, a problem.
+Doubling is a judgment, although the usual check of a transferred
+interval also accepts it when up to 2 of 20 healthy people fall outside
+<span class="citation" data-cites="ozarda2019">(Ozarda, Higgins, and
+Adeli 2019)</span>. We report two kinds of FPR. The average over streams
+shows how a method does in general, and the FPR of a single stream shows
+what one laboratory would get from its own samples.</p>
+<p>We tested one hypothesis for each setting.</p>
+<ol type="1">
+<li><strong>After the change,</strong> the average FPR is above 10% for
+a smaller share of the 1,000 samples with updating than without.</li>
+<li><strong>While nothing changes,</strong> a single stream’s FPR is
+above 10% for at most 5 percentage points more of the 500 samples with
+updating than without.</li>
+<li><strong>With 20% unhealthy samples,</strong> after 500 samples,
+updating flags a smaller share of unhealthy people than never
+updating.</li>
+</ol>
+<p>Each difference was averaged over women and men, and tested over the
+19 blood tests with a one-sided Wilcoxon signed-rank test, at a level of
+0.04 for the first two hypotheses and 0.01 for the third. Confidence
+intervals (CI) are 95% percentile intervals from 10,000 bootstrap
+samples of the blood tests. Results of the same people on different
+tests are correlated, so the p-values are approximate. Comparisons
+between ways of updating were planned as estimates, without a test.</p>
+<p>We added one exploratory calculation, which was not in the plan: how
+many samples a single laboratory needs for a dependable interval. While
+nothing changes, the FPR of a transferred interval moved to fit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+healthy samples of a continuous measure follows a beta distribution with
+parameters
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">2r</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">n+1-2r</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>−</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">r = n+1-k</annotation></semantics></math>,
+as the probability outside two order statistics does. From this we took
+the share of laboratories whose FPR would be above 10%.</p>
+<h3 id="simulated-samples">2.5 Simulated samples</h3>
+<p>We simulated streams in which the transferred interval is exactly
+right at the start and the size of each change is known. Values were
+normal, or normal or skewed around a line in age and sex, and each case
+was run 10,000 times, or 2,000 times where limits were refitted or the
+transferred interval had the wrong shape over age. The main change moved
+everyone’s value up, so that 20% of healthy people fell outside the
+transferred interval, after 200 samples. In the simulated setting with
+unhealthy people, their values were 2 standard deviations (SD)
+higher.</p>
+<h3 id="brain-scans">2.6 Brain scans</h3>
+<p>To see one real stream in its real order, we used the IXI dataset of
+healthy adults scanned at London hospitals <span class="citation"
+data-cites="ixi">(IXI project, n.d.)</span>, with FreeSurfer tables from
+the R package <em>brainnet</em> <span class="citation"
+data-cites="brainnet">(dfsp-spirit, n.d.)</span>. The measures were the
+thickness, surface area and gray matter volume of 68 cortical regions
+<span class="citation" data-cites="desikan2006">(Desikan et al.
+2006)</span>, 204 in all. Quantile regression on age and sex in the
+first 156 people scanned at Guy’s Hospital gave the starting intervals.
+The next 157 people there, and then 180 at Hammersmith Hospital on a
+different scanner, were judged one at a time in order of scan date. We
+report the share of measurements outside the interval, as a description
+without a test.</p>
+<h3 id="registration-and-ethics">2.7 Registration and ethics</h3>
+<p>The study was pre-registered before any data were opened for it, with
+these hypotheses, tests and rules for recommendations. It was not fully
+blind. The same NHANES cycles had been analyzed for a companion study of
+how to verify an interval <span class="citation"
+data-cites="verifyintervals">(<span>“How Many Samples Does It Take to
+Verify a Reference Interval? <span class="nocase">Pre-registered</span>
+Study <span>P-0007</span>”</span> 2026)</span>, whose results were not
+known to those who set the hypotheses, and theory already suggested that
+the third would hold. An earlier, unshared simulation of ours informed
+the design of the monitor, and the IXI scans are part of a restricted
+collection that we had used before. One amendment corrected the code
+after a first run, because rounding errors had placed some people whose
+value equaled a limit outside it. All three conclusions were the same
+before and after. This study analyzed only de-identified data that are
+already public. [Ethics statement for the submitting institution.]</p>
+<h2 id="results">3 Results</h2>
+<h3 id="false-positive-rates-after-a-change-of-analyzer">3.1 False
+positive rates after a change of analyzer</h3>
+<p>In 2015-2016, with the same laboratory as when they were made, the
+transferred intervals had an average FPR of 5.4%. After the change of
+laboratory and analyzer it was 9.4%, and with the newer analyzer 9.0%
+(Figure 1a). The averages hide large differences between tests. For 7 of
+the 19 the FPR rose above 10% in at least one of the two later cycles,
+up to 26.9% for chloride and 24.7% for lactate dehydrogenase (Table S1).
+Three more rose above 10% in one sex only.</p>
+<p>Intervals that were never updated had an average FPR above 10% for
+34.2% of the samples after the change, against 0.5% with updating (Table
+1). The difference was 33.7 percentage points (95% CI 16.8-51.9; p =
+0.003), which supported our first hypothesis. This p-value is a normal
+approximation, because 9 of the differences were zero. All 10 others
+favored updating, for which the exact p-value is 0.001. Updating did
+better for 10 of the 19 blood tests and worse for none. The other 9
+never rose above 10% with either method. With updating, every test was
+back at 10% or less within 22 healthy samples, in women and in men.</p>
+<p>The interval for alanine aminotransferase (ALT), an enzyme that marks
+liver injury, illustrates the change clearly. The transferred interval
+had an average FPR of 4.9% in 2015-2016, 16.2% after the change and
+17.8% with the newer analyzer (Figure 2a). With updating it was back
+below 10% after 21 healthy samples, and at 4.7% after 100 (Figure 2d).
+Single laboratories varied around this average: after 100 samples, 90%
+of streams had an FPR between 0.9% and 10.1%, averaging the ranges for
+women and men.</p>
+<figure>
+<img src="figures/fig1-after-a-change.png"
+alt="Figure 1. False positive rates before and after a change of laboratory and analyzer. Each thin line is the average false positive rate of one blood test over 2,000 streams, women and men combined, when the transferred interval was (a) never updated or (b) updated with every healthy sample. The thick line is the average of the 19 tests. The solid horizontal line is the 5% target and the dotted line is double the target. Vertical lines mark the start of the 2017-2018 and 2021-2023 cycles. Labels in (a) name the tests that ended above 10%. ALP, alkaline phosphatase; ALT, alanine aminotransferase; AST, aspartate aminotransferase; LDH, lactate dehydrogenase." />
+<figcaption aria-hidden="true"><strong>Figure 1. False positive rates
+before and after a change of laboratory and analyzer.</strong> Each thin
+line is the average false positive rate of one blood test over 2,000
+streams, women and men combined, when the transferred interval was (a)
+never updated or (b) updated with every healthy sample. The thick line
+is the average of the 19 tests. The solid horizontal line is the 5%
+target and the dotted line is double the target. Vertical lines mark the
+start of the 2017-2018 and 2021-2023 cycles. Labels in (a) name the
+tests that ended above 10%. ALP, alkaline phosphatase; ALT, alanine
+aminotransferase; AST, aspartate aminotransferase; LDH, lactate
+dehydrogenase.</figcaption>
+</figure>
+<figure>
+<img src="figures/fig2-one-test.png"
+alt="Figure 2. False positive rate of the interval for alanine aminotransferase under four rules. Lines are the average false positive rate, and shaded bands hold 90% of single streams, for an interval that was (a) never updated, or moved to fit (b) all samples so far, (c) the last 79 or (d) those since the last detected change. Lines and bands are averaged over women and men. The solid horizontal line is the 5% target and the dotted line is double the target. Vertical lines mark the start of the 2017-2018 and 2021-2023 cycles." />
+<figcaption aria-hidden="true"><strong>Figure 2. False positive rate of
+the interval for alanine aminotransferase under four rules.</strong>
+Lines are the average false positive rate, and shaded bands hold 90% of
+single streams, for an interval that was (a) never updated, or moved to
+fit (b) all samples so far, (c) the last 79 or (d) those since the last
+detected change. Lines and bands are averaged over women and men. The
+solid horizontal line is the 5% target and the dotted line is double the
+target. Vertical lines mark the start of the 2017-2018 and 2021-2023
+cycles.</figcaption>
+</figure>
+<p><strong>Table 1. Never updating compared with updating in three
+settings.</strong> Values are averages over 19 blood tests, women and
+men combined. Differences are updated minus never updated, in percentage
+points, with 95% confidence intervals over blood tests. FPR, false
+positive rate.</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 22%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 8%" />
+</colgroup>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Outcome</th>
+<th>Never updated</th>
+<th>Updated</th>
+<th>Mean difference</th>
+<th>Median difference</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>After the change</td>
+<td>Samples with an average FPR above 10%</td>
+<td>34.2%</td>
+<td>0.5%</td>
+<td>-33.7 (-51.9 to -16.8)</td>
+<td>-23.3 (-49.2 to 0.0)</td>
+<td>0.003</td>
+</tr>
+<tr>
+<td>No change</td>
+<td>Samples with a single stream’s FPR above 10%</td>
+<td>2.6%</td>
+<td>1.7%</td>
+<td>-1.0 (-6.1 to 1.6)</td>
+<td>1.7 (1.4 to 1.7)</td>
+<td>&lt;0.001*</td>
+</tr>
+<tr>
+<td>20% unhealthy samples</td>
+<td>Unhealthy people flagged</td>
+<td>7.8%</td>
+<td>6.4%</td>
+<td>-1.4 (-2.0 to -0.8)</td>
+<td>-1.0 (-1.4 to -0.5)</td>
+<td>&lt;0.001</td>
+</tr>
+</tbody>
+</table>
+<p>*Test of whether updating adds less than 5 percentage points.</p>
+<h3 id="false-positive-rates-in-the-absence-of-change">3.2 False
+positive rates in the absence of change</h3>
+<p>A laboratory gets only one stream of samples, and an unlucky one can
+make a correct interval worse. Over 500 healthy samples with no change,
+updating put a single stream’s FPR above 10% for a median of 1.7
+percentage points more of the samples than never updating (95% CI
+1.4-1.7), well within the 5 points that we allowed (p &lt; 0.001). This
+supported our second hypothesis. On average it was 1.0 point less,
+because the transferred interval for chloride was already wrong in one
+sex and updating corrected it.</p>
+<p>The FPR of a single stream was 0.3 percentage points further from 5%
+with updating while nothing changed (95% CI 0.1 closer to 0.6 further),
+and 3.1 points closer after the change (0.9-5.6). The mean gain after
+the change reflects a few tests with large errors, as the median was
+only 0.6 points (95% CI 2.3 closer to 0.3 further).</p>
+<p>The number of samples matters more for a single laboratory than for
+the average. With 20 healthy samples the average FPR is 9.5%, but 39% of
+laboratories would have one above 10%. From 46 samples on, fewer than 5%
+of them would (exploratory).</p>
+<h3 id="effect-of-unhealthy-people-among-the-samples">3.3 Effect of
+unhealthy people among the samples</h3>
+<p>With one unhealthy person in five samples, updated intervals flagged
+6.4% of unhealthy people and the transferred ones 7.8% (Figure 3a). The
+difference was 1.4 percentage points (95% CI 0.8-2.0; p &lt; 0.001),
+which supported our third hypothesis, and updating flagged fewer for 18
+of the 19 tests.</p>
+<p>Not all of this difference is due to the unhealthy samples. Updating
+on healthy samples alone also lowered the share of unhealthy people
+flagged, to 7.3%. With every sample in use, learning with unhealthy
+samples flagged 0.9 points fewer unhealthy people than learning without
+them (95% CI 0.7-1.1), and fewer for all 19 tests. The loss grew with
+the share of unhealthy samples, and at 50% updated intervals flagged
+5.4% of unhealthy people (Figure 3b).</p>
+<p>These losses are small in absolute terms because these tests separate
+the two groups poorly. Limits taken from all healthy people in the same
+cycle would flag only 7.9% of the unhealthy. In simulated samples with a
+larger effect of disease, 2 SD, a correct interval flagged 51.6% of
+unhealthy people, and an interval updated with 20% unhealthy samples
+flagged 11.5%. The FPR gives no warning of this. It fell to 3.1% in that
+simulation, and with half of the samples from unhealthy people it was
+4.7%, close to the target, while only 4.8% of unhealthy people were
+flagged.</p>
+<p><strong>Excluding flagged people.</strong> A simple remedy would be
+to leave out everyone whom the interval in use flags. Even with healthy
+people only, this removes the 5% outside, which narrows the interval,
+which removes more. After 500 healthy samples, the updated interval
+flagged 24% of healthy people, 21% when all the remaining samples were
+kept, and 39% with the last 79.</p>
+<figure>
+<img src="figures/fig3-unhealthy-samples.png"
+alt="Figure 3. Flagging of unhealthy people when some samples come from unhealthy people. (a) Share of unhealthy people flagged after 500 samples, of which 20% came from unhealthy people, by blood test. (b) Share of unhealthy people (solid) and healthy people (dashed) flagged after 500 samples, by the share of samples from unhealthy people. The horizontal line is 5%." />
+<figcaption aria-hidden="true"><strong>Figure 3. Flagging of unhealthy
+people when some samples come from unhealthy people.</strong> (a) Share
+of unhealthy people flagged after 500 samples, of which 20% came from
+unhealthy people, by blood test. (b) Share of unhealthy people (solid)
+and healthy people (dashed) flagged after 500 samples, by the share of
+samples from unhealthy people. The horizontal line is 5%.</figcaption>
+</figure>
+<h3 id="comparison-of-updating-methods">3.4 Comparison of updating
+methods</h3>
+<p>Moving the transferred interval kept the average FPR at 10% or less
+from 20 samples, the first size at which it was used. Refitting the
+interval on age, which we did at every 10th sample, needed about 40 more
+(95% CI 40-41). Refitted intervals became the better choice later: from
+210 samples on, they were closer to 5% within age groups, and after 500
+samples they were 0.5 points from it in a typical age group, against 1.2
+for moved intervals (Figure S1).</p>
+<p>Among the rules for which samples to use, starting afresh after a
+change met the three conditions that we had set in advance for
+recommending it. It did better than using every sample after the change,
+did better than the last 79 while nothing changed, and recovered quickly
+in simulated streams. Its advantage in the blood tests was small. Using
+every sample left the average FPR above 10% for 1.1% of the samples
+after the change, against 0.5% when starting afresh (difference 0.6
+points, 95% CI 0.2-1.0). The last 79 samples did as well as starting
+afresh after the change, at 0.4%, but while nothing changed a single
+stream was 0.8 points further from 5% over samples 401-500 (95% CI
+0.7-0.8).</p>
+<p>The rules differ more when a laboratory has more samples from before
+the change. In simulated streams, using every sample needed 43 new
+samples to bring the average FPR back to 10% after the main change when
+there were 200 old ones, and 110 when there were 500 (Figure 4).
+Starting afresh needed 12 in both cases. The monitor sounded a median of
+14 samples after the change, and gave 0.34 false alarms per 500 samples
+while nothing changed.</p>
+<figure>
+<img src="figures/fig4-samples-after-a-change.png"
+alt="Figure 4. Samples needed to correct an interval after a change in simulated streams. Number of healthy samples after the change until the average false positive rate is at 10% or less for good, by the rule for which samples are used. The percentage is the share of healthy people outside the old interval after the change. Fewer is better. Table S7 has the numbers." />
+<figcaption aria-hidden="true"><strong>Figure 4. Samples needed to
+correct an interval after a change in simulated streams.</strong> Number
+of healthy samples after the change until the average false positive
+rate is at 10% or less for good, by the rule for which samples are used.
+The percentage is the share of healthy people outside the old interval
+after the change. Fewer is better. Table S7 has the
+numbers.</figcaption>
+</figure>
+<p>Limits that depend on age were closer to 5% within age groups than
+limits for women and men only, by 0.4 points (95% CI 0.2-0.7), and did
+better for 14 of the 19 tests (Table S4).</p>
+<h3 id="application-to-brain-scans">3.5 Application to brain scans</h3>
+<p>The starting intervals, made from only 156 people, had 10.2% of
+measurements outside in the later people at Guy’s Hospital and 12.8% at
+Hammersmith Hospital. With updating these were 5.4% and 5.7% (Table S5,
+Figure S2). The real order of the scans gave slightly more flags than a
+random one. From the 40th person on at Guy’s Hospital, 5.0% of
+measurements were outside an interval updated with every sample, more
+than in 99.6% of 1,000 random orders of the same people, where 4.0% was
+typical.</p>
+<h2 id="discussion">4 Discussion</h2>
+<p>We found that a transferred reference interval can be kept close to
+its target by updating it with every new healthy sample. About 20
+healthy samples corrected the average FPR of every test after a change
+of laboratory and analyzer, about 50 are needed for a single laboratory
+to rely on the result, and updating cost little while nothing changed.
+The benefit depends on who is sampled. When unhealthy people were among
+the samples, updated intervals adapted to them and hid part of their
+disease.</p>
+<p>Both results have the same cause. An updated interval learns whatever
+it is given, so that about 5% of the people it is given fall outside. If
+they are healthy, that is the aim. If some are not, the interval widens
+toward their values, as earlier work on intervals from one fixed sample
+also found <span class="citation" data-cites="horn2001">(Horn et al.
+2001)</span>. This is why a laboratory could not rely on its flagging
+rate to notice the problem: an interval that updates on all of its
+patients will always flag about 5% of them.</p>
+<p>Leaving out the people outside the interval is not a solution,
+because it treats the healthy 5% as unhealthy and the error feeds on
+itself. Indirect methods avoid this by estimating what was cut off <span
+class="citation" data-cites="hoffmann2024">(Hoffmann et al. 2024)</span>
+or by modeling healthy and unhealthy results together <span
+class="citation" data-cites="ammer2021">(Ammer et al. 2021)</span>.
+Another method leaves people out by their results on other tests <span
+class="citation" data-cites="ozarda2016">(Ozarda 2016)</span>. These
+methods were built for one large batch, and whether they can work sample
+by sample is a question for future work.</p>
+<p>The choice of method mattered less than the choice of samples. Using
+every healthy sample did almost as well as starting afresh in the blood
+tests, probably because our streams had only 200 samples from before the
+change of laboratory. A laboratory that has collected for years has many
+more, and in simulated streams old samples then held the interval back.
+If the day of the change is known, no monitor is needed, and the
+laboratory can simply start again from that day. Correcting an interval
+also takes fewer samples than verifying one. A companion study found
+that at least 164 healthy people are needed to tell an FPR of 10% from
+one of 5% with 80% power <span class="citation"
+data-cites="verifyintervals">(<span>“How Many Samples Does It Take to
+Verify a Reference Interval? <span class="nocase">Pre-registered</span>
+Study <span>P-0007</span>”</span> 2026)</span>, so samples collected to
+verify an interval may do more good if they are also used to correct
+it.</p>
+<p>We suggest the following for a 95% interval.</p>
+<ul>
+<li><strong>With samples from people known to be healthy,</strong> keep
+updating. Begin moving the transferred interval at 20 samples, expect a
+dependable result from about 50, and start afresh when the analyzer or
+laboratory changes.</li>
+<li><strong>With routine patient samples,</strong> keep the interval
+fixed. Watch the flagging rate for a sign of change, and then collect
+healthy samples or use an indirect method on a large batch.</li>
+<li><strong>Do not leave out people because the interval flagged
+them.</strong> Decide who is healthy from information other than the
+test itself.</li>
+<li><strong>With about 200 healthy samples or more in each sex,</strong>
+refit the interval on age.</li>
+</ul>
+<p>There are several limitations. First, the order of people within a
+survey cycle was simulated, and we drew repeatedly from the same people,
+so slow drift and seasonal patterns within a cycle are missing. The
+brain scans, where the real order did slightly worse than a random one,
+suggest that such drift exists. Second, the analyzer results rest on one
+change of laboratory and one newer analyzer, and changes elsewhere may
+be larger or smaller. Third, health was self-reported. Many of the
+people we called unhealthy had normal blood tests, and hospital
+patients, whose results are further from normal, could distort an
+updated interval more. Fourth, the 10% limit is a judgment, and for 9 of
+the 19 tests updating made no difference by this measure. Fifth, we did
+not study how often limits can change before clinicians and patients are
+confused by them. A laboratory might release updated limits at
+intervals, which would slow the repair. We also judged each blood test
+alone. A healthy person who takes a whole panel will often have at least
+one result outside, even if every interval is right, and how to combine
+the results of a panel is the subject of a separate registered plan
+<span class="citation" data-cites="panelplan">(<span>“After a Panel of
+Tests, How Do We Synthesize Multiple Red Flags? <span
+class="nocase">Pre-registration</span> for Question
+<span>P-0012</span>”</span> 2026)</span>.</p>
+<p>Altogether, a laboratory that can collect a steady supply of samples
+from healthy people can keep its reference intervals close to their
+target by updating them continually, and one that cannot should keep
+them fixed until it can.</p>
+<h2 id="data-and-code-availability">Data and Code Availability</h2>
+<p>NHANES data are openly available from the National Center for Health
+Statistics at https://wwwn.cdc.gov/nchs/nhanes/. The IXI dataset is
+available at https://brain-development.org/ixi-dataset/ under CC BY-SA
+3.0, and the tables of cortical measures are in <em>brainnet</em> at
+https://github.com/dfsp-spirit/brainnet. The registered plan, its
+amendment, all code and summary tables are in the folder
+projects/mmx76/P-0016-update-lab-limits at
+https://github.com/sci-commons/public-test. No data from individual
+people are shared.</p>
+<h2 id="use-of-ai">Use of AI</h2>
+<p>An AI system (Claude) wrote the plan, code, analyses, figures and
+this text at the direction of a person. That person asked the question
+and chose its wording, proposed updating by conformal prediction, picked
+the three settings, asked for limits that depend on age, set the 10%
+limit, and cut the plan to three hypotheses. The AI worked out the rest
+of the plan, including the monitor, the tests and the 5-point margin.
+The main numbers were recomputed with separately written code, and the
+blood test analysis was run again for this article (Supplementary
+Section S1). No person has yet checked the numbers. [To be updated by
+the authors before submission, here and in the cover letter.]</p>
+<h2 id="author-contributions">Author Contributions</h2>
+<p>[To be completed before submission.]</p>
+<h2 id="declaration-of-competing-interests">Declaration of Competing
+Interests</h2>
+<p>[To be completed before submission.]</p>
+<h2 id="funding">Funding</h2>
+<p>[To be completed before submission.]</p>
+<h2 id="acknowledgements">Acknowledgements</h2>
+<p>[To be completed before submission.]</p>
+<h2 id="supplementary-material">Supplementary Material</h2>
+<h3 id="s1.-checks-of-the-numbers">S1. Checks of the numbers</h3>
+<p>The blood test results were computed twice from the original NHANES
+files, with separately written programs that used different random
+draws. The two programs picked the same people, and for every blood test
+the three main outcomes agreed to within 0.2 percentage points. The
+three conclusions and p-values were the same. For this article we also
+ran the registered program again from new downloads of the files. It
+reproduced the results for the three hypotheses, the 19 blood tests and
+the comparisons in Table S3 exactly. A separate AI session, with its own
+code, then checked about 550 numbers in the text and tables against the
+result files, and its corrections are included. Before any result was
+computed, 10,000 simulated streams were compared with the exact
+distribution of the FPR at 11 sample sizes from 20 to 1,000, and matched
+it. In 4,000 further streams with no change, the average wait for a
+false alarm was 1,621 samples, above the promised 1,000.</p>
+<h3 id="s2.-choices-that-the-plan-did-not-settle">S2. Choices that the
+plan did not settle</h3>
+<p>The amendment is described in Section 2.7. Before it, the mean
+differences for the three hypotheses were 36, 3.5 and 1.7 percentage
+points in favor of the same conclusions, and they are now 33.7, 1.0 and
+1.4. Two other choices were made while the study ran. First, refitting
+with age and sex in simulated samples used a faster program for quantile
+regression, which finds an exact solution as the registered one does. In
+about 1 problem in 200 there are several solutions that fit equally
+well, and the two programs can choose different ones. The blood tests
+used the registered program. Second, for the brain scans we used
+everyone with a scan date, age and sex, a choice made before looking at
+any measurement, and left out two people whose identifier had two
+different records.</p>
+<p>The plan also included results that we do not describe here: windows
+of other sizes, other alarm limits for the monitor, limits that are
+adjusted by a small step after every sample, and the two sides of the
+interval separately. They are in the repository.</p>
+<h3 id="s3.-transferred-intervals-with-a-different-shape-over-age">S3.
+Transferred intervals with a different shape over age</h3>
+<p>Moving an interval corrects its position, but not its shape over age.
+In simulated streams where the transferred limits followed age wrongly,
+moving them still gave an FPR of 5% overall. With skewed values,
+however, 8.2% of the youngest third and 3.0% of the middle third were
+outside. This is why refitted intervals became the better choice in
+larger samples (Figure S1).</p>
+<h3 id="s4.-supplementary-tables-and-figures">S4. Supplementary tables
+and figures</h3>
+<p><strong>Table S1. Results by blood test.</strong> Percentages,
+averaged over women and men. “Above 10% after the change” is the share
+of the 1,000 samples after the change at which the average false
+positive rate (FPR) was above 10%. “Single stream above 10%” is the
+average share of 500 samples with no change at which one stream’s FPR
+was above 10%. “Unhealthy flagged” is for streams with 20% unhealthy
+samples. GGT, gamma-glutamyl transferase; other abbreviations as in
+Figure 1.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Blood test</th>
+<th>FPR, 2015-2016</th>
+<th>FPR, 2017-2018</th>
+<th>FPR, 2021-2023</th>
+<th>Above 10% after the change, never updated</th>
+<th>Above 10% after the change, updated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ALT</td>
+<td>4.9</td>
+<td>16.2</td>
+<td>17.8</td>
+<td>100.0</td>
+<td>2.0</td>
+</tr>
+<tr>
+<td>AST</td>
+<td>3.9</td>
+<td>14.8</td>
+<td>14.4</td>
+<td>100.0</td>
+<td>1.7</td>
+</tr>
+<tr>
+<td>Albumin</td>
+<td>6.0</td>
+<td>7.8</td>
+<td>8.6</td>
+<td>50.0</td>
+<td>0.9</td>
+</tr>
+<tr>
+<td>Alkaline phosphatase</td>
+<td>4.8</td>
+<td>9.2</td>
+<td>12.9</td>
+<td>75.0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>Bicarbonate</td>
+<td>5.7</td>
+<td>10.2</td>
+<td>8.1</td>
+<td>50.0</td>
+<td>1.6</td>
+</tr>
+<tr>
+<td>Blood urea nitrogen</td>
+<td>6.0</td>
+<td>5.3</td>
+<td>4.6</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>Calcium</td>
+<td>6.3</td>
+<td>9.9</td>
+<td>6.1</td>
+<td>25.0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>Chloride</td>
+<td>8.8</td>
+<td>26.9</td>
+<td>19.3</td>
+<td>100.0</td>
+<td>0.6</td>
+</tr>
+<tr>
+<td>Creatine phosphokinase</td>
+<td>4.7</td>
+<td>5.6</td>
+<td>6.1</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>Creatinine</td>
+<td>6.1</td>
+<td>4.5</td>
+<td>4.2</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>GGT</td>
+<td>3.4</td>
+<td>6.1</td>
+<td>5.3</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>Iron</td>
+<td>5.0</td>
+<td>4.9</td>
+<td>5.9</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>LDH</td>
+<td>4.5</td>
+<td>19.1</td>
+<td>24.7</td>
+<td>100.0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>Phosphorus</td>
+<td>5.4</td>
+<td>5.5</td>
+<td>5.9</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>Potassium</td>
+<td>5.2</td>
+<td>6.0</td>
+<td>3.8</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>Sodium</td>
+<td>4.8</td>
+<td>10.2</td>
+<td>4.1</td>
+<td>25.0</td>
+<td>1.8</td>
+</tr>
+<tr>
+<td>Total bilirubin</td>
+<td>6.5</td>
+<td>7.6</td>
+<td>6.3</td>
+<td>25.0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>Total protein</td>
+<td>5.8</td>
+<td>4.1</td>
+<td>6.2</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>Uric acid</td>
+<td>4.3</td>
+<td>5.4</td>
+<td>6.1</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td><strong>Average</strong></td>
+<td>5.4</td>
+<td>9.4</td>
+<td>9.0</td>
+<td>34.2</td>
+<td>0.5</td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>Blood test</th>
+<th>Single stream above 10%, never updated</th>
+<th>Single stream above 10%, updated</th>
+<th>Unhealthy flagged, never updated</th>
+<th>Unhealthy flagged, updated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ALT</td>
+<td>0.0</td>
+<td>1.6</td>
+<td>8.3</td>
+<td>6.9</td>
+</tr>
+<tr>
+<td>AST</td>
+<td>0.0</td>
+<td>1.4</td>
+<td>8.7</td>
+<td>8.1</td>
+</tr>
+<tr>
+<td>Albumin</td>
+<td>0.0</td>
+<td>1.2</td>
+<td>7.1</td>
+<td>5.9</td>
+</tr>
+<tr>
+<td>Alkaline phosphatase</td>
+<td>0.0</td>
+<td>1.7</td>
+<td>8.9</td>
+<td>6.2</td>
+</tr>
+<tr>
+<td>Bicarbonate</td>
+<td>0.0</td>
+<td>1.2</td>
+<td>11.0</td>
+<td>6.5</td>
+</tr>
+<tr>
+<td>Blood urea nitrogen</td>
+<td>0.0</td>
+<td>1.6</td>
+<td>8.0</td>
+<td>7.0</td>
+</tr>
+<tr>
+<td>Calcium</td>
+<td>0.0</td>
+<td>1.7</td>
+<td>6.9</td>
+<td>6.0</td>
+</tr>
+<tr>
+<td>Chloride</td>
+<td>50.0</td>
+<td>3.6</td>
+<td>9.8</td>
+<td>7.0</td>
+</tr>
+<tr>
+<td>Creatine phosphokinase</td>
+<td>0.0</td>
+<td>1.7</td>
+<td>6.0</td>
+<td>5.5</td>
+</tr>
+<tr>
+<td>Creatinine</td>
+<td>0.0</td>
+<td>1.7</td>
+<td>11.6</td>
+<td>8.2</td>
+</tr>
+<tr>
+<td>GGT</td>
+<td>0.0</td>
+<td>1.6</td>
+<td>6.9</td>
+<td>7.5</td>
+</tr>
+<tr>
+<td>Iron</td>
+<td>0.0</td>
+<td>1.8</td>
+<td>5.8</td>
+<td>5.4</td>
+</tr>
+<tr>
+<td>LDH</td>
+<td>0.0</td>
+<td>1.7</td>
+<td>7.6</td>
+<td>6.8</td>
+</tr>
+<tr>
+<td>Phosphorus</td>
+<td>0.0</td>
+<td>1.7</td>
+<td>5.6</td>
+<td>5.3</td>
+</tr>
+<tr>
+<td>Potassium</td>
+<td>0.0</td>
+<td>1.7</td>
+<td>7.0</td>
+<td>6.5</td>
+</tr>
+<tr>
+<td>Sodium</td>
+<td>0.0</td>
+<td>1.3</td>
+<td>7.4</td>
+<td>6.1</td>
+</tr>
+<tr>
+<td>Total bilirubin</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>7.6</td>
+<td>4.3</td>
+</tr>
+<tr>
+<td>Total protein</td>
+<td>0.0</td>
+<td>1.7</td>
+<td>6.9</td>
+<td>5.7</td>
+</tr>
+<tr>
+<td>Uric acid</td>
+<td>0.0</td>
+<td>1.7</td>
+<td>7.5</td>
+<td>7.3</td>
+</tr>
+<tr>
+<td><strong>Average</strong></td>
+<td>2.6</td>
+<td>1.7</td>
+<td>7.8</td>
+<td>6.4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table S2. People flagged after 500 samples, by the share of
+samples from unhealthy people.</strong> Averages over 19 blood tests.
+Updated intervals started afresh after a detected change.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Samples from unhealthy people</th>
+<th>Unhealthy flagged, never updated</th>
+<th>Unhealthy flagged, updated</th>
+<th>Healthy flagged, never updated</th>
+<th>Healthy flagged, updated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>None</td>
+<td>7.8%</td>
+<td>7.3%</td>
+<td>5.4%</td>
+<td>4.4%</td>
+</tr>
+<tr>
+<td>5%</td>
+<td>7.8%</td>
+<td>7.1%</td>
+<td>5.4%</td>
+<td>4.3%</td>
+</tr>
+<tr>
+<td>10%</td>
+<td>7.8%</td>
+<td>6.8%</td>
+<td>5.4%</td>
+<td>4.2%</td>
+</tr>
+<tr>
+<td>20%</td>
+<td>7.8%</td>
+<td>6.4%</td>
+<td>5.4%</td>
+<td>4.0%</td>
+</tr>
+<tr>
+<td>50%</td>
+<td>7.8%</td>
+<td>5.4%</td>
+<td>5.4%</td>
+<td>3.5%</td>
+</tr>
+<tr>
+<td>Limits from all healthy people in the cycle</td>
+<td>7.9%</td>
+<td></td>
+<td>4.5%</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table S3. Planned comparisons between ways of
+updating.</strong> Differences are in percentage points, except the
+first, which is in samples. Brackets hold 95% confidence intervals over
+blood tests.</p>
+<table>
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th>Comparison (first minus second)</th>
+<th>Outcome</th>
+<th>Mean difference</th>
+<th>Median difference</th>
+<th>Tests lower, higher, equal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Refitting against moving the transferred interval</td>
+<td>Samples until the average FPR stays at 10% or less</td>
+<td>41 (40 to 41)</td>
+<td>40 (40 to 40)</td>
+<td>0, 19, 0</td>
+</tr>
+<tr>
+<td>Starting afresh against using all samples</td>
+<td>Samples after the change with an average FPR above 10%</td>
+<td>-0.6 (-1.0 to -0.2)</td>
+<td>0.0 (-0.6 to 0.0)</td>
+<td>7, 0, 12</td>
+</tr>
+<tr>
+<td>The same, limits by sex only</td>
+<td>As above</td>
+<td>-0.3 (-0.5 to -0.1)</td>
+<td>0.0 (-0.3 to 0.0)</td>
+<td>6, 0, 13</td>
+</tr>
+<tr>
+<td>Starting afresh against the last 79</td>
+<td>Distance of a single stream from 5%, samples 401-500, no change</td>
+<td>-0.8 (-0.8 to -0.7)</td>
+<td>-0.8 (-0.8 to -0.8)</td>
+<td>19, 0, 0</td>
+</tr>
+<tr>
+<td>The same, limits by sex only</td>
+<td>As above</td>
+<td>-0.5 (-0.6 to -0.4)</td>
+<td>-0.5 (-0.7 to -0.3)</td>
+<td>18, 1, 0</td>
+</tr>
+<tr>
+<td>20% unhealthy samples against none</td>
+<td>Unhealthy people flagged after 500 samples, using all</td>
+<td>-0.9 (-1.1 to -0.7)</td>
+<td>-0.8 (-1.2 to -0.5)</td>
+<td>19, 0, 0</td>
+</tr>
+<tr>
+<td>The same, limits by sex only</td>
+<td>As above</td>
+<td>-1.0 (-1.3 to -0.7)</td>
+<td>-0.8 (-1.2 to -0.5)</td>
+<td>19, 0, 0</td>
+</tr>
+<tr>
+<td>Limits with age against limits by sex only</td>
+<td>Distance from 5% in each age group after 500 samples</td>
+<td>-0.4 (-0.7 to -0.2)</td>
+<td>-0.4 (-0.7 to -0.1)</td>
+<td>14, 5, 0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table S4. People flagged by age group.</strong> Moved
+intervals after 500 healthy samples with no change, using all samples.
+Averages over 19 blood tests.</p>
+<table>
+<thead>
+<tr>
+<th>People and limits</th>
+<th>20-39</th>
+<th>40-59</th>
+<th>60-79</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Healthy, limits depend on age</td>
+<td>4.6%</td>
+<td>4.2%</td>
+<td>5.1%</td>
+</tr>
+<tr>
+<td>Healthy, limits for women and men only</td>
+<td>4.0%</td>
+<td>3.4%</td>
+<td>4.5%</td>
+</tr>
+<tr>
+<td>Unhealthy, limits depend on age</td>
+<td>6.9%</td>
+<td>7.3%</td>
+<td>7.7%</td>
+</tr>
+<tr>
+<td>Unhealthy, limits for women and men only</td>
+<td>5.8%</td>
+<td>6.4%</td>
+<td>7.4%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table S5. Share of cortical measurements outside the interval
+in the IXI scans.</strong> The starting interval came from the first 156
+people at Guy’s Hospital.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Rest of Guy’s Hospital</th>
+<th>Hammersmith Hospital</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Never updated</td>
+<td>10.2%</td>
+<td>12.8%</td>
+</tr>
+<tr>
+<td>Moved, starting afresh</td>
+<td>5.4%</td>
+<td>5.7%</td>
+</tr>
+<tr>
+<td>Moved, last 79</td>
+<td>5.6%</td>
+<td>5.6%</td>
+</tr>
+<tr>
+<td>Moved, all samples</td>
+<td>5.5%</td>
+<td>6.5%</td>
+</tr>
+<tr>
+<td>Moved, starting afresh on the day of the change</td>
+<td>5.5%</td>
+<td>5.5%</td>
+</tr>
+<tr>
+<td>Refitted, all samples</td>
+<td>12.4%</td>
+<td>9.2%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table S6. Moved and refitted intervals in the blood
+tests.</strong> Averages over 19 tests, calculated at every 10th sample.
+Limits depend on age.</p>
+<table>
+<colgroup>
+<col style="width: 38%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>Moved, starting afresh</th>
+<th>Refitted, all samples</th>
+<th>Refitted, starting afresh</th>
+<th>Refitted, last 79</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sample counts after the change with an average FPR above 10%</td>
+<td>0.7%</td>
+<td>2.8%</td>
+<td>2.9%</td>
+<td>3.6%</td>
+</tr>
+<tr>
+<td>Healthy people flagged after 500 samples, no change</td>
+<td>4.5%</td>
+<td>5.1%</td>
+<td>5.5%</td>
+<td>8.5%</td>
+</tr>
+<tr>
+<td>Unhealthy people flagged after 500 samples, 20% unhealthy</td>
+<td>6.4%</td>
+<td>7.1%</td>
+<td>7.7%</td>
+<td>11.8%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table S7. Samples needed after a change in simulated
+streams.</strong> Number of healthy samples after the change until the
+average false positive rate is at 10% or less for good. The percentage
+is the share of healthy people outside the old interval after the
+change. The first rows of each change are for normal values without age
+or sex, as in Figure 4, and the others are for values around a line in
+age and sex.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 28%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>Change</th>
+<th>Values</th>
+<th>All samples</th>
+<th>Last 79</th>
+<th>Starting afresh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Values rise, after 200 samples (20% outside)</td>
+<td>No age or sex</td>
+<td>43</td>
+<td>14</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Values rise, after 200 samples (20% outside)</td>
+<td>With age and sex, normal</td>
+<td>43</td>
+<td>14</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Values rise, after 200 samples (20% outside)</td>
+<td>With age and sex, skewed</td>
+<td>28</td>
+<td>12</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Values rise, after 500 samples (20% outside)</td>
+<td>No age or sex</td>
+<td>110</td>
+<td>14</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Values rise, after 500 samples (20% outside)</td>
+<td>With age and sex, normal</td>
+<td>110</td>
+<td>14</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Values rise, after 500 samples (20% outside)</td>
+<td>With age and sex, skewed</td>
+<td>85</td>
+<td>12</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Smaller rise (15% outside)</td>
+<td>No age or sex</td>
+<td>22</td>
+<td>10</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Smaller rise (15% outside)</td>
+<td>With age and sex, normal</td>
+<td>22</td>
+<td>10</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Smaller rise (15% outside)</td>
+<td>With age and sex, skewed</td>
+<td>18</td>
+<td>9</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Larger rise (40% outside)</td>
+<td>No age or sex</td>
+<td>57</td>
+<td>18</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Larger rise (40% outside)</td>
+<td>With age and sex, normal</td>
+<td>56</td>
+<td>18</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Larger rise (40% outside)</td>
+<td>With age and sex, skewed</td>
+<td>51</td>
+<td>17</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Values spread out (20% outside)</td>
+<td>No age or sex</td>
+<td>134</td>
+<td>32</td>
+<td>30</td>
+</tr>
+<tr>
+<td>Values spread out (20% outside)</td>
+<td>With age and sex, normal</td>
+<td>133</td>
+<td>32</td>
+<td>30</td>
+</tr>
+<tr>
+<td>Values spread out (20% outside)</td>
+<td>With age and sex, skewed</td>
+<td>131</td>
+<td>31</td>
+<td>31</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<img src="figures/figS1-move-or-refit.png"
+alt="Figure S1. Moving the transferred interval or refitting it. Averages over 19 blood tests in healthy samples with no change. (a) False positive rate. The solid horizontal line is the 5% target and the dotted line is double the target. (b) Average distance of the false positive rate from 5% within three age groups." />
+<figcaption aria-hidden="true"><strong>Figure S1. Moving the transferred
+interval or refitting it.</strong> Averages over 19 blood tests in
+healthy samples with no change. (a) False positive rate. The solid
+horizontal line is the 5% target and the dotted line is double the
+target. (b) Average distance of the false positive rate from 5% within
+three age groups.</figcaption>
+</figure>
+<figure>
+<img src="figures/figS2-brain-scans.png"
+alt="Figure S2. Brain scans in order of scan date. Share of 204 cortical measurements outside the interval, in blocks of about 20 people. The vertical line marks the change of hospital and scanner. The solid horizontal line is the 5% target and the dotted line is double the target." />
+<figcaption aria-hidden="true"><strong>Figure S2. Brain scans in order
+of scan date.</strong> Share of 204 cortical measurements outside the
+interval, in blocks of about 20 people. The vertical line marks the
+change of hospital and scanner. The solid horizontal line is the 5%
+target and the dotted line is double the target.</figcaption>
+</figure>
+<h2 id="references">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent"
+data-entry-spacing="0" role="list">
+<div id="ref-panelplan" class="csl-entry" role="listitem">
+<span>“After a Panel of Tests, How Do We Synthesize Multiple Red Flags?
+<span class="nocase">Pre-registration</span> for Question
+<span>P-0012</span>.”</span> 2026.
+https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0012-panel-false-alarms/PREREGISTRATION.md.
+</div>
+<div id="ref-ammer2021" class="csl-entry" role="listitem">
+Ammer, Tatjana, André Schützenmeister, Hans-Ulrich Prokosch, Manfred
+Rauh, Christopher M. Rank, and Jakob Zierk. 2021. <span>“<span
+class="nocase">refineR</span>: A Novel Algorithm for Reference Interval
+Estimation from Real-World Data.”</span> <em>Scientific Reports</em> 11:
+16023. <a
+href="https://doi.org/10.1038/s41598-021-95301-2">https://doi.org/10.1038/s41598-021-95301-2</a>.
+</div>
+<div id="ref-badrick2019" class="csl-entry" role="listitem">
+Badrick, Tony, Andreas Bietenbeck, Mark A. Cervinski, Alex Katayev, Huub
+H. van Rossum, and Tze Ping Loh. 2019. <span>“Patient-Based Real-Time
+Quality Control: Review and Recommendations.”</span> <em>Clinical
+Chemistry</em> 65 (8): 962–71. <a
+href="https://doi.org/10.1373/clinchem.2019.305482">https://doi.org/10.1373/clinchem.2019.305482</a>.
+</div>
+<div id="ref-calibratecharts" class="csl-entry" role="listitem">
+<span>“Brain Charts Can Be Calibrated to a New Site with Few Local
+Controls. <span>Manuscript</span> for Question
+<span>P-0008</span>.”</span> 2026.
+https://github.com/sci-commons/public-test/tree/main/manuscripts/P-0008-calibrate-brain-charts-few-controls.
+</div>
+<div id="ref-chen2026" class="csl-entry" role="listitem">
+Chen, Andrew A., Jakob Seidlitz, Margaret Gardner, Richard A. I.
+Bethlehem, Lena Dorfschmidt, Eren Kafadar, Andreana Benitez, et al.
+2026. <span>“Calibration of <span>MRI</span>-Based Reference Intervals
+to New Samples.”</span> <em>Imaging Neuroscience</em> 4: IMAG.a.1290. <a
+href="https://doi.org/10.1162/IMAG.a.1290">https://doi.org/10.1162/IMAG.a.1290</a>.
+</div>
+<div id="ref-clarkson2024" class="csl-entry" role="listitem">
+Clarkson, Jason, Wenkai Xu, Mihai Cucuringu, and Gesine Reinert. 2024.
+<span>“Split Conformal Prediction Under Data Contamination.”</span> In
+<em>Proceedings of the Thirteenth Symposium on Conformal and
+Probabilistic Prediction with Applications</em>, 230:5–27. Proceedings
+of Machine Learning Research.
+</div>
+<div id="ref-davis2020" class="csl-entry" role="listitem">
+Davis, Sharon E., Robert A. Greevy, Thomas A. Lasko, Colin G. Walsh, and
+Michael E. Matheny. 2020. <span>“Detection of Calibration Drift in
+Clinical Prediction Models to Inform Model Updating.”</span> <em>Journal
+of Biomedical Informatics</em> 112: 103611. <a
+href="https://doi.org/10.1016/j.jbi.2020.103611">https://doi.org/10.1016/j.jbi.2020.103611</a>.
+</div>
+<div id="ref-desikan2006" class="csl-entry" role="listitem">
+Desikan, Rahul S., Florent Ségonne, Bruce Fischl, et al. 2006. <span>“An
+Automated Labeling System for Subdividing the Human Cerebral Cortex on
+<span>MRI</span> Scans into Gyral Based Regions of Interest.”</span>
+<em>NeuroImage</em> 31 (3): 968–80. <a
+href="https://doi.org/10.1016/j.neuroimage.2006.01.021">https://doi.org/10.1016/j.neuroimage.2006.01.021</a>.
+</div>
+<div id="ref-brainnet" class="csl-entry" role="listitem">
+dfsp-spirit. n.d. <span>“Brainnet: <span>R</span> Package with Tables of
+Cortical Measures for the <span>IXI</span> Dataset.”</span>
+https://github.com/dfsp-spirit/brainnet, commit e60cef5.
+</div>
+<div id="ref-diazgarzon2026" class="csl-entry" role="listitem">
+Díaz-Garzón Marco, Jorge, Daniel Prieto Arribas, et al. 2026.
+<span>“Patient Data and <span class="nocase">refineR</span> for
+Efficient Monitoring and Verifying Laboratory Reference Intervals: A
+Practical Approach.”</span> <em>Annals of Laboratory Medicine</em> 46
+(4): 498–500. <a
+href="https://doi.org/10.3343/alm.2025.0564">https://doi.org/10.3343/alm.2025.0564</a>.
+</div>
+<div id="ref-gibbs2021" class="csl-entry" role="listitem">
+Gibbs, Isaac, and Emmanuel J. Candès. 2021. <span>“Adaptive Conformal
+Inference Under Distribution Shift.”</span> In <em>Advances in Neural
+Information Processing Systems</em>. Vol. 34.
+</div>
+<div id="ref-han2024" class="csl-entry" role="listitem">
+Han, Elise, Chengpiao Huang, and Kaizheng Wang. 2024.
+<span>“Distribution-Free Predictive Inference Under Unknown Temporal
+Drift.”</span> arXiv:2406.06516.
+</div>
+<div id="ref-hoffmann2024" class="csl-entry" role="listitem">
+Hoffmann, Georg, Sandra Klawitter, Inga Trulson, Jakob Adler, Stefan
+Holdenrieder, and Frank Klawonn. 2024. <span>“A Novel Tool for the Rapid
+and Transparent Verification of Reference Intervals in Clinical
+Laboratories.”</span> <em>Journal of Clinical Medicine</em> 13 (15):
+4397. <a
+href="https://doi.org/10.3390/jcm13154397">https://doi.org/10.3390/jcm13154397</a>.
+</div>
+<div id="ref-horn2001" class="csl-entry" role="listitem">
+Horn, P. S., L. Feng, Y. Li, and A. J. Pesce. 2001. <span>“Effect of
+Outliers and Nonhealthy Individuals on Reference Interval
+Estimation.”</span> <em>Clinical Chemistry</em> 47 (12): 2137–45.
+</div>
+<div id="ref-verifyintervals" class="csl-entry" role="listitem">
+<span>“How Many Samples Does It Take to Verify a Reference Interval?
+<span class="nocase">Pre-registered</span> Study
+<span>P-0007</span>.”</span> 2026.
+https://github.com/sci-commons/public-test/tree/main/projects/mmx76/P-0007-verify-reference-interval.
+</div>
+<div id="ref-ixi" class="csl-entry" role="listitem">
+IXI project. n.d. <span>“<span>IXI</span> Dataset.”</span>
+https://brain-development.org/ixi-dataset/.
+</div>
+<div id="ref-jones2019" class="csl-entry" role="listitem">
+Jones, Graham R. D., Rainer Haeckel, Tze Ping Loh, Ken Sikaris, Thomas
+Streichert, Alex Katayev, Julian H. Barth, and Yesim Ozarda. 2019.
+<span>“Indirect Methods for Reference Interval Determination – Review
+and Recommendations.”</span> <em>Clinical Chemistry and Laboratory
+Medicine</em> 57 (1): 20–29. <a
+href="https://doi.org/10.1515/cclm-2018-0073">https://doi.org/10.1515/cclm-2018-0073</a>.
+</div>
+<div id="ref-liang2026" class="csl-entry" role="listitem">
+Liang, Jiadong, Zhimei Ren, and Yuxin Chen. 2026. <span>“Optimal
+Training-Conditional Regret for Online Conformal Prediction.”</span>
+arXiv:2602.16537.
+</div>
+<div id="ref-martinriera2026" class="csl-entry" role="listitem">
+Martin-Riera, Victor, Pablo Gabriel-Medina, Albert Blanco-Grau, et al.
+2026. <span>“Calculation of Reference Intervals Using an Indirect
+Approach from Laboratory Database.”</span> <em>Advances in Laboratory
+Medicine</em> 7 (1): 34–42. <a
+href="https://doi.org/10.1515/almed-2025-0088">https://doi.org/10.1515/almed-2025-0088</a>.
+</div>
+<div id="ref-biopro2017" class="csl-entry" role="listitem">
+National Center for Health Statistics. n.d.a. <span>“<span>NHANES</span>
+2017-2018 Data Documentation: Standard Biochemistry Profile
+(<span>BIOPRO_J</span>).”</span>
+https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BIOPRO_J.htm.
+</div>
+<div id="ref-biopro2021" class="csl-entry" role="listitem">
+———. n.d.b. <span>“<span>NHANES</span> <span>August</span>
+2021-<span>August</span> 2023 Data Documentation: Standard Biochemistry
+Profile (<span>BIOPRO_L</span>).”</span>
+https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BIOPRO_L.htm.
+</div>
+<div id="ref-ozarda2016" class="csl-entry" role="listitem">
+Ozarda, Yesim. 2016. <span>“Reference Intervals: Current Status, Recent
+Developments and Future Considerations.”</span> <em>Biochemia
+Medica</em> 26 (1): 5–16. <a
+href="https://doi.org/10.11613/BM.2016.001">https://doi.org/10.11613/BM.2016.001</a>.
+</div>
+<div id="ref-ozarda2019" class="csl-entry" role="listitem">
+Ozarda, Yesim, Victoria Higgins, and Khosrow Adeli. 2019.
+<span>“Verification of Reference Intervals in Routine Clinical
+Laboratories: Practical Challenges and Recommendations.”</span>
+<em>Clinical Chemistry and Laboratory Medicine</em> 57 (1): 30–37. <a
+href="https://doi.org/10.1515/cclm-2018-0059">https://doi.org/10.1515/cclm-2018-0059</a>.
+</div>
+<div id="ref-romano2019" class="csl-entry" role="listitem">
+Romano, Yaniv, Evan Patterson, and Emmanuel J. Candès. 2019.
+<span>“Conformalized Quantile Regression.”</span> In <em>Advances in
+Neural Information Processing Systems</em>. Vol. 32.
+</div>
+<div id="ref-roys2025" class="csl-entry" role="listitem">
+Røys, Eirik Åsen, Kristin Viste, Christopher-John Farrell, et al. 2025.
+<span>“A Parametric Empirical <span>Bayes</span> Approach to
+Personalized Reference Intervals and Reference Change Values.”</span>
+<em>Clinical Chemistry</em> 71 (11): 1147–57. <a
+href="https://doi.org/10.1093/clinchem/hvaf092">https://doi.org/10.1093/clinchem/hvaf092</a>.
+</div>
+<div id="ref-shin2023" class="csl-entry" role="listitem">
+Shin, Jaehyeok, Aaditya Ramdas, and Alessandro Rinaldo. 2023.
+<span>“E-Detectors: A Nonparametric Framework for Sequential Change
+Detection.”</span> arXiv:2203.03532.
+</div>
+<div id="ref-thienpont2018" class="csl-entry" role="listitem">
+Thienpont, Linda M., and Dietmar Stöckl. 2018. <span>“Percentiler and
+<span>Flagger</span> – Low-Cost, on-Line Monitoring of Laboratory and
+Manufacturer Data and Significant Surplus to Current External Quality
+Assessment.”</span> <em>Journal of Laboratory Medicine</em> 42 (6):
+289–96. <a
+href="https://doi.org/10.1515/labmed-2018-0030">https://doi.org/10.1515/labmed-2018-0030</a>.
+</div>
+<div id="ref-vovk2021" class="csl-entry" role="listitem">
+Vovk, Vladimir, Ivan Petej, Ilia Nouretdinov, Ernst Ahlberg, Lars
+Carlsson, and Alex Gammerman. 2021. <span>“Retrain or Not Retrain:
+Conformal Test Martingales for Change-Point Detection.”</span> In
+<em>Proceedings of the Tenth Symposium on Conformal and Probabilistic
+Prediction and Applications</em>, 152:191–210. Proceedings of Machine
+Learning Research.
+</div>
+<div id="ref-wei2006" class="csl-entry" role="listitem">
+Wei, Ying, Anneli Pere, Roger Koenker, and Xuming He. 2006.
+<span>“Quantile Regression Methods for Reference Growth Charts.”</span>
+<em>Statistics in Medicine</em> 25 (8): 1369–82. <a
+href="https://doi.org/10.1002/sim.2271">https://doi.org/10.1002/sim.2271</a>.
+</div>
+<div id="ref-xiang2026" class="csl-entry" role="listitem">
+Xiang, Sun, Zhu Jinwen, Wei Chen, and Wang Qin. 2026. <span>“Laboratory
+Data Mining: Monitoring of the Local Applicability of Prolactin
+Reference Interval.”</span> <em>Clinica Chimica Acta</em> 585: 120889.
+<a
+href="https://doi.org/10.1016/j.cca.2026.120889">https://doi.org/10.1016/j.cca.2026.120889</a>.
+</div>
+</div>
+<p><a
+href="https://github.com/sci-commons/public-test/commits/main/manuscripts/P-0016-update-transferred-reference-intervals/manuscript.md">Recent
+changes to this text</a>: every edit, who made it and when.</p>
+</body>
+</html>

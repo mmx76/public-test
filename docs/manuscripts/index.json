@@ -60,6 +60,29 @@
    "built": []
   },
   {
+   "name": "P-0016-update-transferred-reference-intervals",
+   "title": "Continual updating of transferred reference intervals with local samples: evaluation in a national health survey",
+   "category": "Pending human review",
+   "question": "P-0016",
+   "versions": [],
+   "written": "AI-written",
+   "discussion": "",
+   "discussions": [],
+   "reviewers": [],
+   "date": "",
+   "venue": "",
+   "link": "",
+   "badges": [],
+   "started": "2026-12-24T05:57:36Z",
+   "updated": "2026-12-24T05:57:36Z",
+   "files": [
+    "index.html",
+    "manuscript.docx",
+    "manuscript.pdf"
+   ],
+   "built": []
+  },
+  {
    "name": "P-0005-trials-building-on-trials",
    "title": "Do new randomized trials build on earlier trials of the same treatment?",
    "category": "Pending human review",
