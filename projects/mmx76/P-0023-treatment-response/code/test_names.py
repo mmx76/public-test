@@ -1,5 +1,5 @@
 """Checks of the word rules on made-up group titles. Usage: python test_names.py"""
-from names import assign, clean, is_change, is_log, outcome_kind, pick_values, trial_drugs
+from names import assign, clean, is_change, is_log, is_weight, outcome_kind, pick_values, trial_drugs
 
 
 def study(names, mesh=()):
@@ -56,6 +56,9 @@ assert outcome_kind(o('Number of headaches over 12 weeks', 'headaches')) == 'oth
 assert is_change(o('Change From Baseline in Body Weight', 'kg')) and not is_change(o('Body weight at week 12', 'kg'))
 assert is_change(o('Body weight', 'kg'), 'Change at week 12') and not is_change(o('HbA1c at week 24', 'percentage of hemoglobin'))
 assert is_log(o('Viral load', 'log10 copies/mL')) and not is_log(o('LDL cholesterol', 'mg/dL'))
+assert is_weight(o('Change From Baseline in Body Weight', 'kg')) and is_weight(o('Body Mass Index', 'kg/m^2'))
+assert not is_weight(o('Weight of food consumed', 'kg')) and not is_weight(o('Weight-normalised clearance', 'mL/min/kg'))
+assert not is_weight(o('Impact of Weight on Quality of Life', 'score')) and not is_weight(o('Participants with weight gain', 'participants'))
 c = lambda *t: {'classes': [{'title': x, 'categories': [{}]} for x in t]}
 assert pick_values(c('')) == 0 and pick_values(c('Baseline', 'Week 6', 'Week 12')) == 2
 assert pick_values(c('Week 12', 'Week 16 (follow-up)')) == 0

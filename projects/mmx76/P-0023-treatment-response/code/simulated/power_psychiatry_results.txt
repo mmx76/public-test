@@ -1,0 +1,17 @@
+normal data, 300 repeats per cell, half of the registered trials usable, trials differ by 15% at random
+  nothing differs, any shown: 0.067
+   Sleep drugs {1.1: 0.17, 1.15: 0.45, 1.2: 0.7, 1.3: 0.94}
+   Ketamine {1.1: 0.09, 1.15: 0.19, 1.2: 0.4, 1.3: 0.68}
+  nothing differs, any shown: 0.06
+   Alcohol {1.1: 0.55, 1.15: 0.9, 1.2: 0.99, 1.3: 1.0}
+   PTSD {1.1: 0.3, 1.15: 0.75, 1.2: 0.96, 1.3: 1.0}
+skewed data, 300 repeats per cell, half of the registered trials usable, trials differ by 15% at random
+  nothing differs, any shown: 0.017
+   Sleep drugs {1.1: 0.03, 1.15: 0.15, 1.2: 0.26, 1.3: 0.58}
+   Ketamine {1.1: 0.04, 1.15: 0.04, 1.2: 0.1, 1.3: 0.24}
+  nothing differs, any shown: 0.04
+   Alcohol {1.1: 0.16, 1.15: 0.41, 1.2: 0.67, 1.3: 0.94}
+   PTSD {1.1: 0.09, 1.15: 0.32, 1.2: 0.46, 1.3: 0.86}
+weight on antipsychotics, 4 trials, true ratio 1.08: typical interval 0.83 1.42
+weight on antipsychotics, 6 trials, true ratio 1.08: typical interval 0.9 1.3
+weight on antipsychotics, 10 trials, true ratio 1.08: typical interval 0.95 1.23

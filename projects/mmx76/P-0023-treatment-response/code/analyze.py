@@ -137,6 +137,7 @@ def tests(d, n_perm=10000):
 
 def main(src, out):
     raw = pd.read_csv(src)
+    raw = raw[raw.role == 'main']            # the weight rows are for psychiatry.py
     d, bad = clean_rows(raw)
     t = table(d)
     res = dict(rows=len(raw), reporting_errors=bad, trials=int(d.nct.nunique()), **tests(d),

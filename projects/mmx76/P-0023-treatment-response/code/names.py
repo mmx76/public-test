@@ -185,5 +185,14 @@ def is_change(o, class_title=''):
     return bool(CHANGE.search(text) or (re.search(r'percent|%', unit, re.I) and not SURE.search(text) and 'hemat' not in text.lower()))
 
 
+WEIGHT = re.compile(r'\b(body[\s\-]?)?weight\b(?! of|[\s\-]normali[sz]ed|[\s\-]adjusted)|\bbmi\b|body mass index', re.I)
+WEIGHT_UNIT = re.compile(r'^\W*(kg|kilograms?|pounds?|lbs?)\b(?!\s*/\s*(d|w|h|k))|^\W*(kg|kilograms?)\W*(/|per)\s*(m|square)', re.I)
+
+
+def is_weight(o):
+    """Body weight or body mass index in kilograms, pounds or kg/m2, not a score about weight."""
+    return bool(WEIGHT.search(o.get('title', '')) and WEIGHT_UNIT.search(o.get('unitOfMeasure', '')))
+
+
 def is_log(o):
     return bool(re.search(r'\blog', o.get('title', '') + ' ' + o.get('unitOfMeasure', ''), re.I))

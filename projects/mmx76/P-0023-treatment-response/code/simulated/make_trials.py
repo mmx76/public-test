@@ -5,7 +5,8 @@ import numpy as np
 
 rng = np.random.default_rng(int(sys.argv[2]) if len(sys.argv) > 2 else 1)
 # drug: (average change, SD of personal effects, link between a person's severity and their benefit)
-DRUGS = {'sameadol': (-5, 0, 0), 'variprazole': (-5, 9, 0), 'severimab': (-5, 0, -.4), 'nullvastatin': (0, 0, 0)}
+DRUGS = {'sameadol': (-5, 0, 0), 'variprazole': (-5, 9, 0), 'severimab': (-5, 0, -.4), 'nullvastatin': (0, 0, 0),
+         'olanzapine': (-5, 0, 0)}                 # the same effect on symptoms for everyone, but weight gain that varies
 
 
 def trial(i, drug):
@@ -33,14 +34,22 @@ def trial(i, drug):
     o = {'type': 'PRIMARY', 'title': 'Level at week 12', 'unitOfMeasure': unit, 'paramType': 'MEAN', 'dispersionType': 'Standard Deviation',
          'groups': groups, 'denoms': [{'units': 'Participants', 'counts': [{'groupId': g, 'value': str(n)} for g in arms]}],
          'classes': [{'title': 'Week 12', 'categories': [{'measurements': vals}]}]}
+    outcomes = [skip, o]
+    if drug == 'olanzapine':
+        kg = {g: rng.normal(1, 4, n) if g == 'OG000' else rng.normal(4, 5.6, n) for g in arms}      # SD 1.4 times as large on the drug
+        w = [{'groupId': g, 'value': f'{x.mean():.2f}', 'spread': f'{x.std(ddof=1):.2f}'} for g, x in kg.items()]
+        outcomes += [dict(o, type='SECONDARY', title='Percent with 7% weight gain', unitOfMeasure='percent of people'),
+                     dict(o, type='OTHER_PRE_SPECIFIED', title='Change from baseline in body weight', unitOfMeasure='kg',
+                          classes=[{'title': 'Week 12', 'categories': [{'measurements': w}]}])]
     fg = [{'id': g.replace('OG', 'FG'), 'title': t} for g, t in zip(arms, titles)]
     ms = lambda k, f: {'type': k, 'achievements': [{'groupId': g['id'], 'numSubjects': str(int(n * f))} for g in fg]}
     return {'protocolSection': {'identificationModule': {'nctId': f'NCT9{i:07d}'},
                                 'statusModule': {'resultsFirstPostDateStruct': {'date': f'{year}-0{1 + i % 9}-01'}},
+                                'conditionsModule': {'conditions': ['Schizophrenia' if drug == 'olanzapine' else 'High Blood Pressure']},
                                 'armsInterventionsModule': {'interventions': ivs}},
             'derivedSection': {'interventionBrowseModule': {'meshes': []}},
             'resultsSection': {'participantFlowModule': {'groups': fg, 'periods': [{'milestones': [ms('STARTED', 1), ms('COMPLETED', .95)]}]},
-                               'outcomeMeasuresModule': {'outcomeMeasures': [skip, o]}}}
+                               'outcomeMeasuresModule': {'outcomeMeasures': outcomes}}}
 
 
 with open(sys.argv[1], 'w') as f:
