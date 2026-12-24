@@ -54,6 +54,19 @@ The next table is exploratory, because we decided on it after seeing the results
 
 You would rarely know the side beforehand, so the last column is the more realistic one. Checking both sides means being stricter on each, to keep the same 5% risk of rejecting a good interval. None of this changes the verdicts on H1 to H3, which are about the total.
 
+## Testing real people one at a time
+
+The plan also looked at checks that test one person at a time and stop as soon as the answer is clear. Those numbers were calculated. On 2026-12-24, after seeing the results, we decided to run such a check on real people, so this part is exploratory.
+
+For each of the 11 bad blood test intervals, we put the healthy NHANES people in random order, tested them one by one until the check stopped, and did that 20,000 times. The check was the one built to notice 10% outside. Survey weights set how likely each person was to come up.
+
+- **In random order, it did what the calculation said.** It took 42 people on average, as calculated. The middle 80% of runs took 16 to 73 people, against 16 to 75. These are medians over the 11 intervals. The averages had to be close, because the same people gave us the share outside. What this adds is that the spread is right too.
+- **One place at a time, it was less sure.** Next we tested everyone from one survey location before moving to the next. The check then rejected the intervals in 96% of runs instead of 99% (medians). For sodium and bicarbonate it was only 79% to 81%.
+
+**An example.** Suppose the first place you go to happens to have few people outside a bad sodium interval. The check may stop there and pass it. So it helps to test people from several places.
+
+We ran this only on the intervals that had gone bad.
+
 ## How sure we are
 
 **Blood tests**

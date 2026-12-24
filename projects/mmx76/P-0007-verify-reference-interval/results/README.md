@@ -172,6 +172,7 @@ Blood tests:
 Both:
 
 - `one_tail.tsv`: the exploratory numbers for one side.
+- `replay.tsv`: the sequential test run on real people, for each doubled blood test interval: average and middle 80% of the number tested, and share of runs that rejected, against the calculation (exploratory).
 - `sequential.tsv`: testing one person at a time against a fixed number, for each doubled interval (exploratory).
 
 Brain charts:

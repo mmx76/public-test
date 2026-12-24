@@ -184,8 +184,33 @@ def figs2(a, b, dst):
     save(fig, dst, "figS2-two-ends"); return [int((d.tail_doubled.astype(bool) & (d.cls != "doubled")).sum()) for d in (a, b)]
 
 
+def replay(x, rule, dst, name, right):
+    """The sequential test on real people: people tested and intervals rejected, against the calculation."""
+    d = x[x.rule == rule]; rows = d[d.order == "calculated"].sort_values("rate")
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(7.6, 6.2), layout="constrained", sharey=True, width_ratios=(1.7, 1))
+    look = (("calculated", INK, "o", .27), ("random", ORANGE, "o", 0), ("by location", PURPLE, "D", -.27))
+    for i, a in enumerate(rows.itertuples()):
+        if i % 2 == 0:
+            for z in (ax, bx):
+                z.axhspan(i - .5, i + .5, color="#f6f6f6", lw=0, zorder=0)
+        for how, c, m, dy in look:
+            v = d[(d.order == how) & (d.analyte == a.analyte) & (d.sex == a.sex)].iloc[0]
+            kw = dict(s=30 if m == "o" else 24, marker=m, color="white" if how == "calculated" else c, edgecolor=c if how == "calculated" else "white", linewidth=1.4 if how == "calculated" else .6, zorder=3)
+            ax.plot([v.p10, v.p90], [i + dy] * 2, color=c, lw=1.6, alpha=.75, zorder=2, solid_capstyle="butt"); ax.scatter([v["mean"]], [i + dy], **kw)
+            bx.scatter([100 * v.rejected], [i + dy], **kw)
+    ax.set_yticks(range(len(rows))); ax.set_yticklabels([f"{LONG.get(a.analyte, a.analyte)},\n{'women' if a.sex == 'female' else 'men'} ({100 * a.rate:.1f}%)" for a in rows.itertuples()], color=INK, fontsize=8.5)
+    ax.set(xlim=(0, right), ylim=(-.6, len(rows) - .4), xlabel="Healthy individuals tested"); ax.set_title("(a) Sample size", loc="left", fontsize=10)
+    bx.axvline(80, color=INK, lw=1, ls=DOT, zorder=1); bx.set(xlim=(50, 102), xlabel="Interval rejected (%)"); bx.set_title("(b) Probability of rejection", loc="left", fontsize=10)
+    for z in (ax, bx):
+        z.grid(axis="y", visible=False); z.tick_params(axis="y", length=0)
+    fig.legend(handles=[Line2D([], [], color=INK, marker="o", ls="none", ms=5.5, mfc="white", mew=1.4, label="Calculated"), key(ORANGE, "Real people, random order"), key(PURPLE, "Real people, one location at a time", "D", 5.5)],
+               loc="outside lower center", ncols=3, frameon=False, fontsize=8.5, handletextpad=.2)
+    save(fig, dst, name)
+
+
 if __name__ == "__main__":
     res, dst = sys.argv[1:3]
     os.makedirs(dst, exist_ok=True)
     a, b, s = load(res)
     fig1(dst); figs1(dst); fig2(a, dst); fig3(b, dst); fig4(a, b, s, dst); print("one end only:", figs2(a, b, dst))
+    x = pd.read_csv(f"{res}/replay.tsv", sep="\t"); replay(x, "10%", dst, "fig5-real-people", 155); replay(x, "own rate", dst, "figS3-real-people-own-rate", 130)

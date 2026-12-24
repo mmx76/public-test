@@ -1,0 +1,67 @@
+analyte	sex	people	locations	rate	rule	order	mean	median	p10	p90	rejected	undecided
+ALT	female	1340	30	0.11446	own rate	calculated	60.85	48	20	122	0.80541	2.589e-08
+ALT	female	1340	30	0.11446	own rate	random	59.126	48	20	115	0.83455	0
+ALT	female	1340	30	0.11446	own rate	by location	47.792	38	15	90	0.84865	0
+ALT	female	1340	30	0.11446	10%	calculated	77.233	61	27	148	0.90196	1.0347e-10
+ALT	female	1340	30	0.11446	10%	random	72.615	61	27	136	0.92365	0
+ALT	female	1340	30	0.11446	10%	by location	59.215	46	19	112	0.9184	0
+ALT	male	1210	30	0.14384	own rate	calculated	31.871	27	9	63	0.80649	5.1189e-09
+ALT	male	1210	30	0.14384	own rate	random	31.688	27	9	63	0.81635	0
+ALT	male	1210	30	0.14384	own rate	by location	29.512	22	8	60	0.7852	0
+ALT	male	1210	30	0.14384	10%	calculated	51.808	44	18	96	0.97488	9.992e-16
+ALT	male	1210	30	0.14384	10%	random	50.808	44	18	89	0.97805	0
+ALT	male	1210	30	0.14384	10%	by location	51.484	44	17	98	0.95745	0
+Albumin	female	1340	30	0.15888	own rate	calculated	24.371	19	8	48	0.80057	9.4206e-10
+Albumin	female	1340	30	0.15888	own rate	random	24.185	19	8	48	0.8117	0
+Albumin	female	1340	30	0.15888	own rate	by location	22.767	16	7	50	0.68875	0
+Albumin	female	1340	30	0.15888	10%	calculated	43.745	38	17	79	0.98706	-1.1102e-15
+Albumin	female	1340	30	0.15888	10%	random	42.355	38	16	74	0.9905	0
+Albumin	female	1340	30	0.15888	10%	by location	45.942	32	14	97	0.97225	0
+Albumin	male	1211	30	0.16997	own rate	calculated	21.005	17	7	42	0.81025	2.998e-10
+Albumin	male	1211	30	0.16997	own rate	random	20.828	17	7	42	0.81885	0
+Albumin	male	1211	30	0.16997	own rate	by location	20.889	17	7	42	0.82255	0
+Albumin	male	1211	30	0.16997	10%	calculated	39.138	33	16	70	0.99197	0
+Albumin	male	1211	30	0.16997	10%	random	38.567	33	16	68	0.993	0
+Albumin	male	1211	30	0.16997	10%	by location	33.806	32	14	56	0.99905	0
+AST	female	1338	30	0.224	own rate	calculated	11.202	9	3	22	0.80535	7.9892e-13
+AST	female	1338	30	0.224	own rate	random	11.214	9	3	22	0.81385	0
+AST	female	1338	30	0.224	own rate	by location	11.135	9	3	21	0.83695	0
+AST	female	1338	30	0.224	10%	calculated	25.623	23	12	44	0.99916	9.992e-16
+AST	female	1338	30	0.224	10%	random	25.163	23	12	43	0.9994	0
+AST	female	1338	30	0.224	10%	by location	23.892	23	12	38	1	0
+AST	male	1207	30	0.15964	own rate	calculated	24.241	19	8	48	0.80327	9.3392e-10
+AST	male	1207	30	0.15964	own rate	random	24.277	19	8	48	0.8086	0
+AST	male	1207	30	0.15964	own rate	by location	26.49	20	8	55	0.71535	0
+AST	male	1207	30	0.15964	10%	calculated	43.397	38	16	76	0.98748	1.5543e-15
+AST	male	1207	30	0.15964	10%	random	42.848	38	17	75	0.98995	0
+AST	male	1207	30	0.15964	10%	by location	51.184	41	15	102	0.9791	0
+Bicarbonate	male	1211	30	0.16214	own rate	calculated	23.856	19	8	47	0.81199	1.1977e-09
+Bicarbonate	male	1211	30	0.16214	own rate	random	23.697	19	8	46	0.81855	0
+Bicarbonate	male	1211	30	0.16214	own rate	by location	20.277	14	7	40	0.6067	0
+Bicarbonate	male	1211	30	0.16214	10%	calculated	42.292	36	16	75	0.98876	1.5543e-15
+Bicarbonate	male	1211	30	0.16214	10%	random	41.766	37	16	73	0.9912	0
+Bicarbonate	male	1211	30	0.16214	10%	by location	44.158	38	14	87	0.80265	0
+LDH	female	1321	30	0.18276	own rate	calculated	17.696	12	5	36	0.81396	1.3393e-10
+LDH	female	1321	30	0.18276	own rate	random	17.665	13	5	36	0.82165	0
+LDH	female	1321	30	0.18276	own rate	by location	16.455	12	5	31	0.8206	0
+LDH	female	1321	30	0.18276	10%	calculated	34.844	30	14	61	0.99533	2.3315e-15
+LDH	female	1321	30	0.18276	10%	random	34.224	30	15	59	0.99655	0
+LDH	female	1321	30	0.18276	10%	by location	32.052	29	15	57	0.99835	0
+LDH	male	1169	30	0.13762	own rate	calculated	35.884	28	12	72	0.81021	6.9052e-09
+LDH	male	1169	30	0.13762	own rate	random	34.887	28	12	66	0.83165	0
+LDH	male	1169	30	0.13762	own rate	by location	30.731	20	8	64	0.78565	0
+LDH	male	1169	30	0.13762	10%	calculated	55.948	46	19	102	0.96675	3.2196e-15
+LDH	male	1169	30	0.13762	10%	random	53.536	46	19	97	0.9749	0
+LDH	male	1169	30	0.13762	10%	by location	48.617	40	15	93	0.95755	0
+Sodium	female	1340	30	0.18749	own rate	calculated	16.574	12	5	32	0.80366	4.8949e-11
+Sodium	female	1340	30	0.18749	own rate	random	16.599	12	5	32	0.80615	0
+Sodium	female	1340	30	0.18749	own rate	by location	13.43	10	3	29	0.5794	0
+Sodium	female	1340	30	0.18749	10%	calculated	33.475	30	14	59	0.99617	8.8818e-16
+Sodium	female	1340	30	0.18749	10%	random	32.91	30	14	57	0.9969	0
+Sodium	female	1340	30	0.18749	10%	by location	38.456	29	10	84	0.80745	0
+Sodium	male	1211	30	0.21018	own rate	calculated	13.222	10	3	26	0.81114	5.5269e-12
+Sodium	male	1211	30	0.21018	own rate	random	13.141	10	3	26	0.8138	0
+Sodium	male	1211	30	0.21018	own rate	by location	10.377	9	3	17	0.56905	0
+Sodium	male	1211	30	0.21018	10%	calculated	28.13	26	13	47	0.99851	2.4425e-15
+Sodium	male	1211	30	0.21018	10%	random	27.464	26	13	46	0.99875	0
+Sodium	male	1211	30	0.21018	10%	by location	32.211	26	7	71	0.7869	0
