@@ -1,0 +1,61 @@
+comparison,patients,controls,older_by_years,chart,method,found,median_estimate
+schizophrenia,30,110,5.527,no chart,none|lin,0,-0.165
+schizophrenia,30,110,5.527,no chart,none|spl,0,-0.161
+schizophrenia,30,110,5.527,openbhb,centile|rank,4,-0.156
+schizophrenia,30,110,5.527,openbhb,z|plain,0,-0.283
+schizophrenia,30,110,5.527,openbhb,chart|none,0,-0.235
+schizophrenia,30,110,5.527,openbhb,chart|lin,0,-0.17
+schizophrenia,30,110,5.527,openbhb,crank|lin,0,-0.048
+schizophrenia,30,110,5.527,openbhb,z|lin,0,-0.182
+schizophrenia,30,110,5.527,openbhb,chart|spl,0,-0.163
+schizophrenia,30,110,5.527,openbhb,crank|spl,0,-0.046
+schizophrenia,30,110,5.527,openbhb,z|spl,0,-0.175
+schizophrenia,30,110,5.527,2022,centile|rank,0,-0.119
+schizophrenia,30,110,5.527,2022,z|plain,0,-0.227
+schizophrenia,30,110,5.527,2022,chart|none,0,-0.186
+schizophrenia,30,110,5.527,2022,chart|lin,0,-0.169
+schizophrenia,30,110,5.527,2022,crank|lin,0,-0.047
+schizophrenia,30,110,5.527,2022,z|lin,0,-0.17
+schizophrenia,30,110,5.527,2022,chart|spl,0,-0.161
+schizophrenia,30,110,5.527,2022,crank|spl,0,-0.048
+schizophrenia,30,110,5.527,2022,z|spl,0,-0.147
+left temporal lobe epilepsy with hippocampal sclerosis,121,100,-2.935,no chart,none|lin,26,-0.235
+left temporal lobe epilepsy with hippocampal sclerosis,121,100,-2.935,no chart,none|spl,27,-0.229
+left temporal lobe epilepsy with hippocampal sclerosis,121,100,-2.935,openbhb,centile|rank,24,-0.071
+left temporal lobe epilepsy with hippocampal sclerosis,121,100,-2.935,openbhb,z|plain,25,-0.156
+left temporal lobe epilepsy with hippocampal sclerosis,121,100,-2.935,openbhb,chart|none,26,-0.244
+left temporal lobe epilepsy with hippocampal sclerosis,121,100,-2.935,openbhb,chart|lin,26,-0.231
+left temporal lobe epilepsy with hippocampal sclerosis,121,100,-2.935,openbhb,crank|lin,19,-0.049
+left temporal lobe epilepsy with hippocampal sclerosis,121,100,-2.935,openbhb,z|lin,25,-0.214
+left temporal lobe epilepsy with hippocampal sclerosis,121,100,-2.935,openbhb,chart|spl,27,-0.231
+left temporal lobe epilepsy with hippocampal sclerosis,121,100,-2.935,openbhb,crank|spl,19,-0.05
+left temporal lobe epilepsy with hippocampal sclerosis,121,100,-2.935,openbhb,z|spl,25,-0.209
+left temporal lobe epilepsy with hippocampal sclerosis,121,100,-2.935,2022,centile|rank,23,-0.074
+left temporal lobe epilepsy with hippocampal sclerosis,121,100,-2.935,2022,z|plain,24,-0.16
+left temporal lobe epilepsy with hippocampal sclerosis,121,100,-2.935,2022,chart|none,27,-0.236
+left temporal lobe epilepsy with hippocampal sclerosis,121,100,-2.935,2022,chart|lin,26,-0.23
+left temporal lobe epilepsy with hippocampal sclerosis,121,100,-2.935,2022,crank|lin,18,-0.047
+left temporal lobe epilepsy with hippocampal sclerosis,121,100,-2.935,2022,z|lin,24,-0.207
+left temporal lobe epilepsy with hippocampal sclerosis,121,100,-2.935,2022,chart|spl,27,-0.231
+left temporal lobe epilepsy with hippocampal sclerosis,121,100,-2.935,2022,crank|spl,19,-0.05
+left temporal lobe epilepsy with hippocampal sclerosis,121,100,-2.935,2022,z|spl,24,-0.213
+"left temporal lobe epilepsy, all",195,100,-2.868,no chart,none|lin,34,-0.267
+"left temporal lobe epilepsy, all",195,100,-2.868,no chart,none|spl,36,-0.269
+"left temporal lobe epilepsy, all",195,100,-2.868,openbhb,centile|rank,26,-0.095
+"left temporal lobe epilepsy, all",195,100,-2.868,openbhb,z|plain,32,-0.182
+"left temporal lobe epilepsy, all",195,100,-2.868,openbhb,chart|none,43,-0.278
+"left temporal lobe epilepsy, all",195,100,-2.868,openbhb,chart|lin,34,-0.262
+"left temporal lobe epilepsy, all",195,100,-2.868,openbhb,crank|lin,30,-0.064
+"left temporal lobe epilepsy, all",195,100,-2.868,openbhb,z|lin,33,-0.273
+"left temporal lobe epilepsy, all",195,100,-2.868,openbhb,chart|spl,36,-0.269
+"left temporal lobe epilepsy, all",195,100,-2.868,openbhb,crank|spl,28,-0.064
+"left temporal lobe epilepsy, all",195,100,-2.868,openbhb,z|spl,30,-0.275
+"left temporal lobe epilepsy, all",195,100,-2.868,2022,centile|rank,26,-0.094
+"left temporal lobe epilepsy, all",195,100,-2.868,2022,z|plain,30,-0.162
+"left temporal lobe epilepsy, all",195,100,-2.868,2022,chart|none,36,-0.267
+"left temporal lobe epilepsy, all",195,100,-2.868,2022,chart|lin,33,-0.258
+"left temporal lobe epilepsy, all",195,100,-2.868,2022,crank|lin,30,-0.059
+"left temporal lobe epilepsy, all",195,100,-2.868,2022,z|lin,33,-0.246
+"left temporal lobe epilepsy, all",195,100,-2.868,2022,chart|spl,36,-0.268
+"left temporal lobe epilepsy, all",195,100,-2.868,2022,crank|spl,29,-0.064
+"left temporal lobe epilepsy, all",195,100,-2.868,2022,z|spl,29,-0.268

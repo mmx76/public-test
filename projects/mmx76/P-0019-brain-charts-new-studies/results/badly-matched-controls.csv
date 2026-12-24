@@ -1,0 +1,43 @@
+age_gap_sd,cohorts,chart,method,typical_error_sd,false_positives
+0,8,OpenBHB chart,"z-scores, regular test",0.3322,5.1
+0,8,OpenBHB chart,chart alone,0.3137,5.021
+0,8,OpenBHB chart,chart with linear local adjustments,0.3175,5.031
+0,8,OpenBHB chart,chart with non-linear local adjustments,0.3239,5.025
+0,8,OpenBHB chart,z-scores with age (line) and sex,0.3352,5.156
+0,8,OpenBHB chart,z-scores with age (spline) and sex,0.3416,5.143
+0,8,2022 charts,"z-scores, regular test",0.3321,5.099
+0,8,2022 charts,chart alone,0.3138,5.033
+0,8,2022 charts,chart with linear local adjustments,0.3176,5.028
+0,8,2022 charts,chart with non-linear local adjustments,0.3238,5.023
+0,8,2022 charts,z-scores with age (line) and sex,0.3349,5.148
+0,8,2022 charts,z-scores with age (spline) and sex,0.3412,5.154
+0,8,no chart,"no chart, straight line",0.3181,5.04
+0,8,no chart,"no chart, spline",0.3239,5.026
+1,8,OpenBHB chart,"z-scores, regular test",0.3511,6.587
+1,8,OpenBHB chart,chart alone,0.3366,6.645
+1,8,OpenBHB chart,chart with linear local adjustments,0.3583,5.01
+1,8,OpenBHB chart,chart with non-linear local adjustments,0.3667,4.989
+1,8,OpenBHB chart,z-scores with age (line) and sex,0.3756,5.071
+1,8,OpenBHB chart,z-scores with age (spline) and sex,0.385,5.074
+1,8,2022 charts,"z-scores, regular test",0.3504,6.643
+1,8,2022 charts,chart alone,0.3374,6.666
+1,8,2022 charts,chart with linear local adjustments,0.3586,5.021
+1,8,2022 charts,chart with non-linear local adjustments,0.3667,4.991
+1,8,2022 charts,z-scores with age (line) and sex,0.3745,5.032
+1,8,2022 charts,z-scores with age (spline) and sex,0.3836,5.0
+1,8,no chart,"no chart, straight line",0.359,5.002
+1,8,no chart,"no chart, spline",0.3667,4.99
+2,8,OpenBHB chart,"z-scores, regular test",0.4083,11.0
+2,8,OpenBHB chart,chart alone,0.3997,11.57
+2,8,OpenBHB chart,chart with linear local adjustments,0.5617,5.207
+2,8,OpenBHB chart,chart with non-linear local adjustments,0.6214,5.047
+2,8,OpenBHB chart,z-scores with age (line) and sex,0.5824,5.227
+2,8,OpenBHB chart,z-scores with age (spline) and sex,0.6472,5.106
+2,8,2022 charts,"z-scores, regular test",0.4052,11.25
+2,8,2022 charts,chart alone,0.3995,11.68
+2,8,2022 charts,chart with linear local adjustments,0.5618,5.196
+2,8,2022 charts,chart with non-linear local adjustments,0.6217,5.036
+2,8,2022 charts,z-scores with age (line) and sex,0.5794,5.123
+2,8,2022 charts,z-scores with age (spline) and sex,0.6439,4.994
+2,8,no chart,"no chart, straight line",0.5698,5.351
+2,8,no chart,"no chart, spline",0.6219,5.04

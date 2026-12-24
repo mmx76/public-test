@@ -1,0 +1,137 @@
+left_out,hypothesis,score,chart,estimate,low,high,cohorts,verdict
+BHRC,H1 groups,"centiles, rank test",OpenBHB chart,0.08128,0.06067,0.1019,7.0,inconclusive
+BHRC,H1 groups,"centiles, rank test",2022 charts,0.08256,0.06146,0.1037,7.0,inconclusive
+BHRC,H1 groups,"centiles, rank test",both,,,,,inconclusive
+BHRC,H1 groups,"z-scores, regular test",OpenBHB chart,0.08329,0.06104,0.1055,7.0,inconclusive
+BHRC,H1 groups,"z-scores, regular test",2022 charts,0.08393,0.06154,0.1063,7.0,inconclusive
+BHRC,H1 groups,"z-scores, regular test",both,,,,,inconclusive
+BHRC,H2 outcome,"centiles, rank test",OpenBHB chart,0.1689,0.09055,0.2473,7.0,supported
+BHRC,H2 outcome,"centiles, rank test",2022 charts,0.1747,0.1,0.2493,7.0,supported
+BHRC,H2 outcome,"centiles, rank test",both,,,,,supported
+BHRC,H2 outcome,"z-scores, regular test",OpenBHB chart,0.1727,0.08469,0.2608,7.0,supported
+BHRC,H2 outcome,"z-scores, regular test",2022 charts,0.1756,0.09375,0.2575,7.0,supported
+BHRC,H2 outcome,"z-scores, regular test",both,,,,,supported
+BHRC,H3 chart alone or no chart,against a straight line,OpenBHB chart,0.9568,0.9045,1.012,7.0,inconclusive
+BHRC,H3 chart alone or no chart,against a spline,OpenBHB chart,0.919,0.865,0.9764,7.0,inconclusive
+BHRC,H3 chart alone or no chart,against a straight line,2022 charts,0.9617,0.9235,1.002,7.0,inconclusive
+BHRC,H3 chart alone or no chart,against a spline,2022 charts,0.9237,0.8831,0.9663,7.0,inconclusive
+BHRC,H3 chart alone or no chart,both comparisons,both,,,,,inconclusive
+CCNP,H1 groups,"centiles, rank test",OpenBHB chart,0.0765,0.05453,0.09846,7.0,inconclusive
+CCNP,H1 groups,"centiles, rank test",2022 charts,0.07923,0.05604,0.1024,7.0,inconclusive
+CCNP,H1 groups,"centiles, rank test",both,,,,,inconclusive
+CCNP,H1 groups,"z-scores, regular test",OpenBHB chart,0.07823,0.05454,0.1019,7.0,inconclusive
+CCNP,H1 groups,"z-scores, regular test",2022 charts,0.08038,0.05583,0.1049,7.0,inconclusive
+CCNP,H1 groups,"z-scores, regular test",both,,,,,inconclusive
+CCNP,H2 outcome,"centiles, rank test",OpenBHB chart,0.151,0.06656,0.2355,7.0,inconclusive
+CCNP,H2 outcome,"centiles, rank test",2022 charts,0.1606,0.07699,0.2442,7.0,supported
+CCNP,H2 outcome,"centiles, rank test",both,,,,,depends on the chart
+CCNP,H2 outcome,"z-scores, regular test",OpenBHB chart,0.1541,0.06034,0.248,7.0,inconclusive
+CCNP,H2 outcome,"z-scores, regular test",2022 charts,0.1616,0.07172,0.2514,7.0,inconclusive
+CCNP,H2 outcome,"z-scores, regular test",both,,,,,inconclusive
+CCNP,H3 chart alone or no chart,against a straight line,OpenBHB chart,0.9407,0.8945,0.9893,7.0,supported
+CCNP,H3 chart alone or no chart,against a spline,OpenBHB chart,0.9035,0.8536,0.9563,7.0,supported
+CCNP,H3 chart alone or no chart,against a straight line,2022 charts,0.9492,0.9086,0.9918,7.0,supported
+CCNP,H3 chart alone or no chart,against a spline,2022 charts,0.9117,0.8677,0.958,7.0,supported
+CCNP,H3 chart alone or no chart,both comparisons,both,,,,,supported
+CNP,H1 groups,"centiles, rank test",OpenBHB chart,0.08144,0.06104,0.1018,7.0,inconclusive
+CNP,H1 groups,"centiles, rank test",2022 charts,0.08181,0.05986,0.1038,7.0,inconclusive
+CNP,H1 groups,"centiles, rank test",both,,,,,inconclusive
+CNP,H1 groups,"z-scores, regular test",OpenBHB chart,0.08331,0.06109,0.1055,7.0,inconclusive
+CNP,H1 groups,"z-scores, regular test",2022 charts,0.08293,0.05947,0.1064,7.0,inconclusive
+CNP,H1 groups,"z-scores, regular test",both,,,,,inconclusive
+CNP,H2 outcome,"centiles, rank test",OpenBHB chart,0.168,0.0884,0.2475,7.0,supported
+CNP,H2 outcome,"centiles, rank test",2022 charts,0.1701,0.09022,0.2499,7.0,supported
+CNP,H2 outcome,"centiles, rank test",both,,,,,supported
+CNP,H2 outcome,"z-scores, regular test",OpenBHB chart,0.1726,0.08451,0.2608,7.0,supported
+CNP,H2 outcome,"z-scores, regular test",2022 charts,0.1729,0.08798,0.2578,7.0,supported
+CNP,H2 outcome,"z-scores, regular test",both,,,,,supported
+CNP,H3 chart alone or no chart,against a straight line,OpenBHB chart,0.9576,0.9059,1.012,7.0,inconclusive
+CNP,H3 chart alone or no chart,against a spline,OpenBHB chart,0.921,0.8689,0.9762,7.0,inconclusive
+CNP,H3 chart alone or no chart,against a straight line,2022 charts,0.9577,0.9155,1.002,7.0,inconclusive
+CNP,H3 chart alone or no chart,against a spline,2022 charts,0.9211,0.8775,0.9669,7.0,inconclusive
+CNP,H3 chart alone or no chart,both comparisons,both,,,,,inconclusive
+DLBS,H1 groups,"centiles, rank test",OpenBHB chart,0.07282,0.05611,0.08953,7.0,inconclusive
+DLBS,H1 groups,"centiles, rank test",2022 charts,0.07313,0.05738,0.08888,7.0,inconclusive
+DLBS,H1 groups,"centiles, rank test",both,,,,,inconclusive
+DLBS,H1 groups,"z-scores, regular test",OpenBHB chart,0.07352,0.05754,0.08951,7.0,inconclusive
+DLBS,H1 groups,"z-scores, regular test",2022 charts,0.07328,0.05906,0.0875,7.0,inconclusive
+DLBS,H1 groups,"z-scores, regular test",both,,,,,inconclusive
+DLBS,H2 outcome,"centiles, rank test",OpenBHB chart,0.1341,0.07611,0.1921,7.0,supported
+DLBS,H2 outcome,"centiles, rank test",2022 charts,0.1402,0.08153,0.1988,7.0,supported
+DLBS,H2 outcome,"centiles, rank test",both,,,,,supported
+DLBS,H2 outcome,"z-scores, regular test",OpenBHB chart,0.1335,0.07437,0.1926,7.0,inconclusive
+DLBS,H2 outcome,"z-scores, regular test",2022 charts,0.1372,0.0825,0.192,7.0,supported
+DLBS,H2 outcome,"z-scores, regular test",both,,,,,depends on the chart
+DLBS,H3 chart alone or no chart,against a straight line,OpenBHB chart,0.9371,0.8987,0.9771,7.0,supported
+DLBS,H3 chart alone or no chart,against a spline,OpenBHB chart,0.8982,0.8589,0.9394,7.0,supported
+DLBS,H3 chart alone or no chart,against a straight line,2022 charts,0.9416,0.9166,0.9673,7.0,supported
+DLBS,H3 chart alone or no chart,against a spline,2022 charts,0.9026,0.8757,0.9303,7.0,supported
+DLBS,H3 chart alone or no chart,both comparisons,both,,,,,supported
+HBN,H1 groups,"centiles, rank test",OpenBHB chart,0.07604,0.05438,0.09769,7.0,inconclusive
+HBN,H1 groups,"centiles, rank test",2022 charts,0.07814,0.05513,0.1012,7.0,inconclusive
+HBN,H1 groups,"centiles, rank test",both,,,,,inconclusive
+HBN,H1 groups,"z-scores, regular test",OpenBHB chart,0.07838,0.05461,0.1021,7.0,inconclusive
+HBN,H1 groups,"z-scores, regular test",2022 charts,0.07966,0.05519,0.1041,7.0,inconclusive
+HBN,H1 groups,"z-scores, regular test",both,,,,,inconclusive
+HBN,H2 outcome,"centiles, rank test",OpenBHB chart,0.152,0.06704,0.2369,7.0,inconclusive
+HBN,H2 outcome,"centiles, rank test",2022 charts,0.1588,0.07542,0.2421,7.0,supported
+HBN,H2 outcome,"centiles, rank test",both,,,,,depends on the chart
+HBN,H2 outcome,"z-scores, regular test",OpenBHB chart,0.1563,0.06161,0.2509,7.0,inconclusive
+HBN,H2 outcome,"z-scores, regular test",2022 charts,0.1603,0.07059,0.2499,7.0,inconclusive
+HBN,H2 outcome,"z-scores, regular test",both,,,,,inconclusive
+HBN,H3 chart alone or no chart,against a straight line,OpenBHB chart,0.9496,0.8954,1.007,7.0,inconclusive
+HBN,H3 chart alone or no chart,against a spline,OpenBHB chart,0.9111,0.8551,0.9708,7.0,inconclusive
+HBN,H3 chart alone or no chart,against a straight line,2022 charts,0.9536,0.9105,0.9987,7.0,supported
+HBN,H3 chart alone or no chart,against a spline,2022 charts,0.9149,0.8694,0.9629,7.0,supported
+HBN,H3 chart alone or no chart,both comparisons,both,,,,,depends on the chart
+IDEAS,H1 groups,"centiles, rank test",OpenBHB chart,0.08188,0.0621,0.1017,7.0,inconclusive
+IDEAS,H1 groups,"centiles, rank test",2022 charts,0.08217,0.0606,0.1037,7.0,inconclusive
+IDEAS,H1 groups,"centiles, rank test",both,,,,,inconclusive
+IDEAS,H1 groups,"z-scores, regular test",OpenBHB chart,0.08365,0.06186,0.1054,7.0,inconclusive
+IDEAS,H1 groups,"z-scores, regular test",2022 charts,0.08317,0.05994,0.1064,7.0,inconclusive
+IDEAS,H1 groups,"z-scores, regular test",both,,,,,inconclusive
+IDEAS,H2 outcome,"centiles, rank test",OpenBHB chart,0.1703,0.09379,0.2468,7.0,supported
+IDEAS,H2 outcome,"centiles, rank test",2022 charts,0.1729,0.09587,0.2498,7.0,supported
+IDEAS,H2 outcome,"centiles, rank test",both,,,,,supported
+IDEAS,H2 outcome,"z-scores, regular test",OpenBHB chart,0.1745,0.08877,0.2603,7.0,supported
+IDEAS,H2 outcome,"z-scores, regular test",2022 charts,0.1738,0.08988,0.2578,7.0,supported
+IDEAS,H2 outcome,"z-scores, regular test",both,,,,,supported
+IDEAS,H3 chart alone or no chart,against a straight line,OpenBHB chart,0.9579,0.9065,1.012,7.0,inconclusive
+IDEAS,H3 chart alone or no chart,against a spline,OpenBHB chart,0.9209,0.8686,0.9762,7.0,inconclusive
+IDEAS,H3 chart alone or no chart,against a straight line,2022 charts,0.9556,0.9125,1.001,7.0,inconclusive
+IDEAS,H3 chart alone or no chart,against a spline,2022 charts,0.9186,0.8734,0.9661,7.0,inconclusive
+IDEAS,H3 chart alone or no chart,both comparisons,both,,,,,inconclusive
+NKI,H1 groups,"centiles, rank test",OpenBHB chart,0.07674,0.05464,0.09884,7.0,inconclusive
+NKI,H1 groups,"centiles, rank test",2022 charts,0.07589,0.05461,0.09718,7.0,inconclusive
+NKI,H1 groups,"centiles, rank test",both,,,,,inconclusive
+NKI,H1 groups,"z-scores, regular test",OpenBHB chart,0.07906,0.05502,0.1031,7.0,inconclusive
+NKI,H1 groups,"z-scores, regular test",2022 charts,0.07781,0.05434,0.1013,7.0,inconclusive
+NKI,H1 groups,"z-scores, regular test",both,,,,,inconclusive
+NKI,H2 outcome,"centiles, rank test",OpenBHB chart,0.1513,0.06671,0.236,7.0,inconclusive
+NKI,H2 outcome,"centiles, rank test",2022 charts,0.149,0.0729,0.2251,7.0,inconclusive
+NKI,H2 outcome,"centiles, rank test",both,,,,,inconclusive
+NKI,H2 outcome,"z-scores, regular test",OpenBHB chart,0.1565,0.06178,0.2512,7.0,inconclusive
+NKI,H2 outcome,"z-scores, regular test",2022 charts,0.1528,0.06717,0.2384,7.0,inconclusive
+NKI,H2 outcome,"z-scores, regular test",both,,,,,inconclusive
+NKI,H3 chart alone or no chart,against a straight line,OpenBHB chart,0.9543,0.9004,1.011,7.0,inconclusive
+NKI,H3 chart alone or no chart,against a spline,OpenBHB chart,0.9126,0.8563,0.9725,7.0,inconclusive
+NKI,H3 chart alone or no chart,against a straight line,2022 charts,0.9559,0.913,1.001,7.0,inconclusive
+NKI,H3 chart alone or no chart,against a spline,2022 charts,0.9142,0.8688,0.9619,7.0,inconclusive
+NKI,H3 chart alone or no chart,both comparisons,both,,,,,inconclusive
+PNC,H1 groups,"centiles, rank test",OpenBHB chart,0.07832,0.05588,0.1008,7.0,inconclusive
+PNC,H1 groups,"centiles, rank test",2022 charts,0.08031,0.05734,0.1033,7.0,inconclusive
+PNC,H1 groups,"centiles, rank test",both,,,,,inconclusive
+PNC,H1 groups,"z-scores, regular test",OpenBHB chart,0.08009,0.05592,0.1043,7.0,inconclusive
+PNC,H1 groups,"z-scores, regular test",2022 charts,0.08174,0.0575,0.106,7.0,inconclusive
+PNC,H1 groups,"z-scores, regular test",both,,,,,inconclusive
+PNC,H2 outcome,"centiles, rank test",OpenBHB chart,0.1565,0.07059,0.2424,7.0,inconclusive
+PNC,H2 outcome,"centiles, rank test",2022 charts,0.1641,0.08088,0.2474,7.0,supported
+PNC,H2 outcome,"centiles, rank test",both,,,,,depends on the chart
+PNC,H2 outcome,"z-scores, regular test",OpenBHB chart,0.1589,0.06374,0.2541,7.0,inconclusive
+PNC,H2 outcome,"z-scores, regular test",2022 charts,0.1656,0.07614,0.255,7.0,supported
+PNC,H2 outcome,"z-scores, regular test",both,,,,,depends on the chart
+PNC,H3 chart alone or no chart,against a straight line,OpenBHB chart,0.9539,0.8999,1.011,7.0,inconclusive
+PNC,H3 chart alone or no chart,against a spline,OpenBHB chart,0.9155,0.8596,0.9751,7.0,inconclusive
+PNC,H3 chart alone or no chart,against a straight line,2022 charts,0.9586,0.917,1.002,7.0,inconclusive
+PNC,H3 chart alone or no chart,against a spline,2022 charts,0.9201,0.8757,0.9667,7.0,inconclusive
+PNC,H3 chart alone or no chart,both comparisons,both,,,,,inconclusive

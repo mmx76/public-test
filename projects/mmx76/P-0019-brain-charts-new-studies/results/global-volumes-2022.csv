@@ -1,0 +1,41 @@
+chart,what,estimate,low,high,cohorts,measure
+2022 charts,"groups: false positives, centiles, rank test",9.493,2.366,16.62,7,subcortical_gray
+2022 charts,"groups: false positives, z-scores, regular test",10.06,2.461,17.67,7,subcortical_gray
+2022 charts,"groups: false positives, chart alone",10.14,2.736,17.55,7,subcortical_gray
+2022 charts,"groups: false positives, chart with non-linear local adjustments",5.407,4.763,6.051,7,subcortical_gray
+2022 charts,"outcome: false positives, centiles, rank test",20.54,-3.885,44.97,7,subcortical_gray
+2022 charts,"outcome: false positives, z-scores, regular test",21.7,-2.711,46.11,7,subcortical_gray
+2022 charts,"outcome: false positives, chart alone",22.04,-1.889,45.96,7,subcortical_gray
+2022 charts,"outcome: false positives, chart with non-linear local adjustments",4.8,4.37,5.23,7,subcortical_gray
+2022 charts,"small studies: chart alone, error ratio against a line",0.9804,0.8736,1.1,7,subcortical_gray
+2022 charts,"small studies: chart alone, error ratio against a spline",0.9399,0.8407,1.051,7,subcortical_gray
+2022 charts,"groups: false positives, centiles, rank test",7.579,4.504,10.65,7,white_matter
+2022 charts,"groups: false positives, z-scores, regular test",7.614,5.043,10.19,7,white_matter
+2022 charts,"groups: false positives, chart alone",7.393,5.008,9.777,7,white_matter
+2022 charts,"groups: false positives, chart with non-linear local adjustments",5.257,4.703,5.812,7,white_matter
+2022 charts,"outcome: false positives, centiles, rank test",16.28,2.505,30.05,7,white_matter
+2022 charts,"outcome: false positives, z-scores, regular test",14.94,3.389,26.48,7,white_matter
+2022 charts,"outcome: false positives, chart alone",13.92,4.156,23.69,7,white_matter
+2022 charts,"outcome: false positives, chart with non-linear local adjustments",5.364,4.891,5.838,7,white_matter
+2022 charts,"small studies: chart alone, error ratio against a line",0.8934,0.8566,0.9318,7,white_matter
+2022 charts,"small studies: chart alone, error ratio against a spline",0.8712,0.8439,0.8994,7,white_matter
+2022 charts,"groups: false positives, centiles, rank test",14.19,7.301,21.07,7,ventricles
+2022 charts,"groups: false positives, z-scores, regular test",14.81,7.29,22.34,7,ventricles
+2022 charts,"groups: false positives, chart alone",13.87,6.44,21.3,7,ventricles
+2022 charts,"groups: false positives, chart with non-linear local adjustments",4.65,3.68,5.62,7,ventricles
+2022 charts,"outcome: false positives, centiles, rank test",41.69,18.31,65.06,7,ventricles
+2022 charts,"outcome: false positives, z-scores, regular test",43.04,18.85,67.24,7,ventricles
+2022 charts,"outcome: false positives, chart alone",40.67,17.25,64.1,7,ventricles
+2022 charts,"outcome: false positives, chart with non-linear local adjustments",4.514,4.029,5.0,7,ventricles
+2022 charts,"small studies: chart alone, error ratio against a line",1.064,0.9633,1.176,7,ventricles
+2022 charts,"small studies: chart alone, error ratio against a spline",1.021,0.9179,1.136,7,ventricles
+2022 charts,"groups: false positives, centiles, rank test",6.043,3.375,8.711,7,cortex_and_white
+2022 charts,"groups: false positives, z-scores, regular test",5.979,3.486,8.471,7,cortex_and_white
+2022 charts,"groups: false positives, chart alone",6.0,3.436,8.564,7,cortex_and_white
+2022 charts,"groups: false positives, chart with non-linear local adjustments",5.086,4.42,5.751,7,cortex_and_white
+2022 charts,"outcome: false positives, centiles, rank test",8.864,0.3121,17.42,7,cortex_and_white
+2022 charts,"outcome: false positives, z-scores, regular test",8.557,0.5142,16.6,7,cortex_and_white
+2022 charts,"outcome: false positives, chart alone",8.65,0.7716,16.53,7,cortex_and_white
+2022 charts,"outcome: false positives, chart with non-linear local adjustments",5.293,4.983,5.602,7,cortex_and_white
+2022 charts,"small studies: chart alone, error ratio against a line",0.8951,0.8612,0.9304,7,cortex_and_white
+2022 charts,"small studies: chart alone, error ratio against a spline",0.8547,0.8241,0.8864,7,cortex_and_white

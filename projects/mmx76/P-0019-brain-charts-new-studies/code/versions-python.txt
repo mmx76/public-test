@@ -1,0 +1,7 @@
+Python 3.13.18
+matplotlib                3.11.2
+mpmath                    1.4.1
+numpy                     2.5.3
+pandas                    3.0.5
+scipy                     1.18.1
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0

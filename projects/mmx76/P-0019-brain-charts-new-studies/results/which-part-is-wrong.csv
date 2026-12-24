@@ -1,0 +1,101 @@
+people_follow,test,wrong_part,method,false_positives
+2022 charts,groups,nothing,chart alone,5.048
+2022 charts,groups,nothing,chart with linear local adjustments,5.066
+2022 charts,groups,nothing,chart with non-linear local adjustments,5.085
+2022 charts,groups,nothing,"centiles, rank test",4.967
+2022 charts,groups,nothing,"z-scores, regular test",4.986
+2022 charts,groups,average,chart alone,6.144
+2022 charts,groups,average,chart with linear local adjustments,5.058
+2022 charts,groups,average,chart with non-linear local adjustments,5.079
+2022 charts,groups,average,"centiles, rank test",5.926
+2022 charts,groups,average,"z-scores, regular test",6.039
+2022 charts,groups,spread,chart alone,5.048
+2022 charts,groups,spread,chart with linear local adjustments,5.066
+2022 charts,groups,spread,chart with non-linear local adjustments,5.085
+2022 charts,groups,spread,"centiles, rank test",5.015
+2022 charts,groups,spread,"z-scores, regular test",5.036
+2022 charts,groups,shape,chart alone,5.048
+2022 charts,groups,shape,chart with linear local adjustments,5.066
+2022 charts,groups,shape,chart with non-linear local adjustments,5.085
+2022 charts,groups,shape,"centiles, rank test",4.964
+2022 charts,groups,shape,"z-scores, regular test",5.001
+2022 charts,groups,all three,chart alone,6.144
+2022 charts,groups,all three,chart with linear local adjustments,5.058
+2022 charts,groups,all three,chart with non-linear local adjustments,5.079
+2022 charts,groups,all three,"centiles, rank test",5.951
+2022 charts,groups,all three,"z-scores, regular test",6.087
+2022 charts,outcome,nothing,chart alone,5.088
+2022 charts,outcome,nothing,chart with linear local adjustments,4.991
+2022 charts,outcome,nothing,chart with non-linear local adjustments,4.973
+2022 charts,outcome,nothing,"centiles, rank test",4.942
+2022 charts,outcome,nothing,"z-scores, regular test",4.938
+2022 charts,outcome,average,chart alone,9.284
+2022 charts,outcome,average,chart with linear local adjustments,4.999
+2022 charts,outcome,average,chart with non-linear local adjustments,4.984
+2022 charts,outcome,average,"centiles, rank test",8.899
+2022 charts,outcome,average,"z-scores, regular test",9.053
+2022 charts,outcome,spread,chart alone,5.088
+2022 charts,outcome,spread,chart with linear local adjustments,4.991
+2022 charts,outcome,spread,chart with non-linear local adjustments,4.973
+2022 charts,outcome,spread,"centiles, rank test",4.988
+2022 charts,outcome,spread,"z-scores, regular test",4.982
+2022 charts,outcome,shape,chart alone,5.088
+2022 charts,outcome,shape,chart with linear local adjustments,4.991
+2022 charts,outcome,shape,chart with non-linear local adjustments,4.973
+2022 charts,outcome,shape,"centiles, rank test",4.949
+2022 charts,outcome,shape,"z-scores, regular test",4.966
+2022 charts,outcome,all three,chart alone,9.284
+2022 charts,outcome,all three,chart with linear local adjustments,4.999
+2022 charts,outcome,all three,chart with non-linear local adjustments,4.984
+2022 charts,outcome,all three,"centiles, rank test",8.894
+2022 charts,outcome,all three,"z-scores, regular test",9.095
+OpenBHB chart,groups,nothing,chart alone,5.042
+OpenBHB chart,groups,nothing,chart with linear local adjustments,4.987
+OpenBHB chart,groups,nothing,chart with non-linear local adjustments,4.999
+OpenBHB chart,groups,nothing,"centiles, rank test",4.927
+OpenBHB chart,groups,nothing,"z-scores, regular test",4.964
+OpenBHB chart,groups,average,chart alone,6.041
+OpenBHB chart,groups,average,chart with linear local adjustments,4.992
+OpenBHB chart,groups,average,chart with non-linear local adjustments,5.0
+OpenBHB chart,groups,average,"centiles, rank test",5.957
+OpenBHB chart,groups,average,"z-scores, regular test",6.068
+OpenBHB chart,groups,spread,chart alone,5.042
+OpenBHB chart,groups,spread,chart with linear local adjustments,4.987
+OpenBHB chart,groups,spread,chart with non-linear local adjustments,4.999
+OpenBHB chart,groups,spread,"centiles, rank test",4.898
+OpenBHB chart,groups,spread,"z-scores, regular test",4.943
+OpenBHB chart,groups,shape,chart alone,5.042
+OpenBHB chart,groups,shape,chart with linear local adjustments,4.987
+OpenBHB chart,groups,shape,chart with non-linear local adjustments,4.999
+OpenBHB chart,groups,shape,"centiles, rank test",4.932
+OpenBHB chart,groups,shape,"z-scores, regular test",4.968
+OpenBHB chart,groups,all three,chart alone,6.041
+OpenBHB chart,groups,all three,chart with linear local adjustments,4.992
+OpenBHB chart,groups,all three,chart with non-linear local adjustments,5.0
+OpenBHB chart,groups,all three,"centiles, rank test",5.88
+OpenBHB chart,groups,all three,"z-scores, regular test",5.969
+OpenBHB chart,outcome,nothing,chart alone,5.176
+OpenBHB chart,outcome,nothing,chart with linear local adjustments,4.973
+OpenBHB chart,outcome,nothing,chart with non-linear local adjustments,4.992
+OpenBHB chart,outcome,nothing,"centiles, rank test",4.999
+OpenBHB chart,outcome,nothing,"z-scores, regular test",4.968
+OpenBHB chart,outcome,average,chart alone,9.388
+OpenBHB chart,outcome,average,chart with linear local adjustments,4.981
+OpenBHB chart,outcome,average,chart with non-linear local adjustments,4.992
+OpenBHB chart,outcome,average,"centiles, rank test",9.239
+OpenBHB chart,outcome,average,"z-scores, regular test",9.436
+OpenBHB chart,outcome,spread,chart alone,5.176
+OpenBHB chart,outcome,spread,chart with linear local adjustments,4.973
+OpenBHB chart,outcome,spread,chart with non-linear local adjustments,4.992
+OpenBHB chart,outcome,spread,"centiles, rank test",5.048
+OpenBHB chart,outcome,spread,"z-scores, regular test",5.016
+OpenBHB chart,outcome,shape,chart alone,5.176
+OpenBHB chart,outcome,shape,chart with linear local adjustments,4.973
+OpenBHB chart,outcome,shape,chart with non-linear local adjustments,4.992
+OpenBHB chart,outcome,shape,"centiles, rank test",5.019
+OpenBHB chart,outcome,shape,"z-scores, regular test",4.983
+OpenBHB chart,outcome,all three,chart alone,9.388
+OpenBHB chart,outcome,all three,chart with linear local adjustments,4.981
+OpenBHB chart,outcome,all three,chart with non-linear local adjustments,4.992
+OpenBHB chart,outcome,all three,"centiles, rank test",9.157
+OpenBHB chart,outcome,all three,"z-scores, regular test",9.329

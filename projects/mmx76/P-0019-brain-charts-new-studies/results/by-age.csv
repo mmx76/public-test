@@ -1,0 +1,61 @@
+ages,chart,what,estimate,low,high,cohorts
+under 23,OpenBHB chart,"groups: false positives, centiles, rank test",8.194,6.349,10.04,5
+under 23,OpenBHB chart,"groups: false positives, z-scores, regular test",8.31,6.433,10.19,5
+under 23,OpenBHB chart,"groups: false positives, chart alone",8.017,6.277,9.758,5
+under 23,OpenBHB chart,"groups: false positives, chart with non-linear local adjustments",5.103,4.958,5.248,5
+under 23,OpenBHB chart,"outcome: false positives, centiles, rank test",16.0,9.625,22.38,5
+under 23,OpenBHB chart,"outcome: false positives, z-scores, regular test",16.29,9.888,22.69,5
+under 23,OpenBHB chart,"outcome: false positives, chart alone",16.08,9.819,22.34,5
+under 23,OpenBHB chart,"outcome: false positives, chart with non-linear local adjustments",4.972,4.754,5.189,5
+under 23,OpenBHB chart,"small studies: chart alone, error ratio against a line",0.9511,0.8958,1.01,5
+under 23,OpenBHB chart,"small studies: chart alone, error ratio against a spline",0.912,0.8603,0.9667,5
+under 23,2022 charts,"groups: false positives, centiles, rank test",7.495,6.021,8.968,5
+under 23,2022 charts,"groups: false positives, z-scores, regular test",7.546,6.125,8.968,5
+under 23,2022 charts,"groups: false positives, chart alone",7.625,6.124,9.125,5
+under 23,2022 charts,"groups: false positives, chart with non-linear local adjustments",5.1,4.961,5.239,5
+under 23,2022 charts,"outcome: false positives, centiles, rank test",14.51,9.046,19.97,5
+under 23,2022 charts,"outcome: false positives, z-scores, regular test",14.53,9.293,19.76,5
+under 23,2022 charts,"outcome: false positives, chart alone",14.75,9.299,20.2,5
+under 23,2022 charts,"outcome: false positives, chart with non-linear local adjustments",4.97,4.75,5.191,5
+under 23,2022 charts,"small studies: chart alone, error ratio against a line",0.9407,0.8981,0.9853,5
+under 23,2022 charts,"small studies: chart alone, error ratio against a spline",0.902,0.8618,0.9441,5
+23 to 59,OpenBHB chart,"groups: false positives, centiles, rank test",6.682,1.976,11.39,4
+23 to 59,OpenBHB chart,"groups: false positives, z-scores, regular test",6.745,2.423,11.07,4
+23 to 59,OpenBHB chart,"groups: false positives, chart alone",6.566,2.201,10.93,4
+23 to 59,OpenBHB chart,"groups: false positives, chart with non-linear local adjustments",5.071,4.967,5.174,4
+23 to 59,OpenBHB chart,"outcome: false positives, centiles, rank test",12.68,-7.542,32.89,4
+23 to 59,OpenBHB chart,"outcome: false positives, z-scores, regular test",12.13,-7.738,31.99,4
+23 to 59,OpenBHB chart,"outcome: false positives, chart alone",11.64,-6.782,30.07,4
+23 to 59,OpenBHB chart,"outcome: false positives, chart with non-linear local adjustments",5.086,4.518,5.653,4
+23 to 59,OpenBHB chart,"small studies: chart alone, error ratio against a line",0.9072,0.8402,0.9796,4
+23 to 59,OpenBHB chart,"small studies: chart alone, error ratio against a spline",0.86,0.7864,0.9405,4
+23 to 59,2022 charts,"groups: false positives, centiles, rank test",7.469,1.041,13.9,4
+23 to 59,2022 charts,"groups: false positives, z-scores, regular test",7.473,1.617,13.33,4
+23 to 59,2022 charts,"groups: false positives, chart alone",7.135,1.385,12.88,4
+23 to 59,2022 charts,"groups: false positives, chart with non-linear local adjustments",5.07,4.976,5.165,4
+23 to 59,2022 charts,"outcome: false positives, centiles, rank test",14.64,-9.492,38.76,4
+23 to 59,2022 charts,"outcome: false positives, z-scores, regular test",14.16,-10.07,38.39,4
+23 to 59,2022 charts,"outcome: false positives, chart alone",13.58,-9.403,36.56,4
+23 to 59,2022 charts,"outcome: false positives, chart with non-linear local adjustments",5.088,4.524,5.652,4
+23 to 59,2022 charts,"small studies: chart alone, error ratio against a line",0.9222,0.8442,1.008,4
+23 to 59,2022 charts,"small studies: chart alone, error ratio against a spline",0.8742,0.7914,0.9658,4
+60 or older,OpenBHB chart,"groups: false positives, centiles, rank test",7.525,-9.666,24.72,2
+60 or older,OpenBHB chart,"groups: false positives, z-scores, regular test",7.801,-12.47,28.07,2
+60 or older,OpenBHB chart,"groups: false positives, chart alone",9.235,-23.35,41.82,2
+60 or older,OpenBHB chart,"groups: false positives, chart with non-linear local adjustments",4.879,3.772,5.986,2
+60 or older,OpenBHB chart,"outcome: false positives, centiles, rank test",16.98,-57.62,91.58,2
+60 or older,OpenBHB chart,"outcome: false positives, z-scores, regular test",18.06,-66.62,102.7,2
+60 or older,OpenBHB chart,"outcome: false positives, chart alone",21.62,-91.8,135.0,2
+60 or older,OpenBHB chart,"outcome: false positives, chart with non-linear local adjustments",5.079,3.299,6.859,2
+60 or older,OpenBHB chart,"small studies: chart alone, error ratio against a line",1.0,0.4599,2.175,2
+60 or older,OpenBHB chart,"small studies: chart alone, error ratio against a spline",0.9508,0.4296,2.104,2
+60 or older,2022 charts,"groups: false positives, centiles, rank test",10.45,-20.34,41.24,2
+60 or older,2022 charts,"groups: false positives, z-scores, regular test",10.57,-21.92,43.05,2
+60 or older,2022 charts,"groups: false positives, chart alone",11.23,-27.05,49.51,2
+60 or older,2022 charts,"groups: false positives, chart with non-linear local adjustments",4.878,3.676,6.079,2
+60 or older,2022 charts,"outcome: false positives, centiles, rank test",25.57,-78.48,129.6,2
+60 or older,2022 charts,"outcome: false positives, z-scores, regular test",26.64,-79.08,132.4,2
+60 or older,2022 charts,"outcome: false positives, chart alone",28.16,-86.0,142.3,2
+60 or older,2022 charts,"outcome: false positives, chart with non-linear local adjustments",5.072,3.355,6.789,2
+60 or older,2022 charts,"small studies: chart alone, error ratio against a line",1.044,0.4371,2.494,2
+60 or older,2022 charts,"small studies: chart alone, error ratio against a spline",0.9926,0.4083,2.413,2

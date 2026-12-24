@@ -1,0 +1,105 @@
+run,people,gap,chart,method,estimate,low,high,cohorts
+sex n100,100,-0.03349,OpenBHB chart,"centiles, rank test",5.265,5.006,5.523,8
+sex n100,100,-0.03349,OpenBHB chart,"z-scores, regular test",5.353,5.03,5.676,8
+sex n100,100,-0.03349,OpenBHB chart,"raw centiles, regular test",5.235,4.998,5.473,8
+sex n100,100,-0.03349,OpenBHB chart,chart alone,5.262,4.983,5.541,8
+sex n100,100,-0.03349,OpenBHB chart,chart with linear local adjustments,4.935,4.808,5.063,8
+sex n100,100,-0.03349,OpenBHB chart,chart with non-linear local adjustments,4.952,4.865,5.04,8
+sex n100,100,-0.03349,OpenBHB chart,centiles with age (line) and sex,4.838,4.738,4.938,8
+sex n100,100,-0.03349,OpenBHB chart,centiles with age (spline) and sex,4.846,4.772,4.921,8
+sex n100,100,-0.03349,OpenBHB chart,ranks of centiles with age (line) and sex,4.95,4.868,5.032,8
+sex n100,100,-0.03349,OpenBHB chart,ranks of centiles with age (spline) and sex,4.953,4.89,5.017,8
+sex n100,100,-0.03349,OpenBHB chart,z-scores with age (line) and sex,4.984,4.823,5.145,8
+sex n100,100,-0.03349,OpenBHB chart,z-scores with age (spline) and sex,4.989,4.843,5.135,8
+sex n100,100,-0.03349,2022 charts,"centiles, rank test",5.202,4.945,5.459,8
+sex n100,100,-0.03349,2022 charts,"z-scores, regular test",5.296,4.917,5.675,8
+sex n100,100,-0.03349,2022 charts,"raw centiles, regular test",5.146,4.946,5.347,8
+sex n100,100,-0.03349,2022 charts,chart alone,5.172,4.957,5.387,8
+sex n100,100,-0.03349,2022 charts,chart with linear local adjustments,4.936,4.811,5.062,8
+sex n100,100,-0.03349,2022 charts,chart with non-linear local adjustments,4.958,4.873,5.044,8
+sex n100,100,-0.03349,2022 charts,centiles with age (line) and sex,4.836,4.722,4.951,8
+sex n100,100,-0.03349,2022 charts,centiles with age (spline) and sex,4.852,4.769,4.935,8
+sex n100,100,-0.03349,2022 charts,ranks of centiles with age (line) and sex,4.95,4.843,5.056,8
+sex n100,100,-0.03349,2022 charts,ranks of centiles with age (spline) and sex,4.951,4.884,5.018,8
+sex n100,100,-0.03349,2022 charts,z-scores with age (line) and sex,4.981,4.816,5.147,8
+sex n100,100,-0.03349,2022 charts,z-scores with age (spline) and sex,4.994,4.858,5.129,8
+sex n100,100,-0.03349,no chart,"no chart, straight line",4.917,4.761,5.072,8
+sex n100,100,-0.03349,no chart,"no chart, spline",4.957,4.872,5.043,8
+sex n200,200,-0.03608,OpenBHB chart,"centiles, rank test",5.523,4.949,6.098,5
+sex n200,200,-0.03608,OpenBHB chart,"z-scores, regular test",5.489,4.855,6.123,5
+sex n200,200,-0.03608,OpenBHB chart,"raw centiles, regular test",5.552,4.965,6.139,5
+sex n200,200,-0.03608,OpenBHB chart,chart alone,5.531,4.908,6.153,5
+sex n200,200,-0.03608,OpenBHB chart,chart with linear local adjustments,4.922,4.706,5.138,5
+sex n200,200,-0.03608,OpenBHB chart,chart with non-linear local adjustments,4.921,4.698,5.144,5
+sex n200,200,-0.03608,OpenBHB chart,centiles with age (line) and sex,4.94,4.725,5.155,5
+sex n200,200,-0.03608,OpenBHB chart,centiles with age (spline) and sex,4.926,4.727,5.126,5
+sex n200,200,-0.03608,OpenBHB chart,ranks of centiles with age (line) and sex,4.954,4.74,5.168,5
+sex n200,200,-0.03608,OpenBHB chart,ranks of centiles with age (spline) and sex,4.939,4.745,5.133,5
+sex n200,200,-0.03608,OpenBHB chart,z-scores with age (line) and sex,4.918,4.705,5.132,5
+sex n200,200,-0.03608,OpenBHB chart,z-scores with age (spline) and sex,4.911,4.691,5.131,5
+sex n200,200,-0.03608,2022 charts,"centiles, rank test",5.379,4.927,5.831,5
+sex n200,200,-0.03608,2022 charts,"z-scores, regular test",5.36,4.839,5.88,5
+sex n200,200,-0.03608,2022 charts,"raw centiles, regular test",5.402,4.918,5.886,5
+sex n200,200,-0.03608,2022 charts,chart alone,5.383,4.854,5.913,5
+sex n200,200,-0.03608,2022 charts,chart with linear local adjustments,4.922,4.707,5.137,5
+sex n200,200,-0.03608,2022 charts,chart with non-linear local adjustments,4.907,4.675,5.139,5
+sex n200,200,-0.03608,2022 charts,centiles with age (line) and sex,4.931,4.722,5.14,5
+sex n200,200,-0.03608,2022 charts,centiles with age (spline) and sex,4.905,4.693,5.117,5
+sex n200,200,-0.03608,2022 charts,ranks of centiles with age (line) and sex,4.969,4.768,5.17,5
+sex n200,200,-0.03608,2022 charts,ranks of centiles with age (spline) and sex,4.928,4.724,5.133,5
+sex n200,200,-0.03608,2022 charts,z-scores with age (line) and sex,4.905,4.675,5.134,5
+sex n200,200,-0.03608,2022 charts,z-scores with age (spline) and sex,4.889,4.652,5.126,5
+sex n200,200,-0.03608,no chart,"no chart, straight line",4.936,4.724,5.147,5
+sex n200,200,-0.03608,no chart,"no chart, spline",4.904,4.673,5.135,5
+sex n400,400,-0.03976,OpenBHB chart,"centiles, rank test",6.07,4.216,7.924,4
+sex n400,400,-0.03976,OpenBHB chart,"z-scores, regular test",5.949,4.195,7.702,4
+sex n400,400,-0.03976,OpenBHB chart,"raw centiles, regular test",6.064,4.318,7.81,4
+sex n400,400,-0.03976,OpenBHB chart,chart alone,6.012,4.281,7.744,4
+sex n400,400,-0.03976,OpenBHB chart,chart with linear local adjustments,5.165,4.936,5.394,4
+sex n400,400,-0.03976,OpenBHB chart,chart with non-linear local adjustments,5.182,5.037,5.328,4
+sex n400,400,-0.03976,OpenBHB chart,centiles with age (line) and sex,5.159,4.922,5.396,4
+sex n400,400,-0.03976,OpenBHB chart,centiles with age (spline) and sex,5.156,4.935,5.377,4
+sex n400,400,-0.03976,OpenBHB chart,ranks of centiles with age (line) and sex,5.158,4.876,5.439,4
+sex n400,400,-0.03976,OpenBHB chart,ranks of centiles with age (spline) and sex,5.154,4.898,5.409,4
+sex n400,400,-0.03976,OpenBHB chart,z-scores with age (line) and sex,5.17,4.988,5.352,4
+sex n400,400,-0.03976,OpenBHB chart,z-scores with age (spline) and sex,5.171,5.064,5.278,4
+sex n400,400,-0.03976,2022 charts,"centiles, rank test",6.106,4.563,7.649,4
+sex n400,400,-0.03976,2022 charts,"z-scores, regular test",6.053,4.513,7.593,4
+sex n400,400,-0.03976,2022 charts,"raw centiles, regular test",6.095,4.533,7.657,4
+sex n400,400,-0.03976,2022 charts,chart alone,6.061,4.471,7.651,4
+sex n400,400,-0.03976,2022 charts,chart with linear local adjustments,5.16,4.93,5.391,4
+sex n400,400,-0.03976,2022 charts,chart with non-linear local adjustments,5.194,5.074,5.313,4
+sex n400,400,-0.03976,2022 charts,centiles with age (line) and sex,5.128,4.85,5.406,4
+sex n400,400,-0.03976,2022 charts,centiles with age (spline) and sex,5.143,4.928,5.357,4
+sex n400,400,-0.03976,2022 charts,ranks of centiles with age (line) and sex,5.135,4.854,5.416,4
+sex n400,400,-0.03976,2022 charts,ranks of centiles with age (spline) and sex,5.151,4.924,5.378,4
+sex n400,400,-0.03976,2022 charts,z-scores with age (line) and sex,5.186,5.014,5.357,4
+sex n400,400,-0.03976,2022 charts,z-scores with age (spline) and sex,5.183,5.102,5.264,4
+sex n400,400,-0.03976,no chart,"no chart, straight line",5.202,5.05,5.355,4
+sex n400,400,-0.03976,no chart,"no chart, spline",5.192,5.069,5.315,4
+sex n50,50,-0.03057,OpenBHB chart,"centiles, rank test",4.851,4.679,5.023,8
+sex n50,50,-0.03057,OpenBHB chart,"z-scores, regular test",5.166,4.89,5.442,8
+sex n50,50,-0.03057,OpenBHB chart,"raw centiles, regular test",4.979,4.817,5.142,8
+sex n50,50,-0.03057,OpenBHB chart,chart alone,5.037,4.858,5.216,8
+sex n50,50,-0.03057,OpenBHB chart,chart with linear local adjustments,4.949,4.847,5.051,8
+sex n50,50,-0.03057,OpenBHB chart,chart with non-linear local adjustments,4.933,4.852,5.015,8
+sex n50,50,-0.03057,OpenBHB chart,centiles with age (line) and sex,4.774,4.645,4.904,8
+sex n50,50,-0.03057,OpenBHB chart,centiles with age (spline) and sex,4.78,4.681,4.879,8
+sex n50,50,-0.03057,OpenBHB chart,ranks of centiles with age (line) and sex,4.99,4.893,5.087,8
+sex n50,50,-0.03057,OpenBHB chart,ranks of centiles with age (spline) and sex,4.989,4.92,5.058,8
+sex n50,50,-0.03057,OpenBHB chart,z-scores with age (line) and sex,5.039,4.853,5.225,8
+sex n50,50,-0.03057,OpenBHB chart,z-scores with age (spline) and sex,5.037,4.852,5.223,8
+sex n50,50,-0.03057,2022 charts,"centiles, rank test",4.808,4.574,5.042,8
+sex n50,50,-0.03057,2022 charts,"z-scores, regular test",5.126,4.752,5.5,8
+sex n50,50,-0.03057,2022 charts,"raw centiles, regular test",4.917,4.723,5.111,8
+sex n50,50,-0.03057,2022 charts,chart alone,4.971,4.778,5.163,8
+sex n50,50,-0.03057,2022 charts,chart with linear local adjustments,4.948,4.845,5.051,8
+sex n50,50,-0.03057,2022 charts,chart with non-linear local adjustments,4.936,4.86,5.013,8
+sex n50,50,-0.03057,2022 charts,centiles with age (line) and sex,4.777,4.656,4.899,8
+sex n50,50,-0.03057,2022 charts,centiles with age (spline) and sex,4.791,4.693,4.889,8
+sex n50,50,-0.03057,2022 charts,ranks of centiles with age (line) and sex,4.985,4.891,5.079,8
+sex n50,50,-0.03057,2022 charts,ranks of centiles with age (spline) and sex,4.992,4.922,5.062,8
+sex n50,50,-0.03057,2022 charts,z-scores with age (line) and sex,5.032,4.85,5.214,8
+sex n50,50,-0.03057,2022 charts,z-scores with age (spline) and sex,5.023,4.847,5.2,8
+sex n50,50,-0.03057,no chart,"no chart, straight line",4.941,4.831,5.051,8
+sex n50,50,-0.03057,no chart,"no chart, spline",4.934,4.858,5.01,8
