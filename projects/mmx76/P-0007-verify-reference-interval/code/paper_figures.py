@@ -47,42 +47,31 @@ def key(color, label, marker="o", size=6, **kw):
 
 
 def fig1(dst):
-    """People tested by the fixed, sequential and CLSI procedures, and the power that this gives."""
-    fig, (ax, bx) = plt.subplots(1, 2, figsize=(7.6, 4.3), layout="constrained", width_ratios=(1.25, 1))
-    rates = (.10, .125, .15, .20)
-    for i, p in enumerate(rates):
-        y = len(rates) - 1 - i
-        if i % 2 == 0:
-            ax.axhspan(y - .5, y + .5, color="#f6f6f6", lw=0, zorder=0)
-        n = vb.first_n(lambda n: vb.np_power(n, p), .8); r, stop, *_ = sequential.sprt(p); c = np.cumsum(stop); power, mean = vb.clsi(p, 2)
-        for dy, v, span, col, pw in ((.26, n, None, BLUE, vb.np_power(n, p)), (0, r["mean"], [np.searchsorted(c, q) for q in (.1, .9)], ORANGE, r["p_high"]), (-.26, mean, (20, 40), INK, power)):
-            if span:
-                ax.plot(span, [y + dy] * 2, color=col, lw=1.6, alpha=.6, zorder=2, solid_capstyle="butt")
-            ax.scatter([v], [y + dy], s=44, color="white" if col == INK else col, edgecolor=INK if col == INK else "white", linewidth=1.6 if col == INK else .8, zorder=3)
-            for x, t in ((1.13, f"{v:.0f}"), (1.29, f"{100 * pw:.0f}%")):
-                ax.text(x, y + dy, t, transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=8.5, color=INK, fontweight="bold" if "%" in t and pw < .795 else "normal")
-    for x, t in ((1.13, "People"), (1.29, "Power")):
-        ax.text(x, 3.62, t, transform=ax.get_yaxis_transform(), ha="right", va="bottom", fontsize=8.5, color=SOFT)
-    ax.set(xlim=(0, 200), ylim=(-.5, 3.6), xlabel="Healthy individuals tested", ylabel="FPR to be detected"); ax.set_xticks([0, 20, 40, 80, 120, 160, 200])
-    ax.set_yticks(range(4)); ax.set_yticklabels([f"{100 * p:g}%" for p in rates][::-1], color=INK); ax.tick_params(axis="y", length=0); ax.grid(axis="y", visible=False); ax.set_title("(a) Sample size", loc="left", fontsize=10)
-    Q = np.arange(0, .3001, .0025); _, _, low, high = sequential.sprt(.10); seq = [vb.walk(q, low, high, len(low) - 1)[0].sum() for q in Q]
-    for y, c, ls, nm in (([vb.np_power(164, q) if q > .0501 else upper(164, q) for q in Q], BLUE, "-", "Fixed, n = 164"), (seq, ORANGE, (0, (4, 2.5)), "Sequential"),
-                         ([vb.clsi(q, 1)[0] for q in Q], REST, (0, (5, 2)), "CLSI, one round"), ([vb.clsi(q, 2)[0] for q in Q], INK, "-", "CLSI, two rounds")):
-        bx.plot(100 * Q, 100 * np.array(y), color=c, lw=2, ls=ls, label=nm)
-    bx.axvline(5, color=INK, lw=1, zorder=1); bx.axvline(10, color=INK, lw=1, ls=DOT, zorder=1); bx.axhline(80, color=INK, lw=1, ls=DOT, zorder=1); bx.text(29.8, 78.5, "80% power", fontsize=8, color=SOFT, ha="right", va="top")
-    bx.set(ylim=(0, 102), xlim=(0, 30.4), xlabel="FPR at the new setting (%)", ylabel="Interval rejected (%)"); bx.set_yticks([0, 20, 40, 60, 80, 100])
-    bx.legend(frameon=True, framealpha=1, edgecolor="white", fontsize=7.5, loc="lower right", borderpad=.2, handlelength=1.6, labelspacing=.35); bx.set_title("(b) Probability of rejecting the interval", loc="left", fontsize=10)
-    fig.legend(handles=[key(BLUE, "Fixed size", size=7), key(ORANGE, "Sequential (average, and middle 80% of runs)", size=7), Line2D([], [], color=INK, marker="o", ls="none", ms=6.5, mfc="white", mew=1.6, label="CLSI 20-person procedure (average, and range)")],
-               loc="outside lower center", ncols=3, frameon=False, fontsize=8.5, handletextpad=.2, columnspacing=1.4)
+    """Chance of rejecting an interval whose FPR has doubled to 10%, by the number of people tested."""
+    p = .10; n = np.arange(5, 251)
+    runs = [sequential.sprt(p, beta=1 - w)[0] for w in np.round(np.arange(.40, .951, .05), 2)]
+    at = min(runs, key=lambda r: abs(r["p_high"] - .8)); one, two = vb.clsi(p, 1), vb.clsi(p, 2)
+    fig, ax = plt.subplots(figsize=(6.2, 4.3), layout="constrained")
+    ax.axhline(80, color=INK, lw=1, ls=DOT, zorder=1); ax.text(249, 81, "80% power", ha="right", va="bottom", fontsize=9, color=SOFT)
+    ax.plot(n, [100 * vb.np_power(k, p) for k in n], color=BLUE, lw=2.4, zorder=2); ax.plot([r["mean"] for r in runs], [100 * r["p_high"] for r in runs], color=ORANGE, lw=2.4, zorder=2)
+    ax.scatter([164, at["mean"]], [100 * vb.np_power(164, p), 100 * at["p_high"]], s=70, color=[BLUE, ORANGE], edgecolor="white", linewidth=1.4, zorder=4)
+    c = np.cumsum(sequential.sprt(p)[1])
+    for span, y, col in (([np.searchsorted(c, q) for q in (.1, .9)], at["p_high"], ORANGE), ((20, 40), two[0], INK)):
+        ax.plot(span, [100 * y] * 2, color=col, lw=1.8, zorder=3, solid_capstyle="butt", marker="|", ms=9, mew=1.8)
+    ax.scatter([one[1], two[1]], [100 * one[0], 100 * two[0]], s=60, color="white", edgecolor=INK, linewidth=2, zorder=4)
+    bold = dict(fontsize=10, fontweight="bold", linespacing=1.15)
+    ax.text(168, 74, f"Fixed size:\n164 people", color=INK, va="top", **bold); ax.text(at["mean"] - 7, 84, f"Sequential:\n{at['mean']:.0f} on average", color=INK, ha="right", va="bottom", **bold)
+    ax.annotate(f"CLSI, one round, 20 people: {100 * one[0]:.0f}%", (one[1] + 2, 100 * one[0] - .4), (46, 27.5), color=INK, va="center", arrowprops=dict(arrowstyle="-", color=SOFT, lw=.9, shrinkA=2, shrinkB=2), **bold); ax.text(46, 100 * two[0], f"CLSI, two rounds, up to 40 people: {100 * two[0]:.0f}%", color=INK, va="center", **bold)
+    ax.set(xlim=(0, 250), ylim=(0, 101), xlabel="Healthy individuals tested", ylabel="Probability of rejecting an interval\nwith a doubled FPR (%)"); ax.set_yticks(range(0, 101, 20))
     save(fig, dst, "fig1-sample-size")
 
 
 def figs1(dst):
-    """Sample size against the FPR at the new setting, on both sides of 5%."""
+    """Sample size and power against the FPR at the new setting."""
     sides = (np.round(np.arange(.005, .0351, .0025), 4), np.round(np.arange(.07, .2501, .005), 4))
     lo, hi = vb.mixture_bounds(9000, 1, 19)
-    fig, ax = plt.subplots(figsize=(5.2, 3.8), layout="constrained")
-    ax.axhspan(20, 40, color="#ececec", lw=0, zorder=0); ax.text(5.5, 28, "CLSI 20-person procedure", va="center", fontsize=8, color=SOFT)
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(7.6, 3.8), layout="constrained")
+    ax.axhspan(20, 40, color="#ececec", lw=0, zorder=0); ax.text(5.5, 28, "20-person procedure", va="center", fontsize=8, color=SOFT)
     for i, P in enumerate(sides):
         fixed = [vb.first_n(lambda n: vb.np_power(n, p), .8) for p in P]
         named = [vb.sprt_exact(p, .2)[0] for p in P]
@@ -92,7 +81,14 @@ def figs1(dst):
     ax.axvline(5, color=INK, lw=1, zorder=1)
     ax.set(yscale="log", ylim=(8, 5200), xlim=(0, 25.4), xlabel="FPR at the new setting (%)", ylabel="Healthy individuals required")
     ax.set_yticks([10, 20, 40, 100, 200, 500, 1000]); ax.set_yticklabels(["10", "20", "40", "100", "200", "500", "1,000"]); ax.minorticks_off(); ax.set_xticks([0, 5, 10, 15, 20, 25])
-    ax.legend(frameon=False, fontsize=8, loc="upper right")
+    ax.legend(frameon=False, fontsize=8, loc="upper right"); ax.set_title("(a) Required sample size", loc="left", fontsize=10)
+    Q = np.arange(0, .3001, .0025); _, _, low, high = sequential.sprt(.10); seq = [vb.walk(q, low, high, len(low) - 1)[0].sum() for q in Q]
+    for y, c, ls, nm in (([vb.np_power(164, q) if q > .0501 else upper(164, q) for q in Q], BLUE, "-", "Fixed size, n = 164"), (seq, ORANGE, (0, (4, 2.5)), "Sequential"),
+                         ([vb.clsi(q, 1)[0] for q in Q], REST, (0, (5, 2)), "CLSI, one round"), ([vb.clsi(q, 2)[0] for q in Q], INK, "-", "CLSI, two rounds")):
+        bx.plot(100 * Q, 100 * np.array(y), color=c, lw=2, ls=ls, label=nm)
+    bx.axvline(5, color=INK, lw=1, zorder=1); bx.axvline(10, color=INK, lw=1, ls=DOT, zorder=1); bx.axhline(80, color=INK, lw=1, ls=DOT, zorder=1); bx.text(29.8, 78.5, "80% power", fontsize=8, color=SOFT, ha="right", va="top")
+    bx.set(ylim=(0, 102), xlim=(0, 30.4), xlabel="FPR at the new setting (%)", ylabel="Interval rejected (%)"); bx.set_yticks([0, 20, 40, 60, 80, 100])
+    bx.legend(frameon=True, framealpha=1, edgecolor="white", fontsize=8, loc="lower right", borderpad=.2, handlelength=1.6); bx.set_title("(b) Probability of rejecting the interval", loc="left", fontsize=10)
     save(fig, dst, "figS1-all-rates")
 
 

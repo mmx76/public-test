@@ -233,8 +233,8 @@ def expected(res):
     words = {4: "Four", 8: "8"}
     stop = runs(.10); at = lambda q: int(np.searchsorted(np.cumsum(stop), q)) + 1
     tested = lambda p: 20 + 20 * (binom.pmf(3, 20, p) + binom.pmf(4, 20, p))
-    E += [f"{(stop * np.arange(1, len(stop) + 1)).sum():.0f} at an FPR of 10% and {q1[.20]} at 20%", f"the middle 80% of them require about {round(at(.1), -1)} to {round(at(.9), -1)} people", f"tests {tested(.1):.0f} people on average at an FPR of 10%, and {tested(.2):.0f} at 20%"]
-    E += [f"at least {f10} are needed to detect an FPR of 10% with 80% power, and {fixed(.10, .95)} with 95% power", f"down to {fixed(.20)} people at an FPR of 20%",
+    E += [f"reaches 80% power with {(stop * np.arange(1, len(stop) + 1)).sum():.0f} people on average", f"the middle 80% of them require about {round(at(.1), -1)} to {round(at(.9), -1)} people", f"tests {tested(.1):.0f} people on average at an FPR of 10%, and {tested(.2):.0f} at 20%"]
+    E += [f"at least {f10} are needed to detect an FPR of 10% with 80% power (Figure 1), and {fixed(.10, .95)} with 95% power", f"down to {fixed(.20)} at an FPR of 20% with a fixed size and {q1[.20]} on average",
           f"fewer than {next(n for n in range(1, 99) if min(1, .05 / .95 ** n) >= .8)} people", f"{pct(1 - accepts(.1)[0])}% of the time with two rounds and {pct(1 - accepts(.1)[1])}% with one",
           f"rejecting {pct(1 - accepts(.05)[1])}% of correct intervals against {pct(1 - accepts(.05)[0])}% with two rounds",
           f"the same rejection rate of {100 * (1 - accepts(.2)[0]):.0f}%", f"only {100 * best_power(20, .1):.0f}% of the time with 20 people and {100 * best_power(40, .1):.0f}% with 40", f"detects it {100 * (1 - accepts(.1)[0]):.0f}% of the time",
