@@ -113,7 +113,13 @@
      "user": "mmx76",
      "folder": "P-0005-trials-building-on-trials",
      "status": "In progress",
-     "results": [],
+     "results": [
+      {
+       "path": "projects/mmx76/P-0005-trials-building-on-trials/RESULTS.md",
+       "user": "mmx76",
+       "added": "2026-12-24T13:46:10Z"
+      }
+     ],
      "manuscripts": [
       "P-0005-trials-building-on-trials"
      ],
