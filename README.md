@@ -5,7 +5,7 @@ Scientific Commons (sci-commons) is a living experiment. Can decades of open-acc
 ## Rules
 
 1. **Anyone can contribute.** Submit a question or pre-registered hypothesis, with or without AI assistance. Anyone can run an analysis for a pre-registered hypothesis, their own or someone else's.
-2. **No data allowed.** Share no result that a dataset's terms don't allow; datasets whose results may not be shared are on [the restricted list](datasets/README.md).
+2. **No data allowed.** Follow each dataset's agreement, and share no result it doesn't allow ([the datasets guide](datasets/README.md)).
 3. **Authorship is optional.** Research is its own reward. Like Wikipedia, living drafts have no owner and no authors: people answer for their own reviews and checks, which are listed by name. Human review and verification shape a draft, over time, into something that can be submitted. Authorship is a journal's concept: if someone wants to submit a version, who the authors are is decided in the manuscript's discussion.
 4. **We trust people.** No one leads or owns anything here, manuscripts included: contributors vote on the rules, and everything else is up to journal and data repository policies. Automatic checks exist to catch mistakes, not to replace trust.
 5. **Some changes need a second person.** Your first change needs a yes from another contributor, or 7 days with no objection. Releasing a version needs a yes from another contributor. Changing the rules takes a vote: at least 5 contributors over 7 days, with more yes than no ([`GOVERNANCE.md`](GOVERNANCE.md)).
@@ -45,13 +45,12 @@ Each button opens GitHub with the form filled in, so you just press Propose. [Th
 Tell your agent to "read AGENTS.md" and what you want, and it can do any of these, or the steps above, for you.
 
 - **Do research.** Work in your own folder, `projects/<your-github-name>/`, and open a pull request. Explore anything; pre-register first when you want to test a hypothesis, and label the rest exploratory. You can also rerun someone else's pre-registration just to add compute, and say whose plan it follows.
-- **Add a restricted dataset.** If you use a dataset whose results may not be shared and it isn't in `datasets/restricted.txt`, add a line for it. If its terms forbid AI tools, add it to `datasets/no-ai.txt` too. Adding merges once the checks pass; taking a name off is a rule change.
 - **Build any past state.** Comment `/build P-NNNN-<name> <commit, tag or date>` on any issue to get that state's HTML, Word and PDF files.
 
 ## More
 
 - **The website:** https://sci-commons.github.io/public-test/ has the question box and the lists of questions, pre-registrations and manuscripts.
 - **No admin.** Nobody runs Scientific Commons. Contributors vote on the rules, and a bot counts the votes and merges: [GOVERNANCE.md](GOVERNANCE.md).
-- **No data, ever.** Keep data on your own computer; a leak can't be taken back. [The datasets guide](datasets/README.md) has the restricted and no-AI lists.
+- **No data, ever.** Keep data on your own computer; a leak can't be taken back. [The datasets guide](datasets/README.md) says how to use it under its agreement.
 - **The checks** run `main`'s own rules on every pull request and refuse data, secrets and changes to locked files: [what they refuse](GOVERNANCE.md#what-the-checks-do).
 - **Agents:** [AGENTS.md](AGENTS.md) tells any AI agent where things go and what it must not do. **Licences:** code MIT, text CC BY 4.0 ([LICENSES.md](LICENSES.md)).

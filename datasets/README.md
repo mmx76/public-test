@@ -4,22 +4,15 @@
 
 Why: a leak can't be taken back. Forks and clones keep every file forever, and nobody can remove anything from history. Links and instructions carry no such risk, and the source stays the copy of record.
 
-## The restricted list
+## Follow each dataset's agreement
 
-[`restricted.txt`](restricted.txt) names the datasets whose terms forbid sharing results without permission: one dataset per line, with the names and short names it goes by in text, separated by commas. The checks refuse any line anywhere in the repository that names one of them next to a number other than a date or a year, so results from them never land here by mistake.
+**Whoever does the work, person or agent, is responsible for following the agreement of every dataset they use.** Know who may see the data, whether AI tools may be used, and which results may be shared. We trust you to do that, and no check does it for you.
 
-- **Adding a name** makes things stricter, so it merges once the checks pass. If your pre-registration uses a restricted dataset that isn't on the list, add it in a pull request of its own.
-- **Removing a name** opens results up, so it is a rule change and takes a contributor vote (see [`GOVERNANCE.md`](../GOVERNANCE.md)).
+- **Read the agreement at its source before you start.** Agreements change, and many now have a part on AI. If you can't tell what one allows, ask the study first.
+- **Writing code isn't the same as seeing data.** Many agreements keep the data away from AI tools but don't bar code that an AI wrote. Then the AI tests its code on made-up tables, and a person runs it where the data live.
+- **Check before you post a result.** A number in a public repository can't be taken back.
 
-If a flagged line is a false alarm, reword it, for example by moving the number away from the dataset's name.
-
-## The no-AI list
-
-[`no-ai.txt`](no-ai.txt) names the datasets whose terms forbid using AI tools with the data, in the same format. It starts with ABCD, ADNI, ELSA, HRS and SHARE. No agent reads, uploads or runs code on their data, and the checks refuse a pull request written by AI (it says "Written by: AI" or "mixed", or a commit is marked as made with an AI tool) that adds code naming one of them. People still write plans about them, and people write their analysis code.
-
-Adding and removing names works as for the restricted list: adding merges once the checks pass, and removing one takes a contributor vote.
-
-The check only sees what the pull request says about itself. Someone who uses AI and says "human" gets past it, so it catches mistakes, not lies; the terms bind each person either way.
+[`restricted.txt`](restricted.txt) tracks the few datasets whose terms flatly ban something, each with the exact line and a link. It only repeats what the terms say. Anyone may add or fix an entry.
 
 ## Keeping data on your computer
 
@@ -32,8 +25,6 @@ On every pull request, `tools/check_pr.py` refuses, and no label or vote overrid
 - data files (imaging, archives, spreadsheets, statistics-package files and the like) anywhere;
 - tables with a participant ID column or more than 500 rows;
 - binary files (pictures, documents, recordings, programs), except pictures in `docs/assets/` and in a manuscript's `figures/` folder;
-- any line that names a dataset on the restricted list next to a number other than a date or a year;
-- code that names a dataset on the no-AI list, in a pull request written by AI;
-- any other file in `datasets/`, and deleting or renaming either list.
+- any other file in `datasets/`.
 
 The one exception is generated data: tables a script made up, kept in a folder named `synthetic/` or `simulated/` next to that script.

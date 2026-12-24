@@ -16,7 +16,7 @@ Written 2026-12-19 by an AI agent, from the sources listed at the end. It is an 
 Most weight is on keeping data out, because a leak is the one mistake that can't be undone.
 
 1. **A data leak can't be taken back.** Auto-merge removes the person who would have spotted it, and forks keep a copy forever. The checks are the only line of defence, so they have to be strict, and the cost of a false alarm (rewording a line) is small next to the cost of a leak.
-2. **The checks can't see everything.** They catch data files, per-person tables, identifying columns, secrets, and numbers on the same line as a restricted dataset's name. They can't catch a number from restricted data written without the dataset's name nearby, a figure (PNG, PDF) drawn from restricted data, or a summary table whose source isn't named. Code can also print restricted numbers into an output file with a neutral name.
+2. **The checks can't see everything.** They catch data files, per-person tables, identifying columns and secrets. They don't check whether a dataset's agreement allows what was done, so that rests on each contributor. They can't catch a number that an agreement doesn't let anyone share, a figure (PNG, PDF) drawn from restricted data, or a summary table whose source isn't named. Code can also print restricted numbers into an output file with a neutral name.
 3. **Auto-merge is only as good as the checks.** Anything they don't test gets in: wrong science, misleading claims, near-duplicate work, or large volumes of low-effort agent output. A `/hold` comment from any contributor and the draft state stop a merge, but only if someone is watching.
 4. **Agents produce more than people can read.** One AI agent group wrote about 2,800 files in five days elsewhere. Volume can bury the few results that matter, and earlier projects show that reviewer time, not contributor time, is what runs out.
 5. **Credit and authorship.** Living drafts have no authors, like Wikipedia pages; the credit they carry is the signed reviews and checks listed by name. Authorship comes up only when someone wants to submit a version, and is decided in the manuscript's discussion. Deep Review's answer (tiers, random order within a tier, written down in advance) is one option for that discussion.
@@ -28,8 +28,8 @@ Most weight is on keeping data out, because a leak is the one mistake that can't
 
 ## What this repository now does about them
 
-- No data at all: each dataset is a folder of dated, append-only notes in `datasets/` (link, terms, AI rules, download steps), marked `public` or `restricted`; the data itself stays on people's own computers.
-- Checks on every pull request (`tools/check_pr.py`): no data files, per-person tables or binaries anywhere (generated tables only in `synthetic/` or `simulated/` folders, pictures only in `docs/assets/` and manuscript `figures/`); no secrets or licence files; no number on a line that names a restricted dataset; dataset rules read from `main`, so a pull request can't loosen the rules it is judged by.
+- No data at all: the data stays on people's own computers.
+- Checks on every pull request (`tools/check_pr.py`): no data files, per-person tables or binaries anywhere (generated tables only in `synthetic/` or `simulated/` folders, pictures only in `docs/assets/` and manuscript `figures/`); no secrets or licence files; the checks read from `main`, so a pull request can't loosen the rules it is judged by.
 - Auto-merge (`.github/workflows/automerge.yml`) runs only after the checks pass, runs none of the pull request's code, and honours `/hold` and the draft state.
 - Conflict-free layout: everyone writes only in `projects/<their-name>/`, new questions and datasets are new files, and the Actions alone write the generated files.
 

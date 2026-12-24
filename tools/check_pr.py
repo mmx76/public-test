@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pull request checks: folders, one-line questions, pre-registration lock, data, no-AI datasets and secrets.
+"""Pull request checks: folders, one-line questions, pre-registration lock, data and secrets.
 
 Everyone works in projects/<their-github-name>/; questions in priorities/ are
 append-only, one line each; a pre-registration, where a project
@@ -26,9 +26,8 @@ import subprocess
 import sys
 
 from governance import is_rule_file
-from commons import (AI_TRAILER, BOT_FILES, DATASET_LISTS, MANUSCRIPTS_END, MANUSCRIPTS_START, NO_AI, RESTRICTED,
-                     ROOT, one_line_problem, plan_named, readme_priorities, readme_section, restricted_list,
-                     restricted_names)
+from commons import (BOT_FILES, MANUSCRIPTS_END, MANUSCRIPTS_START, ROOT, one_line_problem, plan_named,
+                     readme_priorities, readme_section)
 
 MAX_BYTES = 5_000_000
 MAX_ROWS = 500
@@ -83,13 +82,6 @@ def on_base(base, path):
     return subprocess.run(["git", "cat-file", "-e", f"{base}:{path}"], cwd=ROOT, capture_output=True).returncode == 0
 
 
-def added_lines(base, path):
-    """Lines a pull request adds or changes in a file."""
-    out = git("diff", "-U0", f"{base}...HEAD", "--", path)
-    return [l[1:] for l in out.splitlines() if l.startswith("+") and not l.startswith("+++")]
-
-
-
 APPEND_ONLY = ("reviews", "verifications", "notes", "versions", "status", "archive", "people")
 
 
@@ -133,9 +125,6 @@ def in_safe_dir(path):
     return bool(SAFE_DIRS & {p.lower() for p in pathlib.PurePosixPath(path).parts[:-1]})
 
 
-DATE_OR_YEAR = re.compile(r"\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}:\d{2}\b|\b(?:19|20)\d{2}\b")
-
-
 def picture_allowed(path):
     """Pictures may go in docs/assets/ and in a manuscript's figures/ folder, nowhere else."""
     parts = pathlib.PurePosixPath(path).parts
@@ -176,30 +165,6 @@ def data_problems(path):
     return probs
 
 
-CODE = (".py", ".r", ".rmd", ".qmd", ".ipynb", ".jl", ".sh", ".sql", ".do", ".sas", ".sps", ".m", ".js", ".ts")
-AI_WRITTEN = re.compile(r"^\s*Written by:\s*(AI|mixed)\b", re.I | re.M)
-
-
-def ai_written(base, body):
-    """True when the pull request says AI or mixed, or a commit in it carries an AI tool's trailer."""
-    if AI_WRITTEN.search(body or ""):
-        return True
-    return bool(AI_TRAILER.search(git("log", "--format=%B", f"{base}..HEAD")))
-
-
-def no_ai_problems(base, path, names):
-    """Code lines an AI-written pull request adds that name a dataset whose terms forbid AI tools."""
-    if not names or not path.lower().endswith(CODE) or path.startswith(("datasets/", "tools/tests/")):
-        return []
-    rx = re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, names)) + r")(?![A-Za-z-])")
-    for line in added_lines(base, path):
-        m = rx.search(line)
-        if m:
-            return [f"names {m.group(1)}, whose terms forbid using AI tools with the data, in code an AI wrote; "
-                    "this dataset's analysis is written by people (see datasets/no-ai.txt)"]
-    return []
-
-
 BLANKS = (("YOUR-GITHUB-NAME", "your GitHub account name"), ("P-XXXX", "the question's number, like P-0005"))
 
 
@@ -212,28 +177,6 @@ def blank_problems(path, added):
         full = ROOT / path
         text = full.read_text(encoding="utf-8", errors="replace") if full.is_file() else ""
         probs += [f"still says {blank}: put {what} there" for blank, what in BLANKS if blank in text]
-    return probs
-
-
-def restricted_problems(path, names):
-    """Lines that name a restricted dataset and also hold a number (dates and years aside)."""
-    if not names or path.startswith(("datasets/", "tools/tests/")):
-        return []
-    full = ROOT / path
-    if not full.is_file() or full.stat().st_size > MAX_BYTES:
-        return []
-    raw = full.read_bytes()
-    if b"\0" in raw[:8000]:
-        return []
-    rx = re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, names)) + r")(?![A-Za-z-])")
-    probs = []
-    for i, line in enumerate(raw.decode("utf-8", errors="replace").splitlines(), 1):
-        m = rx.search(line)
-        if m and re.search(r"\d", DATE_OR_YEAR.sub("", rx.sub("", line))):
-            probs.append(f"line {i} names the restricted dataset {m.group(1)} next to a number; numbers computed "
-                         "from restricted data never go in this repository (reword it if it's a false alarm)")
-            if len(probs) >= 5:
-                break
     return probs
 
 
@@ -291,30 +234,11 @@ def check(base, author, labels, body=None):
                 if prob:
                     err(new, f"a question {prob}")
 
-    # 3. Datasets: datasets/ holds only README.md and the two name lists (restricted.txt, no-ai.txt).
-    #    A name may be added freely; removing one loosens a guard, so it takes a rules vote (infra).
-    def at_base(path):
-        shown = subprocess.run(["git", "show", f"{base}:{path}"], cwd=ROOT, capture_output=True, text=True)
-        return shown.stdout if shown.returncode == 0 else ""
-
-    def now(path):
-        return (ROOT / path).read_text(encoding="utf-8", errors="replace") if (ROOT / path).is_file() else ""
-
-    base_lists = {p: at_base(p) for p in DATASET_LISTS}
-    for st, old, new in ch:
-        if st != "D" and new.startswith("datasets/") and new not in ("datasets/README.md",) + DATASET_LISTS:
-            err(new, "datasets/ holds only README.md, restricted.txt and no-ai.txt; the repository never holds "
-                     "data or per-dataset notes")
-        for lst in DATASET_LISTS:
-            if st in "DR" and old == lst:
-                err(old, "this dataset list is never removed or renamed")
-    for lst in DATASET_LISTS:
-        if lst in touched:
-            gone = restricted_list(base_lists[lst]) - restricted_list(now(lst))
-            if gone and "infra" not in labels:
-                err(lst, f"removing {', '.join(sorted(gone))} from {lst} is a rule change, "
-                         "which merges after a rules vote (see GOVERNANCE.md)")
-    base_list = base_lists[RESTRICTED]
+    # 3. Datasets: datasets/ holds only README.md and the list of flat bans, which is for people and agents to read.
+    #    No check acts on a dataset's name: following its agreement is up to whoever does the work.
+    for p in added_or_changed:
+        if p.startswith("datasets/") and p not in ("datasets/README.md", "datasets/restricted.txt"):
+            err(p, "datasets/ holds only README.md and restricted.txt; the repository never holds data or per-dataset notes")
     if "infra" not in labels:
         for p in touched:
             if p.startswith("datasets/"):
@@ -346,23 +270,13 @@ def check(base, author, labels, body=None):
     for p, m in manuscript_problems(base, ch, labels, author, body, warnings):
         err(p, m)
 
-    # 5. Data, restricted numbers and 6. secrets.
-    # Names on main's list and any this pull request adds: a pull request can't drop a name to slip a number in.
-    names = restricted_names(restricted_list(base_list) | restricted_list(
-        (ROOT / RESTRICTED).read_text(encoding="utf-8", errors="replace") if (ROOT / RESTRICTED).is_file() else ""))
-    no_ai = restricted_names(restricted_list(base_lists[NO_AI]) | restricted_list(now(NO_AI)))
-    by_ai = ai_written(base, body)
+    # 5. Data and 6. secrets.
     added = {new for st, _, new in ch if st == "A"}
     for p in added_or_changed:
         for prob in blank_problems(p, p in added):
             err(p, prob)
     for p in added_or_changed:  # no label or vote overrides these
-        for prob in data_problems(p) + restricted_problems(p, names):
-            err(p, prob)
-        if by_ai:
-            for prob in no_ai_problems(base, p, no_ai):
-                err(p, prob)
-        for prob in secret_problems(p):
+        for prob in data_problems(p) + secret_problems(p):
             err(p, prob)
     return errors, warnings
 

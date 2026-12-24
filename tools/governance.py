@@ -12,9 +12,8 @@ The rules are in GOVERNANCE.md. In short:
   publication (adding versions/ or status/ files) needs a yes from one
   contributor other than the author, with no timeout, so nobody releases alone;
 - rule changes (.github/, tools/, relay/, GOVERNANCE.md, AGENTS.md, README.md,
-  the licences, datasets/README.md, and taking a name off datasets/restricted.txt or datasets/no-ai.txt) are
-  voted on by contributors for 7 days and pass with at least 5 votes and more
-  yes than no.
+  the licences and datasets/README.md) are voted on by contributors for 7 days
+  and pass with at least 5 votes and more yes than no.
 The repository owner and bots never vote. A vote is a pull request review:
 "Approve" on the latest commit is a yes, and "Request changes" is a no.
 
@@ -41,8 +40,6 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-
-from commons import DATASET_LISTS, RESTRICTED, restricted_list
 
 API = "https://api.github.com"
 CONTEXT = "Contributor vote"
@@ -71,12 +68,11 @@ def is_rule_file(path):
     return path in RULE_FILES or path.startswith(RULE_DIRS)
 
 
-def requirements(files, author, restricted_removed=(), newcomer=False, new_manuscripts=(),
+def requirements(files, author, newcomer=False, new_manuscripts=(),
                  base_readmes=None, head_readmes=None):
     """What a pull request needs before it merges, from its changed files.
 
-    files: [{"status", "filename"}]; restricted_removed: names this pull request takes off
-    datasets/restricted.txt or datasets/no-ai.txt; newcomer: the author has nothing merged yet; new_manuscripts: manuscript
+    files: [{"status", "filename"}]; newcomer: the author has nothing merged yet; new_manuscripts: manuscript
     folders this pull request starts; base_readmes / head_readmes are accepted and unused (manuscripts have no
     owner). Returns (requirements, why): a sorted list of ("rules", ""), ("yes", "") and ("release", "");
     an empty list means it merges once the checks pass.
@@ -89,12 +85,6 @@ def requirements(files, author, restricted_removed=(), newcomer=False, new_manus
         m = MANUSCRIPT.match(path)
         if is_rule_file(path):
             reqs.add(("rules", "")); why.append(f"{path} is part of the rules or the machinery that runs them")
-        elif path in DATASET_LISTS:
-            if restricted_removed:
-                reqs.add(("rules", "")); why.append(f"it takes {', '.join(sorted(restricted_removed))} off a "
-                                                    "dataset list, which loosens a guard")
-        elif path.startswith("datasets/"):
-            reqs.add(("rules", "")); why.append(f"{path} sets what data may be shared")
         elif m and m.group(1) not in new_manuscripts:
             name, sub = m.groups()
             if status == "added" and sub.startswith(("versions/", "status/")):
@@ -252,11 +242,6 @@ def decide(api, number, now, dry=False, people_cache=None, out=print):
     owner = api.repo.split("/")[0]
     labels = {l["name"] for l in pr.get("labels", [])}
     files = api.pages(f"/repos/{{repo}}/pulls/{number}/files")
-    removed = set()
-    for lst in DATASET_LISTS:
-        if any(f["filename"] == lst for f in files):
-            removed |= (restricted_list(text_at(api, lst, pr["base"]["sha"]) or "")
-                        - restricted_list(text_at(api, lst, sha) or ""))
     if people_cache is None or "commits" not in people_cache:
         commits = api.pages("/repos/{repo}/commits?sha=" + (pr["base"]["ref"] or "main"))
         if people_cache is not None:
@@ -274,7 +259,7 @@ def decide(api, number, now, dry=False, people_cache=None, out=print):
             continue
         base_readmes[name] = before
         head_readmes[name] = text_at(api, f"manuscripts/{name}/README.md", sha) or ""
-    reqs, why = requirements(files, author, removed, newcomer, new_manuscripts, base_readmes, head_readmes)
+    reqs, why = requirements(files, author, newcomer, new_manuscripts, base_readmes, head_readmes)
     reviews = api.pages(f"/repos/{{repo}}/pulls/{number}/reviews")
     comments = api.pages(f"/repos/{{repo}}/issues/{number}/comments")
     approvals, objections = votes(reviews, author, owner, sha)

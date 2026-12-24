@@ -14,8 +14,8 @@ the manuscript.
 A file over 10 MB, a DOCX with macros or embedded files, a PDF with embedded
 files or scripts, a PDF whose text can't be read, or any other kind of
 attachment is refused; charts and pasted tables are fine. So is a review that
-names a restricted dataset next to a number, holds what looks like a secret, names no
-known manuscript, or gives an email that isn't valid: its issue is closed with the reason. Without GITHUB_TOKEN this does
+holds what looks like a secret, names no known manuscript, or gives an email that
+isn't valid: its issue is closed with the reason. Without GITHUB_TOKEN this does
 nothing.
 """
 import io
@@ -32,7 +32,7 @@ from html import unescape
 import build_manuscript
 import issue_forms
 import check_pr
-from commons import ROOT, restricted_names, today
+from commons import ROOT, today
 
 MAX_PER_RUN = 25
 MAX_CHARS = 40000
@@ -133,7 +133,6 @@ def pdf_text(raw):
 
 def take(reviews, day=None):
     """reviews: (issue number, GitHub login, form fields). Returns ({number: file written}, {number: reason held})."""
-    names = restricted_names()
     day = day or today().isoformat()
     written, held = {}, {}
     for number, login, form in reviews:
@@ -196,14 +195,14 @@ def take(reviews, day=None):
         path.write_text(head + "\n\n".join(x for x in (text, extracted, comments) if x).strip() + "\n",
                         encoding="utf-8")
         rel = path.relative_to(ROOT).as_posix()
-        restricted, secret = check_pr.restricted_problems(rel, names), check_pr.secret_problems(rel)
+        secret = check_pr.secret_problems(rel)
         body = text.replace("](ATTACHMENT)", f"]({original.name})") if kind else text
         path.write_text(head + body.strip() + "\n", encoding="utf-8")
-        if not (restricted or secret) and original:
+        if original and not secret:
             original.write_bytes(raw)
-        if restricted or secret:
+        if secret:
             path.unlink()
-            held[number] = "names a restricted dataset next to a number" if restricted else "looks like it holds a secret"
+            held[number] = "looks like it holds a secret"
             continue
         written[number] = rel
     return written, held

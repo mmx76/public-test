@@ -4,8 +4,8 @@ Question: {id}
 Written by: AI, human or mixed
 
 <!-- Write the plan before any analysis. This file locks when it merges; later changes go in a dated
-AMENDMENT-YYYY-MM-DD.md beside it. If you use a dataset whose results may not be shared and it isn't in
-datasets/restricted.txt, add it there in a pull request of its own. -->
+AMENDMENT-YYYY-MM-DD.md beside it. Check first that each dataset's agreement allows this analysis and sharing
+its results. -->
 
 ## 1. What the question means here
 

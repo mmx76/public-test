@@ -285,7 +285,6 @@ class ToolTests(unittest.TestCase):
                          "locked pre-registration")
 
     # datasets and data: the repository never holds data
-    LIST = "# restricted\nLBCC, Lifespan Brain Chart Consortium  # aggregate\nADNI\n"
 
     def test_no_data_folder(self):
         self.assertFails(self.pr({"data/rbc/thickness.tsv": "participant_id\tct\nsub-1\t2.5\n"}),
@@ -304,38 +303,26 @@ class ToolTests(unittest.TestCase):
         self.again()
         self.assertPasses(self.pr({"docs/assets/logo.png": png}, labels="infra"))
 
-    def test_number_next_to_restricted_dataset_fails_whatever_the_labels(self):
-        base = {"datasets/restricted.txt": self.LIST}
-        text = "In LBCC the effect was 0.42 (2026-12-18).\n"
-        self.assertFails(self.pr({"projects/ada/x/RESULT.md": text}, base_files=base), "restricted dataset LBCC")
-        self.again()
-        self.assertFails(self.pr({"projects/ada/x/RESULT.md": text}, base_files=base, labels="infra,data-reviewed"),
-                         "restricted dataset LBCC")
-        self.again()
-        long = "The Lifespan Brain Chart Consortium had 0.42.\n"
-        self.assertFails(self.pr({"projects/ada/x/RESULT.md": long}, base_files=base), "Lifespan Brain Chart Consortium")
+    def test_no_check_acts_on_a_datasets_name(self):
+        # following a dataset's agreement is up to whoever does the work; the list is only for reading
+        base = {"datasets/restricted.txt": "ELSA, English Longitudinal Study of Ageing\n"}
+        self.assertPasses(self.pr({"projects/ada/x/RESULTS.md": "In ELSA, 5.1% of 412 people were flagged.\n",
+                                   "projects/ada/x/clean.py": "elsa = read('ELSA wave 9')\n"}, base_files=base))
 
-    def test_naming_restricted_dataset_with_only_dates_passes(self):
-        base = {"datasets/restricted.txt": self.LIST}
-        self.assertPasses(self.pr({"projects/ada/x/PLAN.md": "Uses LBCC, checked 2026-12-18 and in 2025.\n"},
-                                  base_files=base))
+    def test_per_person_data_is_refused_for_any_dataset_whatever_the_labels(self):
+        for path, text, words in (("projects/ada/x/t.csv", "RID,volume\n1,2.5\n", "participant-level column"),
+                                  ("projects/ada/x/t.tsv", "v\n" + "1\n" * 501, "look like per-person data"),
+                                  ("projects/ada/x/ELSA.dta", "rows\n", "looks like a data file")):
+            self.assertFails(self.pr({path: text}, labels="infra"), words)
+            self.again()
 
-    def test_adding_a_restricted_name_passes_and_removing_one_needs_infra(self):
-        base = {"datasets/restricted.txt": self.LIST}
-        self.assertPasses(self.pr({"datasets/restricted.txt": self.LIST + "HRS\n"}, base_files=base))
-        self.again()
-        self.assertFails(self.pr({"datasets/restricted.txt": "LBCC\n"}, base_files=base), "removing ADNI")
-        self.again()
-        self.assertPasses(self.pr({"datasets/restricted.txt": "LBCC\n"}, base_files=base, labels="infra"))
-
-    def test_a_name_removed_in_the_same_pull_request_still_counts(self):
-        base = {"datasets/restricted.txt": self.LIST}
-        self.assertFails(self.pr({"datasets/restricted.txt": "LBCC\n", "projects/ada/x/R.md": "ADNI had 412.\n"},
-                                 base_files=base, labels="infra"), "restricted dataset ADNI")
-
-    def test_datasets_holds_only_the_list_and_its_readme(self):
+    def test_datasets_holds_only_its_readme_and_the_list(self):
         self.assertFails(self.pr({"datasets/rbc/2026-01-01.md": "---\naccess: public\n---\n"}),
-                         "holds only README.md, restricted.txt and no-ai.txt")
+                         "holds only README.md and restricted.txt")
+        self.again()
+        self.assertPasses(self.pr({"datasets/restricted.txt": "ELSA\n"}))
+        self.again()  # the retired list can go
+        self.assertPasses(self.pr({"datasets/no-ai.txt": None}, base_files={"datasets/no-ai.txt": "# old\n"}))
 
     # template blanks left in a new pre-registration or manuscript
     def test_unfilled_template_blanks_fail_with_what_to_fill_in(self):
@@ -347,39 +334,6 @@ class ToolTests(unittest.TestCase):
         self.again()
         self.assertPasses(self.pr({"projects/ada/P-0001-plan/PREREGISTRATION.md": "# Plan\n\nQuestion: P-0001\n"},
                                   base_files={"priorities/P-0001.md": "Q?\n"}))
-
-    # no-AI datasets: code naming them can't be AI-written
-    NO_AI = "# no AI\nHRS, Health and Retirement Study\nSHARE\n"
-
-    def test_ai_written_code_naming_a_no_ai_dataset_fails(self):
-        base = {"datasets/no-ai.txt": self.NO_AI}
-        code = {"projects/ada/P-0002-x/clean.py": "import pandas as pd\nhrs = pd.read_stata('HRS core.dta')\n"}
-        self.assertFails(self.pr(code, base_files=base), "forbid using AI tools")
-        self.again()
-        self.assertFails(self.pr(code, base_files=base, agent=False, body="Written by: mixed"), "forbid using AI tools")
-        self.again()
-        self.assertFails(self.pr({"projects/ada/P-0002-x/a.R": "d <- read_dta('Health and Retirement Study')\n"},
-                                 base_files=base, labels="infra"), "Health and Retirement Study")
-
-    def test_human_code_and_ai_plans_naming_a_no_ai_dataset_pass(self):
-        base = {"datasets/no-ai.txt": self.NO_AI}
-        code = {"projects/ada/P-0002-x/clean.py": "hrs = read('HRS core.dta')\n"}
-        self.assertPasses(self.pr(code, base_files=base, agent=False, body="Written by: human"))
-        self.again()
-        self.assertPasses(self.pr({"projects/ada/P-0002-x/PREREGISTRATION.md": "We will use HRS.\n"},
-                                  base_files=base))
-        self.again()
-        self.assertPasses(self.pr({"projects/ada/x/share.py": "share = 0.5\n"}, base_files=base))
-
-    def test_adding_a_no_ai_name_passes_and_removing_one_needs_infra(self):
-        base = {"datasets/no-ai.txt": self.NO_AI}
-        self.assertPasses(self.pr({"datasets/no-ai.txt": self.NO_AI + "ELSA\n"}, base_files=base))
-        self.again()
-        self.assertFails(self.pr({"datasets/no-ai.txt": "HRS\n"}, base_files=base), "is a rule change")
-        self.again()
-        self.assertFails(self.pr({"datasets/no-ai.txt": None}, base_files=base), "never removed or renamed")
-        self.again()
-        self.assertPasses(self.pr({"datasets/no-ai.txt": "HRS\n"}, base_files=base, labels="infra"))
 
     def test_locked_prereg_can_be_withdrawn_only_with_infra(self):
         lock = json.dumps({"projects/ada/P-0001-x/PREREGISTRATION.md": {"sha256": "x"}})
@@ -673,7 +627,6 @@ class ToolTests(unittest.TestCase):
     def test_review_form_import(self):
         for rel, text in self.MS.items():
             self.r.write(rel, text)
-        self.r.write("datasets/restricted.txt", "SECRETCOHORT\n")
         sys.path.insert(0, str(self.r.dir / "tools"))
         mods = ("commons", "build_manuscript", "check_pr", "import_reviews", "issue_forms", "votes")
         try:
@@ -686,7 +639,7 @@ class ToolTests(unittest.TestCase):
                 (11, "ada", ok),
                 (12, "lin", {**ok, "email": "not-an-email"}),
                 (13, "lin", {**ok, "manuscript": "nope"}),
-                (14, "lin", {**ok, "review": "SECRETCOHORT has 412 people."}),
+                (14, "lin", {**ok, "review": "Set " + "ghp_" + "a" * 36}),
                 (15, "lin", {**ok, "review": table}),
                 (16, "lin", {**ok, "review": "See https://github.com/user-attachments/files/9/data.csv"}),
                 (17, "lin", {**ok, "name": "Lin", "email": ""}),  # a name alone is fine
@@ -708,7 +661,7 @@ class ToolTests(unittest.TestCase):
         self.assertEqual(sorted(held.values()), [
             "has a name with < or >, or an email that isn't valid",
             "holds more than one file, or a file other than DOCX or PDF",
-            "names a restricted dataset next to a number", "names no known manuscript"])
+            "looks like it holds a secret", "names no known manuscript"])
         self.assertEqual(len(list((self.r.dir / f"{self.M}/reviews").glob("*.md"))), 4)
 
     def test_review_form_takes_docx_with_comments(self):

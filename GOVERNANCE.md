@@ -14,7 +14,7 @@ A vote is a pull request review: **Approve** on the latest commit is a yes (a ne
 1. **Everything else merges once the checks pass.** Your own work, other people's folders, questions, reviews, notes, the website's pages and any edit to a manuscript's text.
 2. **One yes.** Your very first change to the repository needs a yes from one contributor other than you, or 7 days with no objection. That's the only guard on posting; a new manuscript needs nothing more.
 3. **A release needs a second person.** Releasing a version (`versions/vN.md`) or recording a preprint or publication (`status/`) needs a yes from one contributor other than you. There is no timeout, so nobody releases alone.
-4. **Rule changes take a vote.** Changes to `.github/` (workflows, templates, settings notes), `tools/` (the checks, the vote counter and the other actions), `relay/`, this file, `README.md`, `AGENTS.md`, the licences, `datasets/README.md`, and taking a name off either dataset list, `datasets/restricted.txt` or `datasets/no-ai.txt` (adding one merges once the checks pass). Contributors vote for 7 days, and the change passes with at least 5 votes and more yes than no. A passed vote adds the `infra` label, so the checks allow the files.
+4. **Rule changes take a vote.** Changes to `.github/` (workflows, templates, settings notes), `tools/` (the checks, the vote counter and the other actions), `relay/`, this file, `README.md`, `AGENTS.md`, the licences and `datasets/README.md`. Contributors vote for 7 days, and the change passes with at least 5 votes and more yes than no. A passed vote adds the `infra` label, so the checks allow the files.
 5. **Anyone can undo.** Comment `/revert` on any merged pull request. A branch that undoes it appears, with a link that opens the undo as a pull request, and it goes through these same rules.
 
 ## Authorship
@@ -23,10 +23,8 @@ Authorship is optional; research is its own reward. Living drafts have no owner 
 
 ## What no vote can change
 
-- The data guard. The repository never holds data: the checks refuse data files, per-person tables, binaries and numbers next to a restricted dataset's name whatever the labels, so no vote can let data in.
+- The data guard. The repository never holds data: the checks refuse data files, per-person tables and binaries whatever the labels, so no vote can let data in.
 - The secrets check, and the checks running `main`'s own copy of the rules, so a pull request can't change the rules it is judged by.
-- A pull request that takes a name off a dataset list is still checked against it, so nothing can slip in while the name comes off.
-- The no-AI guard: an AI-written pull request may not add code that names a dataset on `datasets/no-ai.txt`, whatever the labels.
 - Anyone's own data terms and licences (`LICENSES.md`).
 
 ## What the checks do
@@ -34,8 +32,8 @@ Authorship is optional; research is its own reward. Living drafts have no owner 
 Every pull request runs the same checks, taken from `main` so a pull request can't change the rules it is judged by:
 
 - **Rule files:** `.github/`, `tools/`, `relay/`, `README.md`, `GOVERNANCE.md`, `AGENTS.md`, the licences and `datasets/README.md` need the `infra` label, which a passed rules vote adds. Your own work goes in `projects/<your-github-name>/`.
-- **Data:** data files, per-person tables and binaries are refused everywhere (pictures only in `docs/assets/` and a manuscript's `figures/`), and so is a line that names a dataset on the restricted list next to a number. No label or vote turns this off.
-- **No-AI datasets:** a pull request written by AI (it says "Written by: AI" or "mixed", or its commits are marked as made with an AI tool) may not add code that names a dataset on `datasets/no-ai.txt`, whose terms forbid AI tools.
+- **Data:** data files, per-person tables and binaries are refused everywhere (pictures only in `docs/assets/` and a manuscript's `figures/`). No label or vote turns this off.
+- **Dataset agreements:** not checked. Contributors, people and agents alike, are responsible for following them ([`datasets/README.md`](datasets/README.md)).
 - **Secrets:** keys, tokens and credential files are refused.
 - **Pre-registrations:** a `PREREGISTRATION.md` is locked on merge, and changes go in a dated amendment. Git history shows whether it came before the work.
 - **Manuscripts:** [`manuscripts/P-NNNN-<name>/`](manuscripts/README.md) belongs to its question. Its text is `manuscript.md` or `manuscript.qmd`; reviews, notes and versions are only added.

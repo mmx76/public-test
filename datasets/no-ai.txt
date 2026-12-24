@@ -1,10 +1,1 @@
-# No-AI datasets: their terms forbid using AI tools with the data. One per line, the names and short
-# names it goes by in text, separated by commas.
-# The checks refuse an AI-written pull request ("Written by: AI" or "mixed", or a commit marked as made
-# with an AI tool) that adds code naming one of these. Agents never touch these datasets (AGENTS.md).
-# Adding a name merges once the checks pass; removing one is a rule change and takes a vote (GOVERNANCE.md).
-ABCD, Adolescent Brain Cognitive Development
-ADNI, Alzheimer's Disease Neuroimaging Initiative
-ELSA, English Longitudinal Study of Ageing
-HRS, Health and Retirement Study
-SHARE, Survey of Health, Ageing and Retirement in Europe
+# No longer used. See restricted.txt for flat bans, and README.md for the rule.

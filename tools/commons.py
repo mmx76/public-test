@@ -45,34 +45,6 @@ def readme_priorities(text):
 
 
 # Commit trailers that mark a commit as made with an AI tool (provenance).
-AI_TRAILER = re.compile(
-    r"^(co-authored-by:.*\b(claude|anthropic|copilot|openai|chatgpt|gpt|codex|gemini|cursor|devin|aider|"
-    r"sweep|codegen)\b|.*generated with \[?(claude|codex|copilot|cursor|aider))",
-    re.I | re.M)
-
-RESTRICTED = "datasets/restricted.txt"
-NO_AI = "datasets/no-ai.txt"  # same format; datasets whose terms forbid AI tools
-DATASET_LISTS = (RESTRICTED, NO_AI)
-
-
-def restricted_list(text):
-    """Names and short names from datasets/restricted.txt, one dataset per line, comma-separated."""
-    names = set()
-    for line in (text or "").splitlines():
-        line = line.split("#", 1)[0]
-        names |= {n.strip() for n in line.split(",") if len(n.strip()) >= 3}
-    return names
-
-
-def restricted_names(text=None):
-    """Restricted dataset names, longest first (from the working tree when no text is given)."""
-    if text is None:
-        p = ROOT / RESTRICTED
-        text = p.read_text(encoding="utf-8", errors="replace") if p.is_file() else ""
-    names = restricted_list(text) if isinstance(text, str) else set(text)
-    return sorted(names, key=len, reverse=True)
-
-
 def today():
     return dt.datetime.now(dt.timezone.utc).date()
 

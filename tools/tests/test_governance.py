@@ -68,7 +68,7 @@ class FakeApi:
         if "/contents/" in path:
             name, ref = path.split("/contents/")[1].split("?ref=")
             name = name.replace("%2F", "/")
-            if name.startswith("manuscripts/") or name in ("datasets/restricted.txt", "datasets/no-ai.txt"):
+            if name.startswith("manuscripts/"):
                 text = (self.base if ref == BASE else self.head).get(name)
                 if text is None:
                     raise urllib.error.HTTPError(path, 404, "Not Found", {}, None)
@@ -117,7 +117,7 @@ class Requirements(unittest.TestCase):
 
     def test_rule_files_and_the_machinery_need_a_rules_vote(self):
         for path in ("README.md", "GOVERNANCE.md", "AGENTS.md", "LICENSE", ".github/workflows/x.yml",
-                     "tools/build_manuscript.py", "relay/idea-box/worker.js", "datasets/README.md", "datasets/x/a.md"):
+                     "tools/build_manuscript.py", "relay/idea-box/worker.js", "datasets/README.md"):
             self.assertEqual(g.requirements([{"status": "modified", "filename": path}], "ada")[0], [("rules", "")], path)
 
     def test_manuscripts_have_no_owner(self):
@@ -197,21 +197,9 @@ class Decisions(unittest.TestCase):
         self.assertEqual(granted, [{"labels": ["infra"]}])
         self.assertFalse(api.did("PUT", "/pulls/1/merge"))
 
-    def test_adding_a_restricted_name_merges_but_removing_one_is_a_rule_change(self):
-        files = [("modified", "datasets/restricted.txt")]
-        base = {"datasets/restricted.txt": "ADNI\nABCD\n"}
-        self.assertTrue(run(FakeApi(files, base=base, head={"datasets/restricted.txt": "ADNI\nABCD\nHRS\n"}))["passed"])
-        res = run(FakeApi(files, base=base, head={"datasets/restricted.txt": "ADNI\n"}))
-        self.assertFalse(res["passed"])
-        self.assertIn("rule change", res["reason"])
-
-    def test_removing_a_no_ai_name_is_a_rule_change(self):
-        files = [("modified", "datasets/no-ai.txt")]
-        base = {"datasets/no-ai.txt": "HRS\nSHARE\n"}
-        self.assertTrue(run(FakeApi(files, base=base, head={"datasets/no-ai.txt": "HRS\nSHARE\nELSA\n"}))["passed"])
-        res = run(FakeApi(files, base=base, head={"datasets/no-ai.txt": "HRS\n"}))
-        self.assertFalse(res["passed"])
-        self.assertIn("rule change", res["reason"])
+    def test_the_list_of_flat_bans_is_open_to_anyone(self):
+        self.assertTrue(run(FakeApi([("modified", "datasets/restricted.txt")]))["passed"])
+        self.assertFalse(run(FakeApi([("modified", "datasets/README.md")]))["passed"])
 
     def test_draft_never_merges(self):
         self.assertFalse(run(FakeApi([("added", "projects/ada/a.py")], draft=True))["passed"])

@@ -1,13 +1,15 @@
-# Restricted datasets: one per line, the names and short names it goes by in text, separated by commas.
-# The checks refuse any line elsewhere in the repository that names one of these next to a number.
-# Adding a name merges once the checks pass; removing one is a rule change and takes a vote (GOVERNANCE.md).
-A4 study, LEARN study
-ABCD
-ADNI
-AIBL
-ELSA, English Longitudinal Study of Ageing
+# Datasets whose own terms flatly ban something, each with the exact line that does.
+# This list is for people and agents to read. No check acts on it, and it never adds to the terms.
+# For any dataset that isn't here, follow its agreement (README.md). Anyone may add or fix an entry.
+
 HRS, Health and Retirement Study
-LBCC, Lifespan Brain Chart Consortium
-NACC
-SHARE, Survey of Health, Ageing and Retirement in Europe
-UK Biobank, UKB
+#   Banned: any AI tool handling its data. Code written by AI is allowed if the AI never sees the data.
+#   "Currently, large language models (LLMs) and other AI tools may not be used to manage, process, or
+#   analyze data distributed by HRS"
+#   https://hrsdata.isr.umich.edu/data-products/ai-llm-use-policy (read 2026-12-24)
+
+ELSA, English Longitudinal Study of Ageing
+#   Banned: any online AI tool, even for work that only relates to the data, without written permission.
+#   "To abstain from using any Online Data Tools in connection with your use of the Data Collection(s),
+#   unless explicit written permission is granted by the Data Service Provider."
+#   https://ukdataservice.ac.uk/app/uploads/cd137-enduserlicence.pdf (read 2026-12-24)
