@@ -213,7 +213,8 @@
 <body>
 <nav class="ms"><p class="crumb"><a href="../../../">Scientific Commons</a> · pre-registration by mmx76</p>
 <p><b>P-0019:</b> How should brain charts be used in new studies?</p>
-<p class="tags"><span>Planned</span><span>locked 2026-12-23</span></p>
+<p class="tags"><span>Results posted</span><span>locked 2026-12-23</span></p>
+<p><a href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0019-brain-charts-new-studies/RESULTS.md">results by mmx76</a></p>
 <p class="meta"><a href="https://github.com/sci-commons/public-test/tree/main/projects/mmx76/P-0019-brain-charts-new-studies">All files on GitHub</a> · <a href="https://github.com/sci-commons/public-test/commits/main/projects/mmx76/P-0019-brain-charts-new-studies/PREREGISTRATION.md">history</a>. The plan locked when it merged; changes come as dated amendments below it.</p></nav>
 <h1
 id="pre-registration-how-should-brain-charts-be-used-in-new-studies">Pre-registration:
@@ -1378,6 +1379,228 @@ Bethlehem et al. and the 22q11.2 paper were read through automated
 summaries that quote them. Bradley and Freckleton were checked only
 through papers that cite them. No person has checked the
 references.</li>
+</ul>
+<h2 id="amendment-2026-12-23">Amendment, 2026-12-23</h2>
+<h1
+id="p-0019-amendment-23-december-2026-people-per-site-and-choices-the-plan-left-open">P-0019
+amendment, 23 December 2026: people per site, and choices the plan left
+open</h1>
+<p>Written by: AI (Claude, for the account that opens the pull
+request).</p>
+<p>This was written after the data were downloaded and before any rate,
+ratio or centile was computed for a test study. The hypotheses, the 7.5%
+line and the decision rules are unchanged. <strong>It was saved in a
+private repository on this date and couldn’t be posted here until
+later,</strong> because the person who opens the pull requests was away.
+So its date rests on that private record.</p>
+<h2 id="what-had-been-looked-at">What had been looked at</h2>
+<ul>
+<li><strong>OpenBHB:</strong> everything P-0008 had already used. This
+study’s own charts have been fitted to it.</li>
+<li><strong>Test studies:</strong> column names, ages, sex, sites,
+scanners, diagnoses, quality ratings, and whether every measure is
+present and above zero. No brain measure had been compared with a chart,
+a group or another measure.</li>
+<li><strong>Code:</strong> all of it was run on made-up people first.
+With a right chart it gave 5% false positives and a ratio of 0.89
+against a straight line, as in section 3 of the plan. With a wrong age
+slope (4% of the variation left to age) it gave 12% for groups and 34%
+for an outcome.</li>
+</ul>
+<h2 id="people-per-site">People per site</h2>
+<table>
+<thead>
+<tr>
+<th>Cohort</th>
+<th>Site</th>
+<th>People</th>
+<th>Ages</th>
+<th>Scanners</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BHRC</td>
+<td>BHRC-1</td>
+<td>155</td>
+<td>7 to 14</td>
+<td>1</td>
+</tr>
+<tr>
+<td>BHRC</td>
+<td>BHRC-2</td>
+<td>386</td>
+<td>7 to 14</td>
+<td>1</td>
+</tr>
+<tr>
+<td>CCNP</td>
+<td>Colornest</td>
+<td>177</td>
+<td>7 to 18</td>
+<td>1</td>
+</tr>
+<tr>
+<td>HBN</td>
+<td>CBIC</td>
+<td>540</td>
+<td>6 to 22</td>
+<td>1</td>
+</tr>
+<tr>
+<td>HBN</td>
+<td>RU</td>
+<td>452</td>
+<td>6 to 22</td>
+<td>1</td>
+</tr>
+<tr>
+<td>HBN</td>
+<td>SI</td>
+<td>250</td>
+<td>6 to 22</td>
+<td>1</td>
+</tr>
+<tr>
+<td>NKI</td>
+<td>NKI</td>
+<td>1,165</td>
+<td>6 to 86</td>
+<td>1</td>
+</tr>
+<tr>
+<td>PNC</td>
+<td>PNC</td>
+<td>1,439</td>
+<td>8 to 23</td>
+<td>1</td>
+</tr>
+<tr>
+<td>CNP</td>
+<td>CNP</td>
+<td>110</td>
+<td>21 to 50</td>
+<td>2 (90 and 20)</td>
+</tr>
+<tr>
+<td>DLBS</td>
+<td>DLBS</td>
+<td>462</td>
+<td>21 to 88</td>
+<td>1</td>
+</tr>
+<tr>
+<td>IDEAS</td>
+<td>IDEAS</td>
+<td>100</td>
+<td>under 20 to over 55</td>
+<td>2 (70 and 30)</td>
+</tr>
+</tbody>
+</table>
+<p>These are 5,236 people at 11 sites in the 8 planned cohorts. HBN’s
+CUNY site has 54 and is left out, as planned.</p>
+<p><strong>The OpenBHB chart</strong> rests on 3,738 people at 53 sites,
+aged 6 to 88. The 246 people at UCLA and at the Institute of Psychology
+in Beijing were left out. OpenBHB’s site codes run alphabetically within
+CoRR, and none of its public sites falls where Nathan Kline would, so
+none was left out for that reason.</p>
+<h2 id="what-turned-out-differently-from-the-plan">What turned out
+differently from the plan</h2>
+<ul>
+<li><strong>Schizophrenia:</strong> 30 people, not 50. The other 20 have
+the scan artifact that the plan excludes.</li>
+<li><strong>Left temporal lobe epilepsy:</strong> the plan says 122
+people. The current table lists 195 with surgery on the left temporal
+lobe, and 121 of them had hippocampal sclerosis. We take those 121 as
+the planned group, and show all 195 beside it.</li>
+<li><strong>IDEAS ages</strong> come in 5-year bands, so the middle of
+the band is used. The bands “less than 20” and “over 55” are read as
+17.5 and 57.5 years.</li>
+<li><strong>IDEAS scanners</strong> come from the scanner model listed
+with each scan on OpenNeuro. Signa Excite and Signa HDx count as one
+scanner that was upgraded.</li>
+<li><strong>RBC’s FreeSurfer version:</strong> the plan says 6.0.1, from
+the paper. Another record of these tables says 7.1.1, and the tables
+themselves don’t say. No result depends on it, but results “by
+FreeSurfer version” are given as “by study”.</li>
+<li><strong>Convergence:</strong> <em>gamlss2</em> stops after 20 steps
+unless told otherwise. P-0008’s code took the limit to be 100, so it
+never saw that some fits had stopped early. Here, any chart that reached
+20 steps was fitted again with more. For the two full charts affected,
+the average moved by less than 0.05 SD.</li>
+</ul>
+<h2 id="choices-the-plan-left-open">Choices the plan left open</h2>
+<p><strong>Sample</strong></p>
+<ul>
+<li><strong>Age range.</strong> People from 5.9 to 88 years are used,
+the full range of the OpenBHB chart’s own data. This is inside the range
+of the 2022 charts, so both charts score the same people.</li>
+<li><strong>Global measures.</strong> Mean thickness is weighted by
+area. Ventricles are FreeSurfer’s BrainSegVol minus
+BrainSegVolNotVent.</li>
+</ul>
+<p><strong>Made-up groups and outcomes</strong></p>
+<ul>
+<li><strong>Groups.</strong> People are drawn at random and ranked by a
+mix of age and chance, and the upper half are the “patients”. The mix is
+set at each site and size so that the average gap is half the site’s SD
+of age.</li>
+<li><strong>Small studies</strong> are drawn at random from the site,
+without replacement within a study.</li>
+<li><strong>Groups that differ in sex:</strong> the share of men is 30
+points higher in patients, with no age gap.</li>
+<li><strong>Ages half as spread out:</strong> patients are drawn with
+weights so that they are half an SD older and half as spread out. This
+is run at 50, 100 and 200 people, where the site has at least twice that
+many.</li>
+<li><strong>35 controls and 15 patients:</strong> drawn from the whole
+site with weights that favor older patients and younger controls.</li>
+</ul>
+<p><strong>Tests</strong></p>
+<ul>
+<li><strong>SDs of the measure (H3).</strong> One SD is the spread of
+the log measure at the site given age, sex and scanner, which is the
+unit the plan’s own simulations used. The ratio is also given in raw
+SDs.</li>
+<li><strong>Two scanners (CNP, IDEAS).</strong> The chart alone gets a
+scanner term, like the other models, so its test there is a linear model
+and not Welch’s. If a scanner has fewer than 5 controls in a study, the
+chart is adjusted to that scanner with the controls of both.</li>
+<li><strong>Dividing by the chart’s spread (section 7).</strong> The
+offset is divided by the chart’s spread for each person before the model
+is fitted.</li>
+<li><strong>Checking the chart first (section 7).</strong> The rate is
+taken among the studies and measures that pass the check.</li>
+<li><strong>Smaller OpenBHB charts</strong> use one random tenth,
+quarter and half of its people. Outside a small chart’s own ages, its
+end value is held.</li>
+<li><strong>Narrow and wide ages (section 7).</strong> Every site is run
+with all its ages, and again with only people aged 23 to 59. The wide
+sites are NKI and DLBS.</li>
+<li><strong>Which part of the chart is wrong (section 8).</strong>
+People are simulated from one chart at the real sites’ ages and scored
+with that chart after swapping in the other’s average, spread or
+shape.</li>
+<li><strong>The p-factor</strong> is run at every site where at least 80
+people have a score. Correlations are combined on Fisher’s z scale.</li>
+<li><strong>Random numbers</strong> use the seed 20261223, with a
+separate stream for each site and analysis.</li>
+</ul>
+<h2 id="added-later-the-same-day">Added later the same day</h2>
+<p>This was added after the main runs had started and before any of
+their output was read.</p>
+<ul>
+<li><strong>Four extra global measures at HBN.</strong> In RBC’s tables
+for HBN’s RU site, and in about 3% of CBIC’s, FreeSurfer’s summary
+volumes are twice the sum of their own parts, as if voxels had been
+counted and not mm3. The four measures that only the 2022 charts cover
+are built from those summaries, so they are left out for these scans.
+The cortical measures that the hypotheses use don’t come from those
+summaries.</li>
+<li><strong>The worst regions.</strong> We also report the worst of the
+101 measures and the worst five, because an average can hide regions
+that fail. This is a description, with no verdict.</li>
 </ul>
 </body>
 </html>
