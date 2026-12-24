@@ -1,0 +1,4 @@
+group	n	voxel_mm3_median	voxel_mm3_min	voxel_mm3_max	subcortical_over_parts_median	subcortical_over_parts_min	subcortical_over_parts_max	total_gray_over_rebuilt_median	total_gray_over_rebuilt_min	total_gray_over_rebuilt_max
+HBNsiteRU	471	0.5133	0.5091	0.5159	1.9752	1.9611	1.9972	1.2219	1.1361	1.2784
+affected, two other HBN sites	16	0.5131	0.5106	0.5143	1.9745	1.9681	1.9840	1.2200	1.2009	1.2603
+everyone else	3344	1.0005	0.9885	1.0093	1.0210	1.0037	1.0446	1.0032	0.9996	1.0115
