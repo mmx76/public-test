@@ -34,9 +34,9 @@ def holm(p):
 
 
 def scale_limits(d):
-    """The ratio of SD to average, for final values above zero on any scale. Near a floor both shrink together."""
+    """The ratio of SD to average, for final scores above zero. Near a floor both shrink together."""
     d = d.copy()
-    ok = (d.change == 0) & (d.log == 0) & (d.m1 > 0) & (d.m0 > 0)
+    ok = (d.kind == 'scale') & (d.change == 0) & (d.log == 0) & (d.m1 > 0) & (d.m0 > 0)
     with np.errstate(all='ignore'):
         d['fy'] = np.where(ok, d.y - np.log(d.m1 / d.m0), np.nan)
         d['fv'] = np.where(ok, d.v + d.s1 ** 2 / (d.n1 * d.m1 ** 2) + d.s0 ** 2 / (d.n0 * d.m0 ** 2), np.nan)
@@ -59,7 +59,7 @@ def table(d, names, studied):
                 same = c['lo'] > 0 if x['est'] > 0 else c['hi'] < 0
                 ceiling = x['est'] < 0 and A.pool(np.log(f.m1 / f.m0), f.fv - f.v)['est'] > 0     # scores went up and got closer together
                 r['limit'] = 'does not explain it' if same and not ceiling else 'could explain it'
-            for label, h in (('scales', g[g.kind == 'scale']), ('few_left', g[(g.done1 >= .9) & (g.done0 >= .9) & ((g.done1 - g.done0).abs() <= .05)])):
+            for label, h in (('scales', g[g.kind == 'scale']), ('few_left', g[A.few_left(g)])):
                 r['k_' + label], r['ratio_' + label] = len(h), np.exp(A.pool(h.y, h.v)['est']) if len(h) >= 3 else np.nan
         rows.append(r)
     t = pd.DataFrame(rows).reindex(columns=['name', 'studied', 'trials', 'people', 'ratio', 'lo', 'hi', 'p', 'tau', 'early', 'late', 'k_final',
@@ -86,7 +86,7 @@ def antipsychotics(d):
     out = {}
     for name, g in (('symptoms', d[(d.role == 'main') & (d.kind == 'scale')]), ('weight', d[d.role == 'weight'])):
         g = g[g['Antipsychotics']].sort_values(['nct', 'drug']).drop_duplicates('nct')
-        few = g[(g.done1 >= .9) & (g.done0 >= .9) & ((g.done1 - g.done0).abs() <= .05)]
+        few = g[A.few_left(g)]
         for label, h in ((name, g), (name + ', few people left early', few)):
             r = dict(trials=len(h), people=int((h.n1 + h.n0).sum()))
             if len(h) >= MIN_ESTIMATE:

@@ -1,5 +1,5 @@
 """Checks of the word rules on made-up group titles. Usage: python test_names.py"""
-from names import assign, clean, is_change, is_log, is_weight, outcome_kind, pick_values, trial_drugs
+from names import assign, clean, extra_drug, is_change, is_log, is_weight, off_treatment, outcome_kind, pick_values, treated_for, trial_drugs
 
 
 def study(names, mesh=()):
@@ -68,4 +68,28 @@ assert pick_values(c('SBP Week 12', 'DBP Week 12')) is None and pick_values(c('W
 assert pick_values(c('Week 12', 'Week 4')) == 0 and pick_values(c('Day 28', 'Week 2', 'Month 3')) == 2
 assert pick_values(c('Baseline', 'Change from Baseline to Week 6', 'Change from Baseline to Week 12')) == 2
 assert pick_values(c('Week 4', 'End of treatment')) == 1
+# rules added after reading the first and second 100 choices
+assert pick_values(c('Baseline (day 0, visit 1)', '21-28 days follow-up')) is None and pick_values(c('Baseline (Day -7)', 'Day 14')) == 1
+assert pick_values(c('Week 2', 'Week 12'), 14) == 0 and pick_values(c('Week 2', 'Week 12'), 84) == 1 and pick_values(c('Week 2', 'Week 12')) == 1
+assert off_treatment(dict(o('Pain at baseline', 'score'))) and off_treatment(dict(o('Pain score', 'score'), timeFrame='Baseline'))
+assert not off_treatment(dict(o('Change from baseline in pain', 'score'), timeFrame='Baseline, week 12')) and not off_treatment(dict(o('Pain', 'score'), timeFrame='Baseline, week 12'))
+assert off_treatment(o('Change in pain at 4 weeks after discontinuation of therapy', 'score'))
+assert treated_for(['Drugone 5 mg daily for 12 weeks']) == 84 and treated_for(['5 mg for 2 weeks and 10 mg for 10 weeks']) == 84
+assert treated_for(['One infusion over 5 days']) is None and treated_for(['5 mg for 7 days, then 10 mg']) is None and treated_for(['Up to 8 sprays in any 24 hour period']) is None
+brand = trial_drugs({'protocolSection': {'armsInterventionsModule': {'interventions': [{'type': 'DRUG', 'name': 'Norco', 'otherNames': ['hydrocodone/acetaminophen']}]}},
+                     'derivedSection': {'interventionBrowseModule': {'meshes': [{'term': 'Hydrocodone'}, {'term': 'Acetaminophen'}]}}})
+assert list(brand) == ['acetaminophen + hydrocodone']
+assert treated_for(['Drugone tablet daily from Days 1-21']) == 21 and treated_for(['6 mg/kg infusion every 4 weeks during the 24-week treatment period']) == 198
+assert off_treatment(dict(o('Movement score at Day 0', 'score'), timeFrame='Day 0')) and off_treatment(dict(o('Change in pain', 'score'), timeFrame='6 weeks post-treatment'))
+known = {'metformin', 'sitagliptin', 'aspirin', 'epinephrine', 'insulin'}
+more = lambda titles, texts=('',), placebo='Placebo', drug='aspirin': extra_drug(list(titles), list(texts), placebo, drug, {drug}, known)
+assert more(['Aspirin', 'Aspirin and NAC']) and not more(['Aspirin 5 mg', 'Aspirin 10 mg + Placebo']) and not more(['Aspirin + Insulin'], placebo='Placebo + Insulin')
+assert extra_drug(['Sitagliptin-Metformin', 'Metformin'], [''], 'Placebo', 'metformin', {'metformin', 'sitagliptin-metformin'}, known)
+assert more(['Test'], ['900 mg of omega-3 fatty acids and 100 mg of aspirin']) and more(['Test'], ['aspirin 5 mg and epinephrine 1 mg']) and not more(['Test'], ['aspirin tablets, once daily'])
+assert case(['Drugone', 'Drugtwo'], ['Drugone (IV)', 'Drugone (IV) Placebo', 'Drugtwo Placebo']) is None
+assert case(['Drugone'], ['Placebo', 'Drugone', 'Drugone in healthy volunteers']) == ('0', {'drugone': ['1']})
+for t, u in [('Leak point pressure', 'cmH2O'), ('Time to pain relief', 'hours'), ('LDL cholesterol to endpoint', 'percent change'), ('Birthweight', 'grams'), ('Monocytes at end of treatment', '10^9/L'), ('Peak oxygen consumption', 'mL/kg/min'), ('HOMA-IR', 'scores')]:
+    assert outcome_kind(o(t, u)) == 'physical', t
+for t, u in [('Opioid consumption', 'mL'), ('Number of micturitions', 'number of micturitions per 24 hours'), ('Dose intensity', 'mg/cycle'), ('Bleeding', 'days'), ('Pain', 'percentage of days'), ('Symptom-free days', 'proportion of days'), ('Headache days', 'days per month'), ('Migraine attacks to endpoint', 'attacks')]:
+    assert outcome_kind(o(t, u)) == 'other', t
 print('all word rules pass')

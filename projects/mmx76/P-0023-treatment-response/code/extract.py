@@ -2,10 +2,10 @@
   python extract.py words  trials.jsonl joins.csv choices.csv    picks groups and outcomes; writes no average or SD
   python extract.py sample choices.csv check.csv [round]         100 random choices, and all on weight, to check by reading
   python extract.py values trials.jsonl choices.csv rows.csv     reads the numbers for those choices
-joins.csv has the columns name,use and lists drug names that mean the same drug. It starts empty, is filled
+joins.csv has the columns name,use and lists drug names that mean the same drug. It started empty, was filled
 in from the names in choices.csv, and must be committed, with `words` run again, before the last step."""
 import collections, csv, json, math, os, random, re, sys
-from names import assign, is_change, is_log, is_weight, outcome_kind, pick_values, trial_drugs
+from names import assign, extra_drug, is_change, is_log, is_weight, off_treatment, outcome_kind, pick_values, too_late, treated_for, trial_drugs
 
 MIN_ARM = 10
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'classes.csv')) as f:
@@ -33,6 +33,8 @@ def present(o, c, ids):
 
 def words(src, joins, out):
     use = {r['name']: r['use'] for r in csv.DictReader(open(joins))}
+    known = {m['term'].lower() for s in records(src) for m in s.get('derivedSection', {}).get('interventionBrowseModule', {}).get('meshes', [])}
+    known = {t for t in known if re.fullmatch(r'[a-z]{6,}', t)}
     why, n = collections.Counter(), 0
     with open(out, 'w', newline='') as f:
         w = csv.writer(f)
@@ -40,7 +42,8 @@ def words(src, joins, out):
         for s in records(src):
             p = s['protocolSection']
             ident = p['identificationModule']
-            if OUT.search(' '.join([ident.get('briefTitle', ''), ident.get('officialTitle', '')])):
+            about = ' '.join([ident.get('briefTitle', ''), ident.get('officialTitle', '')])
+            if OUT.search(about):
                 why['trials left out: cluster, crossover or withdrawal design'] += 1
                 continue
             drugs, done, reasons = trial_drugs(s, use), set(), collections.Counter()
@@ -55,22 +58,32 @@ def words(src, joins, out):
                 if o.get('paramType') != 'MEAN' or o.get('dispersionType') != 'Standard Deviation' or re.search(r'adjusted|least.squares|\bls\b', o.get('title', ''), re.I):
                     reasons['no plain average with an SD'] += 1
                     continue
-                c = pick_values(o)
+                if off_treatment(o):
+                    reasons['measured only at the start, or after treatment'] += 1
+                    continue
+                a, reason = assign(o.get('groups', []), drugs)
+                name = {g['id']: g.get('title', '') for g in o.get('groups', [])}
+                text = {g['id']: g.get('description', '') for g in o.get('groups', [])}
+                length = treated_for([text[x] for x in [a[0]] + [y for v in a[1].values() for y in v]]) if a else None
+                c = pick_values(o, length)
+                if c is not None and too_late(o, c, length):
+                    reasons['measured only at the start, or after treatment'] += 1
+                    continue
                 if c is None:
                     reasons['several sets of values that are not time points'] += 1
                     continue
-                a, reason = assign(o.get('groups', []), drugs)
                 if not a:
                     reasons[reason] += 1
                     continue
-                name = {g['id']: g.get('title', '') for g in o['groups']}
-                text = {g['id']: g.get('description', '') for g in o['groups']}
                 for drug, arms in a[1].items():
                     if not present(o, c, [a[0]] + arms):
                         continue
+                    if extra_drug([name[x] for x in arms], [text[x] for x in arms], name[a[0]] + ' . ' + text[a[0]], drug, drugs[drug], known):
+                        reasons['a group may have got another drug too'] += 1
+                        continue
                     roles = ['main'] if o['type'] != 'OTHER_PRE_SPECIFIED' else []       # the first usable outcome
                     ct = o['classes'][c].get('title', '')
-                    if ANTIPSYCHOTIC.search(drug) and ' + ' not in drug and is_weight(o) and is_change(o, ct) and not re.search('anorexia', conds, re.I):
+                    if ANTIPSYCHOTIC.search(drug) and ' + ' not in drug and is_weight(o) and is_change(o, ct) and not re.search('anorexia', conds + about, re.I):
                         roles.append('weight')                                          # and, for antipsychotics, the first on weight change
                     for role in roles:
                         if (role, drug) in done:
@@ -79,7 +92,7 @@ def words(src, joins, out):
                         w.writerow([role, ident['nctId'], posted, area(s), conds, drug, i, c, o['type'], o.get('title', ''), o.get('unitOfMeasure', ''),
                                     o.get('timeFrame', ''), ct, len(o['classes']), outcome_kind(o), int(is_change(o, ct)), int(is_log(o)),
                                     a[0], '|'.join(arms), name[a[0]], '|'.join(name[x].replace('|', ' ') for x in arms),
-                                    text[a[0]], '|'.join(text[x] for x in arms), o.get('description', '')])
+                                    text[a[0]], '|'.join(text[x] for x in arms), re.sub(r'\d+\.\d+', '#', o.get('description', ''))])       # a few descriptions quote results
                         n += 1
             if not any(role == 'main' for role, _ in done):
                 why['trials left out: ' + (reasons.most_common(1)[0][0] if reasons else 'no outcome')] += 1
