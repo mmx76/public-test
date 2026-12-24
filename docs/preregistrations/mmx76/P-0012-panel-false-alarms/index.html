@@ -214,6 +214,7 @@
 <nav class="ms"><p class="crumb"><a href="../../../">Scientific Commons</a> · pre-registration by mmx76</p>
 <p><b>P-0012:</b> After a panel of tests, how do we synthesize multiple red flags?</p>
 <p class="tags"><span>In progress</span><span>locked 2026-12-23</span></p>
+<p><a href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0012-panel-false-alarms/RESULTS.md">results by mmx76</a></p>
 <p>Manuscripts: <a href="../../../manuscripts/P-0016-update-transferred-reference-intervals/">P-0016-update-transferred-reference-intervals</a></p>
 <p class="meta"><a href="https://github.com/sci-commons/public-test/tree/main/projects/mmx76/P-0012-panel-false-alarms">All files on GitHub</a> · <a href="https://github.com/sci-commons/public-test/commits/main/projects/mmx76/P-0012-panel-false-alarms/PREREGISTRATION.md">history</a>. The plan locked when it merged; changes come as dated amendments below it.</p></nav>
 <h1
@@ -1233,5 +1234,114 @@ and prediction regions for setting multivariate reference regions in
 laboratory medicine. <em>Statistical Methods in Medical Research</em>
 29(12):3569-3585, doi 10.1177/0962280220933910.</li>
 </ul>
+<h2 id="amendment-2026-12-23">Amendment, 2026-12-23</h2>
+<h1
+id="p-0012-amendment-23-december-2026-counts-and-details-the-plan-left-open">P-0012
+amendment, 23 December 2026: counts, and details the plan left open</h1>
+<p>Written by: AI (Claude, for the account that opens the pull
+request).</p>
+<p>Written after the NHANES and OpenBHB files were downloaded, and
+before any chart was fitted or any flag was counted. The hypotheses,
+methods and decision rules are unchanged.</p>
+<h2 id="what-had-been-looked-at">What had been looked at</h2>
+<ul>
+<li><strong>NHANES:</strong> the number of people by round, sex and
+test, the number of sampling units, the gaps between recorded values,
+and how many values are zero.</li>
+<li><strong>OpenBHB:</strong> the number of people and sites, and the
+gaps between recorded values.</li>
+<li>No chart, false alarm rate or correlation had been computed. All
+scripts had been run from start to finish on made-up people only.</li>
+</ul>
+<h2 id="counts">Counts</h2>
+<table>
+<thead>
+<tr>
+<th>Survey round</th>
+<th>Healthy people with all 19 results</th>
+<th>Sampling units</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2013-2014</td>
+<td>3,018</td>
+<td>30</td>
+</tr>
+<tr>
+<td>2015-2016</td>
+<td>2,782</td>
+<td>30</td>
+</tr>
+<tr>
+<td>2017-2018</td>
+<td>2,489</td>
+<td>30</td>
+</tr>
+<tr>
+<td>2021-2023</td>
+<td>2,256</td>
+<td>30</td>
+</tr>
+</tbody>
+</table>
+<p>OpenBHB has 3,984 people at 64 sites, the same files that P-0008
+used. Its age rule then leaves 3,882.</p>
+<h2 id="details-the-plan-left-open">Details the plan left open</h2>
+<p><strong>Charts</strong></p>
+<ul>
+<li><strong>Blood charts</strong> have sex, round and a smooth age curve
+for each sex in the location and the scale, and constant skewness and
+tail weight. The held-out round gets the average of the other three
+rounds’ levels and spreads, on the log scale. Weights average 1 in each
+round.</li>
+<li><strong>The typical difference between rounds</strong> is learned
+from the three rounds in the chart. Each test’s three levels are divided
+by that test’s spread between people, and the variance is pooled over
+the 19 tests. The log spreads are pooled the same way.</li>
+<li><strong>GG charts</strong> are fitted for both panels and used on
+healthy people only.</li>
+<li><strong>Recorded steps.</strong> The step is the most common gap
+between a test’s recorded values in that round. For brain measures it is
+0.001 mm, 1 mm² and 1 mm³. Eleven people in 2015-2016 have a total
+bilirubin recorded as zero, which a chart can’t take. They count as half
+a step, 0.05 mg/dL.</li>
+</ul>
+<p><strong>Correlations</strong></p>
+<ul>
+<li><strong>The reference table</strong> uses the z-scores of the people
+each chart was built from, with their own site’s or round’s level and
+spread counted. That gives five brain tables and four blood tables, and
+each site uses the one that it had no part in.</li>
+<li><strong>For H3 and for sharing,</strong> the five brain tables are
+averaged.</li>
+<li><strong>H3 has 408 candidate panels,</strong> two for each measure.
+The 51 with the lowest share and the 51 with the highest are taken from
+all of them. The same panel can turn up more than once. The main result
+keeps the repeats, and a check counts each panel once.</li>
+</ul>
+<p><strong>Drawing people</strong></p>
+<ul>
+<li><strong>All methods share the same draws</strong> of local people
+and of people to score.</li>
+<li><strong>H1’s interval</strong> uses the people who were drawn to be
+scored. They are drawn in proportion to their survey weights, so each
+draw counts once. As a check, everyone else in the round is also scored
+with the same local people.</li>
+<li><strong>The range over single sets of local people</strong> comes
+from a beta-binomial fit to the counts among 20 scored people, as in
+P-0008. A plain range would mix in the luck of who was scored.</li>
+<li><strong>Several tests off</strong> means 1, 3 or 2 of the 19 blood
+tests, and 1, 3 or 20 of the 204 brain measures (2 and 20 are 10%). They
+are chosen at random, each pushed 3 SD up or down.</li>
+<li><strong>One side only:</strong> the borrowed cutoff is worked out
+for the largest z-score on that side.</li>
+</ul>
+<p><strong>Speed.</strong> The site adjustment is run for many draws at
+once (<code>code/batch.py</code>). On made-up sites it gives exactly the
+rates of the code that was locked with the plan
+(<code>code/test_real.py</code>).</p>
+<p><strong>The simulations</strong> are repeated with one new seed,
+17436536744048729283, drawn and logged before use.</p>
 </body>
 </html>
