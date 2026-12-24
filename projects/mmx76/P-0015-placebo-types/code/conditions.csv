@@ -1,0 +1,38 @@
+condition,words,level,measure,measure_words,not_words,better
+migraine,migraine,felt,migraine or headache days,(migraine|headache)[\s\-]*(headache )?days,acute medication|medication days|responder|cumulative|free,-1
+osteoarthritis,osteoarthr|knee pain,felt,pain,\bpain\b,rescue|responder|interference|catastroph|threshold|neuropath|global|stiffness|modulation|evoked|mechanical|movement|koos|hoos|sf-?36|bodily|relief|component|composite,-1
+psoriatic arthritis,psoriatic arthr,felt,disability (HAQ),\bhaq|health assessment questionnaire,responder,-1
+psoriatic arthritis,psoriatic arthr,measured,C-reactive protein,crp\b|c[\s\-]?reactive,das|disease activity|basdai|asdas,-1
+psoriatic arthritis,psoriatic arthr,rated,swollen joints,swollen,das|index,-1
+spondyloarthritis,spondyl(?!olis)|sacroiliitis,felt,daily function (BASFI),basfi|bath ankylosing spondylitis functional,responder,-1
+spondyloarthritis,spondyl(?!olis)|sacroiliitis,measured,C-reactive protein,crp\b|c[\s\-]?reactive,das|disease activity|basdai|asdas,-1
+rheumatoid arthritis,rheumatoid,felt,disability (HAQ),\bhaq|health assessment questionnaire,responder,-1
+rheumatoid arthritis,rheumatoid,measured,C-reactive protein,crp\b|c[\s\-]?reactive,das|disease activity|sdai|cdai|acr,-1
+rheumatoid arthritis,rheumatoid,rated,swollen joints,swollen,das|index,-1
+psoriasis,psoriasis,felt,skin quality of life (DLQI),dlqi|dermatology life quality,responder|children,-1
+psoriasis,psoriasis,rated,skin score (PASI),\bpasi\b|psoriasis area,responder,-1
+eczema,atopic derm|eczema,felt,itch,itch|prurit,sleep|responder|quality|rash|investigator,-1
+eczema,atopic derm|eczema,rated,skin score (EASI),\beasi\b|eczema area,responder,-1
+urticaria,urticaria,felt,itch,itch|prurit,sleep|responder|quality|rash|investigator,-1
+asthma,asthma,felt,asthma control (ACQ),\bacq|asthma control questionnaire,responder,-1
+asthma,asthma,measured,lung function (FEV1),fev|forced expiratory volume,fvc|ratio|area under|auc|post[\s\-]?dose|peak,1
+COPD,copd|chronic obstructive|emphysema,felt,breathing quality of life (SGRQ),sgrq|st\.? george,responder,-1
+COPD,copd|chronic obstructive|emphysema,measured,lung function (FEV1),fev|forced expiratory volume,fvc|ratio|area under|auc|post[\s\-]?dose|peak,1
+nasal polyps and sinusitis,polyp(?!osis coli)|sinusitis|rhinosinusitis,felt,nasal symptoms,nasal (congestion|symptom)|snot|sino-?nasal|congestion,polyp score|ct |responder|peak,-1
+hay fever,rhinitis|hay ?fever|conjunctivitis|allerg,felt,nasal symptoms,nasal symptom|tnss|nasal congestion,peak|responder|quality|exposure|challenge|provocation,-1
+lupus,lupus,felt,fatigue (FACIT),facit,responder,1
+type 2 diabetes,type 2|type ii|type-2|t2d|diabetes mellitus,measured,blood sugar (HbA1c),hba ?1c|a1c|glycated h|glycosylated h,responder,-1
+cholesterol,cholester|lipid(a|em)|dyslipid,measured,LDL cholesterol,\bldl|low[\s\-]density,ratio|oxid|size|particle|apo|hdl,-1
+high blood pressure,^(?!.*(pulmon|portal|ocular|intracran)).*(hypertension|high blood pressure),measured,systolic blood pressure,systolic|\bsbp\b,orthostat|standing|pulmonary|combined,-1
+osteoporosis,osteopor|bone loss|osteopenia,measured,bone density of the spine,(lumbar|spine).*(bmd|bone mineral density|bone density)|(bmd|bone mineral density|bone density).*(lumbar|spine),trabecular,1
+obesity,obes|overweight,measured,body weight,body weight|weight loss|(change|reduction) in weight|\bweight\b,waist|quality|iwqol|birth|related|symptom|satisf|self-|press|strength|lift,-1
+depression,depressi(?!ve episode of bipolar),felt,own score of depression,\bbdi|beck depression|qids-?sr|quick inventory.*self|phq-?9|patient health questionnaire|self[\s\-]rat|hads,responder|remission|item|clinician|anxiety|hads-?a,-1
+depression,depressi(?!ve episode of bipolar),rated,depression score (MADRS or HAM-D),madrs|montgomery|\bham-?d|hdrs|hrsd|hamilton (depression|rating scale for depression),responder|remission|item,-1
+nerve pain,neuropath|neuralgia,felt,pain,\bpain\b,rescue|responder|interference|catastroph|threshold|global|sleep|modulation|evoked|mechanical|movement|koos|hoos|sf-?36|bodily|relief|component|composite,-1
+back pain,back pain|sciatica|radiculopathy,felt,pain,\bpain\b,rescue|responder|interference|catastroph|threshold|global|sleep|modulation|evoked|mechanical|movement|koos|hoos|sf-?36|bodily|relief|component|composite,-1
+fibromyalgia,fibromyalgia,felt,pain,\bpain\b,rescue|responder|interference|catastroph|threshold|global|sleep|modulation|evoked|mechanical|movement|koos|hoos|sf-?36|bodily|relief|component|composite,-1
+other long-term pain,(chronic|pelvic|shoulder|neck|temporomandibular|myofascial|musculoskeletal|bladder) .*pain|epicondyl|tendin|plantar|interstitial cystitis,felt,pain,\bpain\b,rescue|responder|interference|catastroph|threshold|global|sleep|modulation|evoked|mechanical|movement|koos|hoos|sf-?36|bodily|relief|component|composite,-1
+overactive bladder,overactive|incontinence,felt,leaks per day,incontinence episodes,responder|free|without|micturition|urgency,-1
+Alzheimer's disease,alzheimer,rated,thinking test (ADAS-cog),adas,responder,-1
+Parkinson's disease,parkinson,rated,movement score (UPDRS),updrs,responder|dyskinesia,-1
+schizophrenia,schizo,rated,symptom score (PANSS total),panss|positive and negative syndrome,negative (sub|symptom|factor)|positive (sub|symptom)|responder|cognit|excit|marder|general,-1

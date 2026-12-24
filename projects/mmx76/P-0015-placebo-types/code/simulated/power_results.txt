@@ -1,0 +1,33 @@
+300 made-up studies per row, 80% of trials usable. Percent supported (contradicted)
+Kinds do not differ                                                             H1   3 ( 38)  H2   4 ( 24)   half-widths 0.12 0.16
+Needles feel better by 0.1                                                      H1  31 (  2)  H2  22 (  2)   half-widths 0.12 0.16
+Needles feel better by 0.2                                                      H1  86 (  0)  H2  66 (  0)   half-widths 0.12 0.16
+Needles feel better by 0.3                                                      H1 100 (  0)  H2  95 (  0)   half-widths 0.12 0.16
+Needles look better by 0.2 on everything                                        H1  87 (  0)  H2   1 ( 22)   half-widths 0.12 0.16
+Needles: 0.3 felt, 0.1 measured                                                 H1  99 (  0)  H2  66 (  0)   half-widths 0.12 0.16
+Needles: 0.2 felt, 0.1 measured                                                 H1  89 (  0)  H2  22 (  2)   half-widths 0.12 0.16
+Needles do the same for feelings, and look worse by 0.15 on measured outcomes   H1   1 ( 28)  H2  45 (  0)   half-widths 0.12 0.16
+Needles feel better by 0.1, and look worse by 0.1 on measured outcomes          H1  31 (  1)  H2  66 (  0)   half-widths 0.12 0.16
+Needle trials are newer, and improvement grows over time                        H1   2 ( 36)  H2   2 ( 25)   half-widths 0.12 0.16
+Needle trials take sicker people, who improve more                              H1   1 ( 32)  H2   1 ( 24)   half-widths 0.12 0.16
+Everything improves 30% more in needle trials                                   H1  84 (  0)  H2  51 (  0)   half-widths 0.14 0.17
+Kinds do not differ, trials disagree more                                       H1   1 ( 20)  H2   1 ( 20)   half-widths 0.16 0.20
+Needles feel better by 0.2, trials disagree more                                H1  61 (  0)  H2  49 (  0)   half-widths 0.16 0.20
+
+200 made-up studies per row, 50% of trials usable. Percent supported (contradicted)
+Kinds do not differ                                                             H1   0 ( 19)  H2   2 ( 14)   half-widths 0.17 0.20
+Needles feel better by 0.1                                                      H1  14 (  1)  H2  11 (  2)   half-widths 0.18 0.21
+Needles feel better by 0.2                                                      H1  56 (  0)  H2  42 (  0)   half-widths 0.17 0.21
+Needles feel better by 0.3                                                      H1  94 (  0)  H2  81 (  0)   half-widths 0.17 0.21
+Needles look better by 0.2 on everything                                        H1  60 (  0)  H2   1 ( 14)   half-widths 0.17 0.20
+Needles: 0.3 felt, 0.1 measured                                                 H1  90 (  0)  H2  40 (  0)   half-widths 0.17 0.21
+Needles: 0.2 felt, 0.1 measured                                                 H1  57 (  0)  H2  14 (  0)   half-widths 0.18 0.20
+Needles do the same for feelings, and look worse by 0.15 on measured outcomes   H1   2 ( 12)  H2  30 (  1)   half-widths 0.17 0.20
+Needles feel better by 0.1, and look worse by 0.1 on measured outcomes          H1  18 (  1)  H2  44 (  0)   half-widths 0.18 0.21
+Needle trials are newer, and improvement grows over time                        H1   1 ( 15)  H2   2 ( 14)   half-widths 0.17 0.20
+Needle trials take sicker people, who improve more                              H1   0 ( 16)  H2   0 ( 15)   half-widths 0.18 0.21
+Everything improves 30% more in needle trials                                   H1  61 (  0)  H2  40 (  0)   half-widths 0.17 0.21
+Kinds do not differ, trials disagree more                                       H1   1 (  8)  H2   2 (  9)   half-widths 0.24 0.27
+Needles feel better by 0.2, trials disagree more                                H1  33 (  0)  H2  26 (  0)   half-widths 0.24 0.28
+
+Sham devices against pills, 300 made-up studies: half-width of the interval, 10th, 50th and 90th percentile: [0.29 0.33 0.43]

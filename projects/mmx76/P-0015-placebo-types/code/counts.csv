@@ -1,0 +1,38 @@
+level,condition,measure,pill,needle,device,cream,inhaler,nasal spray,eye drops,procedure,needle + pill,all
+felt,COPD,breathing quality of life (SGRQ),6,12,0,0,15,0,0,0,0,35
+felt,asthma,asthma control (ACQ),8,35,0,0,4,0,0,0,0,47
+felt,back pain,pain,10,1,2,0,0,0,0,0,1,14
+felt,depression,own score of depression,8,2,2,0,0,0,0,0,0,12
+felt,eczema,itch,21,15,0,21,0,0,0,0,0,57
+felt,fibromyalgia,pain,15,2,2,1,0,0,0,0,0,20
+felt,hay fever,nasal symptoms,10,0,0,0,1,31,1,0,0,47
+felt,lupus,fatigue (FACIT),4,1,0,0,0,0,0,0,0,5
+felt,migraine,migraine or headache days,10,31,1,0,0,1,0,1,0,44
+felt,nasal polyps and sinusitis,nasal symptoms,4,14,0,0,0,2,0,1,0,22
+felt,nerve pain,pain,29,6,4,3,0,0,0,0,0,42
+felt,osteoarthritis,pain,24,37,1,7,0,0,0,0,0,69
+felt,other long-term pain,pain,4,4,4,1,0,0,0,0,0,13
+felt,overactive bladder,leaks per day,8,1,0,0,0,0,0,0,0,9
+felt,psoriasis,skin quality of life (DLQI),17,13,0,2,0,0,0,0,0,32
+felt,psoriatic arthritis,disability (HAQ),10,4,0,0,0,0,0,0,3,17
+felt,rheumatoid arthritis,disability (HAQ),28,13,0,0,0,0,0,0,3,44
+felt,spondyloarthritis,daily function (BASFI),4,11,0,0,0,0,0,0,0,15
+felt,urticaria,itch,3,6,0,0,0,0,0,0,0,9
+measured,COPD,lung function (FEV1),22,14,1,0,35,0,0,0,0,75
+measured,asthma,lung function (FEV1),11,45,0,0,34,1,0,0,0,93
+measured,cholesterol,LDL cholesterol,33,56,0,0,0,0,0,0,2,91
+measured,high blood pressure,systolic blood pressure,32,6,0,0,0,0,0,1,0,39
+measured,obesity,body weight,27,40,2,0,0,0,0,0,0,71
+measured,osteoporosis,bone density of the spine,16,18,0,2,0,0,0,0,0,37
+measured,psoriatic arthritis,C-reactive protein,2,0,0,0,0,0,0,0,2,4
+measured,rheumatoid arthritis,C-reactive protein,17,5,0,0,0,0,0,0,0,22
+measured,spondyloarthritis,C-reactive protein,1,13,0,0,0,0,0,0,0,14
+measured,type 2 diabetes,blood sugar (HbA1c),141,60,0,0,0,0,0,1,2,205
+rated,Alzheimer's disease,thinking test (ADAS-cog),31,16,0,0,0,2,0,0,0,50
+rated,Parkinson's disease,movement score (UPDRS),38,3,1,0,0,0,0,0,0,42
+rated,depression,depression score (MADRS or HAM-D),97,15,9,0,0,0,0,0,0,121
+rated,eczema,skin score (EASI),24,18,0,21,0,0,0,0,0,63
+rated,psoriasis,skin score (PASI),22,9,0,7,0,0,0,0,0,38
+rated,psoriatic arthritis,swollen joints,3,1,0,0,0,0,0,0,2,6
+rated,rheumatoid arthritis,swollen joints,12,2,0,0,0,0,0,0,1,15
+rated,schizophrenia,symptom score (PANSS total),53,4,0,1,0,0,0,0,0,58
