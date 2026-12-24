@@ -1,0 +1,14 @@
+panels	local_people	count	share	choice	conformal_minus_bonferroni	right
+all 19 blood tests	19	1	0.93363	bonferroni	-0.039345	1
+all 204 brain tests	19	1	0.70049	bonferroni	-0.0010312	1
+panels of 6 brain measures in H3	19	102				90
+all 19 blood tests	39	1	0.93363	bonferroni	-0.0061135	1
+all 204 brain tests	39	1	0.70049	conformal	0.0082669	1
+panels of 6 brain measures in H3	39	102				102
+all 19 blood tests	59	1	0.93363	bonferroni	0.0021201	0
+all 204 brain tests	59	1	0.70049	conformal	0.015071	1
+panels of 6 brain measures in H3	59	102				102
+all 19 blood tests	79	1	0.93363	bonferroni	0.011712	0
+all 204 brain tests	79	1	0.70049	conformal	0.011582	1
+panels of 6 brain measures in H3	79	102				98
+blood tests in sixes, each round's own panels	39	152	0.96358		0.0045074	71

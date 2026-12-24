@@ -1,0 +1,5 @@
+panel	family	charts	typical_move_in_sd	largest_move_in_sd
+blood	BCT	1	5.17e-05	0.00109
+blood	GG	3	0.000249	0.0544
+brain	BCT	24	0.000533	0.0242
+brain	GG	79	0.00547	0.159
