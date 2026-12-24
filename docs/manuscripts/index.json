@@ -85,6 +85,31 @@
    "built": []
   },
   {
+   "name": "P-0001-protected-covariate-false-positives",
+   "title": "Controlling false positives after ComBat harmonization in multi-site neuroimaging studies",
+   "category": "Pending human review",
+   "question": "P-0001",
+   "versions": [],
+   "written": "AI-written",
+   "discussion": "https://github.com/sci-commons/public-test/discussions/59",
+   "discussions": [
+    "https://github.com/sci-commons/public-test/discussions/59"
+   ],
+   "reviewers": [],
+   "date": "",
+   "venue": "",
+   "link": "",
+   "badges": [],
+   "started": "2026-12-21T22:40:10Z",
+   "updated": "2026-12-24T13:44:39Z",
+   "files": [
+    "index.html",
+    "manuscript.docx",
+    "manuscript.pdf"
+   ],
+   "built": []
+  },
+  {
    "name": "P-0005-trials-building-on-trials",
    "title": "Do new randomized trials build on earlier trials of the same treatment?",
    "category": "Pending human review",
@@ -102,31 +127,6 @@
    "badges": [],
    "started": "2026-12-21T13:53:00Z",
    "updated": "2026-12-21T20:45:32Z",
-   "files": [
-    "index.html",
-    "manuscript.docx",
-    "manuscript.pdf"
-   ],
-   "built": []
-  },
-  {
-   "name": "P-0001-protected-covariate-false-positives",
-   "title": "Protecting the outcome during ComBat causes false positives when it differs across sites",
-   "category": "Pending human review",
-   "question": "P-0001",
-   "versions": [],
-   "written": "AI-written",
-   "discussion": "https://github.com/sci-commons/public-test/discussions/59",
-   "discussions": [
-    "https://github.com/sci-commons/public-test/discussions/59"
-   ],
-   "reviewers": [],
-   "date": "",
-   "venue": "",
-   "link": "",
-   "badges": [],
-   "started": "2026-12-21T22:40:10Z",
-   "updated": "2026-12-22T00:12:05Z",
    "files": [
     "index.html",
     "manuscript.docx",
