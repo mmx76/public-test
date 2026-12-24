@@ -3,11 +3,13 @@
 1. bounds:  sample sizes and rejection rates of Table S1 from the binomial distribution (the unbiased test by linear programming).
 2. nhanes:  the 114 blood test transfers and the planned variations, rebuilt from the public files, with the conversion
             equations read from the NHANES web pages.
-3. text:    every number in the manuscript that comes from a results table is formatted from that table and looked for in the
+3. replay:  the sequential test on real people, run again one person at a time.
+4. text:    every number in the manuscript that comes from a results table is formatted from that table and looked for in the
             text. Whatever digits are left are printed, to be read by eye.
 
 Usage: python check_numbers.py text <results_dir> <manuscript.md>
        python check_numbers.py nhanes <results_dir> <folder with the .xpt files, BIOPRO_J.htm and BIOPRO_L.htm>
+       python check_numbers.py replay <results_dir> <the same folder>
        python check_numbers.py bounds
 """
 import html
@@ -166,8 +168,47 @@ def nhanes(res, folder):
 
 
 # ---------------------------------------------------------------- text
+def replay(res, folder, reps=3000):
+    """The run on real people again, one person at a time, with the rule for 10% as Section S2 prints it."""
+    x = healthy(folder, "J"); t = pd.read_csv(f"{res}/replay.tsv", sep="\t"); lim = pd.read_csv(f"{res}/nhanes_transfers.tsv", sep="\t")
+    rng = np.random.default_rng(5); worst = {}
+    for r in lim[lim.cls == "doubled"].itertuples():
+        g = x[(x.RIAGENDR == (2 if r.sex == "female" else 1)) & x[NAMES[r.analyte]].notna()]
+        v = g[NAMES[r.analyte]].to_numpy(); o = (v < r.lower - 1e-6) | (v > r.upper + 1e-6); w = g.w.to_numpy()
+        groups = list(g.reset_index(drop=True).groupby(["SDMVSTRA", "SDMVPSU"]).groups.values()); gw = np.array([w[i].sum() for i in groups])
+        for how in ("random", "by location"):
+            size, rejected = [], 0
+            for _ in range(reps):
+                if how == "random":
+                    line = iter(rng.choice(len(w), 500, replace=False, p=w / w.sum()))
+                else:
+                    line = (j for k in rng.choice(len(gw), len(gw), replace=False, p=gw / gw.sum())
+                            for j in rng.choice(np.asarray(groups[k]), len(groups[k]), replace=False, p=w[groups[k]] / gw[k]))
+                n = s = 0
+                for j in line:
+                    n += 1; s += o[j]
+                    if s >= 3.48 + .0724 * n or s <= .0724 * n - 2.07:
+                        rejected += s >= 3.48 + .0724 * n; break
+                size.append(n)
+            a = t[(t.analyte == r.analyte) & (t.sex == r.sex) & (t.rule == "10%") & (t.order == how)].iloc[0]
+            print(f"{r.analyte:12s}{r.sex:7s}{how:12s} mean {np.mean(size):6.1f} against {a['mean']:6.1f}, rejected {rejected / reps:.3f} against {a.rejected:.3f}")
+            worst.setdefault("mean", []).append(abs(np.mean(size) / a["mean"] - 1)); worst.setdefault("rejected", []).append(abs(rejected / reps - a.rejected))
+    print({k: round(max(v), 3) for k, v in worst.items()})
+
+
 def pct(x, d=1):
     return f"{100 * x:.{d}f}"
+
+
+def runs(p):
+    """Sizes of the sequential procedure for 10% against 5%, from the rule as Section S2 prints it: chance of stopping at 1, 2, ..."""
+    f, stop = {0: 1.0}, []
+    for n in range(1, 3000):
+        g = {}
+        for k, w in f.items():
+            g[k] = g.get(k, 0) + w * (1 - p); g[k + 1] = g.get(k + 1, 0) + w * p
+        f = {k: w for k, w in g.items() if .0724 * n - 2.07 < k < 3.48 + .0724 * n}; stop.append(sum(g.values()) - sum(f.values()))
+    return np.array(stop)
 
 
 def expected(res):
@@ -220,7 +261,10 @@ def expected(res):
     can = lambda n: binom.sf(u10(n)[0] - 1, n, .10) >= .8
     first = next(n for n in range(100, 400) if can(n)); stays = max(n for n in range(100, 400) if not can(n)) + 1
     words = {4: "Four", 8: "8"}
-    E += [f"at least {f10} are needed to detect an FPR of 10% with 80% power, and {fixed(.10, .95)} with 95% power", f"down to {fixed(.20)} people at an FPR of 20%",
+    stop = runs(.10); at = lambda q: int(np.searchsorted(np.cumsum(stop), q)) + 1
+    tested = lambda p: 20 + 20 * (binom.pmf(3, 20, p) + binom.pmf(4, 20, p))
+    E += [f"reaches 80% power with {(stop * np.arange(1, len(stop) + 1)).sum():.0f} people on average", f"the middle 80% of them require about {round(at(.1), -1)} to {round(at(.9), -1)} people", f"tests {tested(.1):.0f} people on average at an FPR of 10%, and {tested(.2):.0f} at 20%"]
+    E += [f"at least {f10} are needed to detect an FPR of 10% with 80% power (Figure 1), and {fixed(.10, .95)} with 95% power", f"down to {fixed(.20)} at an FPR of 20% with a fixed size and {q1[.20]} on average",
           f"fewer than {next(n for n in range(1, 99) if min(1, .05 / .95 ** n) >= .8)} people", f"{pct(1 - accepts(.1)[0])}% of the time with two rounds and {pct(1 - accepts(.1)[1])}% with one",
           f"rejecting {pct(1 - accepts(.05)[1])}% of correct intervals against {pct(1 - accepts(.05)[0])}% with two rounds",
           f"the same rejection rate of {100 * (1 - accepts(.2)[0]):.0f}%", f"only {100 * best_power(20, .1):.0f}% of the time with 20 people and {100 * best_power(40, .1):.0f}% with 40", f"detects it {100 * (1 - accepts(.1)[0]):.0f}% of the time",
@@ -246,6 +290,12 @@ def expected(res):
     big = lambda x: x.best_fixed_n.fillna(np.inf); lab = lambda v: "no limit" if v == np.inf else f"{math.floor(v + .5):,}"
     cell = lambda x: f"{len(x)} | {f'{lab(big(x).median())} ({lab(big(x).min())}-{lab(big(x).max())})' if len(x) else ''}"
     E += [f"| {k.capitalize()} | {cell(a[a.cls == k])} | {cell(B[B.cls == k])} |" for k in ("doubled", "halved", "undecided", "close enough")]
+    rp = read("replay"); m = rp.groupby(["rule", "order"])[["mean", "p10", "p90", "rejected"]].median(); ten, own = m.loc["10%"], m.loc["own rate"]
+    assert round(ten["mean"]["random"]) == round(ten["mean"]["calculated"]) and round(own["mean"]["random"]) == round(own["mean"]["calculated"])
+    few = rp[(rp.rule == "10%") & rp.analyte.isin(["Sodium", "Bicarbonate"])]; loc = few[few.order == "by location"].rejected; assert few[few.order == "random"].rejected.min() > .99
+    assert rp[(rp.rule == "10%") & (rp.order == "by location") & ~rp.analyte.isin(["Sodium", "Bicarbonate"])].rejected.min() > .9
+    E += [f"it tested {ten['mean']['random']:.0f} people on average, as calculated", f"tested {ten.p10['random']:.0f} to {ten.p90['random']:.0f} people, against {ten.p10['calculated']:.0f} to {ten.p90['calculated']:.0f} calculated",
+          f"own FPR, it tested {own['mean']['random']:.0f} people", f"a median of {100 * ten.rejected['by location']:.0f}% of runs, against {100 * ten.rejected['random']:.0f}% in random order", f"rejected in {100 * loc.min():.0f}% to {100 * loc.max():.0f}% of runs"]
     near = [[1 - accepts(p)[i] for p in x.total[x.cls == "close enough"]] for i in (0, 1) for x in (a, B)]
     E += ["{:.1f}% of the time for blood tests and {:.1f}% for brain charts with two rounds, and {:.0f}% and {:.0f}% with one".format(*(100 * np.mean(v) for v in near)),
           f"median of {pct(a.source_total.median())}% of healthy individuals outside in its own cycle (range {pct(a.source_total.min())}-{pct(a.source_total.max())}%)",
@@ -274,4 +324,4 @@ if __name__ == "__main__":
         for p in (.01, .025, .075, .10, .125, .15, .20):
             print(p, fixed(p), fixed(p, .95), unbiased(p), [round(1 - x, 4) for x in accepts(p)])
     else:
-        dict(text=text, nhanes=nhanes)[sys.argv[1]](*sys.argv[2:4])
+        dict(text=text, nhanes=nhanes, replay=replay)[sys.argv[1]](*sys.argv[2:4])

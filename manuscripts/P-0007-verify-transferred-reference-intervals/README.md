@@ -10,4 +10,4 @@ projects/mmx76/P-0007-verify-reference-interval
 
 ## Files that go with it
 
-The figures come from `paper_figures.py`, the sequential comparison from `sequential.py` and the verification of the numbers from `check_numbers.py`, all in the project's `code` folder.
+The figures come from `paper_figures.py`, the sequential comparison from `sequential.py`, the runs on real people from `replay.py` and the verification of the numbers from `check_numbers.py`, all in the project's `code` folder.

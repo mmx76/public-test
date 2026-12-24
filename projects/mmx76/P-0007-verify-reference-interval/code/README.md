@@ -19,6 +19,7 @@ No data are kept here. The scripts read from and write to folders you name, outs
 - openbhb_extra.py: the plan's secondary tables, the sequential test with the rate named, and extra checks on H3.
 - check_openbhb.R: the same results by a second route, with the original gamlss package and no shared code (about 5 minutes).
 - sequential.py: testing one person at a time against a fixed number, for each interval that had doubled (exploratory; written after the results).
+- replay.py: the sequential test run on real NHANES participants, in random order and one survey location at a time, for the 11 blood test intervals that had doubled (exploratory; decided on after the results, 2026-12-24; under a minute).
 - paper_figures.py: the figures of the manuscript, from the summary tables (about a minute and a half).
 - check_numbers.py: a second derivation of the sample sizes and the blood test results, and a check of the manuscript's text against the tables. Shares no code with the other files.
 - test_simulated.py: run it to repeat the checks.
@@ -32,7 +33,7 @@ python nhanes_extra.py out/
 Rscript check_nhanes.R <NHANES_DIR> out/nhanes_check_r.tsv
 ```
 
-`python one_tail.py out/` comes last, once out/ also holds openbhb_transfers.tsv.
+`python replay.py out/` needs only out/nhanes_transfers.tsv and the downloaded files. `python one_tail.py out/` comes last, once out/ also holds openbhb_transfers.tsv.
 
 Downloaded and run on 2026-12-22, after the plan was locked. The second route was run later the same day, with R 4.3.3 and survey 4.2-1.
 
