@@ -1,0 +1,30 @@
+data	family	what	total	fixed_named	one_by_one_named_mean	one_by_one_named_p80	one_by_one_named_longer_than_fixed	fixed_not_named	one_by_one_not_named_mean	one_by_one_not_named_p80	one_by_one_not_named_not5
+blood tests		T2 ALT, female	0.11446	105	60.848	89	0.13785	136	148.08	222	0.98699
+blood tests		T2 ALT, male	0.14384	54	31.872	48	0.13619	75	82.556	120	0.99749
+blood tests		T2 Albumin, female	0.15888	44	24.371	36	0.11239	59	66.076	95	0.99885
+blood tests		T2 Albumin, male	0.16997	38	21.005	31	0.12962	51	57.322	83	0.99935
+blood tests		T2 AST, female	0.224	22	11.202	17	0.088452	29	34.044	48	0.99996
+blood tests		T2 AST, male	0.15964	44	24.242	35	0.11094	59	65.399	94	0.99889
+blood tests		T2 Bicarbonate, male	0.16214	40	23.856	34	0.14832	55	63.266	92	0.99903
+blood tests		T2 LDH, female	0.18276	33	17.695	27	0.10685	44	49.553	71	0.99966
+blood tests		T2 LDH, male	0.13762	63	35.884	52	0.13004	82	91.666	133	0.9965
+blood tests		T2 Sodium, female	0.18749	29	16.574	25	0.12798	41	47.15	68	0.99973
+blood tests		T2 Sodium, male	0.21018	24	13.222	19	0.12324	34	38.106	54	0.99992
+brain charts	BCT	site 13 cortical_gmv	0.15569	47	25.928	38	0.12389	62	69.05	100	0.99865
+brain charts	BCT	site 3 cortical_gmv	0.1083	124	71.894	104	0.14278	163	173.51	262	0.9806
+brain charts	BCT	site 30 cortical_gmv	0.24	17	9.9437	15	0.13614	26	30.258	43	0.99998
+brain charts	BCT	site 55 cortical_gmv	0.15663	46	25.729	38	0.124	61	68.156	97	0.99871
+brain charts	BCT	site 13 mean_thickness	0.1233	84	47.935	70	0.13683	109	120.92	180	0.9923
+brain charts	BCT	site 3 mean_thickness	0.11913	93	53.974	78	0.14146	122	132.58	197	0.9902
+brain charts	BCT	site 30 mean_thickness	0.14	61	33.796	50	0.12474	79	87.983	129	0.99692
+brain charts	BCT	site 36 mean_thickness	0.10586	135	77.147	114	0.13543	176	185.61	280	0.97698
+brain charts	BCT	site 55 mean_thickness	0.18072	34	17.889	27	0.10785	45	50.656	72	0.99962
+brain charts	GG	site 13 cortical_gmv	0.16405	40	23.082	33	0.13761	54	61.711	90	0.99912
+brain charts	GG	site 3 cortical_gmv	0.12274	86	49.552	73	0.13944	112	122.38	182	0.99205
+brain charts	GG	site 30 cortical_gmv	0.24	17	9.9437	15	0.13614	26	30.258	43	0.99998
+brain charts	GG	site 55 cortical_gmv	0.18675	30	16.682	25	0.11627	41	47.511	68	0.99972
+brain charts	GG	site 13 mean_thickness	0.14107	60	33.515	50	0.13598	78	86.416	127	0.99709
+brain charts	GG	site 3 mean_thickness	0.13718	63	36.234	52	0.13448	84	92.371	134	0.99642
+brain charts	GG	site 30 mean_thickness	0.14	61	33.796	50	0.12474	79	87.983	129	0.99692
+brain charts	GG	site 36 mean_thickness	0.10811	124	72.251	104	0.14522	164	174.43	263	0.98034
+brain charts	GG	site 55 mean_thickness	0.27711	14	7.4796	11	0.090855	21	23.976	34	1

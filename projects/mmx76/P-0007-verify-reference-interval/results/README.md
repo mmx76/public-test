@@ -172,6 +172,7 @@ Blood tests:
 Both:
 
 - `one_tail.tsv`: the exploratory numbers for one side.
+- `sequential.tsv`: testing one person at a time against a fixed number, for each doubled interval (exploratory).
 
 Brain charts:
 
