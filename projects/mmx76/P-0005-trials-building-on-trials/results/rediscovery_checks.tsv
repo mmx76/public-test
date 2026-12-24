@@ -1,0 +1,16 @@
+dataset	analysis	trials	participants	conclusion	conclusion_trial	conclusion_year	crossing_trial_name	crossing_trial_n	boundary_at_conclusion	z_at_conclusion	dl_rr_at_crossing	fe_rr_at_crossing	fe_ci_at_crossing	fe_z_at_crossing	trials_after	participants_after	after_1to2y_trials	after_1to2y_participants	after_3plus_trials	after_3plus_participants
+anand1999	pre-registered	34	23817	crossed, RR below 1	16.0	1980.0	Sixty Plus Reinfarction	878.0	2.932	-3.151	0.789	0.799	0.72 to 0.88	-4.393	14	16524	3.0	1639.0	11.0	14885.0
+anand1999	same comparison: no aspirin, high or moderate intensity	21	11421	crossed, RR below 1	15.0	1974.0	Drapkin and Merskey	1527.0	2.357	-2.795	0.794	0.805	0.73 to 0.89	-4.054	6	6372	0.0	0.0	6.0	6372.0
+bcg	pre-registered	13	357347	none											0	0				
+collins1985b	pre-registered	9	6942	none											0	0				
+damico2009	pre-registered	16	3024	crossed, RR below 1	4.0	1991.0	Blair	331.0	5.692	-5.99	0.242	0.249	0.17 to 0.37	-6.715	10	2289	5.0	796.0	5.0	1493.0
+damico2009	adequate allocation concealment	9	2335	crossed, RR below 1	6.0	1992.0	Winter	183.0	3.976	-4.293	0.36	0.432	0.33 to 0.56	-6.179	3	1306	0.0	0.0	3.0	1306.0
+dorn2007	pre-registered	19	1302	crossed, RR above 1	19.0	2006.0	Whorwell	180.0	3.743	3.85	1.513	1.367	1.23 to 1.52	5.777	0	0	0.0	0.0	0.0	0.0
+egger2001	pre-registered	16	62607	none											0	0				
+karner2014	pre-registered	22	23309	crossed, RR below 1	5.0	2005.0	Niewoehner2005	1829.0	2.805	-3.485	0.85	0.85	0.78 to 0.93	-3.485	17	19311	7.0	4259.0	10.0	15052.0
+karner2014	same comparison: dry-powder inhaler	19	16787	crossed, RR below 1	5.0	2005.0	Niewoehner2005	1829.0	2.954	-3.485	0.85	0.85	0.78 to 0.93	-3.485	14	12789	7.0	4259.0	7.0	8530.0
+laopaiboon2015	pre-registered	15	2496	none											0	0				
+lau1992	pre-registered	33	36974	crossed, RR below 1	21.0	1986.0	GISSI-1	11712.0	1.974	-3.106	0.828	0.826	0.77 to 0.89	-4.929	7	18036	7.0	18036.0	0.0	0.0
+lee2004	pre-registered	16	1826	crossed, RR below 1	16.0	2002.0	Wang	138.0	2.801	-3.135	0.726	0.77	0.68 to 0.87	-4.381	0	0	0.0	0.0	0.0	0.0
+li2007	pre-registered	22	72476	crossed, RR below 1	14.0	1995.0	ISIS-4	58050.0	2.995	-3.049	0.597	1.02	0.96 to 1.08	0.695	7	10233	1.0	61.0	6.0	10172.0
+nielweise2007	pre-registered	18	4990	none											0	0				
