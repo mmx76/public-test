@@ -1239,5 +1239,219 @@ only.</li>
 differences across the human lifespan. <em>bioRxiv</em>, doi
 10.64898/2026.05.09.724029.</li>
 </ol>
+<h2 id="amendment-2026-12-29">Amendment, 2026-12-29</h2>
+<h1
+id="p-0022-amendment-29-december-2026-the-people-kept-and-details-the-plan-left-open">P-0022
+amendment, 29 December 2026: the people kept, and details the plan left
+open</h1>
+<p>Amends: <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0022-red-flags-rescan/PREREGISTRATION.md">PREREGISTRATION.md</a>.
+The hypotheses, the line at two in three, the main analysis and the
+rules for a verdict are unchanged.</p>
+<p>Written after FreeSurfer had finished all scans, and <strong>before
+any thickness, area or volume from this study was read</strong>.</p>
+<h2 id="in-short-1">In short</h2>
+<ul>
+<li><strong>199 of 210 people are kept:</strong> 78 rescanned on the
+same scanner and 121 on another.</li>
+<li><strong>All 420 scans were processed,</strong> and the machines that
+did it agree.</li>
+<li><strong>Nine details</strong> that the plan left open are settled
+below.</li>
+<li><strong>The published charts come later.</strong> Their software
+can’t be installed on our system yet, and the main results won’t wait
+for it.</li>
+</ul>
+<h2 id="what-had-been-looked-at">What had been looked at</h2>
+<p>For each scan, we read two numbers from FreeSurfer’s results: the
+surface defects of the left and right hemisphere, which the rule on
+image quality needs. We also read the participant table (age, sex and
+scanner at each visit) and checked that every results file was complete.
+The analysis code had been written and tested on made-up people by
+then.</p>
+<h2 id="the-people-kept">The people kept</h2>
+<p>FreeSurfer 7.4.1 finished on all 420 scans, and none needed the
+retry. The person with a scan at only one visit was never processed. The
+rule in section 4 of the plan marks 12 scans as poor, in 11 people.</p>
+<table>
+<colgroup>
+<col style="width: 57%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Scanners at the two visits</th>
+<th style="text-align: right;">People with both scans</th>
+<th style="text-align: right;">Left out for image quality</th>
+<th style="text-align: right;">Kept</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Same scanner</strong></td>
+<td style="text-align: right;"><strong>84</strong></td>
+<td style="text-align: right;"><strong>6</strong></td>
+<td style="text-align: right;"><strong>78</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Prisma B twice</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">45</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cima.X twice</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">33</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Another scanner</strong></td>
+<td style="text-align: right;"><strong>126</strong></td>
+<td style="text-align: right;"><strong>5</strong></td>
+<td style="text-align: right;"><strong>121</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Prisma A and Prisma B</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">38</td>
+</tr>
+<tr>
+<td style="text-align: left;">Prisma A and Cima.X</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">34</td>
+</tr>
+<tr>
+<td style="text-align: left;">Prisma B and Vida</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">49</td>
+</tr>
+</tbody>
+</table>
+<p>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+is the plan’s image quality number, and a lower value is worse:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Scanner</th>
+<th style="text-align: right;">Scans</th>
+<th style="text-align: right;">Median
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math></th>
+<th style="text-align: right;">A scan is poor below</th>
+<th style="text-align: right;">Poor scans</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Prisma A</td>
+<td style="text-align: right;">77</td>
+<td style="text-align: right;">-15</td>
+<td style="text-align: right;">-37.2</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;">Prisma B</td>
+<td style="text-align: right;">186</td>
+<td style="text-align: right;">-15</td>
+<td style="text-align: right;">-41.7</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cima.X</td>
+<td style="text-align: right;">108</td>
+<td style="text-align: right;">-16</td>
+<td style="text-align: right;">-38.2</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;">Vida</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">-31</td>
+<td style="text-align: right;">-66.6</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The Vida’s scans have more defects than the others,</strong>
+and none was left out, because each scanner is compared with itself. If
+the Vida is also noisier, fewer flags hold up on it, and that could
+support H2 (section 5 of the plan). So we will give the share for Prisma
+B and Vida next to the verdict on H2, not only in the list of
+pairings.</p>
+<p><strong>Is it still enough?</strong> The plan assumed 82 and 122
+people. We ran its simulation again with the numbers above. The average
+width of the intervals and the chances of each verdict changed by at
+most 2 points.</p>
+<h2 id="do-the-machines-agree">Do the machines agree?</h2>
+<p>Six cloud machines each processed 35 people, both scans of a person
+on the same one. Each also processed the same sample scan, which comes
+with FreeSurfer. Every thickness, area and volume from that scan was
+identical on all six.</p>
+<h2 id="details-the-plan-left-open">Details the plan left open</h2>
+<ol type="1">
+<li><strong>A missing region.</strong> FreeSurfer writes 0 when it finds
+no region. We treat that as missing.</li>
+<li><strong>Head size</strong> (section 6, estimate 7) is FreeSurfer’s
+estimated total intracranial volume of each scan. It enters the model of
+age and sex in step 2, for surface areas and volumes.</li>
+<li><strong>The structures</strong> in estimate 7 are the thalamus,
+caudate, putamen, pallidum, hippocampus, amygdala, accumbens and lateral
+ventricle, left and right.</li>
+<li><strong>Measurement error alone</strong> (estimate 1). For each
+region we take the Pearson correlation between the scores at the two
+visits, within the group. We compute the share that would hold up if
+both scores were normal with that correlation and 2.5% were flagged on
+each side, and average it over the regions.</li>
+<li><strong>The difference between groups</strong> (estimate 2) has the
+interval of the difference plus and minus 1.96 standard errors.</li>
+<li><strong>How far outside</strong> (estimate 4). The flags are those
+of the main analysis. Each is sorted by its own
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>,
+as defined for the second sensitivity analysis. A
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+of exactly 2.5 or 3 belongs to the middle group.</li>
+<li><strong>Reliability</strong> (estimate 8) is the intraclass
+correlation of single measurements for absolute agreement, from a
+two-way analysis of variance. We report the median, the lowest and the
+highest region.</li>
+<li><strong>Keeping poor scans</strong> (first sensitivity analysis).
+The people put back also count in the corrections and limits of everyone
+else.</li>
+<li><strong>Published charts.</strong> Their software comes from sites
+that our system can’t reach, so it isn’t installed yet. We will report
+the main results first. The published charts follow once the software
+runs and has been compared with our stand-in on made-up people, as the
+plan says. We won’t report the stand-in’s results in their place. If the
+software can’t be installed at all, we will say so in the results.</li>
+</ol>
+<h2 id="code">Code</h2>
+<p>The code goes in with this amendment, before it has seen any
+thickness:</p>
+<ul>
+<li><code>code/who_is_kept.py</code> gives the counts above. A second
+script, written separately, gave the same counts.</li>
+<li><code>code/read_stats.py</code> turns FreeSurfer’s files into
+tables.</li>
+<li><code>code/analysis.py</code> is the main analysis, the estimates
+and the sensitivity analyses.</li>
+<li><code>code/test_analysis.py</code> checks them on made-up people.
+The scores and flags match a slow version that follows the plan’s text
+one person at a time, and all 17 checks pass.</li>
+</ul>
+<p>A second agent still computes the main numbers again from the plan,
+without seeing this code or the results.</p>
+<h2 id="who-did-what">Who did what</h2>
+<p><strong>Human contributor:</strong> chose the question and submitted
+the plan. They haven’t checked the counts or the code.</p>
+<p><strong>AI:</strong> processed the scans, counted who is kept,
+settled the details above, and wrote the code and this text.</p>
+<p>Written by: AI (Claude, for the account that opens the pull
+request).</p>
 </body>
 </html>
