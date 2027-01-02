@@ -1,0 +1,31 @@
+comparison	measure	difference in the whole dataset, SD	p	doomed	says nothing before 128 scans, E-values, after every scan, %	says nothing before 128 scans, Wald's test, after every scan, %	says nothing before 128 scans, One check halfway, %	says difference by 128 scans, e-values, %	estimated difference when stopped for one, SD
+older or younger	hippocampus	-0.49	0.000	yes	16.1	16.4	18.3	42.0	0.81
+older or younger	amygdala	-0.63	0.000	no	5.5	4.2	8.0	73.5	0.87
+older or younger	thalamus	-0.99	0.000	no	0.8	0.0	0.1	98.7	1.19
+older or younger	caudate	-0.53	0.000	no	10.8	11.1	14.0	54.3	0.86
+older or younger	putamen	-0.55	0.000	no	11.8	10.5	12.4	59.3	0.83
+older or younger	pallidum	-0.91	0.000	no	0.9	0.3	0.7	97.5	1.12
+older or younger	accumbens	-0.78	0.000	no	1.9	0.8	2.0	93.8	0.97
+older or younger	lateral ventricle	0.90	0.000	no	0.7	0.1	0.5	97.9	1.10
+older or younger	cerebral cortex	-0.93	0.000	no	0.8	0.1	0.2	98.1	1.11
+older or younger	cerebral white matter	-0.84	0.000	no	1.5	0.4	1.0	95.2	1.05
+men or women	hippocampus	-0.03	0.746	yes	50.4	57.9	67.7	0.3	
+men or women	amygdala	0.27	0.001	yes	31.6	34.7	56.3	5.0	0.98
+men or women	thalamus	-0.13	0.127	yes	51.2	58.0	67.0	0.6	
+men or women	caudate	-0.16	0.062	yes	45.3	48.7	61.2	1.2	
+men or women	putamen	0.11	0.176	yes	44.8	49.8	62.5	1.9	
+men or women	pallidum	0.04	0.600	yes	49.7	54.6	67.6	0.6	
+men or women	accumbens	0.05	0.579	yes	50.0	57.8	68.0	1.1	
+men or women	lateral ventricle	0.10	0.224	yes	44.3	49.8	58.6	2.0	
+men or women	cerebral cortex	-0.75	0.000	no	4.1	2.7	15.5	48.1	1.07
+men or women	cerebral white matter	-0.39	0.000	yes	25.9	26.2	49.0	5.7	1.03
+autism	hippocampus	0.04	0.471	yes	78.7	85.0	67.0	2.0	
+autism	amygdala	0.10	0.075	yes	65.7	73.5	60.1	4.9	
+autism	thalamus	0.00	0.947	yes	73.1	80.1	63.9	1.7	
+autism	caudate	0.06	0.324	yes	82.1	88.9	71.9	0.7	
+autism	putamen	0.02	0.774	yes	80.3	87.9	66.0	1.5	
+autism	pallidum	0.04	0.518	yes	82.9	89.3	69.8	1.4	
+autism	accumbens	-0.03	0.662	yes	73.4	80.2	61.5	1.9	
+autism	lateral ventricle	0.20	0.001	yes	63.2	70.9	56.2	3.4	
+autism	cerebral cortex	-0.03	0.591	yes	74.2	79.9	63.7	1.7	
+autism	cerebral white matter	-0.14	0.014	yes	68.6	75.2	59.8	3.6	

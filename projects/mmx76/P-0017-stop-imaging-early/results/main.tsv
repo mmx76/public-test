@@ -1,0 +1,63 @@
+dataset choice	method	number	estimate	low	high	line	verdict
+with Precision Aging Network	every scan	doomed studies caught, %	57.57	52.08	63.07	50	supported
+with Precision Aging Network	every scan	doomed studies caught, older or younger (1 of 10 measures doomed), %	16.10	8.43	23.77	50	
+with Precision Aging Network	every scan	doomed studies caught, men or women (9 of 10 measures doomed), %	43.69	37.86	49.52	50	
+with Precision Aging Network	every scan	doomed studies caught, autism (10 of 10 measures doomed), %	74.22	68.28	80.16	50	
+with Precision Aging Network	wald	doomed studies caught, %	63.24	57.12	69.36	50	supported
+with Precision Aging Network	wald	doomed studies caught, older or younger (1 of 10 measures doomed), %	16.40	7.61	25.19	50	
+with Precision Aging Network	wald	doomed studies caught, men or women (9 of 10 measures doomed), %	48.61	40.78	56.44	50	
+with Precision Aging Network	wald	doomed studies caught, autism (10 of 10 measures doomed), %	81.09	75.44	86.74	50	
+with Precision Aging Network	halfway	doomed studies caught, %	60.80	56.08	65.53	50	supported
+with Precision Aging Network	halfway	doomed studies caught, older or younger (1 of 10 measures doomed), %	18.30	10.43	26.17	50	
+with Precision Aging Network	halfway	doomed studies caught, men or women (9 of 10 measures doomed), %	61.99	57.98	66.00	50	
+with Precision Aging Network	halfway	doomed studies caught, autism (10 of 10 measures doomed), %	63.99	59.77	68.21	50	
+with Precision Aging Network	every scan	extra wrong calls per 100, real order	-0.36	-1.62	0.90	5	supported
+with Precision Aging Network	every scan	permutation p, real order	0.821				
+with Precision Aging Network	every scan	wrong calls per 100, real order	0.42				
+with Precision Aging Network	every scan	wrong calls per 100 when shuffled, real order	0.78				
+with Precision Aging Network	every scan	extra wrong calls per 100, site by site	0.22	-0.94	1.38	5	supported
+with Precision Aging Network	every scan	extra wrong calls per 100, real order, day	-0.32	-1.60	0.96	5	
+with Precision Aging Network	every scan	permutation p, real order, day	0.779				
+with Precision Aging Network	every scan	wrong calls per 100, real order, day	0.42				
+with Precision Aging Network	every scan	wrong calls per 100 when shuffled, real order, day	0.74				
+with Precision Aging Network	every scan	extra wrong calls per 100, site by site, older or younger	0.26	-2.27	2.79	5	
+with Precision Aging Network	every scan	extra wrong calls per 100, site by site, men or women	-0.17	-1.75	1.42	5	
+with Precision Aging Network	every scan	extra wrong calls per 100, site by site, autism	0.56	-1.17	2.30	5	
+with Precision Aging Network	wald	extra wrong calls per 100, real order	-0.46	-1.36	0.43	5	supported
+with Precision Aging Network	wald	permutation p, real order	1.000				
+with Precision Aging Network	wald	wrong calls per 100, real order	0.00				
+with Precision Aging Network	wald	wrong calls per 100 when shuffled, real order	0.46				
+with Precision Aging Network	wald	extra wrong calls per 100, site by site	0.11	-1.33	1.55	5	supported
+with Precision Aging Network	wald	extra wrong calls per 100, real order, day	-0.45	-1.34	0.43	5	
+with Precision Aging Network	wald	permutation p, real order, day	1.000				
+with Precision Aging Network	wald	wrong calls per 100, real order, day	0.00				
+with Precision Aging Network	wald	wrong calls per 100 when shuffled, real order, day	0.45				
+with Precision Aging Network	wald	extra wrong calls per 100, site by site, older or younger	0.19	-1.81	2.20	5	
+with Precision Aging Network	wald	extra wrong calls per 100, site by site, men or women	-0.31	-2.93	2.31	5	
+with Precision Aging Network	wald	extra wrong calls per 100, site by site, autism	0.44	-2.51	3.39	5	
+without	every scan	doomed studies caught, %	74.72	68.62	80.82	50	supported
+without	every scan	doomed studies caught, autism (10 of 10 measures doomed), %	74.72	68.62	80.82	50	
+without	wald	doomed studies caught, %	81.37	75.55	87.19	50	supported
+without	wald	doomed studies caught, autism (10 of 10 measures doomed), %	81.37	75.55	87.19	50	
+without	halfway	doomed studies caught, %	64.55	60.20	68.90	50	supported
+without	halfway	doomed studies caught, autism (10 of 10 measures doomed), %	64.55	60.20	68.90	50	
+without	every scan	extra wrong calls per 100, real order	-0.41	-2.09	1.26	5	supported
+without	every scan	permutation p, real order	1.000				
+without	every scan	wrong calls per 100, real order	0.00				
+without	every scan	wrong calls per 100 when shuffled, real order	0.41				
+without	every scan	extra wrong calls per 100, site by site	1.17	-0.58	2.93	5	supported
+without	every scan	extra wrong calls per 100, real order, day	-0.30	-1.68	1.08	5	
+without	every scan	permutation p, real order, day	1.000				
+without	every scan	wrong calls per 100, real order, day	0.00				
+without	every scan	wrong calls per 100 when shuffled, real order, day	0.30				
+without	every scan	extra wrong calls per 100, site by site, autism	1.17	-0.58	2.93	5	
+without	wald	extra wrong calls per 100, real order	-0.39	-2.00	1.22	5	supported
+without	wald	permutation p, real order	1.000				
+without	wald	wrong calls per 100, real order	0.00				
+without	wald	wrong calls per 100 when shuffled, real order	0.39				
+without	wald	extra wrong calls per 100, site by site	1.61	-1.30	4.52	5	supported
+without	wald	extra wrong calls per 100, real order, day	-0.20	-1.29	0.90	5	
+without	wald	permutation p, real order, day	1.000				
+without	wald	wrong calls per 100, real order, day	0.00				
+without	wald	wrong calls per 100 when shuffled, real order, day	0.20				
+without	wald	extra wrong calls per 100, site by site, autism	1.61	-1.30	4.52	5	

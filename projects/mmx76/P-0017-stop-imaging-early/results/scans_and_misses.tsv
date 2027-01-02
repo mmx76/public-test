@@ -1,0 +1,13 @@
+difference in the whole dataset	comparisons	method	scans used	scans saved	says difference	says nothing	no answer	nothing by 32	nothing by 64	nothing by 96	median scan of nothing
+all	30	every scan	89.042	38.958	0.301	0.399	0.299	0.004	0.142	0.298	75.000
+doomed (below 0.5 SD)	20	every scan	97.122	30.878	0.043	0.579	0.378	0.004	0.199	0.428	76.000
+0.5 SD or more	10	every scan	72.882	55.118	0.818	0.039	0.143	0.002	0.029	0.036	51.000
+real but below 0.5 SD (p < 0.05)	5	every scan	100.741	27.259	0.122	0.412	0.466	0.006	0.161	0.316	73.000
+all	30	wald	87.052	40.948	0.347	0.434	0.219	0.000	0.115	0.290	82.000
+doomed (below 0.5 SD)	20	wald	96.901	31.099	0.076	0.636	0.288	0.000	0.165	0.421	83.000
+0.5 SD or more	10	wald	67.356	60.644	0.890	0.030	0.080	0.000	0.014	0.026	66.000
+real but below 0.5 SD (p < 0.05)	5	wald	98.753	29.247	0.199	0.449	0.352	0.000	0.127	0.312	79.000
+all	30	halfway	100.896	27.104	0.375	0.423	0.201	0.000	0.423	0.423	64.000
+doomed (below 0.5 SD)	20	halfway	89.085	38.915	0.104	0.608	0.287	0.000	0.608	0.608	64.000
+0.5 SD or more	10	halfway	124.518	3.482	0.916	0.054	0.029	0.000	0.054	0.054	64.000
+real but below 0.5 SD (p < 0.05)	5	halfway	97.331	30.669	0.262	0.479	0.259	0.000	0.479	0.479	64.000
