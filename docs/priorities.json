@@ -396,6 +396,7 @@
     {
      "user": "mmx76",
      "folders": [
+      "projects/mmx76/P-0016-update-from-follow-ups",
       "projects/mmx76/P-0016-update-lab-limits"
      ]
     }
@@ -404,6 +405,15 @@
    "issue": "https://github.com/sci-commons/public-test/issues/101",
    "discussion": "https://github.com/sci-commons/public-test/discussions/102",
    "preregistrations": [
+    {
+     "path": "projects/mmx76/P-0016-update-from-follow-ups",
+     "user": "mmx76",
+     "folder": "P-0016-update-from-follow-ups",
+     "status": "Planned",
+     "results": [],
+     "manuscripts": [],
+     "locked": "2027-01-02T10:25:19+00:00"
+    },
     {
      "path": "projects/mmx76/P-0016-update-lab-limits",
      "user": "mmx76",
