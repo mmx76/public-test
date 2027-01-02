@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>P-0018-health-measures: pre-registration</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    :root { color-scheme: light dark; --muted: #6b7280; --line: #d1d5db; --accent: #2563eb; --soft: rgba(37,99,235,.07); }
+    html { color: CanvasText; background: Canvas; }
+    body { font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 42rem; margin: 2rem auto;
+           padding: 0 1.1rem 4rem; hyphens: auto; overflow-wrap: break-word; }
+    header#title-block-header h1.title { font-size: 1.9rem; line-height: 1.25; margin: .6rem 0 1rem; }
+    h1, h2, h3, h4 { line-height: 1.3; }
+    h1 { font-size: 1.55rem; margin-top: 2.6rem; }
+    h2 { font-size: 1.3rem; margin-top: 2.4rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+    h3 { font-size: 1.08rem; margin-top: 1.8rem; }
+    a { color: var(--accent); }
+    a:visited { color: var(--accent); }
+    blockquote { margin: 1.2rem 0; padding: .6rem 1rem; border-left: 3px solid var(--accent); background: var(--soft); color: inherit; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; display: block; overflow-x: auto; }
+    th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-weight: 600; color: var(--muted); }
+    img { max-width: 100%; height: auto; }
+    figure { margin: 1.5rem 0; } figcaption { color: var(--muted); font-size: .92rem; margin-top: .4rem; }
+    code { font-size: .9em; } pre { overflow-x: auto; padding: .8rem; border: 1px solid var(--line); border-radius: .4rem; }
+    .csl-entry { margin: .5rem 0; padding-left: 1.5em; text-indent: -1.5em; }
+    nav.ms { border: 1px solid var(--line); border-radius: .6rem; padding: .9rem 1rem; margin: 0 0 2rem; font-size: .95rem; line-height: 1.5; }
+    nav.ms p { margin: .45rem 0; }
+    nav.ms .crumb { color: var(--muted); font-size: .9rem; margin-top: 0; }
+    nav.ms .tags span { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                        background: var(--soft); font-size: .88rem; }
+    nav.ms .actions a { display: inline-block; margin: .2rem .35rem .2rem 0; padding: .5rem .8rem; min-height: 2.6rem;
+                        box-sizing: border-box; border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; }
+    nav.ms .actions a:hover, nav.ms .actions a:focus { background: var(--accent); color: #fff; }
+    nav.ms .tags a.badge { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                          border: 1px solid var(--accent); font-size: .88rem; text-decoration: none; }
+    nav.ms .how { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: .6rem 0; padding: .4rem 0; }
+    nav.ms .how-title { font-weight: 600; margin: .3rem 0; }
+    nav.ms .step { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .7rem; margin: .45rem 0; }
+    nav.ms .step a { display: inline-block; padding: .5rem .8rem; min-height: 2.6rem; box-sizing: border-box;
+                     border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; white-space: nowrap; }
+    nav.ms .step a:hover, nav.ms .step a:focus { background: var(--accent); color: #fff; }
+    nav.ms .step span { flex: 1 1 16rem; font-size: .9rem; }
+    nav.ms .meta, nav.ms details { color: var(--muted); font-size: .9rem; }
+    nav.ms details p { color: CanvasText; }
+    nav.ms summary { cursor: pointer; }
+    @media (max-width: 600px) { body { font-size: 16px; margin-top: 1rem; } header#title-block-header h1.title { font-size: 1.55rem; } }
+    @media print { nav.ms { display: none; } body { max-width: none; font-size: 11pt; } }
+  </style>
+</head>
+<body>
+<nav class="ms"><p class="crumb"><a href="../../../">Scientific Commons</a> · pre-registration by mmx76</p>
+<p><b>P-0018:</b> For a given budget and fixed outcome, what data should be collected to maximally explain the outcome?</p>
+<p class="tags"><span>Planned</span><span>not locked yet</span></p>
+<p class="meta"><a href="https://github.com/sci-commons/public-test/tree/main/projects/mmx76/P-0018-health-measures">All files on GitHub</a> · <a href="https://github.com/sci-commons/public-test/commits/main/projects/mmx76/P-0018-health-measures/PREREGISTRATION.md">history</a>. The plan locked when it merged; changes come as dated amendments below it.</p></nav>
+<h1
+id="pre-registration-choosing-health-measures-on-a-fixed-budget-to-predict-ten-year-mortality">Pre-registration:
+Choosing health measures on a fixed budget to predict ten-year
+mortality</h1>
+<p>Question: <a
+href="https://github.com/sci-commons/public-test/blob/main/priorities/P-0018.md">P-0018</a>,
+“For a given budget and fixed outcome, what data should be collected to
+maximally explain the outcome?”</p>
+<p>Contributor: mmx76</p>
+<p>Status of the data: people have been counted and the measures checked
+for gaps. The death records have not been downloaded, and nothing has
+been related to death. Section 9 lists everything looked at.</p>
+<h2 id="in-short">In short</h2>
+<p><strong>A health study can ask people questions, examine them, or
+draw blood. We test which of these tells the most about who dies within
+ten years, when every study gets the same money.</strong></p>
+<p><em>An example.</em> A study has $1,000,000. Asking each person about
+their health brings the cost to $475 a person, so it can include 2,105
+people. Adding blood tests brings it to $575, so it can include 1,739.
+Are the blood results worth losing 366 people?</p>
+<p>We imitate such studies with NHANES, the US national health survey.
+Each study is drawn from people surveyed from 1999 to 2004. It is then
+tested on different people, surveyed from 2005 to 2008.</p>
+<p>Every study knows the basics: age, sex, education, income and whether
+a person lives with a partner. Three predictions:</p>
+<ol type="1">
+<li><strong>Ask health questions first.</strong> With $1,000,000, they
+explain more than an exam, and more than blood tests.</li>
+<li><strong>Questions pay off in a small study too.</strong> With
+$100,000, asking them beats spending the same money on more people.</li>
+<li><strong>Add blood tests next.</strong> With $1,000,000, questions
+and blood tests explain more than questions alone, and more than
+questions and an exam.</li>
+</ol>
+<p>The result is a shopping list: what to buy first, what to add next,
+and from what budget. The real contest is between questions and blood
+tests. Earlier studies found them nearly equal, so the first prediction
+could go the other way.</p>
+<p>This is the second plan on this question. <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0018-mri-worth-it/PREREGISTRATION.md">The
+first</a> asked whether an MRI is worth its price for explaining
+intelligence, and <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0018-mri-worth-it/RESULTS.md">found</a>
+that questionnaires came first. Here the outcome is one that matters to
+everyone, and nothing involves a brain scan.</p>
+<h2 id="what-is-already-known">1. What is already known</h2>
+<p><strong>One at a time, questions beat most blood tests.</strong></p>
+<ul>
+<li>In the UK Biobank, answers to simple questions predicted death
+within five years better than any physical or blood measure (Ganna and
+Ingelsson 2015).</li>
+<li>In NHANES from 1999 to 2006, a person’s own rating of their health
+was the strongest single predictor below age 80. Trouble with walking
+and daily tasks was also near the top (Goldman et al. 2017). A study of
+four countries agreed (Glei et al. 2016).</li>
+<li>In a US study of 27,482 people, one question about health added more
+to age, sex and race than blood pressure, blood sugar or cholesterol did
+(Kaplan et al. 2017).</li>
+</ul>
+<p><strong>As whole sets, the two are close.</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Study</th>
+<th>Questions</th>
+<th>Blood tests</th>
+<th>Both</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>639 older adults in Taiwan (Glei et al. 2014)</td>
+<td>0.817</td>
+<td>0.814</td>
+<td>0.856</td>
+</tr>
+<tr>
+<td>Women in NHANES from 1999 to 2014 (Qiu et al. 2022)</td>
+<td>0.884, with an exam</td>
+<td>0.888</td>
+<td>0.903</td>
+</tr>
+</tbody>
+</table>
+<p>The numbers are C statistics for death within about five years. That
+is the chance that a person who died was rated at higher risk than one
+who lived, so 0.5 is guessing and 1 is perfect. Each set includes age,
+sex and other basics.</p>
+<p><strong>Nobody counted the people that the money could have
+bought.</strong></p>
+<ul>
+<li>Those studies compared measures in the same people. Blood tests cost
+more, so a study that skips them can include more people.</li>
+<li>Erion et al. (2022) did put prices on measures, for predicting death
+in an older NHANES survey. Their price is what a clinic pays to
+<em>use</em> a finished model. The cost of the study that builds the
+model isn’t part of it.</li>
+<li>Economists have solved the trade-off between survey questions and
+people for randomized trials (Carneiro et al. 2020). We found no version
+of it for predicting health.</li>
+</ul>
+<p>So part of the answer is known: questions are strong, and blood tests
+add something. What is new is the comparison at equal cost, in studies
+of the size that a budget pays for, and the budget at which each kind of
+data starts to pay. This rests on a targeted search, not a systematic
+review.</p>
+<h2 id="what-the-money-buys">2. What the money buys</h2>
+<p>Each study picks the kinds of data it wants, and spends the whole
+budget on people.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Main price</th>
+<th>Range</th>
+<th>Where it comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A person,</strong> with the basics and a later search of
+death records</td>
+<td>$450</td>
+<td>$100 to $1,000</td>
+<td>The price in the first plan. Recruiting one patient costs a median
+of $409 in a review of trials (Speich et al. 2018), and we add staff
+time. Searching the National Death Index costs $0.15 per person per
+year.</td>
+</tr>
+<tr>
+<td><strong>Health questions</strong></td>
+<td>$25</td>
+<td>$10 to $50</td>
+<td>About 25 questions, or 15 minutes with an interviewer. One
+university charges $50 for giving a questionnaire (Einstein).</td>
+</tr>
+<tr>
+<td><strong>Exam</strong></td>
+<td>$50</td>
+<td>$25 to $100</td>
+<td>Height, weight, waist, arm, pulse and blood pressure. Two
+universities charge $25 (Nebraska) and $50 (Einstein) for the basic
+version.</td>
+</tr>
+<tr>
+<td><strong>Blood tests</strong></td>
+<td>$100</td>
+<td>$50 to $200</td>
+<td>The tests cost about $55: $41 for the four main panels at Medicare’s
+2026 rates, and our allowance for three more. Universities charge $7.50
+to $50 for the blood draw (Nebraska, Colorado, Iowa, San Francisco,
+Einstein), and $15 to $50 for processing.</td>
+</tr>
+</tbody>
+</table>
+<p>The budget pays for collecting data, not for a whole grant. We use
+the same two budgets as the first plan.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>What is collected</th>
+<th>Cost of a person</th>
+<th>People for $100,000</th>
+<th>People for $1,000,000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Basics alone</td>
+<td>$450</td>
+<td>222</td>
+<td>2,222</td>
+</tr>
+<tr>
+<td>Basics + questions</td>
+<td>$475</td>
+<td>210</td>
+<td>2,105</td>
+</tr>
+<tr>
+<td>Basics + exam</td>
+<td>$500</td>
+<td>200</td>
+<td>2,000</td>
+</tr>
+<tr>
+<td>Basics + blood tests</td>
+<td>$550</td>
+<td>181</td>
+<td>1,818</td>
+</tr>
+<tr>
+<td>Basics + questions + exam</td>
+<td>$525</td>
+<td>190</td>
+<td>1,904</td>
+</tr>
+<tr>
+<td>Basics + questions + blood tests</td>
+<td>$575</td>
+<td>173</td>
+<td>1,739</td>
+</tr>
+<tr>
+<td>Basics + exam + blood tests</td>
+<td>$600</td>
+<td>166</td>
+<td>1,666</td>
+</tr>
+<tr>
+<td>Everything</td>
+<td>$625</td>
+<td>160</td>
+<td>1,600</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The person is the biggest cost.</strong> So adding blood
+tests loses about a sixth of the people, not half. The trade-off is
+sharper when people are cheap to recruit, and section 8 covers that.</p>
+<h2 id="data">3. Data</h2>
+<p><strong>NHANES</strong> visits a new sample of the US population
+every two years. People answer questions at home, then have an exam and
+a blood draw in a mobile center. The National Center for Health
+Statistics (NCHS) later matches them to death records, and shares the
+result in the public-use linked mortality files.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Survey years</th>
+<th>Role</th>
+<th>Examined, aged 40 to 79</th>
+<th>Followed to the end of 2019</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1999 to 2004</strong></td>
+<td>Studies are drawn from these people</td>
+<td>7,972</td>
+<td>At least 15 years</td>
+</tr>
+<tr>
+<td><strong>2005 to 2008</strong></td>
+<td>Every study is tested on these people</td>
+<td>6,050</td>
+<td>At least 11 years</td>
+</tr>
+<tr>
+<td>2009 to 2014</td>
+<td>A later check, for death within five years</td>
+<td>10,121</td>
+<td>At least 5 years</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Everyone has the same follow-up.</strong> Matching to death
+records doesn’t depend on staying in touch, and everyone tested had
+their exam more than ten years before the records end. So the outcome is
+simply whether a person died within ten years of the exam. The records
+stop before the COVID-19 pandemic.</p>
+<p><strong>The death records have two limits.</strong> NCHS replaced the
+time and the cause of death with made-up values for a small number of
+people, to protect their privacy. It didn’t change who died. And a few
+people couldn’t be matched to death records. They are left out, and we
+report how many.</p>
+<p><strong>Terms.</strong> The files are public and need no account. The
+rules allow only statistical reporting and analysis, and forbid trying
+to identify anyone or linking the files to data that could. They don’t
+mention AI tools. NHANES is not on this repository’s restricted or no-AI
+list. The analyses and conclusions here are ours, not those of NCHS. No
+data are committed.</p>
+<h2 id="sample-and-measures">4. Sample and measures</h2>
+<p><strong>Who is included.</strong> Everyone aged 40 to 79 who was
+examined and could be matched to death records. Few people under 40 die
+within ten years, and NHANES hides exact ages from 80 or 85 up,
+depending on the year.</p>
+<p><strong>The measures</strong> were chosen before anything was related
+to death. They had to be collected in much the same way in every survey
+from 1999 to 2008.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Measures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Basics</strong> (5)</td>
+<td>Age, sex, education, income, living with a partner</td>
+</tr>
+<tr>
+<td><strong>Health questions</strong> (18)</td>
+<td>Own rating of health; current and former smoking; ever told of
+diabetes, heart failure, heart disease, stroke, emphysema or chronic
+bronchitis, cancer, high blood pressure, or weak kidneys; a night in the
+hospital in the past year; health problems that prevent work; trouble
+walking a quarter of a mile; trouble with memory; body mass index from
+the height and weight that people report, and its square; weight change
+over the past year</td>
+</tr>
+<tr>
+<td><strong>Exam</strong> (8)</td>
+<td>Measured body mass index and its square, height, waist, arm
+circumference, upper and lower blood pressure, pulse</td>
+</tr>
+<tr>
+<td><strong>Blood tests</strong> (20)</td>
+<td>Albumin, alkaline phosphatase, AST, ALT, GGT, bilirubin, urea
+nitrogen, creatinine, HbA1c, uric acid, sodium, total cholesterol, HDL
+cholesterol, C-reactive protein, white cells, share of lymphocytes,
+hemoglobin, red cell volume, red cell width, platelets</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Each measure is one straight line</strong> on the log-odds
+scale. Body mass index also gets a square, because both low and high
+values are risky. Ten skewed blood tests are logged.</li>
+<li><strong>Creatinine</strong> is corrected in two surveys, as the
+NHANES documentation recommends.</li>
+<li><strong>Blood tests are measured from the average of their own
+survey.</strong> Labs and machines changed between surveys, so the same
+blood could give a different number. In 1999 and 2000, for example,
+albumin ran about 0.7 standard deviations higher than later. A real
+study uses one lab, so these jumps would count unfairly against blood
+tests.</li>
+<li><strong>The walking question</strong> was skipped for people under
+60 who reported no limits, so they count as having no trouble. People
+who need equipment to walk weren’t asked either, and count as unable.
+From 2003, more people were asked about equipment, and “I don’t do this”
+became an answer, which we treat as missing. So this question is less
+steady than the others.</li>
+<li><strong>A missing answer or test</strong> is filled with the average
+of the study that the person was drawn into. The study paid for it and
+didn’t get it, so gaps count against a measure. In the surveys up to
+2008, blood tests are missing for 4% to 7% of people. Most health
+questions are missing for under 1%, and reported height and weight for
+2% to 4%. Income is missing for 5% to 15%, depending on the survey, and
+partner for 10% in the first one.</li>
+</ul>
+<p><strong>Left out on purpose.</strong> Exercise, because the questions
+changed in 2007. Alcohol, because it was asked at the exam center and
+not at home. Race and ethnicity, because they stand in for how people
+are treated and are not something a study buys. Grip strength, walking
+speed and lung function, because they weren’t measured throughout.</p>
+<h2 id="how-a-study-is-imitated">5. How a study is imitated</h2>
+<ol type="1">
+<li><strong>Recruit.</strong> Draw as many people as the budget pays for
+from the earlier surveys. The survey weights set each person’s chance of
+being drawn, so the study looks like US adults of that age.</li>
+<li><strong>Build.</strong> Fit a logistic regression for death within
+ten years. Age and sex enter in full. All other measures are shrunk
+toward zero (ridge regression), so that a small study doesn’t chase
+noise. Each study chooses its own amount of shrinkage with the AIC,
+corrected for small samples.</li>
+<li><strong>Test.</strong> Give every person from the later surveys a
+chance of dying, and compare it with what happened, using the survey
+weights.</li>
+<li><strong>Repeat</strong> 1,000 times and average. The C statistics
+use 200 studies, and the price table uses 250.</li>
+</ol>
+<p><strong>The score is the share explained,</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">share explained</mtext><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mrow><mtext mathvariant="normal">average of </mtext><mspace width="0.333em"></mspace></mrow><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mrow><mrow><mtext mathvariant="normal">average of </mtext><mspace width="0.333em"></mspace></mrow><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>−</mo><mover><mi>y</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+\text{share explained} = 1 - \frac{\text{average of } (y - p)^2}{\text{average of } (y - \bar{y})^2}
+</annotation></semantics></math></p>
+<p>where</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+is 1 for a person who died within ten years and 0 for one who
+didn’t,</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+is the chance that the study gave that person, and</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>y</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar{y}</annotation></semantics></math>
+is the share of all the tested people who died.</li>
+</ul>
+<p><em>How to read it.</em> 0% means that the study does no better than
+giving everyone the same chance of dying. 100% would mean knowing
+exactly who dies. Nobody gets close to that, because much of who dies in
+ten years can’t be foreseen. This is the same idea as the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math>
+in the first plan.</p>
+<p><strong>Intervals.</strong> Another NHANES would have visited other
+places and found other people. To allow for that, we draw the survey’s
+sampling units again 300 times, in the earlier and the later surveys
+(Rao and Wu 1988), and imitate 50 studies each time. The 95% interval
+comes from how much the average difference moves, after removing the
+part that comes from imitating only 50 studies (at most nine tenths of
+the movement). The multiplier comes from the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+distribution, with as many degrees of freedom as the later surveys have
+sampling units beyond their strata.</p>
+<h2 id="hypotheses">6. Hypotheses</h2>
+<p>Each compares two studies that cost the same. The difference is the
+share explained by the first minus the share explained by the
+second.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Budget</th>
+<th>First study</th>
+<th>Second study</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>H1. Ask health questions first</strong></td>
+<td>$1,000,000</td>
+<td>Basics + questions (2,105 people)</td>
+<td>Basics + exam (2,000 people), and basics + blood tests (1,818
+people)</td>
+</tr>
+<tr>
+<td><strong>H2. Questions pay off in a small study</strong></td>
+<td>$100,000</td>
+<td>Basics + questions (210 people)</td>
+<td>Basics alone (222 people)</td>
+</tr>
+<tr>
+<td><strong>H3. Add blood tests next</strong></td>
+<td>$1,000,000</td>
+<td>Basics + questions + blood tests (1,739 people)</td>
+<td>Basics + questions (2,105 people), and basics + questions + exam
+(1,904 people)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Verdict</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Supported</strong></td>
+<td>the whole interval is above zero</td>
+</tr>
+<tr>
+<td><strong>Contradicted</strong></td>
+<td>the whole interval is below zero</td>
+</tr>
+<tr>
+<td><strong>Unclear</strong></td>
+<td>the interval includes zero</td>
+</tr>
+</tbody>
+</table>
+<p>H1 and H3 have two comparisons each. They are supported only if both
+are, and contradicted if either is. All three predictions are reported,
+with no correction across them. Prices are already in the numbers of
+people, so any gain above zero is worth its price, and we say how large
+it is.</p>
+<p><strong>What each answer would mean.</strong></p>
+<ul>
+<li><strong>All supported:</strong> ask first, and add blood tests when
+the budget is large.</li>
+<li><strong>H1 contradicted by blood tests:</strong> a large study
+should draw blood even if it can afford nothing else.</li>
+<li><strong>H2 contradicted:</strong> a small study should stop at the
+basics, and recruit more people.</li>
+<li><strong>H3 contradicted:</strong> after the questions, the money is
+better spent on an exam or on more people, even at $1,000,000.</li>
+</ul>
+<h2 id="can-these-fail">7. Can these fail?</h2>
+<p><strong>Yes, all three.</strong> We kept the real measures of the
+NHANES people and made up who dies, with known answers. In each made-up
+world we invented 60 to 100 pairs of surveys and ran the analysis on
+each (<code>code/simulated/can_it_fail.py</code>). Overall, 13% of
+people die within ten years, which is our guess.</p>
+<p>The table shows how often each prediction comes out as supported /
+unclear / contradicted, in percent.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>What is really going on</th>
+<th>H1</th>
+<th>H2</th>
+<th>H3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Questions are strongest, and blood tests add to
+them</strong></td>
+<td>66 / 34 / 0</td>
+<td>100 / 0 / 0</td>
+<td>66 / 34 / 0</td>
+</tr>
+<tr>
+<td><strong>Questions and blood tests are equally strong</strong></td>
+<td>12 / 88 / 0</td>
+<td>100 / 0 / 0</td>
+<td>92 / 8 / 0</td>
+</tr>
+<tr>
+<td><strong>Blood tests are strongest</strong></td>
+<td>0 / 8 / 92</td>
+<td>92 / 8 / 0</td>
+<td>100 / 0 / 0</td>
+</tr>
+<tr>
+<td><strong>Questions are strongest, and blood tests add
+little</strong></td>
+<td>100 / 0 / 0</td>
+<td>95 / 5 / 0</td>
+<td>0 / 77 / 23</td>
+</tr>
+<tr>
+<td><strong>The exam is as strong as the questions</strong></td>
+<td>8 / 92 / 0</td>
+<td>77 / 23 / 0</td>
+<td>0 / 88 / 12</td>
+</tr>
+<tr>
+<td><strong>Nothing adds to the basics</strong></td>
+<td>0 / 88 / 12</td>
+<td>0 / 47 / 53</td>
+<td>0 / 80 / 20</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>H1 is the riskiest.</strong> If the two are equally strong,
+“unclear” is the likely answer. If blood tests are stronger, H1 is
+nearly always contradicted. The exam is a weaker rival, because it has
+only eight measures.</li>
+<li><strong>H2 fails when questions add nothing,</strong> and otherwise
+should hold. It is the safest prediction.</li>
+<li><strong>H3 can miss, but usually without being
+contradicted.</strong> With $1,000,000, both studies are large, so 366
+fewer people hardly matter. When blood tests added little, H3 was
+unclear in about three quarters of the surveys and contradicted in the
+rest. We will report how small any gain could be.</li>
+<li><strong>How small a difference can we see?</strong> In the first
+world, questions explained 2.8 percentage points more than blood tests,
+and H1 was supported in 66% of the surveys. Adding blood tests gained
+about 1.6 points, and H3 was also supported in 66%. Smaller differences
+will often be unclear. For scale, the best studies in these worlds
+explained 24% to 28%, apart from the last one.</li>
+</ul>
+<h2 id="reported-as-estimates-without-a-test">8. Reported as estimates,
+without a test</h2>
+<ol type="1">
+<li><strong>The whole shopping list.</strong> All eight combinations at
+both budgets, with the share explained, how much it varies from study to
+study, and the C statistic. This includes blood tests in a small study,
+and the exam as an extra.</li>
+<li><strong>Budgets and prices.</strong> Whether each kind of data pays
+at six budgets from $50,000 to $1,000,000. The best combination over
+every mix of the prices in section 2. The three predictions at the
+prices that are worst for questions ($50, with the exam at $25 and blood
+tests at $50). And how expensive blood tests could get before they stop
+paying, from free to $1,600.</li>
+<li><strong>Death from heart disease or stroke</strong> within ten
+years, as a second outcome. Blood pressure and cholesterol matter most
+there, so the exam and the blood tests get their best chance.</li>
+<li><strong>Later survey years.</strong> The same comparisons for death
+within five years, tested on people surveyed from 2009 to 2014.
+C-reactive protein is left out, because it wasn’t measured after
+2010.</li>
+<li><strong>Other choices.</strong> Only people with every measure.
+Blood tests as the labs reported them. No walking question. And every
+exam and blood measure with a square as well.</li>
+</ol>
+<p>Anything else is exploratory and labelled so.</p>
+<p><strong>What this can’t show.</strong></p>
+<ul>
+<li><em>Other kinds of data.</em> Genes, wearables, scans and medical
+records are not here. Neither are newer blood tests, such as large
+protein panels, which may predict death better and cost more.</li>
+<li><em>What to change to live longer.</em> A measure can predict death
+without causing it.</li>
+<li><em>Other outcomes.</em> Questions may do well here because people
+know when they are ill. For an illness that people can’t feel, blood
+tests may come first.</li>
+<li><em>Studies that are harder to run.</em> Everyone here agreed to an
+exam. In a real study, asking for blood can put some people off, which
+would count against it.</li>
+<li><em>Which questions.</em> People report their own height, weight and
+illnesses, so the questions already hold part of what an exam would
+find. That is a fair advantage in real life, and one reason that an exam
+may add little.</li>
+<li><em>Very large studies.</em> A person can be drawn into the same
+study twice, so an imitated study of 2,222 people holds about 1,800
+different ones. This makes large studies look slightly worse than they
+are, by about half a percentage point. Where cheap people would make a
+study larger than 4,000, we use the result for 4,000.</li>
+</ul>
+<h2 id="code-checks-and-what-had-been-seen">9. Code, checks, and what
+had been seen</h2>
+<p><strong>Code.</strong> <code>code/download.py</code> gets the files
+and <code>code/survey.py</code> turns them into measures.
+<code>code/model.py</code> holds the prices, the regression and the
+scores, <code>code/compare.py</code> imitates the studies, and
+<code>code/analyze.py</code> runs the plan. All of it ran from start to
+finish on made-up files with the real names and codes
+(<code>code/simulated/made_up_files.py</code>).
+<code>code/test_code.py</code> checks the regression against two
+established packages, the intervals against a textbook formula, and the
+verdicts against known answers. The loader also ran on the real survey
+files, without deaths. The death records will be downloaded for the
+first time after this plan locks. After the results, the main numbers
+are computed again with separate code. Only summary tables are shared.
+Any change goes in a dated <code>AMENDMENT-YYYY-MM-DD.md</code> before
+the affected analysis is run.</p>
+<p><strong>What had been seen before registration.</strong></p>
+<ul>
+<li><strong>The survey files from 1999 to 2014.</strong> We counted
+people, the share missing and the average of each measure in each
+survey, and how many people gave each answer to a few questions, such as
+the one on walking.</li>
+<li><strong>The death records.</strong> Their documentation only. No
+file was opened, and we have not counted deaths.</li>
+<li><strong>Published results</strong> on the same people, listed in
+section 1. Many other papers relate NHANES measures to death. So we
+expect questions to do well and blood tests to add something, and none
+of the three predictions is a blind guess. H1 is the least certain.</li>
+<li><strong>Earlier use of NHANES by this account.</strong> <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0007-verify-reference-interval">P-0007</a>,
+<a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0011-lasting-evidence">P-0011</a>,
+<a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0012-panel-false-alarms">P-0012</a>
+and <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0016-update-lab-limits">P-0016</a>
+used its blood tests, body measures, blood pressure and smoking, for
+other questions. None used the death records.</li>
+<li><strong>Invented deaths.</strong> Section 7 used the real measures
+with made-up deaths. This showed that the usual AIC overfits small
+studies badly. It would have made blood tests look harmful in a small
+study, when they made almost no difference. So we switched to the
+version corrected for small samples before fixing the plan.</li>
+<li><strong>Two more AI agents</strong> checked the work, without seeing
+any deaths. The first read the first draft and its code. It found that
+some choices favored the questions. So education, income and partner
+became part of the basics that every study gets, and blood tests are now
+measured from the average of their own survey. It also showed that H3
+left out the exam, so a second comparison was added. The checks without
+the walking question and with the worst prices for questions came from
+its report too. The second read the final version, and found a check
+that would have stopped the real run, and some numbers that were off.
+These are fixed.</li>
+<li><strong>Interval check.</strong> In the made-up worlds, the
+intervals for H1 and H3 held the true difference in 88% to 98% of
+surveys. Those for H2 did so in only 83% to 98%, because these runs took
+shortcuts. With more studies per survey, as in the real analysis, H2’s
+held it in 93% of 100 surveys
+(<code>code/simulated/small_study_interval.py</code>).</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Carneiro P, Lee S, Wilhelm D (2020). Optimal data collection for
+randomized control trials. <em>The Econometrics Journal</em> 23(1):1-31.
+arXiv 1603.03675.</li>
+<li>Erion G et al. (2022). A cost-aware framework for the development of
+AI models for healthcare applications. <em>Nature Biomedical
+Engineering</em>, doi <a
+href="https://doi.org/10.1038/s41551-022-00872-8">10.1038/s41551-022-00872-8</a>.</li>
+<li>Ganna A, Ingelsson E (2015). <em>The Lancet</em> 386:533-540, doi <a
+href="https://doi.org/10.1016/S0140-6736(15)60175-1">10.1016/S0140-6736(15)60175-1</a>.</li>
+<li>Glei DA et al. (2014). Beyond self-reports: changes in biomarkers as
+predictors of mortality. <em>Population and Development Review</em>
+40(2):331-360, doi <a
+href="https://doi.org/10.1111/j.1728-4457.2014.00676.x">10.1111/j.1728-4457.2014.00676.x</a>.</li>
+<li>Glei DA, Goldman N, Weinstein M (2016). What matters most for
+predicting survival? A multinational population-based cohort study.
+<em>PLoS One</em> 11(7):e0159273, doi <a
+href="https://doi.org/10.1371/journal.pone.0159273">10.1371/journal.pone.0159273</a>.</li>
+<li>Goldman N, Glei DA, Weinstein M (2017). The best predictors of
+survival: do they vary by age, sex, and race? <em>Population and
+Development Review</em>, doi <a
+href="https://doi.org/10.1111/padr.12079">10.1111/padr.12079</a>.</li>
+<li>Hurvich CM, Tsai CL (1989). Regression and time series model
+selection in small samples. <em>Biometrika</em> 76:297-307.</li>
+<li>Kaplan RM et al. (2017). Comparison of simple efficient clinical and
+self-reported predictors of mortality in a national United States
+cohort. <em>Journal of Epidemiological Research</em> 3(2), doi <a
+href="https://doi.org/10.5430/jer.v3n2p23">10.5430/jer.v3n2p23</a>.</li>
+<li>le Cessie S, van Houwelingen JC (1992). Ridge estimators in logistic
+regression. <em>Applied Statistics</em> 41(1):191-201.</li>
+<li>Qiu W et al. (2022). Interpretable machine learning prediction of
+all-cause mortality. <em>Communications Medicine</em> 2, doi <a
+href="https://doi.org/10.1038/s43856-022-00180-x">10.1038/s43856-022-00180-x</a>.</li>
+<li>Rao JNK, Wu CFJ (1988). Resampling inference with complex survey
+data. <em>Journal of the American Statistical Association</em>
+83:231-241.</li>
+<li>Speich B et al. (2018). Systematic review on costs and resource use
+of randomized clinical trials shows a lack of transparent and
+comprehensive data. <em>Journal of Clinical Epidemiology</em> 96:1-11,
+doi <a
+href="https://doi.org/10.1016/j.jclinepi.2017.12.018">10.1016/j.jclinepi.2017.12.018</a>.</li>
+<li>Data: National Center for Health Statistics, National Health and
+Nutrition Examination Survey, 1999 to 2014, wwwn.cdc.gov/nchs/nhanes,
+and the 2019 public-use linked mortality files, documented at
+stacks.cdc.gov/view/cdc/117145.</li>
+<li>Prices, read on 24 December 2026: University of Nebraska Medical
+Center (July 2026), University of Iowa (July 2025), University of
+Colorado (2025), University of California San Francisco (August 2023)
+and Albert Einstein College of Medicine (January 2022) clinical research
+units; a 2026 list of Medicare laboratory rates by Aegis; and the
+National Death Index fees as listed by J-PAL.</li>
+<li>Methods learned from other plans here: the budgets, the price of a
+person and the “Can these fail?” table come from <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0018-mri-worth-it/PREREGISTRATION.md">the
+MRI plan</a>, and the order of the sections from <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0023-treatment-response/PREREGISTRATION.md">P-0023</a>.</li>
+</ul>
+<h2 id="what-came-from-the-human-contributor">What came from the human
+contributor</h2>
+<ul>
+<li><strong>The choice of question,</strong> and a yes to a second plan
+for it that goes beyond brain scans.</li>
+<li><strong>No peeking.</strong> They want plans that come before the
+data are seen, with any earlier look disclosed.</li>
+<li><strong>How it should read:</strong> a professional title, a
+positive framing, few formulas and simple examples.</li>
+</ul>
+<h2 id="what-came-from-ai">What came from AI</h2>
+<ul>
+<li><strong>This version of the question:</strong> questions, exam or
+blood tests, for predicting death in NHANES. The contributor picked it
+from a short list.</li>
+<li><strong>The design:</strong> the prices, the measures, imitating
+studies from earlier surveys and testing them on later ones (sections 2
+to 5).</li>
+<li><strong>The predictions</strong> and what counts as supported
+(section 6).</li>
+<li><strong>The literature search, the code, the simulations and the
+text.</strong></li>
+</ul>
+<p>No human check of the numbers or the code is on record yet.</p>
+<p>Written by: AI (drafted by Claude). A human contributor, who stays
+anonymous, chose the question. The two sections above say what came from
+each.</p>
+</body>
+</html>
