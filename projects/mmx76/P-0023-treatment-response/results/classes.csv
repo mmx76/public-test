@@ -1,0 +1,14 @@
+name,studied,trials,people,ratio,lo,hi,p,tau,early,late,k_final,limit,k_scales,ratio_scales,k_few_left,ratio_few_left,p_holm,shown
+Antipsychotics,yes,55,12009,0.9763,0.9335,1.021,0.2873,0.1129,0.9743,0.983,7.0,could explain it,46.0,0.9671,3.0,0.9193,,False
+Antidepressants,yes,48,7710,0.9608,0.8938,1.0328,0.2709,0.1945,0.9817,0.9308,10.0,could explain it,29.0,0.9217,7.0,0.9914,,False
+Stimulants and wakefulness drugs,no,20,2513,1.0907,0.928,1.2818,0.2748,0.2983,1.1245,1.0603,6.0,could explain it,13.0,1.0715,3.0,1.0194,1.0,False
+Non-stimulant ADHD drugs,no,11,2022,0.9967,0.9271,1.0714,0.9204,0.0,1.0408,0.94,1.0,not checkable,6.0,1.0482,3.0,0.8711,1.0,False
+Anticonvulsants and lithium,no,21,1486,0.9653,0.8487,1.0981,0.5742,0.2032,1.0209,0.9517,8.0,could explain it,10.0,0.9517,3.0,0.8291,1.0,False
+Opioid blockers,no,4,207,,,,,,,,,,,,,,,False
+Varenicline and cytisinicline,no,11,2137,1.012,0.8475,1.2085,0.8836,0.2225,1.0277,1.0083,4.0,could explain it,6.0,1.0056,2.0,,1.0,False
+Sleep drugs,no,22,4112,0.9524,0.8312,1.0914,0.465,0.2517,0.9685,0.9351,2.0,not checkable,9.0,1.0248,7.0,0.9954,1.0,False
+Ketamine and esketamine,no,6,605,1.0891,0.9274,1.2789,0.2304,0.027,1.075,1.0222,4.0,could explain it,6.0,1.0891,1.0,,1.0,False
+Other glutamate drugs,no,31,1712,0.9701,0.8578,1.0972,0.6187,0.2496,0.9017,1.0286,14.0,could explain it,24.0,1.0228,5.0,1.0965,1.0,False
+Oxytocin,yes,10,1037,1.0439,0.9442,1.1542,0.3578,0.0,1.0682,1.0331,3.0,could explain it,6.0,1.0328,5.0,1.0612,,False
+Neurosteroids,no,8,1217,1.0653,0.9012,1.2592,0.4009,0.1421,1.2256,0.9937,1.0,not checkable,5.0,1.016,2.0,,1.0,False
+Cannabinoids,no,5,264,,,,,,,,,,,,,,,False

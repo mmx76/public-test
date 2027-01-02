@@ -1,0 +1,8 @@
+what,trials,ratio,lo,hi,sd_between_trials
+all drugs,2880,1.0111,0.9999,1.0223,0.2592
+"rating scales, psychiatric trials",293,0.9751,0.9539,0.9969,0.119
+"rating scales, other trials",1009,1.0219,1.0067,1.0372,0.1966
+"antipsychotics, symptoms",46,0.9671,0.9239,1.0123,0.1011
+"antipsychotics, symptoms, few people left early",2,,,,
+"antipsychotics, weight",3,,,,
+"antipsychotics, weight, few people left early",0,,,,
