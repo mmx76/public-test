@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>P-0025-verify-scan-quality-ai: pre-registration</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    :root { color-scheme: light dark; --muted: #6b7280; --line: #d1d5db; --accent: #2563eb; --soft: rgba(37,99,235,.07); }
+    html { color: CanvasText; background: Canvas; }
+    body { font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 42rem; margin: 2rem auto;
+           padding: 0 1.1rem 4rem; hyphens: auto; overflow-wrap: break-word; }
+    header#title-block-header h1.title { font-size: 1.9rem; line-height: 1.25; margin: .6rem 0 1rem; }
+    h1, h2, h3, h4 { line-height: 1.3; }
+    h1 { font-size: 1.55rem; margin-top: 2.6rem; }
+    h2 { font-size: 1.3rem; margin-top: 2.4rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+    h3 { font-size: 1.08rem; margin-top: 1.8rem; }
+    a { color: var(--accent); }
+    a:visited { color: var(--accent); }
+    blockquote { margin: 1.2rem 0; padding: .6rem 1rem; border-left: 3px solid var(--accent); background: var(--soft); color: inherit; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; display: block; overflow-x: auto; }
+    th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-weight: 600; color: var(--muted); }
+    img { max-width: 100%; height: auto; }
+    figure { margin: 1.5rem 0; } figcaption { color: var(--muted); font-size: .92rem; margin-top: .4rem; }
+    code { font-size: .9em; } pre { overflow-x: auto; padding: .8rem; border: 1px solid var(--line); border-radius: .4rem; }
+    .csl-entry { margin: .5rem 0; padding-left: 1.5em; text-indent: -1.5em; }
+    nav.ms { border: 1px solid var(--line); border-radius: .6rem; padding: .9rem 1rem; margin: 0 0 2rem; font-size: .95rem; line-height: 1.5; }
+    nav.ms p { margin: .45rem 0; }
+    nav.ms .crumb { color: var(--muted); font-size: .9rem; margin-top: 0; }
+    nav.ms .tags span { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                        background: var(--soft); font-size: .88rem; }
+    nav.ms .actions a { display: inline-block; margin: .2rem .35rem .2rem 0; padding: .5rem .8rem; min-height: 2.6rem;
+                        box-sizing: border-box; border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; }
+    nav.ms .actions a:hover, nav.ms .actions a:focus { background: var(--accent); color: #fff; }
+    nav.ms .tags a.badge { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                          border: 1px solid var(--accent); font-size: .88rem; text-decoration: none; }
+    nav.ms .how { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: .6rem 0; padding: .4rem 0; }
+    nav.ms .how-title { font-weight: 600; margin: .3rem 0; }
+    nav.ms .step { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .7rem; margin: .45rem 0; }
+    nav.ms .step a { display: inline-block; padding: .5rem .8rem; min-height: 2.6rem; box-sizing: border-box;
+                     border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; white-space: nowrap; }
+    nav.ms .step a:hover, nav.ms .step a:focus { background: var(--accent); color: #fff; }
+    nav.ms .step span { flex: 1 1 16rem; font-size: .9rem; }
+    nav.ms .meta, nav.ms details { color: var(--muted); font-size: .9rem; }
+    nav.ms details p { color: CanvasText; }
+    nav.ms summary { cursor: pointer; }
+    @media (max-width: 600px) { body { font-size: 16px; margin-top: 1rem; } header#title-block-header h1.title { font-size: 1.55rem; } }
+    @media print { nav.ms { display: none; } body { max-width: none; font-size: 11pt; } }
+  </style>
+</head>
+<body>
+<nav class="ms"><p class="crumb"><a href="../../../">Scientific Commons</a> · pre-registration by mmx76</p>
+<p><b>P-0025:</b> How many scans must people rate before a study can trust an AI to spot the bad ones?</p>
+<p class="tags"><span>Planned</span><span>locked 2027-01-02</span></p>
+<p class="meta"><a href="https://github.com/sci-commons/public-test/tree/main/projects/mmx76/P-0025-verify-scan-quality-ai">All files on GitHub</a> · <a href="https://github.com/sci-commons/public-test/commits/main/projects/mmx76/P-0025-verify-scan-quality-ai/PREREGISTRATION.md">history</a>. The plan locked when it merged; changes come as dated amendments below it.</p></nav>
+<h1
+id="pre-registration-sequential-verification-of-an-ai-tool-for-mri-quality-control-in-a-new-study">Pre-registration:
+Sequential verification of an AI tool for MRI quality control in a new
+study</h1>
+<p>Question: <a
+href="https://github.com/sci-commons/public-test/blob/main/priorities/new-verify-scan-quality-ai.md">new
+question</a>, “How many scans must people rate before a study can trust
+an AI to spot the bad ones?”</p>
+<p>Contributor: mmx76</p>
+<p>Status of the data: the AI has not been run on any of these scans,
+and no image has been opened. The human ratings have been counted.
+Section 7 lists everything seen.</p>
+<h2 id="in-short">In short</h2>
+<p><strong>A study can borrow an AI that spots bad MRI scans, and check
+it on its own scans until the answer is clear. We test one open tool
+this way, and count the scans that people would still need to
+rate.</strong></p>
+<p>Large brain imaging studies look at every scan by eye, often with
+several people per scan, to remove the bad ones. An AI could take over
+much of this work. However, its accuracy comes from other studies, as a
+borrowed reference interval comes from other people.</p>
+<p>The tool we test, BrainQCNet, has been compared with people’s ratings
+in two other studies. In one it missed 9% of the bad scans, and in the
+other 38%. Which will a new study get?</p>
+<p><em>The check is a bet.</em> The study starts with 1 dollar and bets
+that the AI misses more than 10% of bad scans. People rate scans in
+random order. The money doubles each time the AI misses a bad scan, and
+shrinks by a ninth each time the AI catches one.</p>
+<ul>
+<li><strong>At 5 cents, the AI passes.</strong> It is shown to miss
+fewer than 20%, and people can stop rating to find the scans it
+missed.</li>
+<li><strong>At 20 dollars, the AI falls short,</strong> and people go on
+rating.</li>
+</ul>
+<p>Each side is wrong at most 5% of the time. We run the check on 2,330
+scans from the Healthy Brain Network, a study of children in New York.
+People have rated all of them, so we know which bad scans the AI
+misses.</p>
+<p><strong>One prediction:</strong> the AI passes.</p>
+<p><strong>What it would save.</strong> If the AI misses 10%, people
+rate about 1,310 of the 2,330 scans on average. If it misses 38%,
+nothing is saved, but the study learns this after about 310 scans. The
+bet doesn’t grow with the study, so bigger studies save more.</p>
+<h2 id="what-is-already-known">1. What is already known</h2>
+<ul>
+<li><strong>Bad scans bias results.</strong> Poor image quality distorts
+measures of the cortex, and can create or hide links with behavior
+(Elyounssi et al. 2025).</li>
+<li><strong>Automated tools travel unevenly.</strong> MRIQC and deep
+learning models trained at some sites do worse at others (Esteban et
+al. 2017; Kaur et al. 2026). In older adults, agreement between
+automated tools and the eye varied a lot from one dataset to the next
+(Bhalerao et al. 2025).</li>
+<li><strong>In the Healthy Brain Network,</strong> other automated
+quality control agreed only moderately with the eye (Nakua et
+al. 2023).</li>
+<li><strong>Checking one at a time is an old idea</strong> (Wald 1945).
+<a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0007-verify-reference-interval/PREREGISTRATION.md">P-0007</a>
+studies it for borrowed reference intervals, and <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0024-verify-ai-cut-off/PREREGISTRATION.md">P-0024</a>
+plans it for AI that reads chest X-rays.</li>
+</ul>
+<p><strong>How BrainQCNet did in its own paper</strong> (Garcia et
+al. 2024). It learned from 60 scans in ABIDE 1.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tested on</th>
+<th>Bad scans caught</th>
+<th>Good scans passed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>The largest set,</strong> rated by people</td>
+<td>91%</td>
+<td>82%</td>
+</tr>
+<tr>
+<td><strong>ADHD-200,</strong> rated by people</td>
+<td>62% (24 of 39)</td>
+<td>80%</td>
+</tr>
+<tr>
+<td><strong>ABIDE 2,</strong> rated by another tool</td>
+<td>53%</td>
+<td>84%</td>
+</tr>
+<tr>
+<td><strong>The rest of ABIDE 1,</strong> any flaw counted as bad, and
+the worst scans left out</td>
+<td>48%</td>
+<td>95%</td>
+</tr>
+</tbody>
+</table>
+<p>The largest set is the ABCD Study. Its terms are strict, so we use
+none of its data, only what the paper reports.</p>
+<p>The method is not new. We found no study that tests BrainQCNet on
+these scans, or that asks how many scans people must rate before they
+can rely on such a tool. This rests on a targeted search of PubMed and
+the web, not a systematic review.</p>
+<h2 id="the-check">2. The check</h2>
+<p>After
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+bad scans, of which the AI missed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>,
+the money is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><msup><mn>2</mn><mi>k</mi></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>8</mn><mn>9</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></msup></mrow><annotation encoding="application/x-tex">
+M = 2^{k} \left( \frac{8}{9} \right)^{n - k}
+</annotation></semantics></math></p>
+<p>The promise is that at most 10% are missed, which is close to the
+tool’s best result. Twice that, 20%, is clearly short. The AI
+<strong>falls short</strong> when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>≥</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">M \geq 20</annotation></semantics></math>
+and <strong>passes</strong> when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>≤</mo><mn>1</mn><mi>/</mi><mn>20</mn></mrow><annotation encoding="application/x-tex">M \leq 1/20</annotation></semantics></math>.
+The rule is Wald’s sequential test, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+is an e-value: money from a bet that is fair, or worse, if the promise
+holds. A tool between 10% and 20% can go either way.</p>
+<p><strong>A study can shuffle its scans.</strong> The error rates hold
+if scans come in random order. A clinic can’t choose the order of its
+patients, but a study can, once the scans are collected.</p>
+<p><strong>A fixed number needs more.</strong> A check with the same
+error rates and no early stopping needs 135 bad scans (P-0024), and this
+study has 129. The bet uses about 71 of them if 10% are missed, and 62
+if 20% are.</p>
+<h2 id="data">3. Data</h2>
+<p><strong>Scans.</strong> T1-weighted MRI scans, one per child, from
+the Healthy Brain Network (Alexander et al. 2017), as shared by
+Reproducible Brain Charts (Shafiei et al. 2025). The license is CC
+BY-NC-SA. There is no data use agreement, and we found no rule on AI
+tools. We use github.com/ReproBrainChart/HBN_BIDS at commit
+<code>0da06af</code>.</p>
+<p><strong>Human ratings.</strong> Two to five people looked at four
+slices of each scan and passed or failed each slice.</p>
+<table>
+<thead>
+<tr>
+<th>Rating</th>
+<th>Meaning</th>
+<th>Scans</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Good</strong> (“Pass”)</td>
+<td>Everyone passed every slice</td>
+<td>1,386</td>
+</tr>
+<tr>
+<td><strong>Borderline</strong> (“Artifact”)</td>
+<td>Any disagreement</td>
+<td>815</td>
+</tr>
+<tr>
+<td><strong>Bad</strong> (“Fail”)</td>
+<td>Everyone failed every slice</td>
+<td>129</td>
+</tr>
+</tbody>
+</table>
+<p>Six more scans are left out, because the dataset marks them as copies
+of another child’s scan.</p>
+<p><strong>Is “bad” the same here as in the tool’s best result?</strong>
+Close, but not identical. There, two or more reviewers reached a
+consensus, and typically rejected the scans with the most severe flaws
+(Hagler et al. 2019). Here, every rater had to fail every slice, which
+may make bad scans easier to spot. As in the tool’s paper, borderline
+scans don’t count toward either error rate.</p>
+<p><strong>The AI.</strong> BrainQCNet, CPU version, commit
+<code>a1c01c0</code>, with its authors’ weights. It gives the share of
+slices that look bad, to the nearest percent, and flags a scan above
+50%. We change nothing and train nothing.</p>
+<p><strong>Which scans the AI reads.</strong> All 129 bad scans, 400
+good ones and 200 borderline ones, drawn at random with a fixed seed
+(<code>code/scans.py</code>). They are read in mixed order, and the AI
+never sees a rating.</p>
+<p><strong>If the AI gives no answer</strong> after two tries, that
+counts as its error. If this happens for more than 5 scans, we find and
+fix the cause before any result is computed.</p>
+<p><strong>First, a test of our copy.</strong> We run the AI on 20 ABIDE
+1 scans whose scores its authors published, 10 flagged and 10 not. Their
+score for these scans is the average of the shares along the three
+directions of slicing, so we compare that. At least 18 must come within
+2 percentage points. If not, we stop before any scan from this study,
+and say so in an amendment.</p>
+<h2 id="the-prediction">4. The prediction</h2>
+<p><strong>H1. The AI passes: after all 129 bad scans, the money is at 5
+cents or less.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Bad scans missed, of 129</th>
+<th>Money</th>
+<th>H1 is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>15 or fewer</strong> (up to 12%)</td>
+<td>5 cents or less</td>
+<td>Supported</td>
+</tr>
+<tr>
+<td><strong>16 to 22</strong></td>
+<td>In between</td>
+<td>Inconclusive</td>
+</tr>
+<tr>
+<td><strong>23 or more</strong> (18% and up)</td>
+<td>20 dollars or more</td>
+<td>Contradicted</td>
+</tr>
+</tbody>
+</table>
+<p>The money after all 129 doesn’t depend on their order, so no random
+draw decides H1. This is stricter than stopping early: with 16 misses,
+for example, H1 is inconclusive, though a study that stopped when the
+bet ended would often have passed the AI. We report the share missed
+with an exact 95% interval beside it.</p>
+<p><strong>What we expect.</strong> We lean toward a pass, because all
+raters agreed on these bad scans. We aren’t confident. The tool’s other
+results would be clear failures.</p>
+<h2 id="can-it-fail">5. Can it fail?</h2>
+<p>Yes. These are exact calculations for each true share missed
+(<code>code/simulated/power.py</code>). The last two columns are for a
+study that stops when the bet ends. It rates every scan unless the AI
+passes.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>If the AI misses</th>
+<th>H1 supported</th>
+<th>Inconclusive</th>
+<th>H1 contradicted</th>
+<th>Scans until the bet ends</th>
+<th>Scans people rate in all</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5%</td>
+<td>&gt;99%</td>
+<td>&lt;1%</td>
+<td>0%</td>
+<td>710</td>
+<td>710</td>
+</tr>
+<tr>
+<td><strong>9%</strong> (its best result)</td>
+<td>88%</td>
+<td>12%</td>
+<td>&lt;1%</td>
+<td>1,140</td>
+<td>1,160</td>
+</tr>
+<tr>
+<td><strong>10%</strong> (the promise)</td>
+<td>78%</td>
+<td>21%</td>
+<td>&lt;1%</td>
+<td>1,270</td>
+<td>1,310</td>
+</tr>
+<tr>
+<td>15%</td>
+<td>17%</td>
+<td>61%</td>
+<td>22%</td>
+<td>1,570</td>
+<td>2,020</td>
+</tr>
+<tr>
+<td><strong>20%</strong> (clearly short)</td>
+<td>1%</td>
+<td>23%</td>
+<td>76%</td>
+<td>1,110</td>
+<td>2,280</td>
+</tr>
+<tr>
+<td>30%</td>
+<td>0%</td>
+<td>&lt;1%</td>
+<td>&gt;99%</td>
+<td>470</td>
+<td>2,330</td>
+</tr>
+<tr>
+<td><strong>38%</strong> (ADHD-200)</td>
+<td>0%</td>
+<td>0%</td>
+<td>100%</td>
+<td>310</td>
+<td>2,330</td>
+</tr>
+</tbody>
+</table>
+<p>The scans are averages. At 10%, the bet hasn’t ended after all 2,330
+scans 12% of the time.</p>
+<p><strong>In a bigger study, the saving grows.</strong> The bet needs
+the same number of bad scans however large the study is. If 1 in 18
+scans is bad, as here, and the AI misses 10% of them, it ends after
+about 1,400 scans out of 10,000.</p>
+<h2 id="what-else-we-report">6. What else we report</h2>
+<p>All of these are estimates, without a verdict.</p>
+<ol type="1">
+<li><strong>Scans that people would rate.</strong> We shuffle the 2,330
+scans 10,000 times and run the bet with the AI’s real misses. We report
+how many scans are rated before it ends and in all, and how often the AI
+passes or falls short.</li>
+<li><strong>Good scans flagged.</strong> An AI that flags everything
+misses nothing, so passing H1 isn’t enough. We run a second bet on the
+400 good scans, with a promise of at most 20% flagged, against 30%. An
+AI that flags everything would fail it after about 13 scans.</li>
+<li><strong>Scans that still need a look.</strong> People would recheck
+what the AI flags, or lose those scans. We report the share of all 2,330
+scans that it flags, weighted from the samples.</li>
+<li><strong>Borderline scans:</strong> the share flagged. There is no
+right answer for these.</li>
+<li><strong>Each scanner site:</strong> bad scans missed at each of the
+four. Two sites hold 115 of the 129.</li>
+<li><strong>A looser cut-off</strong> of 60%, which the authors also
+suggest.</li>
+</ol>
+<p>Anything else is labeled exploratory. After the plan merges, a second
+AI agent computes H1 again from this text, without seeing our code or
+result. Changes go in a dated amendment first.</p>
+<p><strong>Limits.</strong></p>
+<ul>
+<li>This is one tool and one study of children. Misses may cluster by
+scanner, which the error rates don’t allow for.</li>
+<li>People can be wrong. They saw four slices of each scan, and the AI
+sees hundreds.</li>
+<li>A pass means fewer than 20% of clearly bad scans missed, which may
+be too many for some uses. It says nothing about the 815 borderline
+scans.</li>
+<li>Faces are removed from these scans. The tool’s authors think it uses
+signal from the background, so this could matter.</li>
+<li>The public files have no scan dates, so we can’t say whether the AI
+gets worse over time.</li>
+<li>Three other studies in Reproducible Brain Charts have 50, 8 and 1
+bad scans, too few for the bet. We haven’t counted the fifth.</li>
+</ul>
+<h2 id="what-had-been-seen-before-registration">7. What had been seen
+before registration</h2>
+<ul>
+<li><strong>In this dataset:</strong> the column names, the number of
+scans with each rating at each site, and how many people rated each
+scan. The same counts, without sites, for the three other studies. The
+table also holds a score from other software (the Euler number), which
+we have not compared with the ratings.</li>
+<li><strong>About this dataset, from papers:</strong> the Euler number
+follows the human ratings (rank correlation 0.63, all studies together),
+other automated quality control agreed moderately with the eye, and
+raters agreed on 72% of slices.</li>
+<li><strong>About this AI:</strong> its paper, with all its accuracy
+tables, and its authors’ published scores for ABIDE 1 and ADHD-200, used
+to design the test of our copy.</li>
+<li><strong>No file</strong> about the ABCD Study was opened.</li>
+<li><strong>Earlier work.</strong> <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0001-protected-covariate-false-positives">P-0001</a>
+and <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0019-brain-charts-new-studies">P-0019</a>
+used brain measures from Reproducible Brain Charts, for other
+questions.</li>
+<li><strong>How we got here.</strong> P-0024 was to test this kind of
+check first. Its data are no longer public, so it has not been run, and
+it stays as it is. We then looked for open brain imaging data, and chose
+this set because every child’s scan was rated and the tool is open. At
+first we knew only the tool’s best result. We found the others on
+reading the full paper, before writing the prediction.</li>
+<li><strong>A second AI agent</strong> checked the plan and the code on
+made-up data, and derived the numbers again. It found that our test of
+the AI compared two different scores, that scans without an answer
+counted in the AI’s favor, and that we had overstated the saving. All
+three were fixed.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Alexander LM et al. (2017). An open resource for transdiagnostic
+research in pediatric mental health and learning disorders.
+<em>Scientific Data</em> 4:170181, doi <a
+href="https://doi.org/10.1038/sdata.2017.181">10.1038/sdata.2017.181</a>.</li>
+<li>Bhalerao G et al. (2025). Automated quality control of T1-weighted
+brain MRI scans for clinical research datasets: methods comparison and
+design of a quality prediction classifier. <em>Imaging Neuroscience</em>
+3, doi <a href="https://doi.org/10.1162/IMAG.a.4">10.1162/IMAG.a.4</a>.
+We read the abstract.</li>
+<li>Elyounssi S et al. (2025). Addressing artifactual bias in large,
+automated MRI analyses of brain development. <em>Nature
+Neuroscience</em> 28(8):1787-1796, doi <a
+href="https://doi.org/10.1038/s41593-025-01990-7">10.1038/s41593-025-01990-7</a>.</li>
+<li>Esteban O et al. (2017). MRIQC: advancing the automatic prediction
+of image quality in MRI from unseen sites. <em>PLOS ONE</em>
+12(9):e0184661, doi <a
+href="https://doi.org/10.1371/journal.pone.0184661">10.1371/journal.pone.0184661</a>.
+We read the abstract.</li>
+<li>Garcia M, Dosenbach N, Kelly C (2024). BrainQCNet: a deep learning
+attention-based model for the automated detection of artifacts in brain
+structural MRI scans. <em>Imaging Neuroscience</em> 2, doi <a
+href="https://doi.org/10.1162/imag_a_00300">10.1162/imag_a_00300</a>.
+Its records are in Tables 1 to 3. Code: <a
+href="https://github.com/garciaml/BrainQCNet_CPU">github.com/garciaml/BrainQCNet_CPU</a>.</li>
+<li>Hagler DJ et al. (2019). Image processing and analysis methods for
+the Adolescent Brain Cognitive Development Study. <em>NeuroImage</em>
+202:116091, doi <a
+href="https://doi.org/10.1016/j.neuroimage.2019.116091">10.1016/j.neuroimage.2019.116091</a>.</li>
+<li>Kaur P et al. (2026). Quality assessment of brain structural MR
+images: comparing generalization of deep learning versus hand-crafted
+feature-based machine learning methods to new sites. arXiv <a
+href="https://arxiv.org/abs/2603.18050">2603.18050</a>.</li>
+<li>Nakua H et al. (2023). Systematic comparisons of different quality
+control approaches applied to three large pediatric neuroimaging
+datasets. <em>NeuroImage</em> 274:120119, doi <a
+href="https://doi.org/10.1016/j.neuroimage.2023.120119">10.1016/j.neuroimage.2023.120119</a>.
+We read the abstract.</li>
+<li>Shafiei G et al. (2025). Reproducible Brain Charts: an open data
+resource for mapping brain development and its associations with mental
+health. <em>Neuron</em> 113(22):3758-3779, doi <a
+href="https://doi.org/10.1016/j.neuron.2025.08.026">10.1016/j.neuron.2025.08.026</a>.
+We read most of the preprint.</li>
+<li>Wald A (1945). Sequential tests of statistical hypotheses.
+<em>Annals of Mathematical Statistics</em> 16(2):117-186.</li>
+<li>Learned from other plans here: the bet and its exact error rates,
+from <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0024-verify-ai-cut-off/PREREGISTRATION.md">P-0024</a>;
+checking one at a time, from <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0007-verify-reference-interval/PREREGISTRATION.md">P-0007</a>.</li>
+</ul>
+<h2 id="what-came-from-the-human-contributor">What came from the human
+contributor</h2>
+<ul>
+<li><strong>The direction:</strong> an important use of e-values in
+machine learning, and brain imaging in place of the chest X-rays.</li>
+<li><strong>The aim of saving human effort,</strong> and the view of a
+model with a cut-off as a one-sided reference interval.</li>
+<li><strong>The go-ahead</strong> to draft this plan, from an AI agent’s
+search.</li>
+<li><strong>How it should read:</strong> a professional title, few
+formulas and simple examples.</li>
+</ul>
+<h2 id="what-came-from-ai">What came from AI</h2>
+<ul>
+<li><strong>The use case, the data, the tool and the literature
+search</strong> (sections 1 and 3).</li>
+<li><strong>The design,</strong> the prediction and its limits (sections
+2 to 6).</li>
+<li><strong>The code, the made-up scores and the text.</strong> A second
+AI agent checked them.</li>
+</ul>
+<p>No human check of the numbers or the code is on record yet.</p>
+<p>Written by: AI (drafted by Claude). A human contributor, who stays
+anonymous, chose the direction. The two sections above say what came
+from each.</p>
+</body>
+</html>
