@@ -114,6 +114,11 @@
   "locked_at": "2026-12-23T16:04:52+00:00",
   "sha256": "d7c360aacac4f6298a8408beed10ac8f4ec278cc4191ed96348feb3600f8159c"
  },
+ "projects/mmx76/P-0022-red-flags-rescan/AMENDMENT-2026-12-29.md": {
+  "commit": "315af32513a01d1624d3cd81c5f42c60e39daa47",
+  "locked_at": "2027-01-02T10:14:32+00:00",
+  "sha256": "d1e96364c14ebbc074545b11149095fdf2ec5f34651bfd769bb532326b3c3270"
+ },
  "projects/mmx76/P-0022-red-flags-rescan/PREREGISTRATION.md": {
   "commit": "4427cb92df8f396e7fb09ee18007592a87bcb730",
   "locked_at": "2026-12-24T06:00:40+00:00",
