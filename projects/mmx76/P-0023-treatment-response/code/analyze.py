@@ -54,6 +54,11 @@ def bh(p):
     return np.minimum(out, 1)
 
 
+def few_left(d):
+    """At least 90% finished in each group, and the groups differ by at most 5 points (with room for rounding in the computer)."""
+    return (d.done1 >= .9 - 1e-9) & (d.done0 >= .9 - 1e-9) & ((d.done1 - d.done0).abs() <= .05 + 1e-9)
+
+
 def leftover(g):
     """Equal points for everyone leave the SD ratio at 1. An equal percentage leaves the ratio of SD to average at 1.
     Whichever of the two is nearer to 1 is what neither explains, on the log scale. It is 0 if they point in opposite directions."""
@@ -65,7 +70,7 @@ def repeatability(d, min_trials=MIN_TRIALS, n_perm=10000, beyond=False, within=(
     """Do drugs that differ from placebo in earlier trials differ the same way in later ones? Spearman r, one-sided shuffle test.
     With `beyond`, a drug's average is the part that neither equal points nor an equal percentage explains (see `leftover`).
     With `within`, averages for each kind of outcome and disease area are taken out first."""
-    a, b, group = [], [], []
+    a, b, group, used = [], [], [], 0
     f = leftover if beyond else (lambda g: pool(g.y, g.v)['est'])
     for _, g in (d.dropna(subset=['cy']) if beyond else d).groupby('drug'):
         if len(g) >= min_trials:
@@ -73,18 +78,21 @@ def repeatability(d, min_trials=MIN_TRIALS, n_perm=10000, beyond=False, within=(
             a.append(f(e)); b.append(f(l))
             group.append(tuple(g[c].mode().iloc[0] for c in within))
     if len(a) < MIN_DRUGS:
-        return dict(drugs=len(a), r=np.nan, p=np.nan, verdict='too few drugs')
+        return dict(drugs=len(a), r=stats.spearmanr(a, b)[0] if len(a) > 2 else np.nan, p=np.nan, verdict='too few drugs')
     a, b = pd.Series(stats.rankdata(a)), pd.Series(stats.rankdata(b))
     if within:
-        a, b = a - a.groupby(group).transform('mean'), b - b.groupby(group).transform('mean')
+        X = pd.get_dummies(pd.DataFrame(group, columns=list(within)).astype(str), drop_first=True).astype(float)
+        X = np.column_stack([np.ones(len(a)), X])
+        a, b = (x - X @ np.linalg.lstsq(X, x, rcond=None)[0] for x in (a, b))
+        used = np.linalg.matrix_rank(X) - 1
     za, zb = np.array((a - a.mean()) / a.std(ddof=0)), np.array((b - b.mean()) / b.std(ddof=0))
     n = len(za); r = za @ zb / n
     rng = np.random.default_rng(SEED)
     null = np.array([za @ rng.permutation(zb) for _ in range(n_perm)]) / n
-    half = 1.96 * 1.03 / np.sqrt(n - 3)                       # Fisher interval for a rank correlation
+    half = 1.96 * 1.03 / np.sqrt(max(n - 3 - used, 1))                       # Fisher interval for a rank correlation
     lo, hi = np.tanh(np.arctanh(r) - half), np.tanh(np.arctanh(r) + half)
     p = (1 + np.sum(null >= r - 1e-12)) / (1 + n_perm)
-    verdict = ('supported' if lo >= .2 else 'supported, may be weak') if p < .05 else 'contradicted' if hi < .2 else 'unclear'
+    verdict = ('supported' if lo >= .2 else 'supported, possibly weak') if p < .05 else 'contradicted' if hi < .2 else 'unclear'
     return dict(drugs=n, r=r, lo=lo, hi=hi, p=p, verdict=verdict)
 
 
@@ -143,10 +151,10 @@ def main(src, out):
     res = dict(rows=len(raw), reporting_errors=bad, trials=int(d.nct.nunique()), **tests(d),
                H1_within_kind_and_area=repeatability(d, within=('kind', 'area')), all_drugs=pool(d.y, d.v),
                drugs=len(t), shown=int(t.shown.sum()) if len(t) else 0, trials_with_dropout_known=int(d.done1.notna().sum()))
-    near_zero = (d.change == 0) & (np.minimum(d.m1 / d.s1, d.m0 / d.s0) < 1.5)
+    near_zero = (d.change == 0) & (np.minimum(d.m1.abs() / d.s1, d.m0.abs() / d.s0) < 1.5)
     sens = {'fourfold differences kept': add_effects(raw), 'primary outcomes only': d[d.type == 'PRIMARY'], 'one set of values': d[d.n_sets == 1],
             'groups of similar size': d[(d.size_lo >= .8) & (d.size_hi <= 1.25)], 'two digits or more': d[d.digits >= 2],
-            'few people left early': d[(d.done1 >= .9) & (d.done0 >= .9) & ((d.done1 - d.done0).abs() <= .05)],
+            'few people left early': d[few_left(d)],
             'averages away from zero': d[~near_zero], 'final values only': d[d.change == 0], 'rating scales only': d[d.kind == 'scale'],
             '40 people or more': d[d.n1 + d.n0 >= 40], 'one drug per trial': d.sort_values(['nct', 'drug']).drop_duplicates('nct')}
     res['other_choices'] = {k: dict(repeatability(x, n_perm=2000), shown=int(table(x).shown.sum()) if len(table(x)) else 0) for k, x in sens.items()}
