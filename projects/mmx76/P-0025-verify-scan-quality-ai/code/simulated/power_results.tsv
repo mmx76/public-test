@@ -1,0 +1,18 @@
+# lines after all 129 bad scans: close at 15 missed or fewer, short at 23 or more
+# lines after 400 good scans: close at 93 flagged or fewer, short at 105 or more
+which	true_rate	whole_close	whole_unclear	whole_short	look_close	look_short	ended_early	counted_scans	rated_before_it_ends	rated_in_all
+missed	0.05	0.999	0.001	0.000	0.999	0.000	1.000	40	712	712
+missed	0.09	0.882	0.117	0.001	0.920	0.015	0.936	63	1135	1157
+missed	0.1	0.782	0.213	0.004	0.848	0.033	0.881	71	1269	1314
+missed	0.12	0.516	0.450	0.034	0.634	0.114	0.748	83	1497	1638
+missed	0.15	0.172	0.613	0.215	0.292	0.378	0.670	87	1573	2024
+missed	0.2	0.009	0.228	0.763	0.040	0.854	0.894	62	1110	2282
+missed	0.25	0.000	0.020	0.979	0.004	0.988	0.992	38	685	2325
+missed	0.3	0.000	0.001	0.999	0.000	0.999	1.000	26	472	2329
+missed	0.385	0.000	0.000	1.000	0.000	1.000	1.000	17	307	2330
+flagged	0.1	1.000	0.000	0.000	1.000	0.000	1.000	38	64	64
+flagged	0.18	0.997	0.003	0.000	0.989	0.010	1.000	82	137	143
+flagged	0.2	0.952	0.046	0.001	0.952	0.041	0.993	108	182	203
+flagged	0.25	0.228	0.473	0.299	0.435	0.487	0.922	166	279	489
+flagged	0.3	0.002	0.042	0.956	0.045	0.949	0.994	101	170	650
+flagged	0.4	0.000	0.000	1.000	0.000	1.000	1.000	38	64	672
