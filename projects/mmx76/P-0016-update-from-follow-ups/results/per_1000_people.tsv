@@ -1,0 +1,11 @@
+test	rule	sick_people	sick_flagged	healthy_flagged
+diabetes	Know the truth	62	28	23
+diabetes	Learn from follow-ups	62	26	17
+diabetes	Learn from everyone	62	18	7
+diabetes	Leave out everyone flagged	62	37	100
+diabetes	Never update	62	29	29
+iron	Know the truth	148	45	20
+iron	Learn from follow-ups	148	45	21
+iron	Learn from everyone	148	22	2
+iron	Leave out everyone flagged	148	77	87
+iron	Never update	148	52	36
