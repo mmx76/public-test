@@ -1,0 +1,47 @@
+analysis	group	value	low	high	people	flags
+estimate 3: spread, median region (25th, 75th percentile)	Prisma A	0.9650	0.9163	1.0207		
+average thickness against the four, mm, median region (25th, 75th percentile)	Prisma A	0.0369	0.0174	0.0487		
+estimate 3: spread, median region (25th, 75th percentile)	Prisma B	1.0013	0.9791	1.0459		
+average thickness against the four, mm, median region (25th, 75th percentile)	Prisma B	0.0239	0.0084	0.0416		
+estimate 3: spread, median region (25th, 75th percentile)	Cima.X	0.9671	0.9065	1.0295		
+average thickness against the four, mm, median region (25th, 75th percentile)	Cima.X	0.0089	-0.0027	0.0206		
+estimate 3: spread, median region (25th, 75th percentile)	Vida	1.0559	0.9775	1.1467		
+average thickness against the four, mm, median region (25th, 75th percentile)	Vida	-0.0658	-0.1055	-0.0363		
+exploratory: share with any one person's flags left out (lowest, highest)	same scanner	0.5705	0.5365	0.5790	78	
+exploratory: verdicts with any one person's flags left out	same scanner	supported				
+exploratory: share of all flags from the tenth of people with the most	same scanner	0.4033			8	
+exploratory: red flags per scan (average)	same scanner	3.9103			78	
+exploratory: share with any one person's flags left out (lowest, highest)	other scanner	0.4427	0.4336	0.4485	121	
+exploratory: verdicts with any one person's flags left out	other scanner	supported				
+exploratory: share of all flags from the tenth of people with the most	other scanner	0.3295			13	
+exploratory: red flags per scan (average)	other scanner	3.2107			121	
+exploratory: red flags per scan (median)	same scanner	2.0000			78	
+exploratory: share of scans with more than three red flags	same scanner	0.3654			78	
+exploratory: red flags per scan (median)	other scanner	2.0000			121	
+exploratory: share of scans with more than three red flags	other scanner	0.3388			121	
+exploratory: red flags per scan (average)	Prisma B twice	2.7111			45	
+exploratory: without the tenth of people with the most flags	Prisma B twice	0.4072	0.3004	0.5235	40	167
+exploratory: red flags per scan (average)	Cima.X twice	5.5455			33	
+exploratory: without the tenth of people with the most flags	Cima.X twice	0.5771	0.4781	0.6703	29	201
+exploratory: another scanner, without Prisma B and Vida	other scanner	0.4926	0.4307	0.5547	72	471
+exploratory: scan-rescan correlation of scores, median region	Prisma B twice	0.8343			45	
+exploratory: scan-rescan correlation of scores, median region	Cima.X twice	0.8726			33	
+exploratory: scan-rescan correlation of scores, median region	Prisma A and Prisma B	0.8625			38	
+exploratory: scan-rescan correlation of scores, median region	Prisma A and Cima.X	0.8442			34	
+exploratory: scan-rescan correlation of scores, median region	Prisma B and Vida	0.7280			49	
+exploratory: head size, second-named scanner over first, median	Prisma B twice	0.9993			45	
+exploratory: people whose head size differs by over 10% between visits	Prisma B twice	1			45	
+exploratory: head size, second-named scanner over first, median	Cima.X twice	0.9986			33	
+exploratory: people whose head size differs by over 10% between visits	Cima.X twice	0			33	
+exploratory: head size, second-named scanner over first, median	Prisma A and Prisma B	0.9981			38	
+exploratory: people whose head size differs by over 10% between visits	Prisma A and Prisma B	0			38	
+exploratory: head size, second-named scanner over first, median	Prisma A and Cima.X	0.9964			34	
+exploratory: people whose head size differs by over 10% between visits	Prisma A and Cima.X	0			34	
+exploratory: head size, second-named scanner over first, median	Prisma B and Vida	0.7549			49	
+exploratory: people whose head size differs by over 10% between visits	Prisma B and Vida	48			49	
+exploratory: area, no head size in the model	same scanner	0.7117	0.6399	0.7742	78	548
+exploratory: area, no head size in the model	other scanner	0.6495	0.5717	0.7200	121	853
+exploratory: area as planned, without Prisma B and Vida	other scanner	0.6507	0.5857	0.7104	72	458
+exploratory: volume, no head size in the model	same scanner	0.6269	0.5084	0.7318	78	134
+exploratory: volume, no head size in the model	other scanner	0.6316	0.5149	0.7347	121	190
+exploratory: volume as planned, without Prisma B and Vida	other scanner	0.5536	0.4291	0.6717	72	112

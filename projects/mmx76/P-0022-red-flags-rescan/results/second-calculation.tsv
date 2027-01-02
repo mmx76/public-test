@@ -1,0 +1,53 @@
+analysis	group	share	share_second	low	low_second	high	high_second	same
+main	same scanner	0.5705	0.5705	0.4883	0.4883	0.6490	0.6490	yes
+main	other scanner	0.4427	0.4427	0.3922	0.3922	0.4945	0.4945	yes
+1 measurement error alone	same scanner	0.5149	0.5149					yes
+1 measurement error alone	other scanner	0.4317	0.4317					yes
+2 same minus other	both	0.1278	0.1278	0.0332	0.0332	0.2223	0.2223	yes
+2 by pairing	Prisma B twice	0.4426	0.4426	0.3634	0.3634	0.5249	0.5249	yes
+2 by pairing	Cima.X twice	0.6557	0.6557	0.5552	0.5552	0.7440	0.7440	yes
+2 by pairing	Prisma A and Prisma B	0.4737	0.4737	0.3883	0.3883	0.5606	0.5606	yes
+2 by pairing	Prisma A and Cima.X	0.5171	0.5171	0.4210	0.4210	0.6119	0.6119	yes
+2 by pairing	Prisma B and Vida	0.3660	0.3660	0.2752	0.2752	0.4674	0.4674	yes
+3 shared reference	same scanner	0.5221	0.5221	0.4339	0.4339	0.6089	0.6089	yes
+3 shared reference	other scanner	0.3251	0.3251	0.2704	0.2704	0.3851	0.3851	yes
+4 score under 2.5	same scanner	0.4974	0.4974	0.4268	0.4268	0.5682	0.5682	yes
+4 score under 2.5	other scanner	0.3707	0.3707	0.3143	0.3143	0.4309	0.4309	yes
+4 score 2.5 to 3	same scanner	0.6319	0.6319	0.5244	0.5244	0.7278	0.7278	yes
+4 score 2.5 to 3	other scanner	0.5817	0.5817	0.4901	0.4901	0.6680	0.6680	yes
+4 score above 3	same scanner	0.8289	0.8289	0.7051	0.7051	0.9076	0.9076	yes
+4 score above 3	other scanner	0.7042	0.7042	0.5923	0.5923	0.7960	0.7960	yes
+5 too thin	same scanner	0.5115	0.5115	0.4210	0.4210	0.6012	0.6012	yes
+5 too thin	other scanner	0.4485	0.4485	0.3728	0.3728	0.5265	0.5265	yes
+5 too thick	same scanner	0.6295	0.6295	0.5056	0.5056	0.7384	0.7384	yes
+5 too thick	other scanner	0.4370	0.4370	0.3711	0.3711	0.5052	0.5052	yes
+6 people with any flag	same scanner	0.9231	0.9231					yes
+6 of those, people with a same flag again	same scanner	0.7222	0.7222					yes
+6 people with any flag	other scanner	0.9421	0.9421					yes
+6 of those, people with a same flag again	other scanner	0.6404	0.6404					yes
+7 area	same scanner	0.6792	0.6792	0.6251	0.6251	0.7290	0.7290	yes
+7 area	other scanner	0.5448	0.5448	0.4851	0.4851	0.6033	0.6033	yes
+7 volume	same scanner	0.5547	0.5547	0.4410	0.4410	0.6630	0.6630	yes
+7 volume	other scanner	0.4948	0.4948	0.3860	0.3860	0.6042	0.6042	yes
+8 intraclass correlation (median, lowest, highest region)	same scanner	0.8547	0.8547	0.5328	0.5328	0.9490	0.9490	yes
+8 intraclass correlation (median, lowest, highest region)	other scanner	0.8033	0.8033	0.4035	0.4035	0.9242	0.9242	yes
+9 lh.entorhinal	same scanner	0.4615	0.4615					yes
+9 lh.entorhinal	other scanner	0.2500	0.2500					yes
+9 rh.entorhinal	same scanner	0.2857	0.2857					yes
+9 rh.entorhinal	other scanner	0.4615	0.4615					yes
+9 Left-Hippocampus	same scanner	0.2857	0.2857					yes
+9 Left-Hippocampus	other scanner	0.5714	0.5714					yes
+9 Right-Hippocampus	same scanner	1.0000	1.0000					yes
+9 Right-Hippocampus	other scanner	0.6154	0.6154					yes
+sensitivity 1 poor quality kept	same scanner	0.5354	0.5354	0.4405	0.4405	0.6279	0.6279	yes
+sensitivity 1 poor quality kept	other scanner	0.4291	0.4291	0.3790	0.3790	0.4807	0.4807	yes
+sensitivity 2 beyond 1.96	same scanner	0.5846	0.5846	0.5052	0.5052	0.6597	0.6597	yes
+sensitivity 2 beyond 1.96	other scanner	0.4231	0.4231	0.3716	0.3716	0.4762	0.4762	yes
+sensitivity 3 each person equal	same scanner	0.4497	0.4497	0.3735	0.3735	0.5283	0.5283	yes
+sensitivity 3 each person equal	other scanner	0.3495	0.3495	0.2951	0.2951	0.4082	0.4082	yes
+sensitivity 4 averages only	same scanner	0.5448	0.5448	0.4620	0.4620	0.6253	0.6253	yes
+sensitivity 4 averages only	other scanner	0.4681	0.4681	0.4121	0.4121	0.5249	0.5249	yes
+flagged, share of scores	scanner 0	0.0447	0.0447					yes
+flagged, share of scores	scanner 1	0.0440	0.0440					yes
+flagged, share of scores	scanner 2	0.0703	0.0703					yes
+flagged, share of scores	scanner 3	0.0483	0.0483					yes
