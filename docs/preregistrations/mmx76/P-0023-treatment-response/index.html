@@ -1270,5 +1270,135 @@ third prediction (section 9).</li>
 <p>Written by: AI (drafted by Claude). A human contributor, who stays
 anonymous, chose the direction. The two sections above say what came
 from each.</p>
+<h2 id="amendment-2026-12-24">Amendment, 2026-12-24</h2>
+<h1
+id="amendment-names-of-drugs-the-reading-check-and-six-code-fixes">Amendment:
+names of drugs, the reading check, and six code fixes</h1>
+<p>Written on 24 December 2026, after the <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0023-treatment-response/PREREGISTRATION.md">plan</a>
+merged and before any average or SD was read by the analysis. The
+records were downloaded that day, and 7,584 trials matched, the same as
+in the plan. The predictions and the rules for calling them supported
+stay as they are.</p>
+<h2 id="names-that-mean-the-same-drug">1. Names that mean the same
+drug</h2>
+<p><code>code/joins.csv</code> lists 289 names and the name that each is
+joined to, as section 4 of the plan asks. The rule was the active
+ingredient. So brands, company codes, salts and forms of one drug are
+joined, such as Sativex with nabiximols, or liposomal bupivacaine with
+bupivacaine. All forms of botulinum toxin type A are one drug, because
+the registry often doesn’t say which one was used. A code was joined
+only when we were sure of it.</p>
+<p>With the names joined, <strong>3,295 trials</strong> can be used, a
+little under half. <strong>124 drugs</strong> have six or more of them.
+The numbers can still drop a little, because groups need at least 10
+people.</p>
+<h2 id="the-reading-check-was-not-passed-and-what-we-do-about-it">2. The
+reading check was not passed, and what we do about it</h2>
+<p>The plan asks for 100 random choices to be read, with new rules and a
+new draw whenever more than 5 are wrong. We did this six times. An AI
+agent that hadn’t written the rules read draws 2 to 6.</p>
+<table>
+<thead>
+<tr>
+<th>Draw</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Wrong, out of 100</strong></td>
+<td>12 or more</td>
+<td>12</td>
+<td>9</td>
+<td>7</td>
+<td>9</td>
+<td>9</td>
+</tr>
+</tbody>
+</table>
+<p>The first draws showed real problems, and the rules now handle
+them:</p>
+<ul>
+<li>Some outcomes were measured only at the start of the trial.</li>
+<li>Some were measured long after treatment had ended.</li>
+<li>Some groups got a second drug as well.</li>
+<li>Some physical measures counted as scales, and the other way
+round.</li>
+</ul>
+<p><strong>What is left is mostly one of a kind,</strong> and new rules
+no longer help. In the last draw, 6 of the 9 had the wrong time or
+groups. The other 3 had only the wrong kind of outcome, such as a lab
+test counted as “other”.</p>
+<p><strong>So we stop here, above the limit of 5 that we had
+set.</strong> The choices of the sixth draw stay as they are. They were
+made without the numbers, so mistakes can’t have been picked to suit a
+prediction. Most will blur the results. Some could still mislead, such
+as a second drug in the same group. So we add a check:</p>
+<ul>
+<li><strong>Every choice behind a drug, class or condition that is shown
+gets read,</strong> by a reader who sees the words and not the numbers.
+The choices for ten other drugs, drawn at random, are mixed in, and the
+reader isn’t told which is which.</li>
+<li><strong>Each of these results is given twice,</strong> with all its
+choices and without the wrong ones. If it is no longer clear of 1
+without them, it is marked “rests on wrong choices”.</li>
+</ul>
+<p>The verdicts on the five predictions still use all choices, as
+planned.</p>
+<h2 id="code-fixes">3. Code fixes</h2>
+<p>A second version of the analysis was written from the plan alone, by
+an AI agent that hadn’t seen the first. The two were compared on made-up
+trials. They agreed, apart from these points in the first version:</p>
+<ol type="1">
+<li><strong>It stopped with an error when ten or more drugs
+qualified,</strong> in the check of like with like (section 8). The
+made-up trials had only five drugs.
+<code>code/simulated/test_many.py</code> now covers this.</li>
+<li><strong>The check for the limits of the scale used every final
+value.</strong> The plan says final scores, so weight and lab values are
+now left out.</li>
+<li><strong>Trials whose groups differ by exactly 5 points in the share
+of people who finished</strong> were sometimes dropped by rounding. They
+now stay.</li>
+<li><strong>The check that drops averages near zero</strong> also
+dropped large negative averages. It now looks at the distance from
+zero.</li>
+<li><strong>The check of like with like</strong> now takes out the
+average for each kind of outcome and each disease area, as the plan
+says. It took out the average of each combination of the two, and many
+had a single drug.</li>
+<li><strong>The label is “possibly weak”,</strong> as in the plan, and a
+correlation is reported even with fewer than 10 drugs.</li>
+</ol>
+<h2 id="small-points-that-the-plan-left-open">4. Small points that the
+plan left open</h2>
+<ul>
+<li><strong>Conditions</strong> are matched one at a time. A trial that
+lists both depression and bipolar disorder counts for both.</li>
+<li><strong>Trials with a fourfold difference in SD</strong> are found
+after the small-sample correction.</li>
+<li><strong>Antipsychotics and weight gain.</strong> One trial in
+anorexia said so only in its title, and is now left out. Four trials are
+left, and one of them is in healthy people. The plan covers trials with
+a psychiatric condition, so three count. That is below the four we need,
+so there will probably be no ratio for weight gain.</li>
+</ul>
+<h2 id="what-was-seen">5. What was seen</h2>
+<p>No average or SD was opened to make these changes, with one
+exception. The registry’s own description of one outcome (NCT01693523,
+minocycline) quotes an average of the placebo group, and the agent
+reading draw 5 saw it. Numbers with decimals in those descriptions are
+now hidden from readers.</p>
+<h2 id="who-did-what">Who did what</h2>
+<p><strong>AI:</strong> all of the above.</p>
+<p><strong>Human:</strong> nothing in this amendment has been checked by
+a person yet.</p>
+<p>Written by: AI</p>
 </body>
 </html>
