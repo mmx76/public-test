@@ -1,0 +1,2 @@
+scenario	surveys	true_difference	average_estimate	half_width	holds_truth
+blood_adds_little	100	0.0393	0.0386	0.0132	0.9300

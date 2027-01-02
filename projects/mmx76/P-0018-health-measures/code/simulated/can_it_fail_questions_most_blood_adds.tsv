@@ -1,0 +1,9 @@
+scenario	comparison	first_share	second_share	true_difference	average_estimate	half_width	holds_truth	better	unclear	worse
+questions_most_blood_adds	H1 questions or exam	0.2685	0.1946	0.0739	0.0716	0.0208	0.9300	1.0000	0.0000	0.0000
+questions_most_blood_adds	H1 questions or blood	0.2685	0.2406	0.0279	0.0263	0.0221	0.9700	0.6600	0.3400	0.0000
+questions_most_blood_adds	H2 questions, small study	0.2054	0.1478	0.0576	0.0556	0.0143	0.8900	1.0000	0.0000	0.0000
+questions_most_blood_adds	H3 blood after questions	0.2848	0.2685	0.0163	0.0160	0.0109	0.9400	0.8300	0.1700	0.0000
+questions_most_blood_adds	H3 blood or exam after questions	0.2848	0.2694	0.0153	0.0151	0.0125	0.9400	0.6700	0.3300	0.0000
+questions_most_blood_adds	blood after questions, small study	0.2072	0.2054	0.0018	0.0019	0.0163	1.0000	0.0000	1.0000	0.0000
+questions_most_blood_adds	H1 verdict							0.6600	0.3400	0.0000
+questions_most_blood_adds	H3 verdict							0.6600	0.3400	0.0000
