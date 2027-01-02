@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>P-0024-verify-ai-cut-off: pre-registration</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    :root { color-scheme: light dark; --muted: #6b7280; --line: #d1d5db; --accent: #2563eb; --soft: rgba(37,99,235,.07); }
+    html { color: CanvasText; background: Canvas; }
+    body { font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 42rem; margin: 2rem auto;
+           padding: 0 1.1rem 4rem; hyphens: auto; overflow-wrap: break-word; }
+    header#title-block-header h1.title { font-size: 1.9rem; line-height: 1.25; margin: .6rem 0 1rem; }
+    h1, h2, h3, h4 { line-height: 1.3; }
+    h1 { font-size: 1.55rem; margin-top: 2.6rem; }
+    h2 { font-size: 1.3rem; margin-top: 2.4rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+    h3 { font-size: 1.08rem; margin-top: 1.8rem; }
+    a { color: var(--accent); }
+    a:visited { color: var(--accent); }
+    blockquote { margin: 1.2rem 0; padding: .6rem 1rem; border-left: 3px solid var(--accent); background: var(--soft); color: inherit; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; display: block; overflow-x: auto; }
+    th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-weight: 600; color: var(--muted); }
+    img { max-width: 100%; height: auto; }
+    figure { margin: 1.5rem 0; } figcaption { color: var(--muted); font-size: .92rem; margin-top: .4rem; }
+    code { font-size: .9em; } pre { overflow-x: auto; padding: .8rem; border: 1px solid var(--line); border-radius: .4rem; }
+    .csl-entry { margin: .5rem 0; padding-left: 1.5em; text-indent: -1.5em; }
+    nav.ms { border: 1px solid var(--line); border-radius: .6rem; padding: .9rem 1rem; margin: 0 0 2rem; font-size: .95rem; line-height: 1.5; }
+    nav.ms p { margin: .45rem 0; }
+    nav.ms .crumb { color: var(--muted); font-size: .9rem; margin-top: 0; }
+    nav.ms .tags span { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                        background: var(--soft); font-size: .88rem; }
+    nav.ms .actions a { display: inline-block; margin: .2rem .35rem .2rem 0; padding: .5rem .8rem; min-height: 2.6rem;
+                        box-sizing: border-box; border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; }
+    nav.ms .actions a:hover, nav.ms .actions a:focus { background: var(--accent); color: #fff; }
+    nav.ms .tags a.badge { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                          border: 1px solid var(--accent); font-size: .88rem; text-decoration: none; }
+    nav.ms .how { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: .6rem 0; padding: .4rem 0; }
+    nav.ms .how-title { font-weight: 600; margin: .3rem 0; }
+    nav.ms .step { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .7rem; margin: .45rem 0; }
+    nav.ms .step a { display: inline-block; padding: .5rem .8rem; min-height: 2.6rem; box-sizing: border-box;
+                     border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; white-space: nowrap; }
+    nav.ms .step a:hover, nav.ms .step a:focus { background: var(--accent); color: #fff; }
+    nav.ms .step span { flex: 1 1 16rem; font-size: .9rem; }
+    nav.ms .meta, nav.ms details { color: var(--muted); font-size: .9rem; }
+    nav.ms details p { color: CanvasText; }
+    nav.ms summary { cursor: pointer; }
+    @media (max-width: 600px) { body { font-size: 16px; margin-top: 1rem; } header#title-block-header h1.title { font-size: 1.55rem; } }
+    @media print { nav.ms { display: none; } body { max-width: none; font-size: 11pt; } }
+  </style>
+</head>
+<body>
+<nav class="ms"><p class="crumb"><a href="../../../">Scientific Commons</a> · pre-registration by mmx76</p>
+<p class="tags"><span>Planned</span><span>not locked yet</span></p>
+<p class="meta"><a href="https://github.com/sci-commons/public-test/tree/main/projects/mmx76/P-0024-verify-ai-cut-off">All files on GitHub</a> · <a href="https://github.com/sci-commons/public-test/commits/main/projects/mmx76/P-0024-verify-ai-cut-off/PREREGISTRATION.md">history</a>. The plan locked when it merged; changes come as dated amendments below it.</p></nav>
+<h1
+id="pre-registration-sequential-verification-of-a-transferred-cut-off-for-ai-that-reads-chest-x-rays-for-tuberculosis">Pre-registration:
+Sequential verification of a transferred cut-off for AI that reads chest
+X-rays for tuberculosis</h1>
+<p>Question: <a
+href="https://github.com/sci-commons/public-test/blob/main/priorities/P-0024.md">P-0024</a>,
+“How many local patients does it take to check an AI tool whose cut-off
+was set somewhere else?”</p>
+<p>Contributor: mmx76</p>
+<p>Status of the data: no AI score and no accuracy has been opened. The
+numbers of people, dates and test results have been counted. Section 7
+lists everything seen.</p>
+<h2 id="in-short">In short</h2>
+<p><strong>A clinic can check a borrowed AI tool on its own patients,
+and stop as soon as the answer is clear. We test how often such a check
+goes wrong when patients come in their real order.</strong></p>
+<p>Artificial intelligence (AI) that reads chest X-rays for tuberculosis
+(TB) gives each person a score. A cut-off turns the score into “send for
+a TB test” or “don’t”. The clinic borrows that cut-off, as a lab borrows
+a reference interval, and it should come with a promise: at most 10% of
+people with TB are missed.</p>
+<p><em>The check is a bet.</em> The clinic starts with 1 dollar and bets
+that the promise is broken. Its money doubles each time the AI misses a
+person with TB, and shrinks by a ninth each time the AI catches one.</p>
+<ul>
+<li><strong>At 20 dollars, the promise is broken.</strong> The tool
+falls short here.</li>
+<li><strong>At 5 cents, the tool passes.</strong> It is shown to miss
+fewer than 20%.</li>
+</ul>
+<p>So a good tool can win as well as a bad one lose, and each side is
+wrong at most 5% of the time. On average the bet ends after about 70
+people with TB, and one in ten needs more than about 140. A check with a
+fixed number and the same error rates always needs 135.</p>
+<p><strong>What isn’t known</strong> is whether those error rates hold
+with real patients. The calculation assumes that every month is alike.
+If the AI misses more people in some months than in others, any check
+done within a few weeks can catch a bad month and blame the tool. We
+replay the check on up to 23,907 people from Dhaka, Bangladesh, in the
+order they were seen.</p>
+<p><strong>One prediction:</strong> in real order, the check makes the
+wrong call less than 10% of the time, which is twice the rate it
+promises.</p>
+<h2 id="what-is-already-known">1. What is already known</h2>
+<ul>
+<li><strong>Cut-offs don’t travel well.</strong> Products and settings
+need different cut-offs (Qin et al. 2021), and so can two versions of
+one product (Qin et al. 2022; Codlin et al. 2025). The World Health
+Organization’s toolkit asks programs to do a local study first (WHO
+2021).</li>
+<li><strong>That study has a fixed size.</strong> For a tool that
+catches 90% of TB, the toolkit asks for 138 people with TB and as many
+without. Its aim is to estimate accuracy to within 5 points, not to test
+a promise, so we don’t compare sizes with it directly. It has no early
+stopping.</li>
+<li><strong>Stopping early is an old idea.</strong> Sequential designs
+for sensitivity go back to at least Shu et al. (2007), and Fleming et
+al. (2024) give rules with a few scheduled looks. Zapf et al. (2020)
+review the field.</li>
+<li><strong>Betting on a deployed model exists too.</strong> Podkopaev
+and Ramdas (2022) test whether its errors have grown. Open software does
+the same for sensitivity (Imanov 2026), and its companion plans
+fixed-size local checks. Their examples use made-up patients.</li>
+<li><strong>One TB program adjusted its cut-off as people came
+in</strong> (Carnimeo et al. 2026). It went by how many were referred,
+with no control of errors.</li>
+</ul>
+<p>Here, the method is not new. What is new is the use, and the test of
+whether real arrival order breaks it. We found no study of that for TB
+X-rays. This rests on a targeted search of PubMed, arXiv and the web,
+not a systematic review.</p>
+<p>This is the question of <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0007-verify-reference-interval">P-0007</a>
+for one-sided limits with two promises. P-0007 could not study real
+arrival order, because its data had no exact dates.</p>
+<h2 id="the-check">2. The check</h2>
+<p>Each person with TB is either caught or missed. The promise is a miss
+rate of at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>0</mn></msub><mo>=</mo><mn>10</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">p_0 = 10\%</annotation></semantics></math>,
+from the World Health Organization’s target of 90% for a test that
+decides who needs a TB test. A rate of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mn>20</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">p_1 = 20\%</annotation></semantics></math>
+is clearly short of it. After
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+people with TB, of whom
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+were missed, the clinic’s money is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msub><mi>p</mi><mn>1</mn></msub><msub><mi>p</mi><mn>0</mn></msub></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>k</mi></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msub><mi>p</mi><mn>1</mn></msub></mrow><mrow><mn>1</mn><mo>−</mo><msub><mi>p</mi><mn>0</mn></msub></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></msup><mo>=</mo><msup><mn>2</mn><mi>k</mi></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>8</mn><mn>9</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></msup></mrow><annotation encoding="application/x-tex">
+M = \left( \frac{p_1}{p_0} \right)^{k} \left( \frac{1 - p_1}{1 - p_0} \right)^{n - k} = 2^{k} \left( \frac{8}{9} \right)^{n - k}
+</annotation></semantics></math></p>
+<p>The check says <strong>short</strong> when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>≥</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">M \geq 20</annotation></semantics></math>
+and <strong>close enough</strong> when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>≤</mo><mn>1</mn><mi>/</mi><mn>20</mn></mrow><annotation encoding="application/x-tex">M \leq 1/20</annotation></semantics></math>.
+This
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+is an e-value, and the rule is Wald’s (1945) sequential test. The error
+rates hold at any rate up to 10% or from 20%, however often the clinic
+looks.</p>
+<p><strong>A line in between can go either way.</strong> A tool that
+misses 15% is neither a kept promise nor clearly short, and it is called
+short about half of the time.</p>
+<p><strong>Two other checks, with the same two error rates,</strong> are
+run beside it:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Check</th>
+<th>People with TB, if 10% are missed</th>
+<th>If 20% are missed</th>
+<th>Most it can need</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>One person at a time</strong></td>
+<td>77 on average</td>
+<td>67 on average</td>
+<td>No limit (300 in the replay)</td>
+</tr>
+<tr>
+<td><strong>Four scheduled looks</strong> (50, 100, 150, 200)</td>
+<td>86 on average</td>
+<td>80 on average</td>
+<td>200</td>
+</tr>
+<tr>
+<td><strong>Fixed number</strong></td>
+<td>135</td>
+<td>135</td>
+<td>135</td>
+</tr>
+</tbody>
+</table>
+<p>These are exact calculations for people in random order
+(<code>code/checks.py</code>). The four-look design was chosen for its
+small average.</p>
+<h2 id="data">3. Data</h2>
+<p><strong>People.</strong> 23,907 people aged 15 or older with a
+readable X-ray, before the steps under Records, seen at three TB centers
+in Dhaka from May 2014 to October 2016. Everyone had an Xpert test for
+TB, whatever the X-ray showed, and 3,658 had TB. The centers enrolled
+people consecutively (Qin et al. 2021).</p>
+<p><strong>AI scores.</strong> Two versions each of two products, CAD4TB
+(6 and 7) and qXR (2 and 3).</p>
+<p><strong>Source.</strong> The public files of Qin et al. (2022), in
+the folder that the paper names, at version <code>8c5d4ec</code> of
+github.com/ZZQin/MachineBGD. The license is MIT. It has no rule on AI
+tools or on sharing results, and the dataset isn’t on this site’s lists.
+We load only the columns we need and share only summaries.</p>
+<p><strong>Records.</strong> One per person. If a person’s records have
+the same date, result and scores, one is kept. If anything differs, the
+person is left out, because we can’t tell which record is right. People
+without all four scores are left out as well. We report how many each
+step removes.</p>
+<p><strong>Order.</strong> By the date the X-ray was read. People read
+on one day are put in random order, 20 times, and results are
+averaged.</p>
+<p><strong>Why not other data?</strong> Files from Lima, Peru (387
+patients, 65 with TB) are too few for one full replay. Files from Ho Chi
+Minh City, Vietnam, mostly cover people whose X-ray looked abnormal, so
+they can’t show who was missed.</p>
+<h2 id="the-prediction">4. The prediction</h2>
+<p><strong>We set the cut-offs so that the truth is known.</strong> For
+each of the four AI versions, one cut-off misses exactly 10% of all
+people with TB, and another misses exactly 20%. People who share a score
+at the cut-off are split at random. So this study can’t say how good the
+products are, and it doesn’t try to.</p>
+<p><strong>Then we replay the check</strong> from every person with TB
+who has at least 300 with TB from them on. A wrong call is “short” at
+the 10% cut-off, or “close enough” at the 20% cut-off. Wrong means that
+it disagrees with the average over all 29 months. A run with no call
+after 300 people with TB, about 1 in 200, doesn’t count as wrong.</p>
+<p><strong>H1. In real arrival order, wrong calls stay below
+10%.</strong></p>
+<p>The number is the average over all starting points, both cut-offs and
+the four versions. The check promises 5%, so the line is twice its
+promise. In random order the rate is about 4%. We report the rate at
+each cut-off beside it.</p>
+<ul>
+<li><strong>Supported</strong> if the whole interval is below 10%.</li>
+<li><strong>Contradicted</strong> if the whole interval is above
+10%.</li>
+<li><strong>Inconclusive</strong> otherwise.</li>
+</ul>
+<p><strong>The interval.</strong> Starting points close together share
+patients, so they aren’t independent. The standard error allows for this
+(Bartlett weights, up to 300 people apart). We use 2.75 standard errors
+on each side in place of 1.96, because the usual width covered the truth
+too rarely in made-up data. The interval is about what another stretch
+of patients like this one would show.</p>
+<p><strong>What we expect.</strong> We predict that H1 is supported,
+without much confidence. That is likely only if the tools are very
+steady (section 5), and we found nothing on how steady they are.</p>
+<h2 id="can-it-fail">5. Can it fail?</h2>
+<p>Yes. We made up 300 sets of patients per row, as many as in Dhaka,
+and let the AI’s scores for people with TB drift
+(<code>code/simulated/power.py</code>). Real scores played no part. The
+first column shows the miss rate in a fairly good and a fairly bad month
+(one standard deviation either way) when 10% are missed overall.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Good and bad month</th>
+<th>Wrong calls, one at a time</th>
+<th>Four looks</th>
+<th>Fixed number</th>
+<th>H1 supported</th>
+<th>H1 contradicted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>10% and 10%</strong> (no drift)</td>
+<td>4%</td>
+<td>5%</td>
+<td>5%</td>
+<td>95%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>8.3% and 11.7%</td>
+<td>6%</td>
+<td>7%</td>
+<td>7%</td>
+<td>49%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>7.4% and 12.6%</td>
+<td>9%</td>
+<td>10%</td>
+<td>10%</td>
+<td>8%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>6.6% and 13.4%</td>
+<td>13%</td>
+<td>14%</td>
+<td>14%</td>
+<td>0%</td>
+<td>4%</td>
+</tr>
+<tr>
+<td><strong>5.1% and 15.0%</strong></td>
+<td>19%</td>
+<td>20%</td>
+<td>19%</td>
+<td>0%</td>
+<td>52%</td>
+</tr>
+<tr>
+<td><em>Drift that lasts half a year:</em> 8.3% and 11.7%</td>
+<td>7%</td>
+<td>8%</td>
+<td>8%</td>
+<td>44%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td><em>Drift that lasts half a year:</em> 6.6% and 13.4%</td>
+<td>14%</td>
+<td>15%</td>
+<td>15%</td>
+<td>8%</td>
+<td>11%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Even mild drift matters,</strong> and just as much for a
+fixed 135 people. In this line of patients, 135 people with TB is about
+a month.</li>
+<li><strong>The answer can be inconclusive,</strong> most likely if
+drift is mild. The estimate would still say how far to trust a check
+done within a month.</li>
+<li><strong>The interval</strong> covered the average in 93% to 98% of
+sets when months drifted independently. When drift lasted half a year,
+it covered 78% to 85%, so the verdict is less certain if section 6 shows
+slow drift.</li>
+</ul>
+<h2 id="what-else-we-report">6. What else we report</h2>
+<p>All of these are estimates, without a verdict.</p>
+<ol type="1">
+<li><strong>The three checks side by side,</strong> in real and in
+random order: wrong calls and people with TB used. The savings follow
+from the calculation in section 2, so they are not a prediction.</li>
+<li><strong>Other tools:</strong> how runs end when the cut-off misses
+5%, 15% or 30%.</li>
+<li><strong>The whole effort.</strong> Finding a missed person means
+testing everyone, so we count all the people tested and the days that
+pass before the check ends.</li>
+<li><strong>The second promise, few false alarms.</strong> The same
+target allows 30% of people without TB to be flagged. We run the bet at
+30% against 40%, with up to 600 people.</li>
+<li><strong>How steady the tools are:</strong> the share missed in each
+quarter, at the 10% cut-off.</li>
+<li><strong>A software update.</strong> The old version’s 10% cut-off is
+kept after moving to the new version, for both products. Does the check
+notice, and how soon?</li>
+<li><strong>Two repeats of H1:</strong> keeping the earliest record of
+people whose records differ, and each version alone.</li>
+</ol>
+<p>Anything else is labeled exploratory. After the plan merges, a second
+AI agent computes H1 again from this text, without seeing our code or
+result. Changes go in a dated amendment first.</p>
+<p><strong>Limits.</strong> One Xpert test can miss TB. The products
+have newer versions. Three centers are replayed as one line, so one
+center would take longer, and drift within a center can be hidden. If
+the AI truly gets worse for a while, a check that says so is right for
+that month, and the clinic should look again later.</p>
+<h2 id="what-had-been-seen-before-registration">7. What had been seen
+before registration</h2>
+<ul>
+<li><strong>In this dataset:</strong> the list of files, the column
+names, two of the authors’ scripts for cleaning data, and counts of
+people, repeated records, dates, X-ray categories and Xpert results. No
+AI score was displayed or used. The files are public, and two papers
+report the accuracy of these products on these people. We read parts of
+the papers for the design and left the accuracy out.</li>
+<li><strong>Accuracy elsewhere, seen in passing:</strong> areas under
+the curve of 0.71 to 0.85 for three products in migrants, with
+sensitivity and specificity at some cut-offs (doi
+10.1371/journal.pgph.0000402). For another product in Ho Chi Minh City,
+the cut-off for 90% sensitivity moved from 0.22 to 0.48 with a new
+version. In Manila, cut-offs, referral rates and yields.</li>
+<li><strong>Toy runs before this plan:</strong> a bet with no named
+rate, against 90% sensitivity. It typically ended after 18, 67 and 291
+people with TB if the truth was 70%, 80% and 85%. Those runs led us to
+name a clearly short rate, so that a good tool can win.</li>
+<li><strong>Made-up patients</strong> came before the rules were final.
+They led us to test arrival order in place of savings, and to widen the
+interval.</li>
+<li><strong>A second AI agent</strong> checked the plan and code on
+made-up data. It showed that the interval is too narrow when drift
+lasts, that a fixed check suffers from drift as well, and that some
+rules were missing from the text. The rules were added, and the limits
+are stated above.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Carnimeo V et al. (2026). Computer-aided detection pragmatic
+threshold calibration in TB active case finding: a mixed-methods study
+in Tondo, Manila. <em>PLOS Global Public Health</em> 6(8):e0006908, doi
+<a
+href="https://doi.org/10.1371/journal.pgph.0006908">10.1371/journal.pgph.0006908</a>.</li>
+<li>Codlin AJ et al. (2025). Comparison of different Lunit INSIGHT CXR
+software versions when reading chest radiographs for tuberculosis.
+<em>PLOS Digital Health</em> 4(4):e0000813, doi <a
+href="https://doi.org/10.1371/journal.pdig.0000813">10.1371/journal.pdig.0000813</a>.</li>
+<li>Fleming S, Mwandigha L, Fanshawe TR (2024). Practical and analytical
+considerations when performing interim analyses in diagnostic test
+accuracy studies. <em>Diagnostic and Prognostic Research</em> 8:12, doi
+<a
+href="https://doi.org/10.1186/s41512-024-00174-4">10.1186/s41512-024-00174-4</a>.</li>
+<li>Imanov Y (2026). <em>anywatch</em> and <em>bedside</em>, open
+software. <a
+href="https://github.com/yunusimanov/anywatch">github.com/yunusimanov/anywatch</a>,
+<a
+href="https://github.com/yunusimanov/bedside">github.com/yunusimanov/bedside</a>.</li>
+<li>Podkopaev A, Ramdas A (2022). Tracking the risk of a deployed model
+and detecting harmful distribution shifts. arXiv <a
+href="https://arxiv.org/abs/2110.06177">2110.06177</a>.</li>
+<li>Qin ZZ et al. (2021). Tuberculosis detection from chest x-rays for
+triaging in a high tuberculosis-burden setting: an evaluation of five
+artificial intelligence algorithms. <em>Lancet Digital Health</em>
+3(9):e543-e554, doi <a
+href="https://doi.org/10.1016/S2589-7500(21)00116-3">10.1016/S2589-7500(21)00116-3</a>.
+We read the preprint, arXiv <a
+href="https://arxiv.org/abs/2006.05509">2006.05509</a>.</li>
+<li>Qin ZZ et al. (2022). Comparing different versions of computer-aided
+detection products when reading chest X-rays for tuberculosis. <em>PLOS
+Digital Health</em> 1(6):e0000067, doi <a
+href="https://doi.org/10.1371/journal.pdig.0000067">10.1371/journal.pdig.0000067</a>.</li>
+<li>Shu Y, Liu A, Li Z (2007). Sequential evaluation of a medical
+diagnostic test with binary outcomes. <em>Statistics in Medicine</em>
+26(24):4416-4427, doi <a
+href="https://doi.org/10.1002/sim.2881">10.1002/sim.2881</a>. We read
+the abstract.</li>
+<li>Wald A (1945). Sequential tests of statistical hypotheses.
+<em>Annals of Mathematical Statistics</em> 16(2):117-186.</li>
+<li>World Health Organization (2021). <em>Determining the local
+calibration of computer-assisted detection (CAD) thresholds and other
+parameters: a toolkit to support the effective use of CAD for TB
+screening</em>. <a
+href="https://tdr.who.int/publications/i/item/determining-the-local-calibration-of-computer-assisted-detection-(cad)-thresholds-and-other-parameters">tdr.who.int</a>.</li>
+<li>Zapf A et al. (2020). Adaptive trial designs in diagnostic accuracy
+research. <em>Statistics in Medicine</em> 39(5):591-601, doi <a
+href="https://doi.org/10.1002/sim.8430">10.1002/sim.8430</a>. We read
+the abstract.</li>
+<li>Learned from other plans here: checking one person at a time and
+what a sequential test costs, from <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0007-verify-reference-interval/PREREGISTRATION.md">P-0007</a>;
+the table of whether a prediction can fail, from <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0018-mri-worth-it/PREREGISTRATION.md">P-0018</a>.</li>
+</ul>
+<h2 id="what-came-from-the-human-contributor">What came from the human
+contributor</h2>
+<ul>
+<li><strong>The direction.</strong> They asked for an important use of
+e-values in machine learning, not a new method, and liked checking
+models that are sold to hospitals.</li>
+<li><strong>The frame.</strong> They see a model with a cut-off as a
+one-sided reference interval, and the check as a bet between two sides
+that both have money at stake.</li>
+<li><strong>The go-ahead</strong> to plan this study on TB X-rays, from
+an AI agent’s search.</li>
+<li><strong>How it should read:</strong> a professional title, a
+positive framing, few formulas and simple examples.</li>
+</ul>
+<h2 id="what-came-from-ai">What came from AI</h2>
+<ul>
+<li><strong>The use case, the data and the literature search</strong>
+(sections 1 and 3).</li>
+<li><strong>The design:</strong> both promises and what counts as close
+enough, the three checks, cut-offs with a known truth, and testing
+arrival order (sections 2 to 6).</li>
+<li><strong>The prediction,</strong> its line and its interval.</li>
+<li><strong>The code, the made-up patients and the text.</strong> A
+second AI agent checked them.</li>
+</ul>
+<p>No human check of the numbers or the code is on record yet.</p>
+<p>Written by: AI (drafted by Claude). A human contributor, who stays
+anonymous, chose the direction. The two sections above say what came
+from each.</p>
+</body>
+</html>
