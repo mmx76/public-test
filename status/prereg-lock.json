@@ -124,6 +124,11 @@
   "locked_at": "2026-12-24T06:00:40+00:00",
   "sha256": "c98e314435387032c0752e7aca89105d9b3d56cae06f36e1c93cb4c9b2a30ef6"
  },
+ "projects/mmx76/P-0023-treatment-response/AMENDMENT-2026-12-24.md": {
+  "commit": "9fda21507fe675e0aac3d8adc0b11f4aadafa04f",
+  "locked_at": "2027-01-02T10:16:29+00:00",
+  "sha256": "0d4489821cbadd0b8cd5fdea81097fe066f4b06a393a9951c142b434af8a61b1"
+ },
  "projects/mmx76/P-0023-treatment-response/PREREGISTRATION.md": {
   "commit": "3b1255cfbd1dfac5f682aaaa57d31831c7cbcda5",
   "locked_at": "2026-12-24T14:16:24+00:00",
