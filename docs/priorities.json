@@ -662,6 +662,35 @@
     }
    ],
    "rank": 24
+  },
+  {
+   "id": "P-0025",
+   "question": "How many scans must people rate before a study can trust an AI to spot the bad ones?",
+   "path": "priorities/P-0025.md",
+   "votes": 0,
+   "accounts": [
+    {
+     "user": "mmx76",
+     "folders": [
+      "projects/mmx76/P-0025-verify-scan-quality-ai"
+     ]
+    }
+   ],
+   "closed": false,
+   "issue": "https://github.com/sci-commons/public-test/issues/163",
+   "discussion": "https://github.com/sci-commons/public-test/discussions/164",
+   "preregistrations": [
+    {
+     "path": "projects/mmx76/P-0025-verify-scan-quality-ai",
+     "user": "mmx76",
+     "folder": "P-0025-verify-scan-quality-ai",
+     "status": "Planned",
+     "results": [],
+     "manuscripts": [],
+     "locked": "2027-01-02T10:55:05+00:00"
+    }
+   ],
+   "rank": 25
   }
  ]
 }

@@ -143,5 +143,10 @@
   "commit": "fb0e9fe0bedd7ff77083bf8ffabb524a47e3ae4e",
   "locked_at": "2027-01-02T10:19:54+00:00",
   "sha256": "947422db74fafe73c7c4638c79b25c70a77ebf4142bcce90ca35ba8e8aed8c1c"
+ },
+ "projects/mmx76/P-0025-verify-scan-quality-ai/PREREGISTRATION.md": {
+  "commit": "4f444f4c0bad2c9a31ff03991b37ca8c3ca45740",
+  "locked_at": "2027-01-02T10:55:05+00:00",
+  "sha256": "8abf0fb75e35d1dfbf6b6019bf277bfeca1d9d0c3ce9dae3419bba8a5cab06e2"
  }
 }
