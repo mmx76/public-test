@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>P-0016-update-from-follow-ups: pre-registration</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    :root { color-scheme: light dark; --muted: #6b7280; --line: #d1d5db; --accent: #2563eb; --soft: rgba(37,99,235,.07); }
+    html { color: CanvasText; background: Canvas; }
+    body { font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 42rem; margin: 2rem auto;
+           padding: 0 1.1rem 4rem; hyphens: auto; overflow-wrap: break-word; }
+    header#title-block-header h1.title { font-size: 1.9rem; line-height: 1.25; margin: .6rem 0 1rem; }
+    h1, h2, h3, h4 { line-height: 1.3; }
+    h1 { font-size: 1.55rem; margin-top: 2.6rem; }
+    h2 { font-size: 1.3rem; margin-top: 2.4rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+    h3 { font-size: 1.08rem; margin-top: 1.8rem; }
+    a { color: var(--accent); }
+    a:visited { color: var(--accent); }
+    blockquote { margin: 1.2rem 0; padding: .6rem 1rem; border-left: 3px solid var(--accent); background: var(--soft); color: inherit; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; display: block; overflow-x: auto; }
+    th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-weight: 600; color: var(--muted); }
+    img { max-width: 100%; height: auto; }
+    figure { margin: 1.5rem 0; } figcaption { color: var(--muted); font-size: .92rem; margin-top: .4rem; }
+    code { font-size: .9em; } pre { overflow-x: auto; padding: .8rem; border: 1px solid var(--line); border-radius: .4rem; }
+    .csl-entry { margin: .5rem 0; padding-left: 1.5em; text-indent: -1.5em; }
+    nav.ms { border: 1px solid var(--line); border-radius: .6rem; padding: .9rem 1rem; margin: 0 0 2rem; font-size: .95rem; line-height: 1.5; }
+    nav.ms p { margin: .45rem 0; }
+    nav.ms .crumb { color: var(--muted); font-size: .9rem; margin-top: 0; }
+    nav.ms .tags span { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                        background: var(--soft); font-size: .88rem; }
+    nav.ms .actions a { display: inline-block; margin: .2rem .35rem .2rem 0; padding: .5rem .8rem; min-height: 2.6rem;
+                        box-sizing: border-box; border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; }
+    nav.ms .actions a:hover, nav.ms .actions a:focus { background: var(--accent); color: #fff; }
+    nav.ms .tags a.badge { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                          border: 1px solid var(--accent); font-size: .88rem; text-decoration: none; }
+    nav.ms .how { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: .6rem 0; padding: .4rem 0; }
+    nav.ms .how-title { font-weight: 600; margin: .3rem 0; }
+    nav.ms .step { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .7rem; margin: .45rem 0; }
+    nav.ms .step a { display: inline-block; padding: .5rem .8rem; min-height: 2.6rem; box-sizing: border-box;
+                     border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; white-space: nowrap; }
+    nav.ms .step a:hover, nav.ms .step a:focus { background: var(--accent); color: #fff; }
+    nav.ms .step span { flex: 1 1 16rem; font-size: .9rem; }
+    nav.ms .meta, nav.ms details { color: var(--muted); font-size: .9rem; }
+    nav.ms details p { color: CanvasText; }
+    nav.ms summary { cursor: pointer; }
+    @media (max-width: 600px) { body { font-size: 16px; margin-top: 1rem; } header#title-block-header h1.title { font-size: 1.55rem; } }
+    @media print { nav.ms { display: none; } body { max-width: none; font-size: 11pt; } }
+  </style>
+</head>
+<body>
+<nav class="ms"><p class="crumb"><a href="../../../">Scientific Commons</a> · pre-registration by mmx76</p>
+<p><b>P-0016:</b> Should we continually update lab limits as samples come in?</p>
+<p class="tags"><span>Planned</span><span>locked 2027-01-02</span></p>
+<p class="meta"><a href="https://github.com/sci-commons/public-test/tree/main/projects/mmx76/P-0016-update-from-follow-ups">All files on GitHub</a> · <a href="https://github.com/sci-commons/public-test/commits/main/projects/mmx76/P-0016-update-from-follow-ups/PREREGISTRATION.md">history</a>. The plan locked when it merged; changes come as dated amendments below it.</p></nav>
+<h1
+id="pre-registration-updating-transferred-reference-limits-from-confirmed-cases">Pre-registration:
+Updating transferred reference limits from confirmed cases</h1>
+<p>Question: <a
+href="https://github.com/sci-commons/public-test/blob/main/priorities/P-0016.md">P-0016</a>,
+“Should we continually update lab limits as samples come in?” This is a
+second plan for that question.</p>
+<p>Contributor: mmx76</p>
+<p>Status of the data: no data file has been opened for this plan.
+Section 8 lists what was seen.</p>
+<h2 id="in-short">In short</h2>
+<p><strong>A clinic can keep a borrowed lab limit up to date with its
+own patients, if it can tell who is sick. Can its ordinary follow-up
+tests tell it enough?</strong></p>
+<p>A lab limit marks unusual results. Most labs borrow theirs. The <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0016-update-lab-limits/PREREGISTRATION.md">first
+plan</a> for this question found that updating a limit works well when
+every new sample comes from a healthy person. With sick people mixed in,
+the limit learned to call them normal. Leaving out everyone it flagged
+didn’t work even with only healthy people, because the limit got tighter
+and tighter (<a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0016-update-lab-limits/RESULTS.md">results</a>).</p>
+<p>This plan tests a middle way. Flagged people often get a second test
+anyway. So leave out only the people whose second test confirms disease,
+and put the false alarms back.</p>
+<p><strong>An example.</strong> A limit for HbA1c, a blood test for
+diabetes, flags 10 of 200 people. A glucose test shows that 6 have
+diabetes. The clinic learns from the other 194.</p>
+<p>Two predictions:</p>
+<ol type="1">
+<li><strong>Learning from everyone hides disease.</strong> It loses more
+than a fifth of the sick people that a correct limit would flag.</li>
+<li><strong>Learning from follow-ups wins back more than half of that
+loss,</strong> even when the follow-up test misses some sick
+people.</li>
+</ol>
+<p>If both hold, a clinic can update its limits from tests it already
+does.</p>
+<h2 id="what-is-already-known">1. What is already known</h2>
+<ul>
+<li><strong>For one fixed group,</strong> Bashari, Sesia and Romano
+(2025) check the most suspicious members of a reference group and remove
+only those confirmed as outliers. This finds more outliers and keeps
+false alarms controlled. Removing all suspicious members raises false
+alarms. They used standard machine learning data, not lab limits, and
+nothing is updated over time.</li>
+<li><strong>For reference intervals,</strong> leaving out people with a
+known disease is standard. One study of thyroid tests used diagnoses
+made before or after the blood test (2018), and new hemoglobin limits
+left out people with signs of a condition that lowers it (Braat et
+al. 2024). Both made a limit once, from one batch.</li>
+<li><strong>Outside lab medicine,</strong> updating from confirmed cases
+is routine. Card fraud models learn each day from the alerts that
+investigators checked (Dal Pozzolo et al. 2018). Ranges for newborn
+screening are recalculated whenever a new case is submitted (Region 4
+Stork project, 2011). A tuberculosis program in Manila raised its cutoff
+for reading X-rays after seeing its follow-up tests (2026).</li>
+<li><strong>When models are retrained on their own alerts,</strong>
+errors can build up (Adam et al. 2022). In that study, leaving out
+everyone flagged helped most. For a reference limit it does harm,
+because the limit is defined by the healthy people near it.</li>
+</ul>
+<p><strong>What is still open.</strong> We found no study that updates a
+reference limit person by person from follow-up tests and measures both
+false alarms and missed disease. This rests on a targeted search of
+PubMed, arXiv and the web, not a systematic review. We read the papers
+as abstracts, or through a tool that answers questions about the
+text.</p>
+<h2 id="data">2. Data</h2>
+<p>NHANES is a US health survey that examines new people every two
+years. Its files are public and need no account. Its terms allow
+statistical analysis only and forbid identifying anyone, and they don’t
+mention AI tools. It isn’t on this repository’s restricted or no-AI
+list. No row of data is ever committed here.</p>
+<p>It suits this question because <strong>everyone in the sample gets
+the second test, flagged or not.</strong> So we can hide the answers
+that a clinic wouldn’t have, and still know the truth.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Diabetes</th>
+<th>Iron deficiency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First test, with the limit</td>
+<td>HbA1c, upper limit</td>
+<td>Hemoglobin, lower limit</td>
+</tr>
+<tr>
+<td>Follow-up test</td>
+<td>Fasting glucose of 126 mg/dL or more</td>
+<td>Ferritin below 15 µg/L</td>
+</tr>
+<tr>
+<td>Counted as sick</td>
+<td>The follow-up test, or a glucose of 200 mg/dL or more two hours
+after a sugar drink</td>
+<td>The follow-up test</td>
+</tr>
+<tr>
+<td>People</td>
+<td>Adults aged 20 to 79 who were never told they have diabetes and take
+no diabetes medicine</td>
+<td>Women aged 20 to 49, the ages with a ferritin test</td>
+</tr>
+<tr>
+<td>Limit borrowed from</td>
+<td>2005-2006</td>
+<td>2005-2006</td>
+</tr>
+<tr>
+<td>Used on people from</td>
+<td>2007-2010</td>
+<td>2007-2010</td>
+</tr>
+</tbody>
+</table>
+<p>Women known to be pregnant are left out, though NHANES releases that
+only up to age 44. People who answered “borderline” about diabetes stay
+in. People need all the tests in their column.</p>
+<p><strong>Why two.</strong> They cover each other’s weak spots.</p>
+<ul>
+<li><strong>Diabetes has a realistic follow-up test.</strong> Fasting
+glucose misses some people whom the sugar drink test finds. However,
+HbA1c is itself one of the official tests for diabetes. We define
+diabetes by glucose alone, so the limit never judges itself. But both
+tests measure blood sugar, and someone with a high HbA1c and normal
+glucose counts as healthy here, though a doctor might not agree.</li>
+<li><strong>Iron deficiency has an independent follow-up test.</strong>
+Hemoglobin plays no part in the definition. However, the follow-up test
+is also the truth here, so it never misses anyone.</li>
+</ul>
+<p><strong>There is a real shift to repair.</strong> NHANES changed its
+HbA1c machine in 2007. Values rose, and its notes say that the cause was
+never found. They advise against correcting for it, so we don’t. The
+glucose and ferritin machines changed too. Those values are put on one
+scale where the NHANES notes give a formula.</p>
+<h2 id="how-the-limit-is-updated">3. How the limit is updated</h2>
+<p>The limit should flag 2.5% of people without the disease, on one
+side.</p>
+<ol type="1">
+<li><strong>Start.</strong> The clinic borrows the limit from people
+without the disease in 2005-2006. It is their 97.5th percentile, counted
+from the most normal side and using the survey weights.</li>
+<li><strong>People arrive.</strong> We draw 1,000 people at random from
+2007-2010, with replacement and using the survey weights, so that the
+stream looks like US adults. The order is made up, because NHANES
+doesn’t give dates.</li>
+<li><strong>Update.</strong> After every 10 people, the limit is set
+again from everyone kept so far, by conformal prediction as in the first
+plan. With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+people kept, it is the value with rank
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌈</mo><mn>0.975</mn><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">\lceil 0.975(n+1) \rceil</annotation></semantics></math>,
+counted from the most normal side. The borrowed limit stays until 39
+people are kept.</li>
+</ol>
+<p>The rules differ only in who is kept:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Who is kept</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Never update</td>
+<td>Nobody. The borrowed limit stays</td>
+</tr>
+<tr>
+<td>Learn from everyone</td>
+<td>Everyone</td>
+</tr>
+<tr>
+<td>Leave out everyone flagged</td>
+<td>People who weren’t flagged</td>
+</tr>
+<tr>
+<td><strong>Learn from follow-ups</strong></td>
+<td>Everyone except flagged people whose follow-up test confirms
+disease</td>
+</tr>
+<tr>
+<td>Follow-ups plus a random few</td>
+<td>The same, but 5% of the people who weren’t flagged get the follow-up
+test too</td>
+</tr>
+<tr>
+<td>Know the truth</td>
+<td>Everyone without the disease. This is the correct limit that the
+others are compared with</td>
+</tr>
+</tbody>
+</table>
+<p>All rules see the same streams. We average over 2,000 streams.</p>
+<p>Both tests are released to one decimal, so many people share a value
+and a limit can jump. We spread each value evenly over the 0.1 that it
+stands for, once, with a fixed seed.</p>
+<h2 id="outcomes">4. Outcomes</h2>
+<p>After 1,000 people, for each rule:</p>
+<ul>
+<li><strong>Sick people flagged,</strong> as a share of all sick people
+in 2007-2010.</li>
+<li><strong>Healthy people flagged.</strong> The target is 2.5%.
+<em>Healthy</em> means without this one disease.</li>
+<li><strong>Follow-up tests used</strong> per 100 people.</li>
+</ul>
+<p>Two numbers carry the predictions.</p>
+<p><strong>The gap</strong> is how many more sick people the correct
+limit flags than learning from everyone does, in percentage points.
+<strong>Loss</strong> is the gap as a share of the sick people the
+correct limit flags. If the correct limit flags 40% of sick people and
+learning from everyone flags 30%, the gap is 10 points and the loss is a
+quarter.</p>
+<p><strong>Recovery</strong> is the share of the gap that learning from
+follow-ups wins back. If it flags 36% in the same example, the recovery
+is 60%.</p>
+<p><strong>Both have to be read beside the healthy people
+flagged.</strong> A limit that is too tight flags more of everyone, so
+it can show a high recovery for the wrong reason. Leaving out everyone
+flagged would “recover” more than 100%. Learning from follow-ups can’t
+gain much that way, because its false alarms have a ceiling (section 6).
+We print the healthy people flagged next to every loss and recovery.</p>
+<h2 id="predictions">5. Predictions</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Prediction</th>
+<th>Tested in</th>
+<th>Supported if</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>H1</strong></td>
+<td>The loss from learning from everyone is more than 20%</td>
+<td>Diabetes and iron, each on its own</td>
+<td>The whole 95% interval is above 20%</td>
+</tr>
+<tr>
+<td><strong>H2</strong></td>
+<td>Learning from follow-ups recovers more than half of the loss</td>
+<td>Diabetes</td>
+<td>The whole 95% interval is above 50%</td>
+</tr>
+</tbody>
+</table>
+<p>A prediction is contradicted if the whole interval is below its line,
+and inconclusive otherwise. H1 as a general statement needs support in
+both tests.</p>
+<p>H2 can only be tested if there is something to win back. If the
+interval for the gap reaches below 2 percentage points, H2 is
+untestable, and that is the finding.</p>
+<p>H2 isn’t tested in iron deficiency. The follow-up test never misses
+anyone there, so theory nearly settles the answer. We report it as a
+check.</p>
+<p>The two lines are judgments. We chose a fifth because a smaller loss
+may not be worth a clinic’s effort, and half because a rule that wins
+back less leaves most of the problem.</p>
+<p><strong>Intervals</strong> come from 1,000 bootstrap samples that
+respect how NHANES picks people, by redrawing its sampling areas within
+survey strata (Rao and Wu 1988). Each sample repeats the study from the
+borrowed limit on, with 200 streams.</p>
+<h2 id="can-these-fail">6. Can these fail?</h2>
+<p><strong>One thing can’t, so it isn’t a prediction.</strong> Suppose
+the follow-up test never confirms disease in a healthy person, and every
+flagged person gets it. Then the healthy people flagged can’t settle
+above
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.5</mn><mi>%</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2.5\%/(1-p)</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+is the share of people who are sick. That is 2.9% when 1 in 7 is sick.
+Both follow-up tests meet this by definition. So we report the rate, but
+we don’t test it.</p>
+<p><strong>H1 is partly arithmetic.</strong> A limit that learns from
+everyone flags about 2.5% of all people, sick or not. So if the sick
+people whom the correct limit flags make up more than 3.1% of everyone,
+the loss has to pass 20%. H1 therefore asks whether these two diseases
+are common enough, and these two tests good enough, for this to matter.
+That is a fact about real tests that we don’t know.</p>
+<p><strong>H2 depends on the follow-up test,</strong> and on how far the
+borrowed limit starts from the right one.</p>
+<p>We ran the whole analysis on made-up surveys of about the size we
+expect, 60 for each case, with 100 bootstrap samples each. A share of
+surveys can be off by about 13 points.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Made-up case</th>
+<th>True loss</th>
+<th>True recovery</th>
+<th>Healthy flagged: correct limit, everyone, follow-ups</th>
+<th>H1 supported</th>
+<th>H2 supported</th>
+<th>H2 untestable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diabetes-like, follow-up misses 40%</td>
+<td>35%</td>
+<td>73%</td>
+<td>2.4%, 0.7%, 1.8%</td>
+<td>88%</td>
+<td>70%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>Diabetes-like, follow-up misses 60%</td>
+<td>35%</td>
+<td>50%</td>
+<td>2.4%, 0.7%, 1.4%</td>
+<td>87%</td>
+<td>0%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>Diabetes-like, weaker first test, follow-up misses 40%</td>
+<td>27%</td>
+<td>75%</td>
+<td>2.4%, 1.2%, 2.1%</td>
+<td>18%</td>
+<td>65%</td>
+<td>2%</td>
+</tr>
+<tr>
+<td>Iron-like, strong first test</td>
+<td>52%</td>
+<td>99%</td>
+<td>2.4%, 0.5%, 2.4%</td>
+<td>100%</td>
+<td>100%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>Iron-like, weak first test</td>
+<td>30%</td>
+<td>111%</td>
+<td>2.5%, 1.4%, 2.6%</td>
+<td>30%</td>
+<td>43%</td>
+<td>57%</td>
+</tr>
+</tbody>
+</table>
+<p><em>Recovery can pass 100%, because sick people who are never flagged
+stay in the group and pull the limit slightly tighter.</em></p>
+<p>In the first three cases 5.6% of people are sick. That is close to
+the share of undiagnosed diabetes in 2005-2006, by one paper’s summary
+(Cowie et al. 2009). The 13% in the iron cases is a guess.</p>
+<p>So H1 will likely come out inconclusive if the first test separates
+people poorly. H2 will too if the follow-up test misses most of the sick
+people. We don’t know which case is closest to the real tests.</p>
+<h2 id="also-reported-as-estimates-without-a-test">7. Also reported, as
+estimates without a test</h2>
+<ol type="1">
+<li><strong>All six rules</strong> after 100, 200, 500 and 1,000 people,
+with the range that holds 90% of single clinics.</li>
+<li><strong>Is it worth testing a random few?</strong> The change in
+sick people flagged and in tests used.</li>
+<li><strong>People who don’t come back.</strong> 30% of flagged people,
+chosen at random, never get the follow-up test and are left out.</li>
+<li><strong>A later period:</strong> 2011-2016 for diabetes and
+2015-2016 for iron, with the same borrowed limit.</li>
+<li><strong>Other definitions.</strong> An HbA1c of 6.5% or more also
+counts as diabetes. It then counts as confirmed by the follow-up test as
+well, so the limit partly judges itself. This shows how much the
+definition matters. And a ferritin below 25 µg/L counts as iron
+deficiency, as an NHANES study suggested (2021), with the follow-up line
+still at 15. That gives iron a follow-up test that misses people. The 25
+came partly from hemoglobin itself.</li>
+<li><strong>Values as released,</strong> without spreading them.</li>
+</ol>
+<p>Only the two main tables, for 2007-2010, get a verdict. Anything else
+is exploratory and labeled so.</p>
+<p><strong>What would change the advice.</strong> If both predictions
+hold, we’d advise clinics to update from follow-ups. If H1 fails,
+learning from everyone may be good enough. If H2 fails, a clinic needs a
+better follow-up test, or healthy volunteers.</p>
+<p><strong>Limits of this study.</strong> Each person was tested once,
+and a repeat test often disagrees. In an earlier NHANES, only 70% of
+people with a high fasting glucose had one again about two weeks later
+(Selvin et al. 2007). The limits ignore age. The people come from a
+survey, and patients in a clinic are sicker. Nobody is treated between
+the two tests, so this says nothing about models that predict future
+illness.</p>
+<h2 id="code-and-what-had-been-seen">8. Code, and what had been
+seen</h2>
+<p>The code is in <code>code/</code> and is public with this plan.
+<code>test_code.py</code> checks the updating rules against a slow,
+plain version, and the NHANES rules on rows worked out by hand.
+<code>made_up.py</code> gives the table in section 6.
+<code>nhanes.py</code> runs the study. So far it has only run on made-up
+files. Before any result is posted, an AI session that didn’t write this
+code repeats the main numbers with its own. Changes go in a dated
+amendment.</p>
+<p><strong>Seen before this plan:</strong></p>
+<ul>
+<li><strong>The first plan’s results</strong> (P-0016), from other
+NHANES blood tests. Mixing in unhealthy people cost 1.4 percentage
+points of flagged unhealthy people, and leaving out flagged people made
+the limit far too tight. So the direction of H1 is no surprise. Its size
+in these two tests is unknown to us.</li>
+<li><strong>P-0011’s results.</strong> <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0011-lasting-evidence/PREREGISTRATION.md">That
+study</a> related HbA1c and hemoglobin in NHANES to weight, smoking and
+income. It didn’t look at glucose, ferritin or anyone’s limits.</li>
+<li><strong>Two toy runs with made-up people,</strong> from 2026-12-24.
+In one, with 20% sick and a two-sided limit meant to flag 5%, learning
+from everyone flagged 13% of sick people, leaving out everyone flagged
+also flagged 23% of healthy people, and learning from follow-ups flagged
+51% of sick and 5% of healthy people. The other had a one-sided limit
+meant to flag 2.5%, and the figures for sick people were 12%, 72% and
+49%. It also showed that a follow-up test that misses 1 in 5 sick people
+cuts 49% to 33%, and that random extra tests didn’t help. H2 follows
+from these.</li>
+<li><strong>NHANES documentation pages</strong> for these tests, for
+machines, formulas and variable names. They list how many people have
+each value. We asked for no counts, but one page gave the number of
+ferritin results.</li>
+<li><strong>Published facts about these tests.</strong> From two
+summaries: about 40% of diabetes was undiagnosed in 2005-2006 (Cowie et
+al. 2009), and an HbA1c of 6.5% or more finds a third as much
+undiagnosed diabetes as glucose tests do (Cowie et al. 2010). So HbA1c
+misses many of the people we count as sick. More detailed numbers are
+published for both pairs of tests. We didn’t look them up.</li>
+<li><strong>A check by another AI session</strong> found ten things to
+fix, all before any data were opened. Among them were the arithmetic
+behind H1, the glucose formulas, and showing healthy people flagged
+beside recovery. It rebuilt the updating rules with its own code and got
+the table in section 6 within 1 to 2 points, for the cases the draft had
+then.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Adam GA et al. (2022). Error amplification when updating deployed
+machine learning models. <em>Proceedings of Machine Learning
+Research</em> 182. <a
+href="https://proceedings.mlr.press/v182/adam22a.html">Paper</a>.</li>
+<li>Bashari M, Sesia M, Romano Y (2025). Robust conformal outlier
+detection under contaminated reference data. arXiv <a
+href="https://arxiv.org/abs/2502.04807">2502.04807</a>.</li>
+<li>Braat S et al. (2024). Haemoglobin thresholds to define anaemia from
+age 6 months to 65 years. <em>Lancet Haematology</em> 11(4):e253-e264,
+doi <a
+href="https://doi.org/10.1016/S2352-3026(24)00030-9">10.1016/S2352-3026(24)00030-9</a>.</li>
+<li>Computer-aided detection pragmatic threshold calibration in TB
+active case finding: a mixed-methods study in Tondo, Manila (2026).
+<em>PLOS Global Public Health</em>, doi <a
+href="https://doi.org/10.1371/journal.pgph.0006908">10.1371/journal.pgph.0006908</a>.</li>
+<li>Cowie CC et al. (2009). Full accounting of diabetes and pre-diabetes
+in the U.S. population in 1988-1994 and 2005-2006. <em>Diabetes
+Care</em> 32(2):287-294, doi <a
+href="https://doi.org/10.2337/dc08-1296">10.2337/dc08-1296</a>.</li>
+<li>Cowie CC et al. (2010). Prevalence of diabetes and high risk for
+diabetes using A1C criteria in the U.S. population in 1988-2006.
+<em>Diabetes Care</em> 33(3):562-568, doi <a
+href="https://doi.org/10.2337/dc09-1524">10.2337/dc09-1524</a>.</li>
+<li>Dal Pozzolo A et al. (2018). Credit card fraud detection: a
+realistic modeling and a novel learning strategy. <em>IEEE Transactions
+on Neural Networks and Learning Systems</em>. <a
+href="https://boracchi.faculty.polimi.it/docs/2017_FraudsTNNLS.pdf">Paper</a>.</li>
+<li>NHANES documentation: <a
+href="https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/GHB_E.htm">HbA1c
+2007-2008</a>, <a
+href="https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/OGTT_E.htm">glucose
+after the sugar drink 2007-2008</a>, <a
+href="https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/GLU_I.htm">glucose
+2015-2016</a>, <a
+href="https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/FERTIN_F.htm">ferritin
+2009-2010</a> and <a
+href="https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/FERTIN_I.htm">2015-2016</a>.</li>
+<li>Physiologically based serum ferritin thresholds for iron deficiency
+in children and non-pregnant women (2021). <em>Lancet Haematology</em>,
+doi <a
+href="https://doi.org/10.1016/S2352-3026(21)00168-X">10.1016/S2352-3026(21)00168-X</a>.
+It also gives the World Health Organization’s line of 15 µg/L.</li>
+<li>Rao JNK, Wu CFJ (1988). Resampling inference with complex survey
+data. <em>Journal of the American Statistical Association</em>
+83:231-241. Not read for this plan.</li>
+<li>Reference intervals generated by electronic medical record data
+mining with clinical exclusions: age-specific intervals for
+thyroid-stimulating hormone (2018). <em>Journal of Applied Laboratory
+Medicine</em> 3(2):231. <a
+href="https://academic.oup.com/jalm/article/3/2/231/5603085">Paper</a>.</li>
+<li>Region 4 Stork project (2011). Clinical validation of cutoff target
+ranges in newborn screening of metabolic disorders by tandem mass
+spectrometry. <em>Genetics in Medicine</em>. <a
+href="https://www.nature.com/articles/gim9201145.pdf">Paper</a>.</li>
+<li>Selvin E et al. (2007). Short-term variability in measures of
+glycemia and implications for the classification of diabetes.
+<em>Archives of Internal Medicine</em> 167(14):1545-1551, doi <a
+href="https://doi.org/10.1001/archinte.167.14.1545">10.1001/archinte.167.14.1545</a>.</li>
+<li>Learned from other plans here: updating by conformal prediction from
+<a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0016-update-lab-limits/PREREGISTRATION.md">P-0016</a>,
+“Can these fail?” from <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0018-mri-worth-it/PREREGISTRATION.md">P-0018</a>,
+and the verdict rules from <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0007-verify-reference-interval/PREREGISTRATION.md">P-0007</a>.
+How to check a borrowed limit before using it is P-0007’s question, and
+this plan starts where that ends.</li>
+</ul>
+<h2 id="what-came-from-the-human-contributor">What came from the human
+contributor</h2>
+<ul>
+<li><strong>The question behind it.</strong> They found the first plan’s
+answer unsatisfying, and asked how limits can be updated once they are
+used to classify people.</li>
+<li><strong>The link to machine learning.</strong> They see a model’s
+cutoff as a one-sided reference interval, and asked for monitoring that
+uses confirmed cases.</li>
+<li><strong>The order.</strong> They asked for a monitoring program
+first, and then for this extension.</li>
+<li><strong>The aim:</strong> save human effort, reuse data, and look
+for an important use, not a new method.</li>
+</ul>
+<h2 id="what-came-from-ai">What came from AI</h2>
+<ul>
+<li><strong>The rule, the design and the predictions:</strong> updating
+from follow-ups, the two pairs of tests, loss and recovery, and the
+lines at a fifth and a half.</li>
+<li><strong>The literature search, the code, the made-up surveys and the
+text.</strong></li>
+</ul>
+<p>No human has checked the plan or the code yet.</p>
+<p>Written by: AI (drafted by Claude). A human contributor, who stays
+anonymous, chose the direction.</p>
+</body>
+</html>
