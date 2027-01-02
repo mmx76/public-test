@@ -133,5 +133,10 @@
   "commit": "3b1255cfbd1dfac5f682aaaa57d31831c7cbcda5",
   "locked_at": "2026-12-24T14:16:24+00:00",
   "sha256": "635fdc83f14cee083cde8f63dc6c31675807b67300c430020a5b7d0dfc8c2475"
+ },
+ "projects/mmx76/P-0024-verify-ai-cut-off/PREREGISTRATION.md": {
+  "commit": "fb0e9fe0bedd7ff77083bf8ffabb524a47e3ae4e",
+  "locked_at": "2027-01-02T10:19:54+00:00",
+  "sha256": "947422db74fafe73c7c4638c79b25c70a77ebf4142bcce90ca35ba8e8aed8c1c"
  }
 }
