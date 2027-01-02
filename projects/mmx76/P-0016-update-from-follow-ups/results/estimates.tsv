@@ -1,0 +1,313 @@
+test	period	variant	rule	people	sick_flagged	sick_low90	sick_high90	healthy_flagged	healthy_low90	healthy_high90	tests_per_100
+diabetes	main	plan	Never update	100	45.79	45.79	45.79	3.09	3.09	3.09	0.00
+diabetes	main	plan	Never update	200	45.79	45.79	45.79	3.09	3.09	3.09	0.00
+diabetes	main	plan	Never update	500	45.79	45.79	45.79	3.09	3.09	3.09	0.00
+diabetes	main	plan	Never update	1000	45.79	45.79	45.79	3.09	3.09	3.09	0.00
+diabetes	main	plan	Learn from everyone	100	23.19	6.26	43.28	0.60	-0.00	2.16	0.00
+diabetes	main	plan	Learn from everyone	200	28.27	14.40	43.09	0.76	0.07	2.00	0.00
+diabetes	main	plan	Learn from everyone	500	27.98	18.43	38.81	0.66	0.24	1.16	0.00
+diabetes	main	plan	Learn from everyone	1000	29.19	22.57	37.75	0.70	0.37	1.06	0.00
+diabetes	main	plan	Leave out everyone flagged	100	52.22	46.03	60.52	6.10	3.62	10.54	0.00
+diabetes	main	plan	Leave out everyone flagged	200	54.54	48.77	61.57	7.31	4.46	11.99	0.00
+diabetes	main	plan	Leave out everyone flagged	500	57.93	52.41	63.86	9.27	6.06	13.91	0.00
+diabetes	main	plan	Leave out everyone flagged	1000	60.08	55.08	66.09	10.69	7.40	15.20	0.00
+diabetes	main	plan	Learn from follow-ups	100	35.99	18.51	47.95	1.52	0.28	3.97	4.49
+diabetes	main	plan	Learn from follow-ups	200	38.03	24.53	45.87	1.52	0.51	3.23	4.18
+diabetes	main	plan	Learn from follow-ups	500	41.54	34.44	45.79	1.82	0.89	2.94	4.17
+diabetes	main	plan	Learn from follow-ups	1000	42.13	38.81	45.42	1.84	1.09	2.63	4.24
+diabetes	main	plan	Follow-ups plus a random few	100	35.99	18.51	47.98	1.52	0.28	3.97	9.24
+diabetes	main	plan	Follow-ups plus a random few	200	38.01	24.53	45.87	1.52	0.51	3.23	8.93
+diabetes	main	plan	Follow-ups plus a random few	500	41.57	34.58	45.79	1.82	0.90	2.94	8.93
+diabetes	main	plan	Follow-ups plus a random few	1000	42.14	38.81	45.42	1.85	1.09	2.63	9.01
+diabetes	main	plan	Know the truth	100	40.13	23.01	50.60	2.11	0.39	4.94	0.00
+diabetes	main	plan	Know the truth	200	41.87	31.17	48.77	2.11	0.72	4.20	0.00
+diabetes	main	plan	Know the truth	500	43.88	40.04	46.63	2.35	1.29	3.64	0.00
+diabetes	main	plan	Know the truth	1000	44.41	42.03	45.95	2.44	1.69	3.32	0.00
+diabetes	main	30% never return	Never update	1000	45.79	45.79	45.79	3.09	3.09	3.09	0.00
+diabetes	main	30% never return	Learn from everyone	1000	29.19	22.57	37.75	0.70	0.37	1.06	0.00
+diabetes	main	30% never return	Leave out everyone flagged	1000	60.08	55.08	66.09	10.69	7.40	15.20	0.00
+diabetes	main	30% never return	Learn from follow-ups	1000	44.79	41.37	47.84	2.65	1.67	3.87	3.54
+diabetes	main	30% never return	Follow-ups plus a random few	1000	44.80	41.38	47.84	2.65	1.67	3.87	8.26
+diabetes	main	30% never return	Know the truth	1000	44.41	42.03	45.95	2.44	1.69	3.32	0.00
+diabetes	main	as rounded	Never update	100	42.03	42.03	42.03	1.72	1.72	1.72	0.00
+diabetes	main	as rounded	Never update	200	42.03	42.03	42.03	1.72	1.72	1.72	0.00
+diabetes	main	as rounded	Never update	500	42.03	42.03	42.03	1.72	1.72	1.72	0.00
+diabetes	main	as rounded	Never update	1000	42.03	42.03	42.03	1.72	1.72	1.72	0.00
+diabetes	main	as rounded	Learn from everyone	100	21.42	6.01	42.03	0.47	-0.00	1.72	0.00
+diabetes	main	as rounded	Learn from everyone	200	25.76	14.40	42.03	0.59	0.03	1.72	0.00
+diabetes	main	as rounded	Learn from everyone	500	25.17	14.96	37.23	0.52	0.15	0.96	0.00
+diabetes	main	as rounded	Learn from everyone	1000	26.16	22.57	37.23	0.56	0.37	0.96	0.00
+diabetes	main	as rounded	Leave out everyone flagged	100	46.01	42.03	52.15	3.35	1.72	5.60	0.00
+diabetes	main	as rounded	Leave out everyone flagged	200	47.23	42.03	57.96	3.84	1.72	8.97	0.00
+diabetes	main	as rounded	Leave out everyone flagged	500	48.76	42.03	57.96	4.44	1.72	8.97	0.00
+diabetes	main	as rounded	Leave out everyone flagged	1000	49.41	45.95	57.96	4.69	3.32	8.97	0.00
+diabetes	main	as rounded	Learn from follow-ups	100	33.33	18.51	45.95	1.15	0.24	3.32	3.56
+diabetes	main	as rounded	Learn from follow-ups	200	35.07	22.57	42.03	1.15	0.37	1.72	3.44
+diabetes	main	as rounded	Learn from follow-ups	500	38.58	27.19	42.03	1.34	0.64	1.72	3.52
+diabetes	main	as rounded	Learn from follow-ups	1000	39.50	37.23	42.03	1.37	0.96	1.72	3.60
+diabetes	main	as rounded	Follow-ups plus a random few	100	33.32	18.51	45.95	1.15	0.24	3.32	8.35
+diabetes	main	as rounded	Follow-ups plus a random few	200	35.07	22.57	42.03	1.14	0.37	1.72	8.23
+diabetes	main	as rounded	Follow-ups plus a random few	500	38.66	27.19	42.03	1.34	0.64	1.72	8.31
+diabetes	main	as rounded	Follow-ups plus a random few	1000	39.54	37.23	42.03	1.38	0.96	1.72	8.40
+diabetes	main	as rounded	Know the truth	100	37.59	22.57	45.95	1.60	0.37	3.32	0.00
+diabetes	main	as rounded	Know the truth	200	39.39	27.19	45.95	1.60	0.64	3.32	0.00
+diabetes	main	as rounded	Know the truth	500	41.50	37.23	45.95	1.74	0.96	3.32	0.00
+diabetes	main	as rounded	Know the truth	1000	41.94	37.23	45.95	1.76	0.96	3.32	0.00
+diabetes	main	HbA1c of 6.5% counts as disease	Never update	100	48.84	48.84	48.84	3.22	3.22	3.22	0.00
+diabetes	main	HbA1c of 6.5% counts as disease	Never update	200	48.84	48.84	48.84	3.22	3.22	3.22	0.00
+diabetes	main	HbA1c of 6.5% counts as disease	Never update	500	48.84	48.84	48.84	3.22	3.22	3.22	0.00
+diabetes	main	HbA1c of 6.5% counts as disease	Never update	1000	48.84	48.84	48.84	3.22	3.22	3.22	0.00
+diabetes	main	HbA1c of 6.5% counts as disease	Learn from everyone	100	25.44	5.94	46.24	0.36	-0.00	1.80	0.00
+diabetes	main	HbA1c of 6.5% counts as disease	Learn from everyone	200	31.38	14.69	46.05	0.44	-0.00	1.64	0.00
+diabetes	main	HbA1c of 6.5% counts as disease	Learn from everyone	500	31.49	20.88	42.00	0.31	-0.00	0.80	0.00
+diabetes	main	HbA1c of 6.5% counts as disease	Learn from everyone	1000	32.83	26.60	40.99	0.34	-0.00	0.69	0.00
+diabetes	main	HbA1c of 6.5% counts as disease	Leave out everyone flagged	100	55.53	51.29	62.66	6.16	3.68	10.44	0.00
+diabetes	main	HbA1c of 6.5% counts as disease	Leave out everyone flagged	200	57.62	52.85	63.68	7.37	4.58	11.94	0.00
+diabetes	main	HbA1c of 6.5% counts as disease	Leave out everyone flagged	500	60.74	55.01	65.92	9.34	6.32	13.87	0.00
+diabetes	main	HbA1c of 6.5% counts as disease	Leave out everyone flagged	1000	62.67	58.38	68.41	10.76	7.54	15.16	0.00
+diabetes	main	HbA1c of 6.5% counts as disease	Learn from follow-ups	100	43.55	31.16	51.74	1.62	0.27	4.12	5.08
+diabetes	main	HbA1c of 6.5% counts as disease	Learn from follow-ups	200	44.73	36.00	50.56	1.63	0.44	3.41	4.80
+diabetes	main	HbA1c of 6.5% counts as disease	Learn from follow-ups	500	46.80	43.30	48.84	1.98	1.03	3.22	4.81
+diabetes	main	HbA1c of 6.5% counts as disease	Learn from follow-ups	1000	47.04	44.43	48.69	1.99	1.31	2.88	4.86
+diabetes	main	HbA1c of 6.5% counts as disease	Follow-ups plus a random few	100	43.56	31.16	51.74	1.63	0.27	4.12	9.80
+diabetes	main	HbA1c of 6.5% counts as disease	Follow-ups plus a random few	200	44.74	36.00	50.56	1.63	0.44	3.41	9.53
+diabetes	main	HbA1c of 6.5% counts as disease	Follow-ups plus a random few	500	46.81	43.30	48.84	1.99	1.03	3.22	9.54
+diabetes	main	HbA1c of 6.5% counts as disease	Follow-ups plus a random few	1000	47.05	44.43	48.69	1.99	1.31	2.88	9.59
+diabetes	main	HbA1c of 6.5% counts as disease	Know the truth	100	45.87	34.76	54.20	2.13	0.36	5.03	0.00
+diabetes	main	HbA1c of 6.5% counts as disease	Know the truth	200	46.84	42.00	51.74	2.14	0.73	4.12	0.00
+diabetes	main	HbA1c of 6.5% counts as disease	Know the truth	500	47.86	45.05	51.29	2.36	1.35	3.62	0.00
+diabetes	main	HbA1c of 6.5% counts as disease	Know the truth	1000	48.19	46.05	49.53	2.45	1.67	3.36	0.00
+diabetes	second period	plan	Never update	100	50.80	50.80	50.80	3.52	3.52	3.52	0.00
+diabetes	second period	plan	Never update	200	50.80	50.80	50.80	3.52	3.52	3.52	0.00
+diabetes	second period	plan	Never update	500	50.80	50.80	50.80	3.52	3.52	3.52	0.00
+diabetes	second period	plan	Never update	1000	50.80	50.80	50.80	3.52	3.52	3.52	0.00
+diabetes	second period	plan	Learn from everyone	100	27.12	6.28	47.49	0.48	0.00	2.04	0.00
+diabetes	second period	plan	Learn from everyone	200	33.81	18.17	47.49	0.66	0.03	2.04	0.00
+diabetes	second period	plan	Learn from everyone	500	34.44	24.33	44.36	0.54	0.08	1.26	0.00
+diabetes	second period	plan	Learn from everyone	1000	35.90	28.52	42.50	0.58	0.18	1.10	0.00
+diabetes	second period	plan	Leave out everyone flagged	100	58.02	51.32	65.14	6.46	4.05	10.85	0.00
+diabetes	second period	plan	Leave out everyone flagged	200	60.59	54.32	67.25	7.66	4.74	12.20	0.00
+diabetes	second period	plan	Leave out everyone flagged	500	63.78	59.82	68.57	9.67	6.42	14.17	0.00
+diabetes	second period	plan	Leave out everyone flagged	1000	65.54	61.40	69.74	11.12	7.88	15.89	0.00
+diabetes	second period	plan	Learn from follow-ups	100	40.97	25.55	51.06	1.43	0.11	3.89	4.56
+diabetes	second period	plan	Learn from follow-ups	200	42.66	32.42	50.26	1.46	0.32	3.25	4.12
+diabetes	second period	plan	Learn from follow-ups	500	45.38	38.81	49.49	1.74	0.87	2.94	4.06
+diabetes	second period	plan	Learn from follow-ups	1000	45.97	41.68	48.46	1.77	1.06	2.64	4.08
+diabetes	second period	plan	Follow-ups plus a random few	100	41.00	25.55	51.06	1.44	0.11	3.89	9.33
+diabetes	second period	plan	Follow-ups plus a random few	200	42.60	32.10	50.24	1.45	0.32	3.20	8.90
+diabetes	second period	plan	Follow-ups plus a random few	500	45.41	39.19	49.49	1.74	0.87	2.94	8.84
+diabetes	second period	plan	Follow-ups plus a random few	1000	45.98	41.68	48.46	1.77	1.06	2.64	8.85
+diabetes	second period	plan	Know the truth	100	45.23	34.71	54.32	2.07	0.39	4.84	0.00
+diabetes	second period	plan	Know the truth	200	46.20	38.05	51.32	2.07	0.71	4.05	0.00
+diabetes	second period	plan	Know the truth	500	47.77	44.93	50.91	2.33	1.30	3.63	0.00
+diabetes	second period	plan	Know the truth	1000	48.14	45.47	50.67	2.42	1.65	3.29	0.00
+diabetes	second period	30% never return	Never update	1000	50.80	50.80	50.80	3.52	3.52	3.52	0.00
+diabetes	second period	30% never return	Learn from everyone	1000	35.90	28.52	42.50	0.58	0.18	1.10	0.00
+diabetes	second period	30% never return	Leave out everyone flagged	1000	65.54	61.40	69.74	11.12	7.88	15.89	0.00
+diabetes	second period	30% never return	Learn from follow-ups	1000	48.54	45.38	50.98	2.61	1.56	3.82	3.42
+diabetes	second period	30% never return	Follow-ups plus a random few	1000	48.55	45.38	50.98	2.62	1.59	3.83	8.16
+diabetes	second period	30% never return	Know the truth	1000	48.14	45.47	50.67	2.42	1.65	3.29	0.00
+diabetes	second period	as rounded	Never update	100	47.49	47.49	47.49	1.94	1.94	1.94	0.00
+diabetes	second period	as rounded	Never update	200	47.49	47.49	47.49	1.94	1.94	1.94	0.00
+diabetes	second period	as rounded	Never update	500	47.49	47.49	47.49	1.94	1.94	1.94	0.00
+diabetes	second period	as rounded	Never update	1000	47.49	47.49	47.49	1.94	1.94	1.94	0.00
+diabetes	second period	as rounded	Learn from everyone	100	25.54	6.03	47.49	0.35	0.00	1.94	0.00
+diabetes	second period	as rounded	Learn from everyone	200	31.78	16.33	47.49	0.48	0.03	1.94	0.00
+diabetes	second period	as rounded	Learn from everyone	500	32.29	23.19	42.50	0.39	0.06	1.09	0.00
+diabetes	second period	as rounded	Learn from everyone	1000	33.63	27.10	42.50	0.41	0.15	1.09	0.00
+diabetes	second period	as rounded	Leave out everyone flagged	100	51.15	47.49	57.35	3.57	1.94	5.97	0.00
+diabetes	second period	as rounded	Leave out everyone flagged	200	52.26	47.49	57.35	4.05	1.94	5.97	0.00
+diabetes	second period	as rounded	Leave out everyone flagged	500	53.50	50.80	57.35	4.57	3.52	5.97	0.00
+diabetes	second period	as rounded	Leave out everyone flagged	1000	53.95	50.80	57.35	4.75	3.52	5.97	0.00
+diabetes	second period	as rounded	Learn from follow-ups	100	38.78	23.19	50.80	1.07	0.06	3.52	3.62
+diabetes	second period	as rounded	Learn from follow-ups	200	40.40	31.36	47.49	1.08	0.25	1.94	3.40
+diabetes	second period	as rounded	Learn from follow-ups	500	43.07	36.89	47.49	1.28	0.56	1.94	3.44
+diabetes	second period	as rounded	Learn from follow-ups	1000	43.55	36.89	47.49	1.30	0.56	1.94	3.49
+diabetes	second period	as rounded	Follow-ups plus a random few	100	38.81	23.19	50.80	1.07	0.06	3.52	8.44
+diabetes	second period	as rounded	Follow-ups plus a random few	200	40.37	31.36	47.49	1.07	0.25	1.94	8.22
+diabetes	second period	as rounded	Follow-ups plus a random few	500	43.10	36.89	47.49	1.28	0.56	1.94	8.25
+diabetes	second period	as rounded	Follow-ups plus a random few	1000	43.56	36.89	47.49	1.30	0.56	1.94	8.29
+diabetes	second period	as rounded	Know the truth	100	43.13	31.36	50.80	1.58	0.25	3.52	0.00
+diabetes	second period	as rounded	Know the truth	200	44.24	36.89	50.80	1.57	0.56	3.52	0.00
+diabetes	second period	as rounded	Know the truth	500	46.08	42.50	50.80	1.77	1.09	3.52	0.00
+diabetes	second period	as rounded	Know the truth	1000	46.75	42.50	47.49	1.84	1.09	1.94	0.00
+diabetes	second period	HbA1c of 6.5% counts as disease	Never update	100	53.12	53.12	53.12	3.63	3.63	3.63	0.00
+diabetes	second period	HbA1c of 6.5% counts as disease	Never update	200	53.12	53.12	53.12	3.63	3.63	3.63	0.00
+diabetes	second period	HbA1c of 6.5% counts as disease	Never update	500	53.12	53.12	53.12	3.63	3.63	3.63	0.00
+diabetes	second period	HbA1c of 6.5% counts as disease	Never update	1000	53.12	53.12	53.12	3.63	3.63	3.63	0.00
+diabetes	second period	HbA1c of 6.5% counts as disease	Learn from everyone	100	28.31	6.02	49.70	0.34	0.00	1.79	0.00
+diabetes	second period	HbA1c of 6.5% counts as disease	Learn from everyone	200	35.72	17.94	49.70	0.46	0.00	1.80	0.00
+diabetes	second period	HbA1c of 6.5% counts as disease	Learn from everyone	500	36.73	24.60	46.70	0.31	0.00	1.01	0.00
+diabetes	second period	HbA1c of 6.5% counts as disease	Learn from everyone	1000	38.46	30.38	44.92	0.34	0.00	0.86	0.00
+diabetes	second period	HbA1c of 6.5% counts as disease	Leave out everyone flagged	100	60.53	54.96	67.28	6.56	4.11	11.02	0.00
+diabetes	second period	HbA1c of 6.5% counts as disease	Leave out everyone flagged	200	62.86	56.99	68.62	7.78	4.92	12.27	0.00
+diabetes	second period	HbA1c of 6.5% counts as disease	Leave out everyone flagged	500	65.72	62.27	69.97	9.78	6.53	14.45	0.00
+diabetes	second period	HbA1c of 6.5% counts as disease	Leave out everyone flagged	1000	67.33	63.73	71.12	11.23	7.97	15.99	0.00
+diabetes	second period	HbA1c of 6.5% counts as disease	Learn from follow-ups	100	47.35	38.56	54.96	1.70	0.28	4.17	5.14
+diabetes	second period	HbA1c of 6.5% counts as disease	Learn from follow-ups	200	48.18	41.02	52.98	1.71	0.58	3.46	4.77
+diabetes	second period	HbA1c of 6.5% counts as disease	Learn from follow-ups	500	49.89	47.24	52.87	2.06	1.05	3.28	4.72
+diabetes	second period	HbA1c of 6.5% counts as disease	Learn from follow-ups	1000	50.12	47.68	52.33	2.10	1.34	2.89	4.73
+diabetes	second period	HbA1c of 6.5% counts as disease	Follow-ups plus a random few	100	47.38	38.56	54.96	1.70	0.28	4.19	9.89
+diabetes	second period	HbA1c of 6.5% counts as disease	Follow-ups plus a random few	200	48.19	41.02	52.97	1.71	0.58	3.45	9.53
+diabetes	second period	HbA1c of 6.5% counts as disease	Follow-ups plus a random few	500	49.90	47.24	52.87	2.06	1.05	3.28	9.47
+diabetes	second period	HbA1c of 6.5% counts as disease	Follow-ups plus a random few	1000	50.13	47.68	52.33	2.10	1.34	2.89	9.47
+diabetes	second period	HbA1c of 6.5% counts as disease	Know the truth	100	48.99	40.43	56.86	2.09	0.37	4.87	0.00
+diabetes	second period	HbA1c of 6.5% counts as disease	Know the truth	200	49.60	43.17	53.61	2.08	0.71	4.00	0.00
+diabetes	second period	HbA1c of 6.5% counts as disease	Know the truth	500	50.64	47.68	53.04	2.33	1.27	3.58	0.00
+diabetes	second period	HbA1c of 6.5% counts as disease	Know the truth	1000	50.94	49.63	52.97	2.42	1.68	3.31	0.00
+iron	main	plan	Never update	100	35.01	35.01	35.01	4.25	4.25	4.25	0.00
+iron	main	plan	Never update	200	35.01	35.01	35.01	4.25	4.25	4.25	0.00
+iron	main	plan	Never update	500	35.01	35.01	35.01	4.25	4.25	4.25	0.00
+iron	main	plan	Never update	1000	35.01	35.01	35.01	4.25	4.25	4.25	0.00
+iron	main	plan	Learn from everyone	100	11.67	1.98	25.63	0.30	0.08	1.11	0.00
+iron	main	plan	Learn from everyone	200	14.62	5.70	25.39	0.34	0.08	1.06	0.00
+iron	main	plan	Learn from everyone	500	14.57	8.49	21.33	0.29	0.13	0.58	0.00
+iron	main	plan	Learn from everyone	1000	15.06	10.90	20.01	0.29	0.16	0.43	0.00
+iron	main	plan	Leave out everyone flagged	100	41.72	36.28	50.89	6.55	4.64	9.73	0.00
+iron	main	plan	Leave out everyone flagged	200	44.62	37.26	53.10	7.51	5.45	11.08	0.00
+iron	main	plan	Leave out everyone flagged	500	48.86	42.47	57.26	9.05	6.55	12.67	0.00
+iron	main	plan	Leave out everyone flagged	1000	51.68	44.84	59.82	10.23	7.73	13.87	0.00
+iron	main	plan	Learn from follow-ups	100	27.69	14.12	36.87	2.03	0.20	4.82	6.97
+iron	main	plan	Learn from follow-ups	200	28.65	20.25	34.29	2.03	0.46	4.20	6.49
+iron	main	plan	Learn from follow-ups	500	30.29	26.00	33.93	2.35	1.14	3.70	6.40
+iron	main	plan	Learn from follow-ups	1000	30.72	28.44	33.83	2.48	1.49	3.41	6.52
+iron	main	plan	Follow-ups plus a random few	100	27.70	14.12	36.87	2.03	0.20	4.82	11.61
+iron	main	plan	Follow-ups plus a random few	200	28.67	20.46	34.29	2.03	0.49	4.20	11.13
+iron	main	plan	Follow-ups plus a random few	500	30.21	26.00	33.93	2.32	1.14	3.70	11.04
+iron	main	plan	Follow-ups plus a random few	1000	30.70	28.44	33.83	2.47	1.49	3.41	11.16
+iron	main	plan	Know the truth	100	28.93	17.56	37.19	2.21	0.38	5.13	0.00
+iron	main	plan	Know the truth	200	29.91	25.12	35.22	2.28	0.78	4.44	0.00
+iron	main	plan	Know the truth	500	30.26	26.00	33.93	2.30	1.24	3.53	0.00
+iron	main	plan	Know the truth	1000	30.59	28.86	33.83	2.40	1.63	3.31	0.00
+iron	main	30% never return	Never update	1000	35.01	35.01	35.01	4.25	4.25	4.25	0.00
+iron	main	30% never return	Learn from everyone	1000	15.06	10.90	20.01	0.29	0.16	0.43	0.00
+iron	main	30% never return	Leave out everyone flagged	1000	51.68	44.84	59.82	10.23	7.73	13.87	0.00
+iron	main	30% never return	Learn from follow-ups	1000	33.04	29.68	36.41	3.33	2.05	4.71	5.20
+iron	main	30% never return	Follow-ups plus a random few	1000	33.04	29.68	36.41	3.33	2.05	4.68	9.80
+iron	main	30% never return	Know the truth	1000	30.59	28.86	33.83	2.40	1.63	3.31	0.00
+iron	main	as rounded	Never update	100	34.49	34.49	34.49	4.23	4.23	4.23	0.00
+iron	main	as rounded	Never update	200	34.49	34.49	34.49	4.23	4.23	4.23	0.00
+iron	main	as rounded	Never update	500	34.49	34.49	34.49	4.23	4.23	4.23	0.00
+iron	main	as rounded	Never update	1000	34.49	34.49	34.49	4.23	4.23	4.23	0.00
+iron	main	as rounded	Learn from everyone	100	11.09	1.98	25.63	0.28	0.08	1.10	0.00
+iron	main	as rounded	Learn from everyone	200	13.95	5.30	24.50	0.32	0.08	0.71	0.00
+iron	main	as rounded	Learn from everyone	500	13.83	8.37	20.25	0.27	0.11	0.49	0.00
+iron	main	as rounded	Learn from everyone	1000	14.23	10.68	18.97	0.27	0.16	0.43	0.00
+iron	main	as rounded	Leave out everyone flagged	100	39.71	34.49	47.60	5.79	4.23	8.22	0.00
+iron	main	as rounded	Leave out everyone flagged	200	41.55	34.49	51.58	6.37	4.23	9.83	0.00
+iron	main	as rounded	Leave out everyone flagged	500	44.13	37.01	54.04	7.20	4.89	11.34	0.00
+iron	main	as rounded	Leave out everyone flagged	1000	45.63	39.62	54.04	7.70	5.75	11.34	0.00
+iron	main	as rounded	Learn from follow-ups	100	26.74	13.63	34.49	1.78	0.20	4.23	6.77
+iron	main	as rounded	Learn from follow-ups	200	27.69	18.97	33.60	1.77	0.43	3.20	6.20
+iron	main	as rounded	Learn from follow-ups	500	29.23	25.63	33.60	2.01	1.10	3.20	6.03
+iron	main	as rounded	Learn from follow-ups	1000	29.67	27.82	33.60	2.13	1.40	3.20	6.10
+iron	main	as rounded	Follow-ups plus a random few	100	26.75	13.63	34.49	1.78	0.20	4.23	11.43
+iron	main	as rounded	Follow-ups plus a random few	200	27.71	18.97	33.60	1.77	0.43	3.20	10.86
+iron	main	as rounded	Follow-ups plus a random few	500	29.16	24.50	33.60	1.99	0.71	3.20	10.69
+iron	main	as rounded	Follow-ups plus a random few	1000	29.65	27.82	33.60	2.12	1.40	3.20	10.77
+iron	main	as rounded	Know the truth	100	28.09	15.39	37.01	1.98	0.35	4.89	0.00
+iron	main	as rounded	Know the truth	200	29.12	24.50	34.49	2.03	0.71	4.23	0.00
+iron	main	as rounded	Know the truth	500	29.45	25.63	33.60	2.04	1.10	3.20	0.00
+iron	main	as rounded	Know the truth	1000	29.83	27.82	33.60	2.15	1.40	3.20	0.00
+iron	main	ferritin below 25 counts as disease	Never update	100	24.83	24.83	24.83	5.72	5.72	5.72	0.00
+iron	main	ferritin below 25 counts as disease	Never update	200	24.83	24.83	24.83	5.72	5.72	5.72	0.00
+iron	main	ferritin below 25 counts as disease	Never update	500	24.83	24.83	24.83	5.72	5.72	5.72	0.00
+iron	main	ferritin below 25 counts as disease	Never update	1000	24.83	24.83	24.83	5.72	5.72	5.72	0.00
+iron	main	ferritin below 25 counts as disease	Learn from everyone	100	6.28	1.04	14.40	0.30	0.10	0.96	0.00
+iron	main	ferritin below 25 counts as disease	Learn from everyone	200	7.86	3.00	14.28	0.34	0.10	0.89	0.00
+iron	main	ferritin below 25 counts as disease	Learn from everyone	500	7.76	4.46	11.55	0.30	0.16	0.56	0.00
+iron	main	ferritin below 25 counts as disease	Learn from everyone	1000	8.01	5.73	10.76	0.30	0.19	0.42	0.00
+iron	main	ferritin below 25 counts as disease	Leave out everyone flagged	100	29.91	25.69	36.25	7.80	6.00	10.78	0.00
+iron	main	ferritin below 25 counts as disease	Leave out everyone flagged	200	31.99	26.95	38.36	8.70	6.62	12.02	0.00
+iron	main	ferritin below 25 counts as disease	Leave out everyone flagged	500	34.90	29.77	40.82	10.07	7.66	13.41	0.00
+iron	main	ferritin below 25 counts as disease	Leave out everyone flagged	1000	36.93	32.44	42.91	11.21	8.60	14.57	0.00
+iron	main	ferritin below 25 counts as disease	Learn from follow-ups	100	15.91	7.43	22.69	1.89	0.24	4.76	8.08
+iron	main	ferritin below 25 counts as disease	Learn from follow-ups	200	16.44	10.89	20.28	1.87	0.45	4.10	7.05
+iron	main	ferritin below 25 counts as disease	Learn from follow-ups	500	17.50	14.60	20.09	2.15	0.99	3.51	6.62
+iron	main	ferritin below 25 counts as disease	Learn from follow-ups	1000	17.82	16.03	19.79	2.28	1.35	3.26	6.63
+iron	main	ferritin below 25 counts as disease	Follow-ups plus a random few	100	15.92	7.43	22.69	1.89	0.24	4.76	12.67
+iron	main	ferritin below 25 counts as disease	Follow-ups plus a random few	200	16.45	11.10	20.28	1.87	0.45	4.10	11.66
+iron	main	ferritin below 25 counts as disease	Follow-ups plus a random few	500	17.45	14.60	20.09	2.13	0.98	3.51	11.26
+iron	main	ferritin below 25 counts as disease	Follow-ups plus a random few	1000	17.80	16.03	19.79	2.27	1.35	3.26	11.27
+iron	main	ferritin below 25 counts as disease	Know the truth	100	13.66	1.04	20.79	1.39	0.04	4.17	0.00
+iron	main	ferritin below 25 counts as disease	Know the truth	200	16.91	12.86	20.90	2.01	0.55	4.27	0.00
+iron	main	ferritin below 25 counts as disease	Know the truth	500	17.87	15.04	20.09	2.30	1.16	3.73	0.00
+iron	main	ferritin below 25 counts as disease	Know the truth	1000	18.06	16.61	19.84	2.37	1.48	3.34	0.00
+iron	second period	plan	Never update	100	45.01	45.01	45.01	4.42	4.42	4.42	0.00
+iron	second period	plan	Never update	200	45.01	45.01	45.01	4.42	4.42	4.42	0.00
+iron	second period	plan	Never update	500	45.01	45.01	45.01	4.42	4.42	4.42	0.00
+iron	second period	plan	Never update	1000	45.01	45.01	45.01	4.42	4.42	4.42	0.00
+iron	second period	plan	Learn from everyone	100	11.24	1.75	26.02	0.16	-0.00	0.53	0.00
+iron	second period	plan	Learn from everyone	200	14.04	6.01	25.53	0.20	-0.00	0.53	0.00
+iron	second period	plan	Learn from everyone	500	13.41	8.37	19.94	0.18	0.05	0.28	0.00
+iron	second period	plan	Learn from everyone	1000	14.08	10.15	19.00	0.20	0.09	0.28	0.00
+iron	second period	plan	Leave out everyone flagged	100	52.03	46.21	59.78	6.58	4.71	10.10	0.00
+iron	second period	plan	Leave out everyone flagged	200	54.28	49.21	61.71	7.58	5.10	11.33	0.00
+iron	second period	plan	Leave out everyone flagged	500	57.20	52.48	64.31	9.14	6.14	12.98	0.00
+iron	second period	plan	Leave out everyone flagged	1000	59.49	53.73	64.52	10.37	7.81	14.49	0.00
+iron	second period	plan	Learn from follow-ups	100	35.16	16.58	47.48	2.05	0.28	5.02	8.96
+iron	second period	plan	Learn from follow-ups	200	36.06	24.95	44.71	1.99	0.40	4.16	8.28
+iron	second period	plan	Learn from follow-ups	500	37.97	31.78	41.83	2.24	0.87	3.68	8.15
+iron	second period	plan	Learn from follow-ups	1000	38.76	35.03	41.34	2.40	1.40	3.56	8.19
+iron	second period	plan	Follow-ups plus a random few	100	35.21	16.59	47.48	2.06	0.28	5.02	13.51
+iron	second period	plan	Follow-ups plus a random few	200	36.12	24.95	44.71	2.00	0.40	4.16	12.85
+iron	second period	plan	Follow-ups plus a random few	500	38.02	32.28	41.83	2.24	0.87	3.68	12.72
+iron	second period	plan	Follow-ups plus a random few	1000	38.79	35.03	41.34	2.41	1.47	3.49	12.77
+iron	second period	plan	Know the truth	100	36.64	21.89	50.93	2.25	0.28	5.43	0.00
+iron	second period	plan	Know the truth	200	38.10	27.82	46.00	2.29	0.78	4.52	0.00
+iron	second period	plan	Know the truth	500	38.65	34.84	41.83	2.33	1.31	3.68	0.00
+iron	second period	plan	Know the truth	1000	38.93	36.50	40.90	2.39	1.66	3.33	0.00
+iron	second period	30% never return	Never update	1000	45.01	45.01	45.01	4.42	4.42	4.42	0.00
+iron	second period	30% never return	Learn from everyone	1000	14.08	10.15	19.00	0.20	0.09	0.28	0.00
+iron	second period	30% never return	Leave out everyone flagged	1000	59.49	53.73	64.52	10.37	7.81	14.49	0.00
+iron	second period	30% never return	Learn from follow-ups	1000	41.18	37.37	46.00	3.27	1.86	4.65	6.45
+iron	second period	30% never return	Follow-ups plus a random few	1000	41.18	37.37	46.00	3.26	1.87	4.65	10.97
+iron	second period	30% never return	Know the truth	1000	38.93	36.50	40.90	2.39	1.66	3.33	0.00
+iron	second period	as rounded	Never update	100	43.57	43.57	43.57	4.16	4.16	4.16	0.00
+iron	second period	as rounded	Never update	200	43.57	43.57	43.57	4.16	4.16	4.16	0.00
+iron	second period	as rounded	Never update	500	43.57	43.57	43.57	4.16	4.16	4.16	0.00
+iron	second period	as rounded	Never update	1000	43.57	43.57	43.57	4.16	4.16	4.16	0.00
+iron	second period	as rounded	Learn from everyone	100	10.86	1.75	25.21	0.15	-0.00	0.48	0.00
+iron	second period	as rounded	Learn from everyone	200	13.55	6.01	25.21	0.19	-0.00	0.48	0.00
+iron	second period	as rounded	Learn from everyone	500	12.96	7.77	19.48	0.17	0.05	0.28	0.00
+iron	second period	as rounded	Learn from everyone	1000	13.60	9.93	16.83	0.19	0.05	0.28	0.00
+iron	second period	as rounded	Leave out everyone flagged	100	48.82	43.57	56.47	5.52	4.16	8.34	0.00
+iron	second period	as rounded	Leave out everyone flagged	200	50.65	43.57	58.28	6.10	4.16	9.82	0.00
+iron	second period	as rounded	Leave out everyone flagged	500	52.90	43.57	58.28	6.92	4.16	9.82	0.00
+iron	second period	as rounded	Leave out everyone flagged	1000	54.34	49.21	58.28	7.55	5.02	9.82	0.00
+iron	second period	as rounded	Learn from follow-ups	100	34.10	15.04	43.57	1.82	0.22	4.16	8.59
+iron	second period	as rounded	Learn from follow-ups	200	35.04	23.14	43.57	1.75	0.34	4.16	7.90
+iron	second period	as rounded	Learn from follow-ups	500	37.01	29.65	41.34	1.92	0.82	3.59	7.74
+iron	second period	as rounded	Learn from follow-ups	1000	37.86	33.10	40.10	2.02	0.87	2.76	7.77
+iron	second period	as rounded	Follow-ups plus a random few	100	34.15	15.04	43.57	1.83	0.22	4.16	13.16
+iron	second period	as rounded	Follow-ups plus a random few	200	35.11	23.14	43.57	1.76	0.34	4.16	12.50
+iron	second period	as rounded	Follow-ups plus a random few	500	37.07	29.65	41.34	1.93	0.82	3.59	12.34
+iron	second period	as rounded	Follow-ups plus a random few	1000	37.91	33.10	40.10	2.03	0.87	2.76	12.37
+iron	second period	as rounded	Know the truth	100	35.83	19.48	49.21	2.04	0.28	5.02	0.00
+iron	second period	as rounded	Know the truth	200	37.39	27.09	43.57	2.07	0.78	4.16	0.00
+iron	second period	as rounded	Know the truth	500	38.04	34.84	41.34	2.08	1.26	3.59	0.00
+iron	second period	as rounded	Know the truth	1000	38.35	36.20	40.10	2.11	1.54	2.76	0.00
+iron	second period	ferritin below 25 counts as disease	Never update	100	32.40	32.40	32.40	6.13	6.13	6.13	0.00
+iron	second period	ferritin below 25 counts as disease	Never update	200	32.40	32.40	32.40	6.13	6.13	6.13	0.00
+iron	second period	ferritin below 25 counts as disease	Never update	500	32.40	32.40	32.40	6.13	6.13	6.13	0.00
+iron	second period	ferritin below 25 counts as disease	Never update	1000	32.40	32.40	32.40	6.13	6.13	6.13	0.00
+iron	second period	ferritin below 25 counts as disease	Learn from everyone	100	6.53	1.00	15.23	0.13	-0.00	0.46	0.00
+iron	second period	ferritin below 25 counts as disease	Learn from everyone	200	8.17	3.43	14.95	0.16	-0.00	0.46	0.00
+iron	second period	ferritin below 25 counts as disease	Learn from everyone	500	7.81	4.77	11.60	0.14	0.06	0.23	0.00
+iron	second period	ferritin below 25 counts as disease	Learn from everyone	1000	8.22	5.90	11.07	0.15	0.06	0.23	0.00
+iron	second period	ferritin below 25 counts as disease	Leave out everyone flagged	100	36.83	32.69	42.78	8.35	6.71	11.80	0.00
+iron	second period	ferritin below 25 counts as disease	Leave out everyone flagged	200	38.80	34.35	44.91	9.25	7.18	12.57	0.00
+iron	second period	ferritin below 25 counts as disease	Leave out everyone flagged	500	41.34	37.15	46.24	10.62	8.07	14.46	0.00
+iron	second period	ferritin below 25 counts as disease	Leave out everyone flagged	1000	43.11	38.79	47.96	11.75	9.26	15.56	0.00
+iron	second period	ferritin below 25 counts as disease	Learn from follow-ups	100	21.21	9.68	30.82	1.99	0.23	5.27	10.27
+iron	second period	ferritin below 25 counts as disease	Learn from follow-ups	200	21.66	14.46	27.47	1.89	0.37	4.08	8.94
+iron	second period	ferritin below 25 counts as disease	Learn from follow-ups	500	22.85	18.64	25.83	2.13	0.81	3.50	8.41
+iron	second period	ferritin below 25 counts as disease	Learn from follow-ups	1000	23.37	20.75	25.41	2.29	1.32	3.42	8.32
+iron	second period	ferritin below 25 counts as disease	Follow-ups plus a random few	100	21.24	9.69	30.82	2.00	0.23	5.27	14.77
+iron	second period	ferritin below 25 counts as disease	Follow-ups plus a random few	200	21.70	14.46	27.47	1.90	0.37	4.08	13.48
+iron	second period	ferritin below 25 counts as disease	Follow-ups plus a random few	500	22.88	18.92	25.83	2.14	0.81	3.50	12.97
+iron	second period	ferritin below 25 counts as disease	Follow-ups plus a random few	1000	23.39	20.75	25.21	2.30	1.32	3.42	12.89
+iron	second period	ferritin below 25 counts as disease	Know the truth	100	18.84	6.19	28.51	1.46	0.06	4.44	0.00
+iron	second period	ferritin below 25 counts as disease	Know the truth	200	22.46	15.42	28.51	2.04	0.54	4.38	0.00
+iron	second period	ferritin below 25 counts as disease	Know the truth	500	23.45	20.64	25.86	2.29	1.16	3.52	0.00
+iron	second period	ferritin below 25 counts as disease	Know the truth	1000	23.69	21.80	25.83	2.38	1.59	3.46	0.00

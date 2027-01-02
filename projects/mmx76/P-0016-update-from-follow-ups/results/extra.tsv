@@ -1,0 +1,11 @@
+quantity	diabetes	iron
+borrowed_limit	6.06	11.87
+correct_limit_2007_2010	6.10	11.56
+sick_per_1000	62.33	148.09
+confirmed_share_of_sick	53.58	100.00
+never_minus_follow_ups_sick	3.67	4.25
+sick_low	1.23	0.14
+sick_high	10.76	12.47
+never_minus_follow_ups_healthy	1.26	1.76
+healthy_low	0.59	-0.04
+healthy_high	3.66	4.57

@@ -1,0 +1,13 @@
+test	period	variant	people_2005	sick_2005	people_later	sick_later	loss	loss_low	loss_high	recovery	recovery_low	recovery_high	gap	gap_low	gap_high	H1	H2
+diabetes	main	plan	1381	105	3665	309	34.27	24.01	43.80	85.02	76.29	92.70	15.22	9.51	21.19	supported	supported
+diabetes	main	as rounded	1381	105	3665	309	37.63	25.08	48.77	84.54	67.79	92.43	15.78	9.14	22.63		
+diabetes	main	HbA1c of 6.5% counts as disease	1381	108	3665	329	31.88	22.85	40.20	92.50	85.09	97.22	15.36	9.92	21.32		
+diabetes	second period	plan	1381	105	5061	361	25.43	19.09	32.60	82.24	68.41	91.42	12.24	8.21	17.57		
+diabetes	second period	as rounded	1381	105	5061	361	28.05	21.18	35.14	75.64	60.25	89.39	13.11	8.78	18.18		
+diabetes	second period	HbA1c of 6.5% counts as disease	1381	108	5061	389	24.50	18.54	31.39	93.44	87.73	96.73	12.48	8.53	17.81		
+iron	main	plan	1041	146	2787	451	50.77	41.32	59.59	100.90	98.29	103.03	15.53	10.78	21.46	supported	
+iron	main	as rounded	1041	146	2787	451	52.29	42.56	61.02	99.01	94.80	101.26	15.60	10.90	21.66		
+iron	main	ferritin below 25 counts as disease	1041	281	2787	839	55.64	46.90	63.92	97.64	88.99	104.85	10.05	6.79	14.30		
+iron	second period	plan	1041	146	1327	268	63.84	48.23	73.98	99.31	92.03	101.08	24.85	14.48	34.11		
+iron	second period	as rounded	1041	146	1327	268	64.53	49.64	74.30	98.00	89.31	100.53	24.75	14.75	33.98		
+iron	second period	ferritin below 25 counts as disease	1041	281	1327	439	65.30	52.11	74.78	97.92	86.93	102.59	15.47	8.86	22.88		
