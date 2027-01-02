@@ -1,0 +1,66 @@
+estimate	comparison	value
+says difference when group labels are shuffled, E-values, after every scan, %	older or younger	1.56
+says difference when group labels are shuffled, Wald's test, after every scan, %	older or younger	3.57
+says difference when group labels are shuffled, One check halfway, %	older or younger	3.93
+says difference by 200 scans, whole dataset 0.5 SD or more, %	older or younger	93.29
+says nothing by 200 scans, whole dataset 0.5 SD or more, %	older or younger	4.53
+no answer at 200 scans, whole dataset 0.5 SD or more, %	older or younger	2.18
+no answer at 128 scans, whole dataset 0.5 SD or more, %	older or younger	10.73
+says difference by 200 scans, whole dataset below 0.5 SD, %	older or younger	69.80
+says nothing by 200 scans, whole dataset below 0.5 SD, %	older or younger	16.00
+no answer at 200 scans, whole dataset below 0.5 SD, %	older or younger	14.20
+no answer at 128 scans, whole dataset below 0.5 SD, %	older or younger	39.60
+spread of the first group over the other, smallest measure	older or younger	0.93
+spread of the first group over the other, largest measure	older or younger	1.18
+68 cortical regions, at most 128 scans: scans until every region has an answer	older or younger	128.00
+68 cortical regions, at most 128 scans: scans at the first answer	older or younger	31.64
+68 cortical regions, at most 128 scans: regions without an answer then	older or younger	66.86
+68 cortical regions, at most 128 scans: of the regions at 0.5 SD or more	older or younger	11.75
+68 cortical regions, at most 128 scans: regions at 0.5 SD or more	older or younger	12.00
+68 cortical regions, at most 128 scans: regions without an answer at the end	older or younger	27.97
+68 cortical regions, at most 300 scans: scans until every region has an answer	older or younger	298.57
+68 cortical regions, at most 300 scans: scans at the first answer	older or younger	33.35
+68 cortical regions, at most 300 scans: regions without an answer then	older or younger	66.67
+68 cortical regions, at most 300 scans: of the regions at 0.5 SD or more	older or younger	11.72
+68 cortical regions, at most 300 scans: regions at 0.5 SD or more	older or younger	12.00
+68 cortical regions, at most 300 scans: regions without an answer at the end	older or younger	5.17
+says difference when group labels are shuffled, E-values, after every scan, %	men or women	1.65
+says difference when group labels are shuffled, Wald's test, after every scan, %	men or women	3.69
+says difference when group labels are shuffled, One check halfway, %	men or women	4.07
+says difference by 200 scans, whole dataset 0.5 SD or more, %	men or women	82.00
+says nothing by 200 scans, whole dataset 0.5 SD or more, %	men or women	2.20
+no answer at 200 scans, whole dataset 0.5 SD or more, %	men or women	15.80
+no answer at 128 scans, whole dataset 0.5 SD or more, %	men or women	49.20
+says difference by 200 scans, whole dataset below 0.5 SD, %	men or women	4.18
+says nothing by 200 scans, whole dataset below 0.5 SD, %	men or women	64.51
+no answer at 200 scans, whole dataset below 0.5 SD, %	men or women	31.31
+no answer at 128 scans, whole dataset below 0.5 SD, %	men or women	55.04
+spread of the first group over the other, smallest measure	men or women	0.93
+spread of the first group over the other, largest measure	men or women	1.33
+68 cortical regions, at most 128 scans: scans until every region has an answer	men or women	128.00
+68 cortical regions, at most 128 scans: scans at the first answer	men or women	52.77
+68 cortical regions, at most 128 scans: regions without an answer then	men or women	66.80
+68 cortical regions, at most 128 scans: of the regions at 0.5 SD or more	men or women	4.86
+68 cortical regions, at most 128 scans: regions at 0.5 SD or more	men or women	5.00
+68 cortical regions, at most 128 scans: regions without an answer at the end	men or women	39.12
+68 cortical regions, at most 300 scans: scans until every region has an answer	men or women	300.00
+68 cortical regions, at most 300 scans: scans at the first answer	men or women	55.80
+68 cortical regions, at most 300 scans: regions without an answer then	men or women	66.90
+68 cortical regions, at most 300 scans: of the regions at 0.5 SD or more	men or women	4.85
+68 cortical regions, at most 300 scans: regions at 0.5 SD or more	men or women	5.00
+68 cortical regions, at most 300 scans: regions without an answer at the end	men or women	15.82
+says difference when group labels are shuffled, E-values, after every scan, %	autism	1.30
+says difference when group labels are shuffled, Wald's test, after every scan, %	autism	3.73
+says difference when group labels are shuffled, One check halfway, %	autism	3.85
+says difference by 200 scans, whole dataset below 0.5 SD, %	autism	2.94
+says nothing by 200 scans, whole dataset below 0.5 SD, %	autism	87.90
+no answer at 200 scans, whole dataset below 0.5 SD, %	autism	9.16
+no answer at 128 scans, whole dataset below 0.5 SD, %	autism	23.10
+spread of the first group over the other, smallest measure	autism	1.06
+spread of the first group over the other, largest measure	autism	1.14
+doomed studies caught, as planned, %	20 doomed comparisons	57.57
+doomed studies caught, 0.3 SD, %	18 doomed comparisons	9.78
+doomed studies caught, 0.8 SD, %	25 doomed comparisons	76.90
+doomed studies caught, limit of 10 for nothing, %	20 doomed comparisons	37.83
+doomed studies caught, %	left or right hand	77.47
+largest difference in the whole dataset, SD	left or right hand	0.19
